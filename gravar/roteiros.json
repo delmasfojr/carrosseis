@@ -918,6 +918,198 @@
    ],
    "segundos": 353,
    "rosto": false
+  },
+  {
+   "id": "questao-fgv-tcesp23-17-voz",
+   "titulo": "Porcentagem FGV TCE-SP 2023 Q17",
+   "arquivo": "Porcentagem FGV TCE-SP 2023 Q17",
+   "tipo": "Questão (Reels)",
+   "frases": [
+    "Trinta por cento.",
+    "Quase todo mundo marca isso nessa questão da FGV, e está errado.",
+    "Bora ver por quê.",
+    "O jeito da maioria: Luiza ganha cinquenta por cento a mais, Joana vinte por cento a mais.",
+    "Cinquenta menos vinte, trinta por cento.",
+    "Errado!",
+    "Os cinquenta e os vinte por cento são em cima da Márcia, mas a pergunta compara a Luiza com a Joana.",
+    "O jeito certo: chuta cem reais para a Márcia.",
+    "Luiza ganha cinquenta por cento a mais, cento e cinquenta.",
+    "Joana, vinte por cento a mais, cento e vinte.",
+    "De cento e vinte para cento e cinquenta, são trinta a mais.",
+    "E trinta em cento e vinte é um quarto, vinte e cinco por cento.",
+    "Então, trinta por cento é quem subtraiu.",
+    "Vinte e cinco é o certo, comparando com a Joana.",
+    "Alternativa D.",
+    "Porcentagem em cima de porcentagem?",
+    "Chuta cem e compara.",
+    "Comenta aí se você marcou trinta.",
+    "Segue o Delmão para mais questões de concurso."
+   ],
+   "cenas": [
+    0,
+    3,
+    5,
+    7,
+    12,
+    15
+   ],
+   "segundos": 67,
+   "rosto": false
+  },
+  {
+   "id": "questao-vunesp-itapevi25-15-voz",
+   "titulo": "Razão Vunesp Itapevi 2025 Q15",
+   "arquivo": "Razão Vunesp Itapevi 2025 Q15",
+   "tipo": "Questão (Reels)",
+   "frases": [
+    "Essa da Vunesp sai de cabeça.",
+    "Você tem cinco segundos.",
+    "Valendo!",
+    "Vinte e quatro meninos, letra E.",
+    "Agora o truque.",
+    "Para cada seis meninos, quatro meninas: isso é um grupinho de dez jovens.",
+    "Quarenta jovens são quatro grupinhos.",
+    "E quatro grupinhos de seis meninos dão vinte e quatro.",
+    "Cuidado com a letra C, dezesseis.",
+    "Isso são as meninas: quatro grupinhos de quatro.",
+    "Razão de um para outro?",
+    "Monta o grupinho e conta quantos cabem.",
+    "Segue o Delmão para mais questões de concurso."
+   ],
+   "cenas": [
+    0,
+    3,
+    5,
+    8,
+    10
+   ],
+   "segundos": 34,
+   "rosto": false
+  },
+  {
+   "id": "questao-fgv-mpsp23-18-voz",
+   "titulo": "Negação do se então FGV MP-SP 2023 Q18",
+   "arquivo": "Negação do se então FGV MP-SP 2023 Q18",
+   "tipo": "Questão (Reels)",
+   "frases": [
+    "Negação do se, então.",
+    "A FGV ama cobrar isso, e dá para matar por eliminação.",
+    "Bora?",
+    "A regra: para negar o se, então, a primeira parte acontece e a segunda não acontece.",
+    "Primeiro: negação de se, então nunca é outro se, então.",
+    "Corta a C, a D e a E.",
+    "A B mexeu na primeira parte, e ela tem que ficar igual.",
+    "Sobrou a A: estamos em fevereiro e eu não pago o IPVA.",
+    "Negou o se, então?",
+    "Mantém a primeira e nega a segunda.",
+    "Segue o Delmão para mais questões de concurso."
+   ],
+   "cenas": [
+    0,
+    3,
+    4,
+    8
+   ],
+   "segundos": 39,
+   "rosto": false
+  },
+  {
+   "id": "questao-cesgranrio-unemat24-12-voz",
+   "titulo": "Probabilidade Cesgranrio UNEMAT 2024 Q12",
+   "arquivo": "Probabilidade Cesgranrio UNEMAT 2024 Q12",
+   "tipo": "Questão (Reels)",
+   "frases": [
+    "Cada processo tem oitenta por cento de chance de ser deferido.",
+    "Qual a chance de três seguidos serem indeferidos?",
+    "Essa é da Cesgranrio.",
+    "Se deferir é oitenta por cento, indeferir é o que sobra: vinte por cento.",
+    "E são três processos: o primeiro e o segundo e o terceiro.",
+    "Quando tem e, multiplica.",
+    "Começa com cem por cento.",
+    "Primeiro indeferido, vezes zero vírgula dois: sobra vinte.",
+    "Segundo: quatro.",
+    "Terceiro: zero vírgula oito por cento.",
+    "Zero vírgula oito por cento, letra A.",
+    "E não caia na E: sessenta por cento é quem somou.",
+    "E, e, e se multiplica.",
+    "Probabilidade de uma coisa e outra e outra?",
+    "Multiplica.",
+    "Segue o Delmão para mais questões de concurso."
+   ],
+   "cenas": [
+    0,
+    3,
+    6,
+    10,
+    13
+   ],
+   "segundos": 48,
+   "rosto": false
+  },
+  {
+   "id": "questao-fgv-cmsp23-49-voz",
+   "titulo": "Só uma é verdadeira FGV Câmara SP 2023 Q49",
+   "arquivo": "Só uma é verdadeira FGV Câmara SP 2023 Q49",
+   "tipo": "Questão (Reels)",
+   "frases": [
+    "Me mandaram essa da FGV no direct: professor, como eu começo questão de só uma é verdadeira?",
+    "Testa uma por vez, e vê qual não dá briga.",
+    "Testa a primeira: A tem farinha.",
+    "Mas aí o C não tem farinha, e a terceira também fica verdadeira.",
+    "Duas verdadeiras, não pode.",
+    "Testa a terceira: C não tem farinha.",
+    "A primeira é falsa, então o A também não tem.",
+    "A farinha só pode estar no B, e aí o B não tem feijão: a segunda fica verdadeira.",
+    "Briga de novo.",
+    "Então a verdadeira é a segunda.",
+    "A terceira é falsa: o C tem farinha.",
+    "O B não tem feijão, então tem arroz.",
+    "E sobra o feijão para o A.",
+    "Respondi pra ela: o pote A tem feijão, letra A.",
+    "Só uma é verdadeira?",
+    "Testa uma por vez até não dar briga.",
+    "Segue o Delmão para mais questões de concurso."
+   ],
+   "cenas": [
+    0,
+    2,
+    5,
+    9,
+    13,
+    14
+   ],
+   "segundos": 61,
+   "rosto": false
+  },
+  {
+   "id": "questao-cesgranrio-banrisul23-19-voz",
+   "titulo": "Regra de três Cesgranrio Banrisul 2023 Q19",
+   "arquivo": "Regra de três Cesgranrio Banrisul 2023 Q19",
+   "tipo": "Questão (Reels)",
+   "frases": [
+    "Dois funcionários atendem oitenta clientes em cinco horas.",
+    "Quantos para quinhentos clientes em oito horas?",
+    "Essa é da Cesgranrio, e tem pegadinha no final.",
+    "Primeiro, quanto um funcionário atende por hora.",
+    "Oitenta clientes para dois funcionários, quarenta cada.",
+    "Em cinco horas, oito clientes por hora.",
+    "Em oito horas, cada um atende oito vezes oito, sessenta e quatro clientes.",
+    "Para quinhentos: quinhentos dividido por sessenta e quatro, dá sete vírgula oito.",
+    "Aqui a pegadinha: não existe zero vírgula oito de funcionário.",
+    "Com sete, eles atendem só quatrocentos e quarenta e oito, não dá.",
+    "Arredonda para cima: oito funcionários, letra C.",
+    "Gente não vem em pedaço: sobrou fração, arredonda para cima.",
+    "Segue o Delmão para mais questões de concurso."
+   ],
+   "cenas": [
+    0,
+    3,
+    6,
+    8,
+    11
+   ],
+   "segundos": 49,
+   "rosto": false
   }
  ]
 }
