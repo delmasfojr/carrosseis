@@ -1,6 +1,180 @@
 {
- "atualizado": "2026-11-28T17:29:29.413Z",
+ "atualizado": "2026-11-29T17:46:32.108Z",
  "roteiros": [
+  {
+   "id": "2026-11-29-1",
+   "criado": "2026-11-29T17:46:32.107Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "CIÊNCIA DO ESTUDO",
+   "recurso": "Plano ENEM (43 ilhas e nivelamento)",
+   "conteudo": {
+    "tema": "App · Ciência da memória no ENEM",
+    "nota_viral": 9,
+    "por_que": "Explica por que esquecemos o assunto do ENEM e mostra como o mapa de 43 ilhas resolve esse problema.",
+    "ganchos": [
+     "Sabe por que a sua cabeça apaga a matéria da prova?",
+     "Estudar tudo de uma vez destrói a sua memória.",
+     "O seu cérebro esconde a matemática se você não fizer isso."
+    ],
+    "texto_capa": "COMO NÃO ESQUECER",
+    "blocos": [
+     {
+      "tempo": "3–10 s",
+      "cena": "tela",
+      "fala": "Em poucos dias a gente esquece boa parte de tudo que leu, macho véi. Tentar decorar a matemática inteira na véspera não funciona.",
+      "quadro": "CURVA DO ESQUECIMENTO",
+      "texto_tela": "VOCÊ ESQUECE RÁPIDO"
+     },
+     {
+      "tempo": "10–18 s",
+      "cena": "tela",
+      "fala": "Pra guardar na memória, a ideia é avançar passo a passo. Tipo essa conta: se vinte por cento de um número é oito, o número todo é quarenta.",
+      "quadro": "20% de x = 8  →  x = 40",
+      "texto_tela": "PASSO A PASSO"
+     },
+     {
+      "tempo": "18–27 s",
+      "cena": "tela",
+      "fala": "No meu app eu criei o Plano ENEM. É um arquipélago com quarenta e três ilhas organizadas na ordem exata dos assuntos.",
+      "quadro": "PLANO ENEM: 43 ILHAS",
+      "texto_tela": "MAPA DAS 43 ILHAS"
+     },
+     {
+      "tempo": "27–36 s",
+      "cena": "tela",
+      "fala": "Você faz um teste de nivelamento logo no começo e já descobre onde precisa melhorar antes de seguir viagem.",
+      "quadro": "TESTE DE NIVELAMENTO",
+      "texto_tela": "NIVELAMENTO INICIAL"
+     },
+     {
+      "tempo": "36–45 s",
+      "cena": "tela",
+      "fala": "Qual assunto do ENEM você mais esquece? Comenta aí, o link do app está na bio pra você entrar e segue o Delmão Simplifica!",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Qual o assunto de matemática do ENEM que você mais esquece? Diz aí nos comentários!",
+    "duracao": "45 s",
+    "legenda": "Como não esquecer matemática no ENEM\nO cérebro apaga o que não é revisado com método. No app você domina o ENEM em 43 ilhas no seu ritmo! 🗺️💡\nInscreva-se no canal e comente qual assunto você mais esquece.\nLink do app na bio\n#shorts #enem #matematica #estudos #revisao"
+   }
+  },
+  {
+   "id": "2026-11-29-2",
+   "criado": "2026-11-29T17:46:32.108Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "TOUR RÁPIDO",
+   "recurso": "Flashcards com revisão espaçada e Revisão do dia",
+   "conteudo": {
+    "tema": "App · Tour Flashcards e Revisão",
+    "nota_viral": 9,
+    "por_que": "Mostra na prática como a revisão espaçada funciona direto na tela do celular para fixar conteúdo.",
+    "ganchos": [
+     "Olha o que acontece quando você abre o meu app hoje.",
+     "Vem ver como eu reviso matemática em três minutos.",
+     "Essa é a tela que vai salvar a sua memória."
+    ],
+    "texto_capa": "TOUR PELOS FLASHCARDS",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Você entra com e-mail e senha e a tela já mostra a Revisão do Dia. O app separa o cartão exato que você precisa rever hoje.",
+      "quadro": "REVISÃO DO DIA",
+      "texto_tela": "REVISÃO AUTOMÁTICA"
+     },
+     {
+      "tempo": "11–20 s",
+      "cena": "tela",
+      "fala": "Aí aparece o flashcard com a pergunta: quanto dá dois elevado a três vezes dois ao quadrado? Você pensa na resposta.",
+      "quadro": "2³ × 2² = ?",
+      "texto_tela": "PERGUNTA DO FLASHCARD"
+     },
+     {
+      "tempo": "20–29 s",
+      "cena": "tela",
+      "fala": "Toca na tela e o app mostra, major: repete a base e soma os expoentes. Dá dois a quinta, que é trinta e dois.",
+      "quadro": "2³⁺² = 2⁵ = 32",
+      "texto_tela": "RESPOSTA E REGRA"
+     },
+     {
+      "tempo": "29–37 s",
+      "cena": "tela",
+      "fala": "Se acertou, ele reagenda pro dia certo: um, três, sete, quinze ou trinta dias. A memória fixa sem esforço.",
+      "quadro": "1, 3, 7, 15 e 30 DIAS",
+      "texto_tela": "REVISÃO ESPAÇADA"
+     },
+     {
+      "tempo": "37–45 s",
+      "cena": "tela",
+      "fala": "Já conhecia a revisão espaçada? Comenta aí, o link do app está na bio pra você entrar e segue o Delmão Simplifica!",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Você já conhecia o método de revisão espaçada com flashcards? Responde aí!",
+    "duracao": "45 s",
+    "legenda": "Como funciona a revisão espaçada no app\nVeja o tour pelos flashcards que organizam suas revisões em 1, 3, 7, 15 e 30 dias! 🧠⚡\nInscreva-se no canal e comente se você já usa flashcards.\nLink do app na bio\n#shorts #matematica #estudos #flashcards #revisao"
+   }
+  },
+  {
+   "id": "2026-11-29-3",
+   "criado": "2026-11-29T17:46:32.108Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "MITO x VERDADE",
+   "recurso": "Banco de questões com resolução comentada",
+   "conteudo": {
+    "tema": "App · Mito de Reler a Teoria",
+    "nota_viral": 8,
+    "por_que": "Desmonta o mito de que reler a teoria aprende matemática e mostra o treino com questões comentadas.",
+    "ganchos": [
+     "Reler a teoria dez vezes não ensina matemática.",
+     "Parar de reler o resumo é o primeiro passo pra aprender.",
+     "Você passa horas lendo a matéria e na conta trava?"
+    ],
+    "texto_capa": "RELER NÃO FUNCIONA",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Ficar só relendo o caderno dá a falsa sensação de que aprendeu, rapaz. Matemática só entra na cabeça fazendo exercício na prática.",
+      "quadro": "PRÁTICA × TEORIA",
+      "texto_tela": "RELER NÃO É APRENDER"
+     },
+     {
+      "tempo": "11–20 s",
+      "cena": "tela",
+      "fala": "Olha esse exemplo: área do triângulo é base vezes altura sobre dois. Se a base é seis e a altura é quatro, seis vezes quatro dá vinte e quatro, por dois dá doze.",
+      "quadro": "A = (6 × 4) ÷ 2 = 12",
+      "texto_tela": "CONTA NA PRÁTICA"
+     },
+     {
+      "tempo": "20–28 s",
+      "cena": "tela",
+      "fala": "No meu app tem um banco cheio de questões onde você aplica a matéria na hora pra testar o que sabe de verdade.",
+      "quadro": "BANCO DE QUESTÕES",
+      "texto_tela": "TREINO COM QUESTÕES"
+     },
+     {
+      "tempo": "28–36 s",
+      "cena": "tela",
+      "fala": "E se bater a dúvida, cada exercício vem com resolução comentada detalhada pra você entender de onde veio cada passo.",
+      "quadro": "RESOLUÇÃO COMENTADA",
+      "texto_tela": "PASSO A PASSO"
+     },
+     {
+      "tempo": "36–45 s",
+      "cena": "tela",
+      "fala": "Você estuda mais lendo ou fazendo exercício? Conta aí nos comentários, o link do app está na bio e segue o Delmão Simplifica!",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Na hora de estudar matemática, você passa mais tempo lendo teoria ou fazendo exercício? Diz aí!",
+    "duracao": "45 s",
+    "legenda": "Por que reler a matéria não funciona em matemática\nAprender matemática exige resolver exercícios. No app você treina com questões e resoluções passo a passo! 📝📊\nInscreva-se no canal e diga nos comentários como você costuma estudar.\nLink do app na bio\n#shorts #matematica #estudos #dicasdeestudo #exercicios"
+   }
+  },
   {
    "id": "2026-11-28-1",
    "criado": "2026-11-28T17:29:29.412Z",
