@@ -47,12 +47,22 @@ const Gravar = (() => {
     try { doApp = (await tx('readonly', s => s.getAll(), 'r')).sort((a, b) => b.id.localeCompare(a.id)).map(deRoteiro).filter(Boolean); } catch {}
     if (!lista.length && !doApp.length) { $('#glista').innerHTML = '<p class="dica">Nenhum roteiro para gravar ainda. Monte um na aba Roteiros, ou espere o Claude preparar um vídeo com a sua voz.</p>'; return; }
     $('#glista').innerHTML = '';
-    const titulo = t => { const h = document.createElement('h3'); h.textContent = t; $('#glista').append(h); };
-    if (lista.length && doApp.length) titulo('💻 Do computador');
+    // abas: áudios de aula com slides, áudios de questão e roteiros montados no app
+    const abaDe = x => x.doApp ? 'app' : (/quest/i.test(x.tipo || '') || /^questao-/.test(x.id)) ? 'questoes' : 'slides';
     if (doApp.length) { lista = lista.concat(doApp); }
-    let primeiroApp = true;
-    for (const x of lista) {
-      if (x.doApp && primeiroApp) { titulo('🎬 Meus roteiros do app'); primeiroApp = false; }
+    let aba = lerLS('gravarAba', 'slides');
+    const temAba = a => lista.some(x => abaDe(x) === a);
+    if (!temAba(aba)) aba = ['slides', 'questoes', 'app'].find(temAba) || 'slides';
+    document.querySelectorAll('[data-ga]').forEach(b => {
+      const n = lista.filter(x => abaDe(x) === b.dataset.ga).length;
+      b.classList.toggle('on', b.dataset.ga === aba);
+      b.hidden = b.dataset.ga === 'app' && !n;
+      b.innerHTML = b.innerHTML.replace(/\s*<small>.*<\/small>$/, '') + ` <small>(${n})</small>`;
+      b.onclick = () => { gravarLS('gravarAba', b.dataset.ga); mostrar(); };
+    });
+    const daAba = lista.filter(x => abaDe(x) === aba);
+    if (!daAba.length) { $('#glista').innerHTML = '<p class="dica">Nenhum roteiro nesta aba ainda.</p>'; return; }
+    for (const x of daAba) {
       const st = status[x.id] || '';
       const b = document.createElement('button');
       b.className = 'gitem' + (st === 'enviado' ? ' feito' : '');
@@ -84,7 +94,7 @@ const Gravar = (() => {
 
   async function abrir(x) {
     atual = x; frase = 0;
-    $('#glista').hidden = true; $('#gfaixa').hidden = false;
+    $('#glista').hidden = true; $('#gabas').hidden = true; $('#gfaixa').hidden = false;
     $('#gtitulo').textContent = x.titulo;
     $('#gmodo').value = lerLS('gravarModo', x.rosto ? 'rosto' : 'voz');
     montarTexto();
@@ -159,7 +169,7 @@ const Gravar = (() => {
     mostrarPronto(g);
   }
 
-  function voltar() { parar(true); atual = null; $('#gfaixa').hidden = true; $('#glista').hidden = false; mostrar(); }
+  function voltar() { parar(true); atual = null; $('#gfaixa').hidden = true; $('#glista').hidden = false; $('#gabas').hidden = false; mostrar(); }
 
   function montarTexto() {
     const t = $('#gtexto');
