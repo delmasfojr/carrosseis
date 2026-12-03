@@ -1,6 +1,159 @@
 {
- "atualizado": "2026-11-30T22:23:31.147Z",
+ "atualizado": "2026-12-03T11:22:37.884Z",
  "roteiros": [
+  {
+   "id": "2026-12-03-1",
+   "criado": "2026-12-03T11:22:37.883Z",
+   "modelo": "gemini-3-flash-preview",
+   "angulo": "DOR DO ALUNO",
+   "recurso": "Quiz relâmpago",
+   "conteudo": {
+    "tema": "App · Quiz relâmpago",
+    "nota_viral": 9,
+    "por_que": "Ataca a frustração comum de esquecer a matéria e apresenta uma solução dinâmica e competitiva do aplicativo.",
+    "ganchos": [
+     "Sabe por que a matemática some da sua cabeça tão rápido?",
+     "Você estuda o dia todo e no outro dia não lembra de nada?",
+     "Para de tentar decorar fórmula e começa a treinar o seu reflexo."
+    ],
+    "texto_capa": "POR QUE VOCÊ ESQUECE TUDO?",
+    "blocos": [
+     {
+      "tempo": "3–13 s",
+      "cena": "tela",
+      "fala": "Macho, você estuda a tarde toda e no outro dia parece que não viu nada. Isso acontece porque o seu cérebro não treinou o reflexo do raciocínio rápido.",
+      "quadro": "ESQUECIMENTO",
+      "texto_tela": "POR QUE A GENTE ESQUECE?"
+     },
+     {
+      "tempo": "13–23 s",
+      "cena": "tela",
+      "fala": "No meu app, eu fiz o Quiz Relâmpago pra resolver isso. É uma disputa contra o relógio onde você resolve contas práticas, tipo 15 por cento de 200.",
+      "quadro": "15% DE 200",
+      "texto_tela": "QUIZ RELÂMPAGO"
+     },
+     {
+      "tempo": "23–33 s",
+      "cena": "tela",
+      "fala": "Sem tempo pra ficar enrolando, o seu cérebro é forçado a fixar a lógica de verdade. Se fizer um desse por dia, o branco na prova nunca mais aparece.",
+      "quadro": "30",
+      "texto_tela": "TREINE SEU REFLEXO"
+     },
+     {
+      "tempo": "33–45 s",
+      "cena": "tela",
+      "fala": "Conseguiu fazer os 15 por cento de cabeça? Comenta o resultado aí, clica no link da bio pra entrar no app e segue o Delmão Simplifica, viu?",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Quanto deu a conta do vídeo? Conseguiu fazer em menos de 5 segundos? 👇",
+    "duracao": "45 s",
+    "legenda": "Como não esquecer a matemática (Dica de Estudo)\n\nSente que a matéria entra por um ouvido e sai pelo outro? O segredo é treinar a velocidade do raciocínio ⚡\n\nComenta aí o resultado da conta e clica no link da bio pra conhecer o meu app de revisão!\n\n#shorts #matematica #estudos #dicasdeestudo #app #revisao"
+   }
+  },
+  {
+   "id": "2026-12-03-2",
+   "criado": "2026-12-03T11:22:37.884Z",
+   "modelo": "gemini-3-flash-preview",
+   "angulo": "DESAFIO RELÂMPAGO",
+   "recurso": "Trilha de estudo com lições, vidas e CONFERIR",
+   "conteudo": {
+    "tema": "App · Trilha e desafio",
+    "nota_viral": 8,
+    "por_que": "Usa uma pegadinha matemática clássica para prender a atenção e mostrar a interface gamificada do app.",
+    "ganchos": [
+     "Você acerta o quadrado de zero vírgula dois em cinco segundos?",
+     "Muita gente trava na hora de elevar número decimal ao quadrado.",
+     "Pausa o vídeo e me diz: quanto é zero vírgula dois ao quadrado?"
+    ],
+    "texto_capa": "VOCÊ ACERTA ESSA CONTA?",
+    "blocos": [
+     {
+      "tempo": "3–13 s",
+      "cena": "tela",
+      "fala": "Muita gente olha rápido pra essa conta e já quer marcar zero vírgula quatro. Mas aí você caiu na pegadinha, major. Repara bem no detalhe.",
+      "quadro": "0,2² = ?",
+      "texto_tela": "PEGADINHA COM VÍRGULA"
+     },
+     {
+      "tempo": "13–23 s",
+      "cena": "tela",
+      "fala": "Zero vírgula dois vezes zero vírgula dois tem que ter duas casas decimais no final. Então o resultado certo é zero vírgula zero quatro. Viu aí?",
+      "quadro": "0,2 × 0,2 = 0,04",
+      "texto_tela": "CUIDADO COM AS CASAS"
+     },
+     {
+      "tempo": "23–33 s",
+      "cena": "tela",
+      "fala": "No meu app, a trilha de estudo é cheia dessas lições curtas. Você tem cinco vidas, ganha estrelas e tem o botão conferir pra aprender na hora.",
+      "quadro": "TRILHA DE ESTUDO",
+      "texto_tela": "APRENDA NA PRÁTICA"
+     },
+     {
+      "tempo": "33–45 s",
+      "cena": "tela",
+      "fala": "Acertou de primeira ou escorregou na vírgula? Comenta aí, corre no link da bio pra baixar o app e segue o Delmão Simplifica pra não perder nada!",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Escorregou na vírgula ou foi 100% nessa? Me conta aí nos comentários! 👇",
+    "duracao": "45 s",
+    "legenda": "Potenciação com decimais (Matemática Básica)\n\nCuidado pra não errar a posição da vírgula nessa conta simples! O segredo é contar as casas decimais 📐\n\nInscreva-se no canal e confira o app no link da bio!\n\n#shorts #matematica #estudos #dicasdeestudo #app #potenciacao"
+   }
+  },
+  {
+   "id": "2026-12-03-3",
+   "criado": "2026-12-03T11:22:37.884Z",
+   "modelo": "gemini-3-flash-preview",
+   "angulo": "CIÊNCIA DO ESTUDO",
+   "recurso": "Caderno de erros",
+   "conteudo": {
+    "tema": "App · Caderno de erros",
+    "nota_viral": 8,
+    "por_que": "Explica um conceito pedagógico valioso e apresenta uma ferramenta exclusiva do app que resolve a insegurança do aluno.",
+    "ganchos": [
+     "O seu erro vale ouro, mas só se você souber o que fazer com ele.",
+     "Apagar o seu erro no caderno é a pior coisa que você pode fazer.",
+     "Sabe qual é o segredo de quem gabarita a prova de matemática?"
+    ],
+    "texto_capa": "O SEU ERRO VALE OURO",
+    "blocos": [
+     {
+      "tempo": "3–13 s",
+      "cena": "tela",
+      "fala": "Apagar o erro no caderno é a pior coisa pra quem estuda. A ciência explica que a gente aprende muito mais quando entende exatamente onde escorregou.",
+      "quadro": "ERRO = APRENDIZADO",
+      "texto_tela": "NÃO APAGUE O ERRO"
+     },
+     {
+      "tempo": "13–23 s",
+      "cena": "tela",
+      "fala": "Por isso eu criei o Caderno de Erros dentro do meu app. Toda questão que você errar no treino vai automaticamente parar lá numa lista especial.",
+      "quadro": "CADERNO DE ERROS",
+      "texto_tela": "REVISÃO INTELIGENTE"
+     },
+     {
+      "tempo": "23–33 s",
+      "cena": "tela",
+      "fala": "E ó, a questão só sai de lá quando você acertar a mesma lógica duas vezes seguidas. É o jeito mais porreta de não vacilar no mesmo ponto de novo.",
+      "quadro": "ACERTE 2 VEZES",
+      "texto_tela": "DOMINE O ASSUNTO"
+     },
+     {
+      "tempo": "33–45 s",
+      "cena": "tela",
+      "fala": "Você costuma revisar o que errou ou só joga fora? Me conta aí nos comentários, o link do app tá na bio e segue o Delmão Simplifica!",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Você tem o costume de refazer as questões que erra? Isso muda o seu jogo! 👇",
+    "duracao": "45 s",
+    "legenda": "Como aprender com os erros (Dica de Matemática)\n\nNão tenha medo de errar, tenha medo de não aprender com o erro! Conheça o Caderno de Erros 📝\n\nLink do app na bio! Inscreva-se para mais dicas de estudo.\n\n#shorts #matematica #estudos #dicasdeestudo #app #produtividade"
+   }
+  },
   {
    "id": "2026-11-30-1",
    "criado": "2026-11-30T22:23:31.146Z",
