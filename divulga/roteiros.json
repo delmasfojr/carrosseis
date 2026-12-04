@@ -1,6 +1,180 @@
 {
- "atualizado": "2026-12-03T11:22:37.884Z",
+ "atualizado": "2026-12-04T17:53:39.531Z",
  "roteiros": [
+  {
+   "id": "2026-12-04-1",
+   "criado": "2026-12-04T17:53:39.531Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "TOUR RÁPIDO",
+   "recurso": "Trilha de estudo com lições, vidas e CONFERIR",
+   "conteudo": {
+    "tema": "App · Tour na Trilha de Estudos",
+    "nota_viral": 9,
+    "por_que": "Mostra a interface interativa do aplicativo com um exemplo matemático rápido e prático.",
+    "ganchos": [
+     "Olha como funciona estudar matemática no meu app todo dia.",
+     "Quer aprender matemática sem se cansar? Se liga nesse app.",
+     "É assim que você aprende matemática jogando no celular."
+    ],
+    "texto_capa": "COMO ESTUDAR NO APP",
+    "blocos": [
+     {
+      "tempo": "3–10 s",
+      "cena": "tela",
+      "fala": "Você abre a trilha em bolinhas e escolhe a lição do dia. São doze perguntas bem curtinhas pra você treinar sem cansar a cabeça.",
+      "quadro": "TRILHA DE ESTUDO",
+      "texto_tela": "TRILHA EM BOLINHAS"
+     },
+     {
+      "tempo": "10–18 s",
+      "cena": "tela",
+      "fala": "Aí aparece uma conta prática. Tipo assim: vinte por cento de sessenta. Você lembra que dez por cento é seis, multiplica por dois e acha doze.",
+      "quadro": "20% de 60 = 12",
+      "texto_tela": "20% DE 60"
+     },
+     {
+      "tempo": "18–26 s",
+      "cena": "tela",
+      "fala": "Marcou a resposta? Clica no botão conferir. Se acertar, sobe aquele confete massa e você avança na ilha do mapa.",
+      "quadro": "BOTÃO CONFERIR",
+      "texto_tela": "CLICA EM CONFERIR"
+     },
+     {
+      "tempo": "26–35 s",
+      "cena": "tela",
+      "fala": "E ó, major, se errar não tem drama! Você tem cinco vidas pra recomeçar e aprender no seu tempo sem desespero nenhum.",
+      "quadro": "5 VIDAS",
+      "texto_tela": "SISTEMA DE VIDAS"
+     },
+     {
+      "tempo": "35–45 s",
+      "cena": "tela",
+      "fala": "Você prefere estudar por fases assim ou no livro tradicional? Comenta aí! O link do app tá na bio pra você baixar. E segue o Delmão Simplifica pras melhores dicas.",
+      "quadro": "@DELMAOSIMPLIFICA",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Você gosta de estudar com aplicativo ou prefere papel e caneta? Comenta aí!",
+    "duracao": "45 s",
+    "legenda": "Como funciona a trilha de estudos do app do Delmão\nAprenda matemática de forma prática com lições curtas e desafios diários no celular. 📲\nInscreva-se no canal e comente o que achou!\nLink do app na bio\n\n#shorts #matematica #estudos #dicasdeestudo #app"
+   }
+  },
+  {
+   "id": "2026-12-04-2",
+   "criado": "2026-12-04T17:53:39.531Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "MITO x VERDADE",
+   "recurso": "Caderno de erros",
+   "conteudo": {
+    "tema": "App · Mito de Reler x Caderno de Erros",
+    "nota_viral": 9,
+    "por_que": "Desmonta a ideia de que refazer o que já sabe ensina e apresenta a revisão focada em erros.",
+    "ganchos": [
+     "Refazer só o que você já sabe não vai te ensinar matemática.",
+     "Parar de errar a mesma conta começa com este passo simples.",
+     "Sabe por que você continua caindo nas mesmas pegadinhas?"
+    ],
+    "texto_capa": "PARE DE ERRAR ISSO",
+    "blocos": [
+     {
+      "tempo": "3–10 s",
+      "cena": "tela",
+      "fala": "Muita gente acha que estudar é ficar resolvendo a mesma questão fácil dez vezes. Mas o aprendizado de verdade tá no que você erra.",
+      "quadro": "CADERNO DE ERROS",
+      "texto_tela": "ONDE TÁ O APRENDIZADO"
+     },
+     {
+      "tempo": "10–18 s",
+      "cena": "tela",
+      "fala": "Por exemplo: quanto dá menos três ao quadrado sem parênteses? Muita gente coloca nove positivo, mas o certo é menos nove.",
+      "quadro": "-3² = -9",
+      "texto_tela": "-3² NÃO É 9"
+     },
+     {
+      "tempo": "18–26 s",
+      "cena": "tela",
+      "fala": "Quando você erra isso no meu app, a questão vai direto pro seu caderno de erros automático. Ela não some dali de qualquer jeito.",
+      "quadro": "GUARDADO NO CADERNO",
+      "texto_tela": "VAI PRO CADERNO DE ERROS"
+     },
+     {
+      "tempo": "26–35 s",
+      "cena": "tela",
+      "fala": "Ela só sai da sua lista quando você acertar duas vezes seguidas em dias diferentes. É assim que a pegadinha morre de vez, macho.",
+      "quadro": "ACERTE 2 VEZES",
+      "texto_tela": "LIMPE SEUS ERROS"
+     },
+     {
+      "tempo": "35–45 s",
+      "cena": "tela",
+      "fala": "Você costuma anotar onde errou ou deixa passar? Me conta nos comentários! O link do app tá na bio pra você testar. E segue o Delmão Simplifica pra dominar a matéria.",
+      "quadro": "@DELMAOSIMPLIFICA",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Qual é a pegadinha de matemática em que você mais escorrega? Me conta aí!",
+    "duracao": "45 s",
+    "legenda": "Como eliminar seus erros em matemática\nEntenda por que revisar seus erros é o segredo para destravar na matemática. 🎯\nInscreva-se no canal e comente suas dúvidas!\nLink do app na bio\n\n#shorts #matematica #estudos #dicasdeestudo #app"
+   }
+  },
+  {
+   "id": "2026-12-04-3",
+   "criado": "2026-12-04T17:53:39.531Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "PEGADINHA",
+   "recurso": "Verdade ou mentira",
+   "conteudo": {
+    "tema": "App · Pegadinha no Verdade ou Mentira",
+    "nota_viral": 8,
+    "por_que": "Explora uma pegadinha clássica de interpretação rápida e apresenta o modo de jogo do app.",
+    "ganchos": [
+     "Cuidado com essa pegadinha de matemática que quase todo mundo cai.",
+     "Você acerta essa pergunta de matemática em cinco segundos?",
+     "A maioria erra essa conta simples por falta de atenção."
+    ],
+    "texto_capa": "VERDADE OU MENTIRA?",
+    "blocos": [
+     {
+      "tempo": "3–10 s",
+      "cena": "tela",
+      "fala": "Se eu te perguntar: a metade de dois mais dois é igual a dois, isso é verdade ou mentira? Pensa rápido aí!",
+      "quadro": "½ de 2 + 2 = ?",
+      "texto_tela": "VERDADE OU MENTIRA?"
+     },
+     {
+      "tempo": "10–18 s",
+      "cena": "tela",
+      "fala": "Muita gente responde verdade sem pensar. Mas a metade de dois é um. Somado com dois dá três! Então a resposta é mentira.",
+      "quadro": "(2 ÷ 2) + 2 = 3",
+      "texto_tela": "DÁ 3 E NÃO 2"
+     },
+     {
+      "tempo": "18–26 s",
+      "cena": "tela",
+      "fala": "No meu app tem o modo verdade ou mentira exatamente pra treinar seu cérebro a ler com atenção sob pressão de tempo.",
+      "quadro": "MODO VERDADE OU MENTIRA",
+      "texto_tela": "TREINE A ATENÇÃO"
+     },
+     {
+      "tempo": "26–35 s",
+      "cena": "tela",
+      "fala": "Você responde rápido contra o relógio e descobre na hora se caiu na pegadinha ou se tá 100% afiado no conteúdo.",
+      "quadro": "CONTRA O RELÓGIO",
+      "texto_tela": "RESPOSTA RÁPIDA"
+     },
+     {
+      "tempo": "35–45 s",
+      "cena": "tela",
+      "fala": "Você teria caído nessa pegadinha do dois? Diz aí nos comentários! O link do app tá na bio pra você treinar agora. E segue o Delmão Simplifica pras melhores dicas.",
+      "quadro": "@DELMAOSIMPLIFICA",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Você acertou de primeira ou caiu na pegadinha da metade de dois? Responde aqui!",
+    "duracao": "45 s",
+    "legenda": "Pegadinha clássica de matemática resolvida\nTreine sua atenção rápida e nunca mais caia em pegadinhas de matemática. 💡\nInscreva-se no canal e comente se você acertou!\nLink do app na bio\n\n#shorts #matematica #estudos #dicasdeestudo #app"
+   }
+  },
   {
    "id": "2026-12-03-1",
    "criado": "2026-12-03T11:22:37.883Z",
