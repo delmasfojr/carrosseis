@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-11-27",
+ "atualizado": "2026-12-04",
  "trilhas": {
   "enem": [
    {
@@ -73,6 +73,331 @@
    },
    {
     "grava": "2026-12-06",
+    "tema": "ENEM 2026 resolvido (parte 1)",
+    "aula": "",
+    "porque": "a prova acabou de sair: todo mundo procurando a resolução",
+    "itens": [
+     {
+      "id": "enem-2026-136",
+      "dia": 0,
+      "tipo": "enem",
+      "titulo": "ENEM 2026 Q136 · probabilidade geométrica com áreas de círculos (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2026-136"
+      }
+     },
+     {
+      "id": "enem-2026-145",
+      "dia": 1,
+      "tipo": "enem",
+      "titulo": "ENEM 2026 Q145 · variações percentuais sucessivas (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2026-145"
+      }
+     },
+     {
+      "id": "peg-2026-12-06",
+      "dia": 2,
+      "tipo": "macete",
+      "titulo": "Pegadinha: Aumento de 10% seguido de 20% não dá 30%: dá 32%",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Pegadinha de ENEM 2026 resolvido (parte 1) no ENEM: Aumento de 10% seguido de 20% não dá 30%: dá 32%"
+      }
+     },
+     {
+      "id": "enem-2026-147",
+      "dia": 3,
+      "tipo": "enem",
+      "titulo": "ENEM 2026 Q147 · combinações com restrições, contagem de kits (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2026-147"
+      }
+     },
+     {
+      "id": "cur-2026-12-06",
+      "dia": 4,
+      "tipo": "curiosidade",
+      "titulo": "Chutando as 45 questões de matemática do ENEM, a média é acertar 9; acertar todas é praticamente impossível",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Chutando as 45 questões de matemática do ENEM, a média é acertar 9; acertar todas é praticamente impossível"
+      }
+     },
+     {
+      "id": "longo-2026-12-06",
+      "dia": 6,
+      "tipo": "longo",
+      "titulo": "ENEM 2026 resolvido, parte 1 (Q136 a Q150): gravar no Estúdio",
+      "etapa": "ideia"
+     }
+    ]
+   },
+   {
+    "grava": "2026-12-13",
+    "tema": "ENEM 2026 resolvido (parte 2)",
+    "aula": "",
+    "porque": "continuação da prova de 2026",
+    "itens": [
+     {
+      "id": "enem-2026-154",
+      "dia": 0,
+      "tipo": "enem",
+      "titulo": "ENEM 2026 Q154 · volume de cilindro e custo da manta (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2026-154"
+      }
+     },
+     {
+      "id": "enem-2026-159",
+      "dia": 1,
+      "tipo": "enem",
+      "titulo": "ENEM 2026 Q159 · média e mediana com incógnitas (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2026-159"
+      }
+     },
+     {
+      "id": "peg-2026-12-13",
+      "dia": 2,
+      "tipo": "macete",
+      "titulo": "Pegadinha: Média e mediana não são a mesma coisa: a mediana exige os dados em ordem",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Pegadinha de ENEM 2026 resolvido (parte 2) no ENEM: Média e mediana não são a mesma coisa: a mediana exige os dados em ordem"
+      }
+     },
+     {
+      "id": "enem-2026-165",
+      "dia": 3,
+      "tipo": "enem",
+      "titulo": "ENEM 2026 Q165 · expressão do lucro com desconto de 10% (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2026-165"
+      }
+     },
+     {
+      "id": "cur-2026-12-13",
+      "dia": 4,
+      "tipo": "curiosidade",
+      "titulo": "O 13º salário é proporcional: 1/12 do salário por mês trabalhado",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "O 13º salário é proporcional: 1/12 do salário por mês trabalhado"
+      }
+     },
+     {
+      "id": "longo-2026-12-13",
+      "dia": 6,
+      "tipo": "longo",
+      "titulo": "ENEM 2026 resolvido, parte 2 (Q151 a Q165): gravar no Estúdio",
+      "etapa": "ideia"
+     }
+    ]
+   },
+   {
+    "grava": "2026-12-20",
+    "tema": "ENEM 2026 resolvido (parte 3)",
+    "aula": "",
+    "porque": "fecha a prova de 2026",
+    "itens": [
+     {
+      "id": "enem-2026-171",
+      "dia": 0,
+      "tipo": "enem",
+      "titulo": "ENEM 2026 Q171 · probabilidade de datas simétricas (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2026-171"
+      }
+     },
+     {
+      "id": "enem-2026-174",
+      "dia": 1,
+      "tipo": "enem",
+      "titulo": "ENEM 2026 Q174 · princípio multiplicativo, rotas (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2026-174"
+      }
+     },
+     {
+      "id": "peg-2026-12-20",
+      "dia": 2,
+      "tipo": "macete",
+      "titulo": "Pegadinha: Probabilidade nunca passa de 100%: se passou, você contou caso repetido",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Pegadinha de ENEM 2026 resolvido (parte 3) no ENEM: Probabilidade nunca passa de 100%: se passou, você contou caso repetido"
+      }
+     },
+     {
+      "id": "enem-2026-177",
+      "dia": 3,
+      "tipo": "enem",
+      "titulo": "ENEM 2026 Q177 · porcentagem do volume do reservatório (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2026-177"
+      }
+     },
+     {
+      "id": "cur-2026-12-20",
+      "dia": 4,
+      "tipo": "curiosidade",
+      "titulo": "Os 12 dias de Natal da música: somando tudo, são 364 presentes, quase um por dia do ano",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Os 12 dias de Natal da música: somando tudo, são 364 presentes, quase um por dia do ano"
+      }
+     },
+     {
+      "id": "longo-2026-12-20",
+      "dia": 6,
+      "tipo": "longo",
+      "titulo": "ENEM 2026 resolvido, parte 3 (Q166 a Q180): gravar no Estúdio",
+      "etapa": "ideia"
+     }
+    ]
+   },
+   {
+    "grava": "2026-12-27",
+    "tema": "Análise combinatória",
+    "aula": "61",
+    "porque": "7º do ENEM: 20 questões (4,4%); semana da Mega da Virada",
+    "itens": [
+     {
+      "id": "enem-2024-138",
+      "dia": 0,
+      "tipo": "enem",
+      "titulo": "ENEM 2024 Q138 · princípio multiplicativo, senha com restrições (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2024-138"
+      }
+     },
+     {
+      "id": "enem-2022-155",
+      "dia": 1,
+      "tipo": "enem",
+      "titulo": "ENEM 2022 Q155 · combinação de apartamentos (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2022-155"
+      }
+     },
+     {
+      "id": "peg-2026-12-27",
+      "dia": 2,
+      "tipo": "macete",
+      "titulo": "Pegadinha: Quando a ordem importa é arranjo, quando não importa é combinação; o erro clássico é contar em dobro",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Pegadinha de Análise combinatória no ENEM: Quando a ordem importa é arranjo, quando não importa é combinação; o erro clássico é contar em dobro"
+      }
+     },
+     {
+      "id": "enem-2025-155",
+      "dia": 3,
+      "tipo": "enem",
+      "titulo": "ENEM 2025 Q155 · arranjo com restrição por casal (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2025-155"
+      }
+     },
+     {
+      "id": "cur-2026-12-27",
+      "dia": 4,
+      "tipo": "curiosidade",
+      "titulo": "Mega da Virada: são 50.063.860 jogos possíveis; apostando em todos, quanto custaria?",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Mega da Virada: são 50.063.860 jogos possíveis; apostando em todos, quanto custaria?"
+      }
+     },
+     {
+      "id": "longo-2026-12-27",
+      "dia": 6,
+      "tipo": "longo",
+      "titulo": "Análise combinatória no ENEM: 5 questões resolvidas passo a passo (2025 Q175 · 2025 Q155 · 2024 Q180 · 2024 Q138 · 2022 Q155): gravar no Estúdio",
+      "etapa": "ideia"
+     }
+    ]
+   },
+   {
+    "grava": "2027-01-03",
+    "tema": "Razão, proporção e regra de três",
+    "aula": "06",
+    "porque": "1º do ENEM: 62 de 450 questões (13,8%)",
+    "itens": [
+     {
+      "id": "enem-2025-148",
+      "dia": 0,
+      "tipo": "enem",
+      "titulo": "ENEM 2025 Q148 · escala e comprimento real (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2025-148"
+      }
+     },
+     {
+      "id": "enem-2023-167",
+      "dia": 1,
+      "tipo": "enem",
+      "titulo": "ENEM 2023 Q167 · regra de três com folhas e alunos (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2023-167"
+      }
+     },
+     {
+      "id": "peg-2027-01-03",
+      "dia": 2,
+      "tipo": "macete",
+      "titulo": "Pegadinha: Escala de área: se a escala é 1 para 100, a área fica 10.000 vezes menor, não 100",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Pegadinha de Razão, proporção e regra de três no ENEM: Escala de área: se a escala é 1 para 100, a área fica 10.000 vezes menor, não 100"
+      }
+     },
+     {
+      "id": "enem-2025-150",
+      "dia": 3,
+      "tipo": "enem",
+      "titulo": "ENEM 2025 Q150 · regra de três composta (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2025-150"
+      }
+     },
+     {
+      "id": "cur-2027-01-03",
+      "dia": 4,
+      "tipo": "curiosidade",
+      "titulo": "Escala de mapa: 1 centímetro no mapa pode ser 1 quilômetro na rua",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Escala de mapa: 1 centímetro no mapa pode ser 1 quilômetro na rua"
+      }
+     },
+     {
+      "id": "longo-2027-01-03",
+      "dia": 6,
+      "tipo": "longo",
+      "titulo": "Razão, proporção e regra de três no ENEM: 5 questões resolvidas passo a passo (2025 Q157 · 2025 Q156 · 2025 Q150 · 2025 Q148 · 2023 Q167): gravar no Estúdio",
+      "etapa": "ideia"
+     }
+    ]
+   },
+   {
+    "grava": "2027-01-10",
     "tema": "Porcentagem",
     "aula": "07",
     "porque": "2º do ENEM: 33 questões (7,3%)",
@@ -81,134 +406,63 @@
       "id": "enem-2024-153",
       "dia": 0,
       "tipo": "enem",
-      "titulo": "ENEM 2024 Q153 · taxa percentual em forma decimal (fácil)",
+      "titulo": "ENEM 2024 Q153 · taxa percentual em forma decimal (corte do vídeo longo)",
       "etapa": "ideia",
       "gerar": {
        "enem": "2024-153"
       }
      },
      {
-      "id": "cur-2026-12-06",
+      "id": "enem-2025-147",
       "dia": 1,
-      "tipo": "curiosidade",
-      "titulo": "Por que 25% de desconto e depois 25% de aumento não voltam ao preço original",
+      "tipo": "enem",
+      "titulo": "ENEM 2025 Q147 · percentual de matrículas e total dado (corte do vídeo longo)",
       "etapa": "ideia",
       "gerar": {
-       "assunto": "Por que 25% de desconto e depois 25% de aumento não voltam ao preço original"
+       "enem": "2025-147"
       }
      },
      {
-      "id": "enem-2023-143",
+      "id": "peg-2027-01-10",
       "dia": 2,
-      "tipo": "enem",
-      "titulo": "ENEM 2023 Q143 · percentual sobre lista de espera (médio)",
+      "tipo": "macete",
+      "titulo": "Pegadinha: 30% de desconto e depois 30% de aumento não volta ao preço: você perde 9%",
       "etapa": "ideia",
       "gerar": {
-       "enem": "2023-143"
+       "assunto": "Pegadinha de Porcentagem no ENEM: 30% de desconto e depois 30% de aumento não volta ao preço: você perde 9%"
       }
      },
      {
       "id": "enem-2024-140",
       "dia": 3,
       "tipo": "enem",
-      "titulo": "ENEM 2024 Q140 · porcentagem de porcentagem e faixas (médio)",
+      "titulo": "ENEM 2024 Q140 · porcentagem de porcentagem e faixas (corte do vídeo longo)",
       "etapa": "ideia",
       "gerar": {
        "enem": "2024-140"
       }
      },
      {
-      "id": "enem-2026-145",
+      "id": "cur-2027-01-10",
       "dia": 4,
-      "tipo": "enem",
-      "titulo": "ENEM 2026 Q145 · variações percentuais sucessivas (difícil)",
-      "etapa": "ideia",
-      "gerar": {
-       "enem": "2026-145"
-      }
-     },
-     {
-      "id": "aula-e-2026-12-06",
-      "dia": 6,
-      "tipo": "aula",
-      "titulo": "Aula resumida · Porcentagem",
-      "etapa": "ideia",
-      "gerar": {
-       "assunto": "Aula resumida de porcentagem: fator multiplicativo, aumentos e descontos sucessivos, porcentagem de porcentagem"
-      }
-     }
-    ]
-   },
-   {
-    "grava": "2026-12-13",
-    "tema": "Probabilidade",
-    "aula": "63",
-    "porque": "3º do ENEM: 27 questões (6,0%)",
-    "itens": [
-     {
-      "id": "enem-2024-165",
-      "dia": 0,
-      "tipo": "enem",
-      "titulo": "ENEM 2024 Q165 · probabilidade de eventos independentes (fácil)",
-      "etapa": "ideia",
-      "gerar": {
-       "enem": "2024-165"
-      }
-     },
-     {
-      "id": "cur-2026-12-13",
-      "dia": 1,
       "tipo": "curiosidade",
-      "titulo": "O paradoxo do aniversário: com 23 pessoas, a chance de duas fazerem aniversário no mesmo dia passa de 50%",
+      "titulo": "IPVA à vista ou parcelado: quanto de juros está escondido nas parcelas",
       "etapa": "ideia",
       "gerar": {
-       "assunto": "O paradoxo do aniversário: com 23 pessoas, a chance de duas fazerem aniversário no mesmo dia passa de 50%"
+       "assunto": "IPVA à vista ou parcelado: quanto de juros está escondido nas parcelas"
       }
      },
      {
-      "id": "enem-2024-169",
-      "dia": 2,
-      "tipo": "enem",
-      "titulo": "ENEM 2024 Q169 · probabilidade sem reposição (médio)",
-      "etapa": "ideia",
-      "gerar": {
-       "enem": "2024-169"
-      }
-     },
-     {
-      "id": "enem-2026-148",
-      "dia": 3,
-      "tipo": "enem",
-      "titulo": "ENEM 2026 Q148 · probabilidade em grupos sanguíneos (médio)",
-      "etapa": "ideia",
-      "gerar": {
-       "enem": "2026-148"
-      }
-     },
-     {
-      "id": "enem-2026-136",
-      "dia": 4,
-      "tipo": "enem",
-      "titulo": "ENEM 2026 Q136 · probabilidade geométrica com áreas de círculos (difícil)",
-      "etapa": "ideia",
-      "gerar": {
-       "enem": "2026-136"
-      }
-     },
-     {
-      "id": "aula-e-2026-12-13",
+      "id": "longo-2027-01-10",
       "dia": 6,
-      "tipo": "aula",
-      "titulo": "Aula resumida · Probabilidade",
-      "etapa": "ideia",
-      "gerar": {
-       "assunto": "Aula resumida de probabilidade: casos favoráveis sobre possíveis, eventos independentes, sem reposição"
-      }
+      "tipo": "longo",
+      "titulo": "Porcentagem no ENEM: 5 questões resolvidas passo a passo (2025 Q147 · 2025 Q140 · 2024 Q153 · 2024 Q143 · 2024 Q140): gravar no Estúdio",
+      "etapa": "ideia"
      }
     ]
    },
    {
-    "grava": "2026-12-20",
+    "grava": "2027-01-17",
     "tema": "Unidades e notação científica",
     "aula": "05",
     "porque": "4º do ENEM: 22 questões (4,9%)",
@@ -217,104 +471,405 @@
       "id": "enem-2025-159",
       "dia": 0,
       "tipo": "enem",
-      "titulo": "ENEM 2025 Q159 · conversão cm³ para mL (fácil)",
+      "titulo": "ENEM 2025 Q159 · conversão cm³ para mL (corte do vídeo longo)",
       "etapa": "ideia",
       "gerar": {
        "enem": "2025-159"
       }
      },
      {
-      "id": "cur-2026-12-20",
-      "dia": 1,
-      "tipo": "curiosidade",
-      "titulo": "Quanto tempo dá um milhão de segundos e um bilhão de segundos (notação científica no dia a dia)",
-      "etapa": "ideia",
-      "gerar": {
-       "assunto": "Quanto tempo dá um milhão de segundos e um bilhão de segundos (notação científica no dia a dia)"
-      }
-     },
-     {
-      "id": "enem-2026-143",
-      "dia": 2,
-      "tipo": "enem",
-      "titulo": "ENEM 2026 Q143 · conversão dL para litro e custo (médio)",
-      "etapa": "ideia",
-      "gerar": {
-       "enem": "2026-143"
-      }
-     },
-     {
       "id": "enem-2025-166",
-      "dia": 3,
+      "dia": 1,
       "tipo": "enem",
-      "titulo": "ENEM 2025 Q166 · pace em segundos por quilômetro (médio)",
+      "titulo": "ENEM 2025 Q166 · pace em segundos por quilômetro (corte do vídeo longo)",
       "etapa": "ideia",
       "gerar": {
        "enem": "2025-166"
       }
      },
      {
-      "id": "enem-2026-162",
-      "dia": 4,
-      "tipo": "enem",
-      "titulo": "ENEM 2026 Q162 · conversão para milímetro, notação científica (difícil)",
+      "id": "peg-2027-01-17",
+      "dia": 2,
+      "tipo": "macete",
+      "titulo": "Pegadinha: 1 metro quadrado tem 10.000 centímetros quadrados, não 100; e 1 metro cúbico tem 1.000 litros",
       "etapa": "ideia",
       "gerar": {
-       "enem": "2026-162"
+       "assunto": "Pegadinha de Unidades e notação científica no ENEM: 1 metro quadrado tem 10.000 centímetros quadrados, não 100; e 1 metro cúbico tem 1.000 litros"
       }
      },
      {
-      "id": "aula-e-2026-12-20",
-      "dia": 6,
-      "tipo": "aula",
-      "titulo": "Aula resumida · Unidades e notação científica",
+      "id": "enem-2025-176",
+      "dia": 3,
+      "tipo": "enem",
+      "titulo": "ENEM 2025 Q176 · velocidade média no segundo tempo (corte do vídeo longo)",
       "etapa": "ideia",
       "gerar": {
-       "assunto": "Aula resumida de conversão de unidades (comprimento, área, volume, litro) e notação científica"
+       "enem": "2025-176"
       }
+     },
+     {
+      "id": "cur-2027-01-17",
+      "dia": 4,
+      "tipo": "curiosidade",
+      "titulo": "Quanto tempo dá um milhão de segundos e um bilhão de segundos",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Quanto tempo dá um milhão de segundos e um bilhão de segundos"
+      }
+     },
+     {
+      "id": "longo-2027-01-17",
+      "dia": 6,
+      "tipo": "longo",
+      "titulo": "Unidades de medida e notação científica no ENEM: 5 questões resolvidas (2025 Q159 · 2025 Q166 · 2025 Q169 · 2025 Q176 · 2025 Q179): gravar no Estúdio",
+      "etapa": "ideia"
      }
     ]
    },
    {
-    "grava": "2026-12-27",
+    "grava": "2027-01-24",
     "tema": "Leitura de gráficos e tabelas",
     "aula": "99",
     "porque": "5º do ENEM: 21 questões (4,7%)",
-    "itens": []
-   },
-   {
-    "grava": "2027-01-03",
-    "tema": "Prismas e cilindros",
-    "aula": "49",
-    "porque": "6º do ENEM: 21 questões (4,7%)",
-    "itens": []
-   },
-   {
-    "grava": "2027-01-10",
-    "tema": "Análise combinatória",
-    "aula": "61",
-    "porque": "7º do ENEM: 20 questões (4,4%)",
-    "itens": []
-   },
-   {
-    "grava": "2027-01-17",
-    "tema": "Áreas de figuras planas",
-    "aula": "36",
-    "porque": "8º do ENEM: 18 questões (4,0%)",
-    "itens": []
-   },
-   {
-    "grava": "2027-01-24",
-    "tema": "Estatística descritiva",
-    "aula": "64",
-    "porque": "9º do ENEM: 18 questões (4,0%)",
-    "itens": []
+    "itens": [
+     {
+      "id": "enem-2024-173",
+      "dia": 0,
+      "tipo": "enem",
+      "titulo": "ENEM 2024 Q173 · maior faixa etária em gráfico de barras (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2024-173"
+      }
+     },
+     {
+      "id": "enem-2025-163",
+      "dia": 1,
+      "tipo": "enem",
+      "titulo": "ENEM 2025 Q163 · estudantes por modalidade em barras e setores (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2025-163"
+      }
+     },
+     {
+      "id": "peg-2027-01-24",
+      "dia": 2,
+      "tipo": "macete",
+      "titulo": "Pegadinha: Antes de comparar barras, leia a escala do eixo: ele nem sempre começa no zero",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Pegadinha de Leitura de gráficos e tabelas no ENEM: Antes de comparar barras, leia a escala do eixo: ele nem sempre começa no zero"
+      }
+     },
+     {
+      "id": "enem-2025-167",
+      "dia": 3,
+      "tipo": "enem",
+      "titulo": "ENEM 2025 Q167 · rendimento lido em gráficos e custo combustível (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2025-167"
+      }
+     },
+     {
+      "id": "cur-2027-01-24",
+      "dia": 4,
+      "tipo": "curiosidade",
+      "titulo": "O gráfico que engana: como cortar o eixo faz uma diferença pequena parecer enorme",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "O gráfico que engana: como cortar o eixo faz uma diferença pequena parecer enorme"
+      }
+     },
+     {
+      "id": "longo-2027-01-24",
+      "dia": 6,
+      "tipo": "longo",
+      "titulo": "Gráficos e tabelas no ENEM: 5 questões resolvidas passo a passo (2025 Q167 · 2025 Q163 · 2025 Q154 · 2024 Q173 · 2024 Q152): gravar no Estúdio",
+      "etapa": "ideia"
+     }
+    ]
    },
    {
     "grava": "2027-01-31",
-    "tema": "Médias",
-    "aula": "29",
-    "porque": "10º do ENEM: 15 questões (3,3%)",
+    "tema": "Prismas e cilindros",
+    "aula": "49",
+    "porque": "6º do ENEM: 21 questões (4,7%)",
+    "itens": [
+     {
+      "id": "enem-2024-175",
+      "dia": 0,
+      "tipo": "enem",
+      "titulo": "ENEM 2024 Q175 · volume de cilindro a partir de folha (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2024-175"
+      }
+     },
+     {
+      "id": "enem-2023-144",
+      "dia": 1,
+      "tipo": "enem",
+      "titulo": "ENEM 2023 Q144 · vazão a partir de nível em cilindro (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2023-144"
+      }
+     },
+     {
+      "id": "peg-2027-01-31",
+      "dia": 2,
+      "tipo": "macete",
+      "titulo": "Pegadinha: Dobrar o raio do cilindro não dobra o volume: quadruplica",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Pegadinha de Prismas e cilindros no ENEM: Dobrar o raio do cilindro não dobra o volume: quadruplica"
+      }
+     },
+     {
+      "id": "enem-2025-177",
+      "dia": 3,
+      "tipo": "enem",
+      "titulo": "ENEM 2025 Q177 · volume de cilindro menos prisma (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2025-177"
+      }
+     },
+     {
+      "id": "cur-2027-01-31",
+      "dia": 4,
+      "tipo": "curiosidade",
+      "titulo": "Por que a lata de refrigerante é cilíndrica e não um cubo",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Por que a lata de refrigerante é cilíndrica e não um cubo"
+      }
+     },
+     {
+      "id": "longo-2027-01-31",
+      "dia": 6,
+      "tipo": "longo",
+      "titulo": "Prismas e cilindros no ENEM: 5 questões resolvidas passo a passo (2025 Q177 · 2025 Q171 · 2025 Q170 · 2024 Q175 · 2023 Q144): gravar no Estúdio",
+      "etapa": "ideia"
+     }
+    ]
+   },
+   {
+    "grava": "2027-02-07",
+    "tema": "Áreas de figuras planas",
+    "aula": "36",
+    "porque": "8º do ENEM: 18 questões (4,0%)",
+    "itens": [
+     {
+      "id": "enem-2023-155",
+      "dia": 0,
+      "tipo": "enem",
+      "titulo": "ENEM 2023 Q155 · área da calçada ao redor da piscina (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2023-155"
+      }
+     },
+     {
+      "id": "enem-2024-155",
+      "dia": 1,
+      "tipo": "enem",
+      "titulo": "ENEM 2024 Q155 · área de setor circular (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2024-155"
+      }
+     },
+     {
+      "id": "peg-2027-02-07",
+      "dia": 2,
+      "tipo": "macete",
+      "titulo": "Pegadinha: Dobrar os lados de uma figura não dobra a área: quadruplica",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Pegadinha de Áreas de figuras planas no ENEM: Dobrar os lados de uma figura não dobra a área: quadruplica"
+      }
+     },
+     {
+      "id": "enem-2024-171",
+      "dia": 3,
+      "tipo": "enem",
+      "titulo": "ENEM 2024 Q171 · área de polígonos regulares de mesmo perímetro (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2024-171"
+      }
+     },
+     {
+      "id": "cur-2027-02-07",
+      "dia": 4,
+      "tipo": "curiosidade",
+      "titulo": "Uma pizza grande ou duas médias: qual dá mais pizza?",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Uma pizza grande ou duas médias: qual dá mais pizza?"
+      }
+     },
+     {
+      "id": "longo-2027-02-07",
+      "dia": 6,
+      "tipo": "longo",
+      "titulo": "Áreas de figuras planas no ENEM: 5 questões resolvidas passo a passo (2025 Q173 · 2024 Q171 · 2024 Q155 · 2023 Q165 · 2023 Q155): gravar no Estúdio",
+      "etapa": "ideia"
+     }
+    ]
+   },
+   {
+    "grava": "2027-02-14",
+    "tema": "Probabilidade",
+    "aula": "63",
+    "porque": "3º do ENEM: 27 questões (6,0%)",
+    "itens": [
+     {
+      "id": "enem-2024-165",
+      "dia": 0,
+      "tipo": "enem",
+      "titulo": "ENEM 2024 Q165 · probabilidade de eventos independentes (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2024-165"
+      }
+     },
+     {
+      "id": "enem-2024-169",
+      "dia": 1,
+      "tipo": "enem",
+      "titulo": "ENEM 2024 Q169 · probabilidade sem reposição (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2024-169"
+      }
+     },
+     {
+      "id": "peg-2027-02-14",
+      "dia": 2,
+      "tipo": "macete",
+      "titulo": "Pegadinha: Sem reposição, o total diminui a cada retirada: não use sempre o mesmo denominador",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Pegadinha de Probabilidade no ENEM: Sem reposição, o total diminui a cada retirada: não use sempre o mesmo denominador"
+      }
+     },
+     {
+      "id": "enem-2025-152",
+      "dia": 3,
+      "tipo": "enem",
+      "titulo": "ENEM 2025 Q152 · probabilidade de permutação caótica (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2025-152"
+      }
+     },
+     {
+      "id": "cur-2027-02-14",
+      "dia": 4,
+      "tipo": "curiosidade",
+      "titulo": "O paradoxo do aniversário: com 23 pessoas, a chance de duas fazerem aniversário no mesmo dia passa de 50%",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "O paradoxo do aniversário: com 23 pessoas, a chance de duas fazerem aniversário no mesmo dia passa de 50%"
+      }
+     },
+     {
+      "id": "longo-2027-02-14",
+      "dia": 6,
+      "tipo": "longo",
+      "titulo": "Probabilidade no ENEM: 5 questões resolvidas passo a passo (2025 Q178 · 2025 Q152 · 2025 Q137 · 2024 Q169 · 2024 Q165): gravar no Estúdio",
+      "etapa": "ideia"
+     }
+    ]
+   },
+   {
+    "grava": "2027-02-21",
+    "tema": "Estatística e médias",
+    "aula": "64",
+    "porque": "9º e 10º do ENEM: 33 questões juntas (7,3%)",
+    "itens": [
+     {
+      "id": "enem-2024-178",
+      "dia": 0,
+      "tipo": "enem",
+      "titulo": "ENEM 2024 Q178 · mediana de seis valores (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2024-178"
+      }
+     },
+     {
+      "id": "enem-2023-137",
+      "dia": 1,
+      "tipo": "enem",
+      "titulo": "ENEM 2023 Q137 · média ponderada de salários (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2023-137"
+      }
+     },
+     {
+      "id": "peg-2027-02-21",
+      "dia": 2,
+      "tipo": "macete",
+      "titulo": "Pegadinha: Mediana com quantidade par de dados é a média dos dois do meio",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Pegadinha de Estatística e médias no ENEM: Mediana com quantidade par de dados é a média dos dois do meio"
+      }
+     },
+     {
+      "id": "enem-2022-171",
+      "dia": 3,
+      "tipo": "enem",
+      "titulo": "ENEM 2022 Q171 · média e pontos necessários (corte do vídeo longo)",
+      "etapa": "ideia",
+      "gerar": {
+       "enem": "2022-171"
+      }
+     },
+     {
+      "id": "cur-2027-02-21",
+      "dia": 4,
+      "tipo": "curiosidade",
+      "titulo": "A média que mente: por que o salário médio engana",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "A média que mente: por que o salário médio engana"
+      }
+     },
+     {
+      "id": "longo-2027-02-21",
+      "dia": 6,
+      "tipo": "longo",
+      "titulo": "Média, mediana e moda no ENEM: 5 questões resolvidas passo a passo (2025 Q142 · 2024 Q178 · 2023 Q140 · 2023 Q137 · 2022 Q171): gravar no Estúdio",
+      "etapa": "ideia"
+     }
+    ]
+   },
+   {
+    "grava": "2027-02-28",
+    "tema": "Equações e sistemas do 1º grau",
+    "aula": "10",
+    "porque": "11º do ENEM: 12 questões (2,7%)",
+    "itens": []
+   },
+   {
+    "grava": "2027-03-07",
+    "tema": "Função afim",
+    "aula": "15",
+    "porque": "13º do ENEM: 11 questões (2,4%)",
+    "itens": []
+   },
+   {
+    "grava": "2027-03-14",
+    "tema": "Imposto de Renda e funções por partes",
+    "aula": "13",
+    "porque": "época da declaração",
     "itens": []
    }
   ],
