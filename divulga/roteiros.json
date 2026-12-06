@@ -1,6 +1,180 @@
 {
- "atualizado": "2026-12-05T17:54:26.832Z",
+ "atualizado": "2026-12-06T17:49:03.693Z",
  "roteiros": [
+  {
+   "id": "2026-12-06-1",
+   "criado": "2026-12-06T17:49:03.692Z",
+   "modelo": "gemini-flash-latest",
+   "angulo": "CIÊNCIA DO ESTUDO",
+   "recurso": "Verdade ou mentira",
+   "conteudo": {
+    "tema": "App · Verdade ou mentira",
+    "nota_viral": 9,
+    "por_que": "Usa a ciência da tomada rápida de decisão e um teste prático de fração para prender a atenção até o fim.",
+    "ganchos": [
+     "O seu cérebro só fixa matemática de verdade quando é desafiado.",
+     "Assistir aula sem testar a cabeça não faz você aprender nada.",
+     "Você sabe se essa afirmação de matemática é fato ou boato?"
+    ],
+    "texto_capa": "TESTE RÁPIDO DO CÉREBRO",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "A ciência do estudo mostra que aprender não é só ficar olhando resumo. A memória só grava quando a gente é forçado a decidir rápido.",
+      "quadro": "MEMÓRIA ATIVA",
+      "texto_tela": "COMO O CÉREBRO FIXA"
+     },
+     {
+      "tempo": "11–20 s",
+      "cena": "tela",
+      "fala": "Olha essa na tela: a metade de um quarto é um oitavo. Verdade ou mentira? Pensa rápido aí, você tem cinco segundos antes de responder.",
+      "quadro": "½ × ¼ = ⅛ ?",
+      "texto_tela": "VERDADE OU MENTIRA?"
+     },
+     {
+      "tempo": "20–28 s",
+      "cena": "tela",
+      "fala": "É pura verdade! Metade de um quarto é só multiplicar direto, que dá um sobre oito. Se você pensou dois quartos, caiu na pegadinha.",
+      "quadro": "½ × ¼ = ⅛",
+      "texto_tela": "É VERDADE!"
+     },
+     {
+      "tempo": "28–36 s",
+      "cena": "tela",
+      "fala": "Macho véi, é por isso que no meu app tem o modo Verdade ou Mentira: você treina o cérebro a bater o olho e decidir sem medo.",
+      "quadro": "MODO VERDADE OU MENTIRA",
+      "texto_tela": "TREINO RÁPIDO NO APP"
+     },
+     {
+      "tempo": "36–45 s",
+      "cena": "tela",
+      "fala": "Me diz nos comentários se você acertou essa de cabeça. O link do app tá na bio, entra lá e segue o Delmão Simplifica para não perder nada.",
+      "quadro": "APP DO DELMÃO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Você respondeu verdade ou mentira antes de eu falar? Conta aqui!",
+    "duracao": "45 s",
+    "legenda": "Como o cérebro realmente aprende matemática\n\nFicar só lendo resumo não ativa a memória de longo prazo. O segredo é desafiar a mente a tomar decisões rápidas em questões práticas! 💡\n\nInscreva-se no canal para mais dicas e comente se acertou a fração.\nLink do app na bio!\n#shorts #matematica #estudos #dicasdeestudo #revisao"
+   }
+  },
+  {
+   "id": "2026-12-06-2",
+   "criado": "2026-12-06T17:49:03.693Z",
+   "modelo": "gemini-flash-latest",
+   "angulo": "TOUR RÁPIDO",
+   "recurso": "Plano ENEM (43 ilhas e nivelamento)",
+   "conteudo": {
+    "tema": "App · Plano ENEM",
+    "nota_viral": 9,
+    "por_que": "Mostra a tela do app como um jogo interativo com 43 ilhas, gerando curiosidade imediata sobre nivelamento.",
+    "ganchos": [
+     "Imagina estudar toda a matemática do ENEM como se fosse um jogo.",
+     "Perdido no conteúdo de matemática do ENEM? Olha essa tela aqui.",
+     "Existe um mapa exato pra não se perder na matemática do ENEM."
+    ],
+    "texto_capa": "MAPA DA MATEMÁTICA ENEM",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Se liga só em como funciona o Plano ENEM no meu app. A primeira coisa que você faz é um teste de nivelamento para descobrir onde você tá.",
+      "quadro": "TESTE DE NIVELAMENTO",
+      "texto_tela": "PASSO 1: DIAGNÓSTICO"
+     },
+     {
+      "tempo": "11–20 s",
+      "cena": "tela",
+      "fala": "Aí o app libera um arquipélago com quarenta e três ilhas, cada uma com um assunto do ENEM na ordem certa, do básico até geometria.",
+      "quadro": "43 ILHAS ENEM",
+      "texto_tela": "ARQUIPÉLAGO DE MATÉRIAS"
+     },
+     {
+      "tempo": "20–29 s",
+      "cena": "tela",
+      "fala": "Você clica na ilha, abre as lições de doze perguntas e vai conquistando estrelas e baús. O mascote Delmão vai te acompanhando em cada fase.",
+      "quadro": "LIÇÃO: 12 PERGUNTAS",
+      "texto_tela": "AULAS PASSO A PASSO"
+     },
+     {
+      "tempo": "29–37 s",
+      "cena": "tela",
+      "fala": "Errou a questão? Não tem estresse, ela vai direto pro caderno de erros pra você refazer depois. Você estuda sem perder tempo com o que não cai.",
+      "quadro": "PROGRESSO GARANTIDO",
+      "texto_tela": "FOCO NO QUE IMPORTA"
+     },
+     {
+      "tempo": "37–45 s",
+      "cena": "tela",
+      "fala": "Comenta aí qual assunto do ENEM mais te trava hoje. O link do app tá na bio pra você começar, e segue o Delmão Simplifica pra mais novidades.",
+      "quadro": "PLANO ENEM",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Qual dessas 43 matérias do ENEM é a mais chata pra você? Me conta aqui!",
+    "duracao": "45 s",
+    "legenda": "Tour completo pelo Plano ENEM no nosso app\n\nChega de estudar matemática sem rumo. Com o mapa de 43 ilhas e teste de nivelamento, você sabe exatamente o que revisar a cada dia. 🎯\n\nInscreva-se no canal para gabaritar e deixe sua dúvida nos comentários.\nLink do app na bio!\n#shorts #matematica #enem #estudos #planoenem"
+   }
+  },
+  {
+   "id": "2026-12-06-3",
+   "criado": "2026-12-06T17:49:03.693Z",
+   "modelo": "gemini-flash-latest",
+   "angulo": "MITO x VERDADE",
+   "recurso": "Flashcards com revisão espaçada e Revisão do dia",
+   "conteudo": {
+    "tema": "App · Flashcards e Revisão",
+    "nota_viral": 8,
+    "por_que": "Quebra a crença de que estudar muitas horas seguidas funciona melhor do que revisões curtas e programadas.",
+    "ganchos": [
+     "Passar quatro horas decorando fórmula não vai salvar sua matemática.",
+     "O maior erro de quem estuda é achar que reler a matéria resolve.",
+     "Você ainda estuda relendo o mesmo resumo todo final de semana?"
+    ],
+    "texto_capa": "MITO DO RESUMO INFINITO",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Muita gente acha que quanto mais horas seguidas passar relendo fórmula, mais vai aprender. Só que a nossa memória não funciona desse jeito.",
+      "quadro": "RELER NÃO É APRENDER",
+      "texto_tela": "O MITO DO RESUMO"
+     },
+     {
+      "tempo": "11–20 s",
+      "cena": "tela",
+      "fala": "Em poucos dias a gente esquece boa parte do que viu. O segredo de verdade é a repetição espaçada, puxando o assunto no momento certo.",
+      "quadro": "1, 3, 7, 15, 30 DIAS",
+      "texto_tela": "REVISÃO ESPAÇADA"
+     },
+     {
+      "tempo": "20–28 s",
+      "cena": "tela",
+      "fala": "Ó, major, no meu app você não precisa anotar data em papel nenhum. Os flashcards voltam sozinhos depois de um, três, sete, quinze e trinta dias.",
+      "quadro": "REVISÃO DO DIA",
+      "texto_tela": "CARTÕES AUTOMÁTICOS"
+     },
+     {
+      "tempo": "28–36 s",
+      "cena": "tela",
+      "fala": "Você só abre o app, clica na Revisão do Dia e gasta dez minutinhos respondendo os cartões. O que tava quase sumindo da mente fica gravado de vez.",
+      "quadro": "10 MINUTOS POR DIA",
+      "texto_tela": "MEMÓRIA BLINDADA"
+     },
+     {
+      "tempo": "36–45 s",
+      "cena": "tela",
+      "fala": "Qual fórmula de matemática você sempre esquece na hora h? Me fala nos comentários, clica no link do app na bio e segue o Delmão Simplifica.",
+      "quadro": "FLASHCARDS INTELIGENTES",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Qual matéria de matemática parece que evapora da sua cabeça mais rápido? Comenta aí!",
+    "duracao": "45 s",
+    "legenda": "O mito de reler resumos em matemática\n\nEstudar mais horas nem sempre é estudar melhor! A repetição espaçada com flashcards programa as revisões para a hora exata em que sua memória precisa. 🧠\n\nInscreva-se no canal para aprender de verdade e deixe seu comentário.\nLink do app na bio!\n#shorts #matematica #estudos #flashcards #revisao"
+   }
+  },
   {
    "id": "2026-12-05-1",
    "criado": "2026-12-05T17:54:26.830Z",
@@ -1544,180 +1718,6 @@
     "comentario_fixado": "Você aprende melhor praticando no celular ou lendo no papel?",
     "duracao": "45 s",
     "legenda": "Vem ver como funciona o meu app por dentro!\n\nEstudar matemática não precisa ser chato nem cansativo 🎯 Com a nossa trilha de estudos, você resolve lições curtas, ganha corações e aprende com explicações diretas ao ponto a cada erro.\n\nComenta aí como você gosta de estudar!\nLink do app na bio\n\n#matematica #estudantes #dicasdematematica #appdematematica #aprendizado"
-   }
-  },
-  {
-   "id": "2026-11-23-1",
-   "criado": "2026-11-23T21:14:54.155Z",
-   "modelo": "gemini-3.5-flash",
-   "angulo": "PEGADINHA",
-   "recurso": "Banco de questões com resolução comentada",
-   "conteudo": {
-    "tema": "App · Pegadinha nas frações",
-    "nota_viral": 9,
-    "por_que": "Pegadinha clássica com erro comum gera indignação, comentários e curiosidade sobre a solução no app.",
-    "ganchos": [
-     "99% das pessoas erra a soma de ½ mais ⅓ na pressa.",
-     "Você consegue acertar essa conta de fração em 3 segundos?",
-     "Para de somar fração desse jeito errado agora mesmo."
-    ],
-    "texto_capa": "ERRO CLÁSSICO EM FRAÇÃO",
-    "blocos": [
-     {
-      "tempo": "3–10 s",
-      "cena": "tela",
-      "fala": "Muita gente acha que ½ mais ⅓ é igual a ⅖, somando em cima e em baixo. Cuidado, isso tá totalmente errado!",
-      "quadro": "½ + ⅓ = ⅖ ?",
-      "texto_tela": "NÃO FAÇA ISSO!"
-     },
-     {
-      "tempo": "10–18 s",
-      "cena": "tela",
-      "fala": "O certo é achar o MMC: vira ⅗ mais ⅖, que dá ⅚. Um detalhe simples que muda completamente o resultado.",
-      "quadro": "½ + ⅓ = ⅗ + ⅖ = ⅚",
-      "texto_tela": "JEITO CERTO"
-     },
-     {
-      "tempo": "18–27 s",
-      "cena": "tela",
-      "fala": "Pra parar de cair em pegadinhas assim, no meu app tem o Banco de Questões com vários exercícios do tipo.",
-      "quadro": "BANCO DE QUESTÕES",
-      "texto_tela": "TREINO PRÁTICO"
-     },
-     {
-      "tempo": "27–36 s",
-      "cena": "tela",
-      "fala": "Se você errar, a resolução comentada mostra passo a passo onde foi o tropeço pra você nunca mais esquecer.",
-      "quadro": "RESOLUÇÃO COMENTADA",
-      "texto_tela": "PASSO A PASSO"
-     },
-     {
-      "tempo": "36–45 s",
-      "cena": "tela",
-      "fala": "Qual pegadinha de matemática mais te engana? Comenta aqui! O link do app está na bio. Segue o Delmão Simplifica pra mais dicas e lembra que...",
-      "quadro": "LINK NA BIO",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Você já caiu nessa pegadinha de somar numerador com numerador? Comenta aí!",
-    "duracao": "45 s",
-    "legenda": "99% das pessoas erra a soma de ½ mais ⅓ na pressa! 😱\n\nNão cometa mais esse erro clássico de somar direto os números de cima e de baixo. O segredo é sempre usar o MMC!\n\nNo app do Delmão você encontra um Banco de Questões cheio de exercícios e resoluções detalhadas passo a passo pra nunca mais cair em pegadinha.\n\nSalve este post e compartilhe com aquele amigo que precisa dessa dica! 🧮\n\nLink do app na bio\n\n#matematica #estudos #fração #dicasdeestudo #app #revisao #matematicabasica"
-   }
-  },
-  {
-   "id": "2026-11-23-2",
-   "criado": "2026-11-23T21:14:54.156Z",
-   "modelo": "gemini-3.5-flash",
-   "angulo": "ROTINA DE 10 MINUTOS",
-   "recurso": "Meu progresso, sequência de dias e conquistas",
-   "conteudo": {
-    "tema": "App · Rotina de 10 minutos",
-    "nota_viral": 8,
-    "por_que": "Promessa de estudo rápido diário engaja quem tem pouco tempo e quer manter consistência.",
-    "ganchos": [
-     "Dez minutos por dia mudam totalmente seu desempenho em matemática.",
-     "Seu professor nunca te contou o segredo da consistência diária.",
-     "Você consegue estudar só 10 minutos de matemática hoje?"
-    ],
-    "texto_capa": "ROTINA DE 10 MINUTOS",
-    "blocos": [
-     {
-      "tempo": "3–10 s",
-      "cena": "tela",
-      "fala": "Olha essa conta rápida: quanto é 20% de 80? É só cortar dois zeros e multiplicar 2 por 8, que dá 16!",
-      "quadro": "20% de 80 = 2 × 8 = 16",
-      "texto_tela": "MACETE RÁPIDO"
-     },
-     {
-      "tempo": "10–18 s",
-      "cena": "tela",
-      "fala": "Estudar um pouquinho todo dia fixa a matéria muito melhor do que acumular dez horas no fim de semana.",
-      "quadro": "10 MIN / DIA > 5 HORAS",
-      "texto_tela": "CONSISTÊNCIA"
-     },
-     {
-      "tempo": "18–27 s",
-      "cena": "tela",
-      "fala": "No meu app, a aba Meu Progresso mostra sua sequência de dias seguidos e seu tempo exato de estudo.",
-      "quadro": "MEU PROGRESSO",
-      "texto_tela": "ACOMPANHE TUDO"
-     },
-     {
-      "tempo": "27–36 s",
-      "cena": "tela",
-      "fala": "Você ganha conquistas, troféus e mantém a chama da sequência acesa a cada treino diário cumprido.",
-      "quadro": "CONQUISTAS E MEDALHAS",
-      "texto_tela": "MOTIVAÇÃO DIÁRIA"
-     },
-     {
-      "tempo": "36–45 s",
-      "cena": "tela",
-      "fala": "Quantos minutos você estuda por dia? Comenta aí! O link do app está na bio. Segue o Delmão Simplifica pra evoluir todo dia e ver que...",
-      "quadro": "LINK NA BIO",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Quantos dias seguidos de estudo você consegue manter? Quero ver sua sequência!",
-    "duracao": "45 s",
-    "legenda": "Dez minutos por dia mudam totalmente seu desempenho em matemática! 🔥\n\nA chave para aprender exatas não é virar a noite estudando, mas sim manter a frequência diária.\n\nCom a ferramenta Meu Progresso no app do Delmão, você acompanha sua sequência de dias, ganha medalhas e não perde o ritmo.\n\nMarque alguém que precisa criar uma rotina de estudos hoje mesmo! ⏱️\n\nLink do app na bio\n\n#matematica #rotinadeestudos #estudos #foco #app #revisao #dicasdeestudo"
-   }
-  },
-  {
-   "id": "2026-11-23-3",
-   "criado": "2026-11-23T21:14:54.156Z",
-   "modelo": "gemini-3.5-flash",
-   "angulo": "DOR DO ALUNO",
-   "recurso": "Quiz relâmpago",
-   "conteudo": {
-    "tema": "App · Treino contra o relógio",
-    "nota_viral": 8,
-    "por_que": "Ataca a dor da lentidão em contas e apresenta o Quiz Relâmpago como solução divertida e prática.",
-    "ganchos": [
-     "Você demora mais de um minuto pra fazer 25 vezes 12?",
-     "Faz essa conta de cabeça em menos de 5 segundos.",
-     "Para de travar em conta básica na hora da prova."
-    ],
-    "texto_capa": "FAÇA CONTAS MAIS RÁPIDO",
-    "blocos": [
-     {
-      "tempo": "3–10 s",
-      "cena": "tela",
-      "fala": "Ficar travado em contas básicas faz você perder um tempo precioso na hora de resolver exercícios.",
-      "quadro": "25 × 12 = ?",
-      "texto_tela": "NÃO TRAVE MAIS"
-     },
-     {
-      "tempo": "10–18 s",
-      "cena": "tela",
-      "fala": "Faz assim: 12 é 4 vezes 3. Então 25 vezes 4 dá 100, e 100 vezes 3 dá 300! Tudo de cabeça!",
-      "quadro": "25 × 4 × 3 = 100 × 3 = 300",
-      "texto_tela": "MACETE MENTAL"
-     },
-     {
-      "tempo": "18–27 s",
-      "cena": "tela",
-      "fala": "Pra ficar rápido de verdade, no meu app você treina com o Quiz Relâmpago.",
-      "quadro": "QUIZ RELÂMPAGO",
-      "texto_tela": "TREINO DE AGILIDADE"
-     },
-     {
-      "tempo": "27–36 s",
-      "cena": "tela",
-      "fala": "São perguntas curtas contra o relógio pra você agilizar seu raciocínio e perder o medo do tempo.",
-      "quadro": "CONTRA O RELÓGIO ⏱️",
-      "texto_tela": "AGILIDADE MENTAL"
-     },
-     {
-      "tempo": "36–45 s",
-      "cena": "tela",
-      "fala": "Você consegue fazer essa conta de cabeça em 5 segundos? Comenta aqui! O link do app está na bio. Segue o Delmão Simplifica pra mais macetes e responde:",
-      "quadro": "LINK NA BIO",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Conseguiu fazer 25 × 12 de cabeça antes do final do vídeo? Responde aqui!",
-    "duracao": "45 s",
-    "legenda": "Você demora mais de um minuto pra fazer 25 vezes 12? ⚡\n\nAcelerar o raciocínio em contas básicas salva um tempo precioso durante os estudos.\n\nNo Quiz Relâmpago do app do Delmão, você treina contra o relógio e ganha agilidade mental de forma simples e divertida.\n\nEnvie este vídeo para um amigo que sempre demora pra fazer conta de cabeça! 🧠\n\nLink do app na bio\n\n#matematica #raciociniologico #calculomental #estudos #app #revisao #dicasdeestudo"
    }
   }
  ]
