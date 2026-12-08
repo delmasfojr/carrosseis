@@ -1,6 +1,180 @@
 {
- "atualizado": "2026-12-07T22:45:22.769Z",
+ "atualizado": "2026-12-08T21:18:49.026Z",
  "roteiros": [
+  {
+   "id": "2026-12-08-1",
+   "criado": "2026-12-08T21:18:49.025Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "DESAFIO RELÂMPAGO",
+   "recurso": "Flashcards com revisão espaçada e Revisão do dia",
+   "conteudo": {
+    "tema": "App · Flashcards e Desafio",
+    "nota_viral": 9,
+    "por_que": "Abre com um desafio rápido de porcentagem que muita gente erra e apresenta os flashcards como solução diária.",
+    "ganchos": [
+     "Quanto é vinte por cento de vinte por cento?",
+     "Você acerta essa conta de porcentagem em 3 segundos?",
+     "Quase todo mundo erra essa porcentagem simples."
+    ],
+    "texto_capa": "20% DE 20% QUANTO DÁ?",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "A maioria responde quatro por cento sem nem pensar. E aí, major, tá certo ou tá errado? Pausa o vídeo e tenta resolver.",
+      "quadro": "20% de 20% = ?",
+      "texto_tela": "QUANTO DÁ?"
+     },
+     {
+      "tempo": "11–20 s",
+      "cena": "tela",
+      "fala": "Olha só: vinte por cento é vinte sobre cem. De significa multiplicação. Então fica vinte sobre cem vezes vinte sobre cem.",
+      "quadro": "20/100 × 20/100",
+      "texto_tela": "TRANSFORMA EM FRAÇÃO"
+     },
+     {
+      "tempo": "20–28 s",
+      "cena": "tela",
+      "fala": "Multiplicando em cima dá quatrocentos, em baixo dá dez mil. Corta dois zeros e fica quatro sobre cem, que é quatro por cento. Acertou!",
+      "quadro": "400/10000 = 4%",
+      "texto_tela": "FAZ A CONTA"
+     },
+     {
+      "tempo": "28–36 s",
+      "cena": "tela",
+      "fala": "Mas pra esse truque não sumir da sua cabeça, você precisa revisar no dia certo. E no meu app os flashcards organizam essa revisão do dia sozinhos.",
+      "quadro": "REVISÃO DO DIA",
+      "texto_tela": "MEMÓRIA DE LONGO PRAZO"
+     },
+     {
+      "tempo": "36–45 s",
+      "cena": "tela",
+      "fala": "Você acertou de primeira? Comenta aí! O link do app tá na bio pra você treinar todo dia. E segue o Delmão Simplifica que amanhã tem mais!",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Você acertou a conta antes de ver a resposta? Comenta aqui!",
+    "duracao": "45 s",
+    "legenda": "Como calcular porcentagem de porcentagem sem errar\n\nDuas frações simples e você resolve qualquer conta desse tipo de cabeça. 🎯\n\nInscreva-se no canal e comente se você acertou!\n\nLink do app na bio\n\n#shorts #matematica #estudos #dicasdeestudo #revisao"
+   }
+  },
+  {
+   "id": "2026-12-08-2",
+   "criado": "2026-12-08T21:18:49.025Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "CIÊNCIA DO ESTUDO",
+   "recurso": "Banco de questões com resolução comentada",
+   "conteudo": {
+    "tema": "App · Banco de Questões",
+    "nota_viral": 8,
+    "por_que": "Explica a ciência por trás do aprendizado ativo e posiciona as questões comentadas como peça essencial.",
+    "ganchos": [
+     "Ler a teoria dez vezes não faz você aprender matemática.",
+     "Seu cérebro só fixa a matéria quando você tenta resolver.",
+     "O maior erro na matemática é só ler a resposta pronta."
+    ],
+    "texto_capa": "LER TEORIA NÃO ADIANTA?",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Em poucos dias a gente esquece boa parte do que só leu. A ciência já mostrou que o cérebro só fixa de verdade quando é forçado a resolver questões.",
+      "quadro": "TEORIA vs PRÁTICA",
+      "texto_tela": "COMO O CÉREBRO APRENDE"
+     },
+     {
+      "tempo": "11–20 s",
+      "cena": "tela",
+      "fala": "Quando você pega um exercício, tenta fazer e sente aquela dúvida, é exatamente nesse momento que o aprendizado real acontece.",
+      "quadro": "QUESTÃO DE PROVA",
+      "texto_tela": "TENTE RESOLVER"
+     },
+     {
+      "tempo": "20–28 s",
+      "cena": "tela",
+      "fala": "Só que travou na questão? Não adianta ver só o gabarito seco. Você precisa entender o passo a passo da solução pra não errar de novo.",
+      "quadro": "PASSO A PASSO",
+      "texto_tela": "ENTENDA O ERRO"
+     },
+     {
+      "tempo": "28–36 s",
+      "cena": "tela",
+      "fala": "Rapaz, é por isso que no meu app o banco de questões já vem com a resolução toda comentada, explicando de um jeito simples cada etapa da conta.",
+      "quadro": "BANCO DE QUESTÕES",
+      "texto_tela": "EXERCÍCIOS E RESOLUÇÃO"
+     },
+     {
+      "tempo": "36–45 s",
+      "cena": "tela",
+      "fala": "Você costuma travar nos exercícios? Me conta aqui nos comentários. O link do app tá na bio e segue o Delmão Simplifica aí pra mais dicas!",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Qual matéria você mais trava na hora de fazer exercício?",
+    "duracao": "45 s",
+    "legenda": "O jeito certo de estudar matemática e fixar a matéria\n\nPraticar com exercícios e entender a resolução passo a passo é o segredo. 💡\n\nInscreva-se no canal e comente como você estuda!\n\nLink do app na bio\n\n#shorts #matematica #estudos #dicasdeestudo #app"
+   }
+  },
+  {
+   "id": "2026-12-08-3",
+   "criado": "2026-12-08T21:18:49.026Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "TOUR RÁPIDO",
+   "recurso": "Meu progresso, sequência de dias e conquistas",
+   "conteudo": {
+    "tema": "App · Progresso e Foguinho",
+    "nota_viral": 8,
+    "por_que": "Mostra a interface interativa do app, usando gamificação para gerar desejo instantâneo no aluno.",
+    "ganchos": [
+     "Quer ver como é fácil manter a rotina de estudos todo dia?",
+     "Dá uma olhada no que acontece quando você estuda dez minutos.",
+     "Como transformar o estudo de matemática num hábito diário?"
+    ],
+    "texto_capa": "ESTUDAR MATEMÁTICA TODO DIA",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Abre o celular e se ligue: na aba Meu Progresso você vê na hora quanto tempo já estudou e quais matérias você já domina.",
+      "quadro": "MEU PROGRESSO",
+      "texto_tela": "TELA DO APP"
+     },
+     {
+      "tempo": "11–20 s",
+      "cena": "tela",
+      "fala": "Conforme você resolve as lições curtas, a sua sequência de dias seguidos vai aumentando. Olha o foguinho acendendo pra manter o foco.",
+      "quadro": "SEQUÊNCIA DE DIAS",
+      "texto_tela": "MANTENHA O FOGUINHO"
+     },
+     {
+      "tempo": "20–28 s",
+      "cena": "tela",
+      "fala": "E a cada meta batida, você ganha baús, medalhas e coroas. Estudar matemática vira um jogo que dá vontade de abrir todo dia.",
+      "quadro": "CONQUISTAS E MEDALHAS",
+      "texto_tela": "DESBLOQUEIE RECOMPENSAS"
+     },
+     {
+      "tempo": "28–36 s",
+      "cena": "tela",
+      "fala": "Sem enrolação e no seu ritmo, pra você ver sua evolução de verdade sem precisar passar horas cansativas em cima de livro.",
+      "quadro": "ROTINA DIÁRIA",
+      "texto_tela": "POUCOS MINUTOS POR DIA"
+     },
+     {
+      "tempo": "36–45 s",
+      "cena": "tela",
+      "fala": "Quantos minutos por dia você consegue estudar? Comenta aí! O link do app tá na bio pra você baixar e segue o Delmão Simplifica!",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Quantos minutos por dia você consegue separar pra estudar matemática?",
+    "duracao": "45 s",
+    "legenda": "Como criar uma rotina diária de estudos em matemática\n\nCom lições curtas e conquistas diárias, estudar vira um hábito simples. 🔥\n\nInscreva-se no canal para acompanhar mais novidades!\n\nLink do app na bio\n\n#shorts #matematica #estudos #dicasdeestudo #revisao"
+   }
+  },
   {
    "id": "2026-12-07-1",
    "criado": "2026-12-07T22:45:22.768Z",
@@ -1544,180 +1718,6 @@
     "comentario_fixado": "Qual o assunto de matemática que mais te dá medo no ENEM? Comenta aqui!",
     "duracao": "45 s",
     "legenda": "Quase todo mundo escorrega nessa pegadinha do ENEM. 📐\n\nDescontos sucessivos não se somam assim! Erros como esse acontecem por falhas na base. No meu app, o Plano ENEM te guia por 43 ilhas de conteúdo na ordem perfeita pra você não deixar buracos na preparação. 🏝️\n\nPronto para dominar a matemática do ENEM?\n\nLink do app na bio!\n\n#matematica #enem #enem2024 #estudos #app"
-   }
-  },
-  {
-   "id": "2026-11-25-1",
-   "criado": "2026-11-25T19:09:29.814Z",
-   "modelo": "gemini-3.5-flash",
-   "angulo": "MITO x VERDADE",
-   "recurso": "Quiz relâmpago",
-   "conteudo": {
-    "tema": "App · Mito sobre reler a matéria",
-    "nota_viral": 9,
-    "por_que": "Derruba o hábito ineficiente de reler teoria e apresenta o estudo ativo pelo treino rápido do Quiz relâmpago.",
-    "ganchos": [
-     "Reler a teoria várias vezes não faz você aprender matemática.",
-     "Parar pra reler o livro todo dia é o maior erro nos seus estudos.",
-     "Você sabe responder essa conta simples em menos de três segundos?"
-    ],
-    "texto_capa": "RELER NÃO FUNCIONA",
-    "blocos": [
-     {
-      "tempo": "3–11 s",
-      "cena": "camera",
-      "fala": "Reler a teoria cinco vezes não faz você aprender matemática. Na hora de resolver exercício, a mente trava.",
-      "quadro": "",
-      "texto_tela": "RELER NÃO É ESTUDAR"
-     },
-     {
-      "tempo": "11–20 s",
-      "cena": "quadro",
-      "fala": "Macho véi, repara nessa conta aqui. Quanto dá menos três ao quadrado, sem parênteses na estrutura?",
-      "quadro": "-3² = ?",
-      "texto_tela": "QUANTO DÁ ESSA CONTA?"
-     },
-     {
-      "tempo": "20–28 s",
-      "cena": "tela",
-      "fala": "Muita gente marca nove positivo na pressa. Só que o expoente só pega o três, então o resultado correto é menos nove.",
-      "quadro": "-3² = -9",
-      "texto_tela": "-3² É IGUAL A -9"
-     },
-     {
-      "tempo": "28–36 s",
-      "cena": "tela",
-      "fala": "É por isso que no meu app eu coloquei o Quiz relâmpago. Você treina questões rápidas contra o relógio e ganha agilidade.",
-      "quadro": "QUIZ RELÂMPAGO",
-      "texto_tela": "TREINE COM O QUIZ RELÂMPAGO"
-     },
-     {
-      "tempo": "36–45 s",
-      "cena": "camera",
-      "fala": "Você acertaria essa de primeira? Comenta aí sua resposta. O link do app tá na bio pra você testar e segue o Delmão Simplifica pra mais dicas.",
-      "quadro": "",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Você respondeu 9 ou -9 antes de ver a explicação? Me conta aqui nos comentários!",
-    "duracao": "45 s",
-    "legenda": "Reler a matéria várias vezes dá uma falsa sensação de domínio! 🧠⚡\n\nEm matemática, o aprendizado real vem do treino ativo e rápido. O Quiz relâmpago do app coloca seu cérebro pra trabalhar sob pressão de tempo.\n\nVocê acertou a conta do vídeo de primeira? 👇\n\nLink do app na bio!\n\n#matematica #estudos #dicasdeestudo #quiz #app #matematicabasica"
-   }
-  },
-  {
-   "id": "2026-11-25-2",
-   "criado": "2026-11-25T19:09:29.815Z",
-   "modelo": "gemini-3.5-flash",
-   "angulo": "PEGADINHA",
-   "recurso": "Trilha de estudo com lições, vidas e CONFERIR",
-   "conteudo": {
-    "tema": "App · Pegadinha da divisão",
-    "nota_viral": 9,
-    "por_que": "Usa uma pegadinha viral de ordem de operações para engajar e mostrar a utilidade das lições com vidas no app.",
-    "ganchos": [
-     "99% das pessoas erram essa conta simples por causa de uma pegadinha.",
-     "Você faz dez dividido por dois vezes cinco da esquerda pra direita?",
-     "Pare de multiplicar antes de dividir nessa conta rápida de matemática."
-    ],
-    "texto_capa": "PEGADINHA DA DIVISÃO",
-    "blocos": [
-     {
-      "tempo": "3–11 s",
-      "cena": "camera",
-      "fala": "Muita gente escorrega em conta simples por falta de atenção na ordem das operações fundamentais.",
-      "quadro": "",
-      "texto_tela": "ERRO CLÁSSICO DE MATEMÁTICA"
-     },
-     {
-      "tempo": "11–19 s",
-      "cena": "quadro",
-      "fala": "Olha só, major. Quanto dá dez dividido por dois vezes cinco? Tem gente que faz dois vezes cinco primeiro e acha que dá um.",
-      "quadro": "10 ÷ 2 × 5 = ?",
-      "texto_tela": "QUAL É O RESULTADO?"
-     },
-     {
-      "tempo": "19–27 s",
-      "cena": "tela",
-      "fala": "Tá errado! Divisão e multiplicação têm a mesma prioridade. A gente resolve da esquerda pra direita. Dez por dois dá cinco, vezes cinco dá vinte e cinco.",
-      "quadro": "10 ÷ 2 × 5 = 25",
-      "texto_tela": "RESOLVA DA ESQUERDA PRA DIREITA"
-     },
-     {
-      "tempo": "27–36 s",
-      "cena": "tela",
-      "fala": "Pra não cair mais nessas armadilhas, a trilha de estudo do meu app tem lições curtas com cinco vidas e o botão conferir pra você fixar a regra.",
-      "quadro": "TRILHA DE ESTUDO",
-      "texto_tela": "APRENDA NA TRILHA DE ESTUDO"
-     },
-     {
-      "tempo": "36–45 s",
-      "cena": "camera",
-      "fala": "Qual resultado você tinha achado antes? Diz nos comentários. O link do app tá na bio pra você treinar agora e segue o Delmão Simplifica.",
-      "quadro": "",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Confessa aqui: você tinha achado 1 ou 25 antes de assistir até o final?",
-    "duracao": "45 s",
-    "legenda": "Cair em pegadinha de prioridade de sinal é mais comum do que parece! ❌🔢\n\nMultiplicação e divisão não têm preferência entre si. A regra é resolver na ordem em que aparecem, da esquerda para a direita.\n\nNa Trilha de Estudo do nosso app, você treina essas regras em lições práticas para zerar os erros bobos.\n\nQual resultado você achou? Comente aí!\n\nLink do app na bio!\n\n#matematica #raciociniologico #dicasdeestudo #app #aprendamatematica"
-   }
-  },
-  {
-   "id": "2026-11-25-3",
-   "criado": "2026-11-25T19:09:29.815Z",
-   "modelo": "gemini-3.5-flash",
-   "angulo": "ROTINA DE 10 MINUTOS",
-   "recurso": "Caderno de erros",
-   "conteudo": {
-    "tema": "App · Rotina com caderno de erros",
-    "nota_viral": 8,
-    "por_que": "Mostra como criar um hábito eficiente de 10 minutos focando nos próprios erros com o Caderno de erros.",
-    "ganchos": [
-     "Dez minutos diários no lugar certo valem mais que horas estudando errado.",
-     "Como montar uma rotina de dez minutos pra nunca mais errar em matemática?",
-     "Você sabe quanto dá cinquenta por cento ao quadrado de cabeça?"
-    ],
-    "texto_capa": "ROTINA DE 10 MINUTOS",
-    "blocos": [
-     {
-      "tempo": "3–11 s",
-      "cena": "camera",
-      "fala": "Você não precisa de quatro horas seguidas pra evoluir em matemática. Dez minutos bem aproveitados todo dia já mudam seu jogo.",
-      "quadro": "",
-      "texto_tela": "ROTINA RÁPIDA DE ESTUDO"
-     },
-     {
-      "tempo": "11–20 s",
-      "cena": "quadro",
-      "fala": "Repara nessa questão: quanto é cinquenta por cento ao quadrado? Muita gente responde vinte e cinco por cento sem pensar.",
-      "quadro": "(50%)² = ?",
-      "texto_tela": "QUANTO DÁ ESSA CONTA?"
-     },
-     {
-      "tempo": "20–28 s",
-      "cena": "tela",
-      "fala": "E tá certo! Cinquenta por cento é meio, e meio ao quadrado dá vinte e cinco centésimos, que é vinte e cinco por cento.",
-      "quadro": "(0,5)² = 0,25 = 25%",
-      "texto_tela": "50% AO QUADRADO É 25%"
-     },
-     {
-      "tempo": "28–36 s",
-      "cena": "tela",
-      "fala": "Se você errasse essa, no meu app ela iria direto pro caderno de erros. Ela só sai de lá quando você acertar duas vezes seguidas.",
-      "quadro": "CADERNO DE ERROS",
-      "texto_tela": "CADERNO DE ERROS NO APP"
-     },
-     {
-      "tempo": "36–45 s",
-      "cena": "camera",
-      "fala": "Acertou de primeira? Se acertou, esse aí é 100%! Fala pra mim nos comentários. O link do app tá na bio e segue o Delmão Simplifica pra mais dicas.",
-      "quadro": "",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Conseguiu responder 25% de primeira ou travou no meio da conversão?",
-    "duracao": "45 s",
-    "legenda": "Dez minutos de estudo focado por dia trazem mais resultado do que estudar horas sem método! ⏱️📘\n\nNo nosso app, o Caderno de erros guarda cada questão que você erra e só libera quando você acerta duas vezes seguidas. É o fim da repetição de deslizes!\n\nVocê acertou a conta do vídeo de cabeça?\n\nLink do app na bio!\n\n#matematica #porcentagem #estudodiario #rotinadeestudos #app #delmaosimplifica"
    }
   }
  ]
