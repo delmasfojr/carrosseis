@@ -1,6 +1,180 @@
 {
- "atualizado": "2026-12-12T02:23:19.679Z",
+ "atualizado": "2026-12-13T01:06:01.808Z",
  "roteiros": [
+  {
+   "id": "2026-12-12-1",
+   "criado": "2026-12-13T01:06:01.807Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "ROTINA DE 10 MINUTOS",
+   "recurso": "Trilha de estudo com lições, vidas e CONFERIR",
+   "conteudo": {
+    "tema": "App · Rotina com a trilha de estudo",
+    "nota_viral": 9,
+    "por_que": "Mostra uma rotina viável de 10 minutos diários, quebrando o mito de que precisa estudar horas seguidas.",
+    "ganchos": [
+     "Dez minutos de matemática por dia mudam a sua rotina.",
+     "Você não precisa estudar horas pra aprender matemática.",
+     "Olha o jeito mais fácil de estudar matemática todo dia."
+    ],
+    "texto_capa": "ESTUDE 10 MINUTOS POR DIA",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Se você tenta estudar três horas de vez, seu cérebro cansa e não fixa nada. Por isso eu criei a trilha de estudo em bolinhas no meu app.",
+      "quadro": "TRILHA DE ESTUDO",
+      "texto_tela": "PASSO A PASSO"
+     },
+     {
+      "tempo": "11–20 s",
+      "cena": "tela",
+      "fala": "Você entra, escolhe o assunto e faz uma lição rápida de doze perguntas. Tem cinco vidas pra manter a atenção em cada conta.",
+      "quadro": "LIÇÃO: 12 QUESTÕES",
+      "texto_tela": "LIÇÕES CURTAS"
+     },
+     {
+      "tempo": "20–28 s",
+      "cena": "tela",
+      "fala": "Resolveu a questão? Clica no botão conferir e já descobre se acertou na hora, com a explicação bem mastigada.",
+      "quadro": "BOTÃO CONFERIR",
+      "texto_tela": "APRENDA NA HORA"
+     },
+     {
+      "tempo": "28–36 s",
+      "cena": "tela",
+      "fala": "Com dez minutinhos no ônibus ou antes de dormir, você fecha uma lição e avança na matéria sem sofrer. Quer ver como funciona?",
+      "quadro": "10 MINUTOS POR DIA",
+      "texto_tela": "CONSTÂNCIA É TUDO"
+     },
+     {
+      "tempo": "36–45 s",
+      "cena": "tela",
+      "fala": "Comenta aí se você prefere estudar de manhã ou de noite. O link do app está na bio pra você baixar agora. E segue o Delmão Simplifica aí, que amanhã tem mais.",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Você consegue tirar 10 minutos do seu dia pra estudar matemática? Me conta nos comentários!",
+    "duracao": "45 s",
+    "legenda": "Rotina de estudos de matemática em 10 minutos\nEstudar matemática todo dia em lições curtas ajuda a fixar o conteúdo sem cansar a mente. 📲\nInscreva-se no canal e comente qual seu horário favorito de estudo! Link do app na bio.\n\n#shorts #matematica #estudos #dicasdeestudo #app"
+   }
+  },
+  {
+   "id": "2026-12-12-2",
+   "criado": "2026-12-13T01:06:01.807Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "DOR DO ALUNO",
+   "recurso": "Caderno de erros",
+   "conteudo": {
+    "tema": "App · Caderno de erros na prática",
+    "nota_viral": 9,
+    "por_que": "Ataca uma dor muito forte do estudante, que é repetir sempre o mesmo erro, e apresenta a solução exata.",
+    "ganchos": [
+     "Por que você erra sempre a mesma questão?",
+     "O erro que faz todo mundo perder nota de bobeira.",
+     "Para de ignorar a questão que você errou nos estudos."
+    ],
+    "texto_capa": "CHEGA DE ERRAR A MESMA CONTA",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Olha só: menos três entre parênteses ao quadrado dá nove positivo. Mas sem parênteses dá menos nove. Muita gente erra isso e só passa pra frente.",
+      "quadro": "(-3)² = 9",
+      "texto_tela": "PEGA A DICA"
+     },
+     {
+      "tempo": "11–19 s",
+      "cena": "tela",
+      "fala": "O problema é que se você não treina onde errou, acaba errando a mesma conta de novo. Por isso eu criei o Caderno de Erros no app.",
+      "quadro": "CADERNO DE ERROS",
+      "texto_tela": "SEU HISTÓRICO"
+     },
+     {
+      "tempo": "19–27 s",
+      "cena": "tela",
+      "fala": "Toda questão que você erra nas lições vai direto pra esse caderno especial. Ela não fica lá esquecida não, viu?",
+      "quadro": "REFAÇA O ERRO",
+      "texto_tela": "TREINO DIRIGIDO"
+     },
+     {
+      "tempo": "27–36 s",
+      "cena": "tela",
+      "fala": "A questão só sai do seu caderno quando você acerta ela duas vezes seguidas em dias diferentes. Aí sim a matéria fixa de verdade, major.",
+      "quadro": "ACERTE 2 VEZES",
+      "texto_tela": "SÓ SAI SE ACERTAR"
+     },
+     {
+      "tempo": "36–45 s",
+      "cena": "tela",
+      "fala": "Qual assunto você mais erra em matemática? Comenta aí! O link do app está na bio pra você testar agora. E segue o Delmão Simplifica pra mais dicas.",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Qual é a pegadinha de matemática que mais te faz errar? Conta aqui embaixo!",
+    "duracao": "45 s",
+    "legenda": "Como parar de errar a mesma questão em matemática\nAprenda a usar o Caderno de Erros para refazer questões e fixar o conteúdo de verdade. 🧠\nInscreva-se no canal e comente a sua maior dúvida! Link do app na bio.\n\n#shorts #matematica #estudos #dicasdeestudo #revisao"
+   }
+  },
+  {
+   "id": "2026-12-12-3",
+   "criado": "2026-12-13T01:06:01.808Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "DESAFIO RELÂMPAGO",
+   "recurso": "Verdade ou mentira",
+   "conteudo": {
+    "tema": "App · Verdade ou mentira no app",
+    "nota_viral": 8,
+    "por_que": "Gera engajamento imediato com uma pergunta conceitual rápida e convida a treinar mais no quiz do aplicativo.",
+    "ganchos": [
+     "Verdade ou mentira: raiz de 16 é igual a ±4?",
+     "Você acerta essa pergunta em 3 segundos?",
+     "Essa afirmação sobre matemática é verdadeira?"
+    ],
+    "texto_capa": "VERDADE OU MENTIRA?",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Pausa o vídeo e responde rápido: a raiz quadrada de dezesseis é mais ou menos quatro? Verdade ou mentira?",
+      "quadro": "√16 = ±4 ?",
+      "texto_tela": "VERDADE OU MENTIRA?"
+     },
+     {
+      "tempo": "11–19 s",
+      "cena": "tela",
+      "fala": "É mentira, macho véi! O símbolo de raiz quadrada representa a raiz principal, que é sempre positiva. Então raiz de dezesseis é apenas quatro.",
+      "quadro": "√16 = 4 (MENTIRA)",
+      "texto_tela": "RESPOSTA CERTA"
+     },
+     {
+      "tempo": "19–27 s",
+      "cena": "tela",
+      "fala": "Se você colocou mais ou menos quatro, confundiu com equação de segundo grau. No meu app tem um modo só de Verdade ou Mentira pra isso.",
+      "quadro": "MODO VERDADE/MENTIRA",
+      "texto_tela": "TREINO RÁPIDO"
+     },
+     {
+      "tempo": "27–36 s",
+      "cena": "tela",
+      "fala": "São perguntas diretas pra você afiar a mente e não cair em pegadinhas teóricas de matemática.",
+      "quadro": "RESPOSTAS RÁPIDAS",
+      "texto_tela": "AFIAR A MENTE"
+     },
+     {
+      "tempo": "36–45 s",
+      "cena": "tela",
+      "fala": "Você acertou ou caiu na pegadinha? Comenta aí! O link do app está na bio pra você baixar. E segue o Delmão Simplifica, que amanhã tem mais desafio.",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Você respondeu VERDADE ou MENTIRA antes de ver a resposta? Seja sincero nos comentários!",
+    "duracao": "45 s",
+    "legenda": "Verdade ou mentira sobre raiz quadrada\nDesafio rápido de matemática para testar se você sabe a regra da raiz quadrada. ✏️\nInscreva-se no canal e comente se acertou de primeira! Link do app na bio.\n\n#shorts #matematica #desafio #estudos #quiz"
+   }
+  },
   {
    "id": "2026-12-11-1",
    "criado": "2026-12-12T02:23:19.677Z",
@@ -1544,180 +1718,6 @@
     "comentario_fixado": "Você tem o costume de refazer as questões que erra? Isso muda o seu jogo! 👇",
     "duracao": "45 s",
     "legenda": "Como aprender com os erros (Dica de Matemática)\n\nNão tenha medo de errar, tenha medo de não aprender com o erro! Conheça o Caderno de Erros 📝\n\nLink do app na bio! Inscreva-se para mais dicas de estudo.\n\n#shorts #matematica #estudos #dicasdeestudo #app #produtividade"
-   }
-  },
-  {
-   "id": "2026-11-30-1",
-   "criado": "2026-11-30T22:23:31.146Z",
-   "modelo": "gemini-3.5-flash",
-   "angulo": "PEGADINHA",
-   "recurso": "Flashcards com revisão espaçada e Revisão do dia",
-   "conteudo": {
-    "tema": "App · Pegadinha nos sinais",
-    "nota_viral": 9,
-    "por_que": "A pegadinha prende a atenção nos primeiros segundos e o recurso de flashcards surge como solução para guardar a regra.",
-    "ganchos": [
-     "Para de cair nessa pegadinha de matemática!",
-     "Muita gente erra essa conta por pura pressa.",
-     "Você sabe quanto dá dez menos dois vezes três?"
-    ],
-    "texto_capa": "ERRO CLÁSSICO DE SINAIS",
-    "blocos": [
-     {
-      "tempo": "3–11 s",
-      "cena": "tela",
-      "fala": "Olha só essa expressão na tela: dez menos dois vezes três. Tem gente que faz dez menos dois igual a oito, e vezes três dá vinte e quatro.",
-      "quadro": "10 - 2 × 3 = 24 ?",
-      "texto_tela": "ERRO COMUM"
-     },
-     {
-      "tempo": "11–19 s",
-      "cena": "tela",
-      "fala": "Oxe, tá errado! A multiplicação vem antes da subtração. Duas vezes três dá seis, aí fica dez menos seis, que dá quatro.",
-      "quadro": "10 - 2 × 3 = 4",
-      "texto_tela": "ORDEM CERTA"
-     },
-     {
-      "tempo": "19–28 s",
-      "cena": "tela",
-      "fala": "Pra você não esquecer essa ordem de operações nunca mais, no meu app você pratica com os flashcards de revisão espaçada.",
-      "quadro": "FLASHCARDS DE REVISÃO",
-      "texto_tela": "REVISÃO ESPAÇADA"
-     },
-     {
-      "tempo": "28–36 s",
-      "cena": "tela",
-      "fala": "O aplicativo calcula sozinho o dia exato de te mostrar a regra de novo, montando a sua Revisão do dia no tempo certo.",
-      "quadro": "REVISÃO DO DIA",
-      "texto_tela": "REVISE NO TEMPO CERTO"
-     },
-     {
-      "tempo": "36–45 s",
-      "cena": "tela",
-      "fala": "Você já caiu nessa pegadinha antes? Comenta aí! O link do app está na bio. E segue o Delmão Simplifica pra aprender matemática de verdade.",
-      "quadro": "APP DO DELMÃO",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Você achava que essa conta dava 24 ou 4? Me conta aqui nos comentários!",
-    "duracao": "45 s",
-    "legenda": "Pare de cair em pegadinhas simples de matemática!\n\nQuer guardar a ordem das operações na memória de longo prazo? Com os flashcards e a revisão espaçada do meu app, você revisa no momento certo.\n\nBaixe agora! Link do app na bio.\n\n#matematica #estudos #dicasdeestudo #app #revisao"
-   }
-  },
-  {
-   "id": "2026-11-30-2",
-   "criado": "2026-11-30T22:23:31.147Z",
-   "modelo": "gemini-3.5-flash",
-   "angulo": "ROTINA DE 10 MINUTOS",
-   "recurso": "Banco de questões com resolução comentada",
-   "conteudo": {
-    "tema": "App · Rotina com banco de questões",
-    "nota_viral": 8,
-    "por_que": "Mostra um exemplo de raciocínio rápido e apresenta uma rotina viável de 10 minutos com o banco de questões.",
-    "ganchos": [
-     "Dez minutos por dia mudam seu nível em matemática.",
-     "Como estudar matemática de verdade em dez minutos?",
-     "Quer aprender matemática sem passar horas estudando?"
-    ],
-    "texto_capa": "ESTUDE 10 MINUTOS POR DIA",
-    "blocos": [
-     {
-      "tempo": "3–11 s",
-      "cena": "tela",
-      "fala": "Quer ver como é simples? Pensa em quinze por cento de oitenta. Dez por cento é oito, cinco por cento é quatro. Somou os dois, deu doze.",
-      "quadro": "15% de 80 = 12",
-      "texto_tela": "CÁLCULO RÁPIDO"
-     },
-     {
-      "tempo": "11–19 s",
-      "cena": "tela",
-      "fala": "Macho véi, resolver um exercício desse todo dia mantém sua mente afiada. E pra criar essa rotina, você não precisa ficar perdendo tempo.",
-      "quadro": "ROTINA DIÁRIA",
-      "texto_tela": "PRÁTICA CONSTANTE"
-     },
-     {
-      "tempo": "19–28 s",
-      "cena": "tela",
-      "fala": "No meu app, você abre o Banco de questões e resolve exercícios práticos no seu ritmo, direto no celular.",
-      "quadro": "BANCO DE QUESTÕES",
-      "texto_tela": "BANCO DE QUESTÕES"
-     },
-     {
-      "tempo": "28–36 s",
-      "cena": "tela",
-      "fala": "Travou em alguma pergunta? Cada questão vem com a resolução comentada detalhada pra você entender o passo a passo sem complicação.",
-      "quadro": "RESOLUÇÃO COMENTADA",
-      "texto_tela": "ENTENDA O PASSO A PASSO"
-     },
-     {
-      "tempo": "36–45 s",
-      "cena": "tela",
-      "fala": "Você consegue reservar dez minutos no seu dia? Comenta aí! O link do app está na bio. E segue o Delmão Simplifica pra mais dicas diárias.",
-      "quadro": "APP DO DELMÃO",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Conseguiu acompanhar o cálculo dos 15% de cabeça? Responde aqui!",
-    "duracao": "45 s",
-    "legenda": "Uma rotina constante de 10 minutos faz toda a diferença no seu aprendizado!\n\nNo meu app você treina com um banco de questões completo e confere a resolução comentada de cada exercício.\n\nExperimente hoje! Link do app na bio.\n\n#matematica #estudos #rotinadeestudos #dicas #app"
-   }
-  },
-  {
-   "id": "2026-11-30-3",
-   "criado": "2026-11-30T22:23:31.147Z",
-   "modelo": "gemini-3.5-flash",
-   "angulo": "DOR DO ALUNO",
-   "recurso": "Meu progresso, sequência de dias e conquistas",
-   "conteudo": {
-    "tema": "App · Progresso e conquistas",
-    "nota_viral": 8,
-    "por_que": "Conecta com a frustração do aluno que perde o ritmo e mostra como o sistema de conquistas mantém a motivação.",
-    "ganchos": [
-     "Sente que estuda, estuda e não sai do lugar?",
-     "O motivo de você desistir de estudar em três dias.",
-     "Como manter o foco nos estudos sem perder o pique?"
-    ],
-    "texto_capa": "NÃO PERCA A MOTIVAÇÃO",
-    "blocos": [
-     {
-      "tempo": "3–11 s",
-      "cena": "tela",
-      "fala": "Ó, major, repara nisso: quanto é dois mais dois vezes zero? Tem gente que zera tudo, mas a multiplicação vem antes! Fica dois mais zero, que dá dois.",
-      "quadro": "2 + 2 × 0 = 2",
-      "texto_tela": "CUIDADO COM O ZERO"
-     },
-     {
-      "tempo": "11–19 s",
-      "cena": "tela",
-      "fala": "O grande problema de parar de estudar é não enxergar a própria evolução. Você estuda três dias e acha que não saiu do zero.",
-      "quadro": "EVOLUÇÃO DIÁRIA",
-      "texto_tela": "QUAL O SEU AVANÇO?"
-     },
-     {
-      "tempo": "19–28 s",
-      "cena": "tela",
-      "fala": "No meu app, a aba Meu progresso mostra todo o seu tempo de estudo, seus pontos fortes e a sua sequência de dias seguidos praticando.",
-      "quadro": "MEU PROGRESSO",
-      "texto_tela": "ACOMPANHE SEU RITMO"
-     },
-     {
-      "tempo": "28–36 s",
-      "cena": "tela",
-      "fala": "Você ganha troféus, coroa e o foguinho da sequência pra comemorar cada conquista e manter o ritmo de estudo diário.",
-      "quadro": "CONQUISTAS E MEDALHAS",
-      "texto_tela": "CONQUISTAS E MEDALHAS"
-     },
-     {
-      "tempo": "36–45 s",
-      "cena": "tela",
-      "fala": "Quantos dias seguidos você acha que consegue estudar? Comenta aí! O link do app está na bio. E segue o Delmão Simplifica pra ficar 100% em matemática.",
-      "quadro": "APP DO DELMÃO",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Quantos dias seguidos de estudo você quer bater este mês? Quero ver sua meta!",
-    "duracao": "45 s",
-    "legenda": "Perder a motivação nos estudos acontece quando você não enxerga seu próprio avanço!\n\nAcompanhe seu tempo de estudo, mantenha sua sequência de dias ativada e ganhe conquistas no meu app.\n\nComece a evoluir hoje! Link do app na bio.\n\n#matematica #estudos #foco #conquistas #app"
    }
   }
  ]
