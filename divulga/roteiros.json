@@ -1,6 +1,180 @@
 {
- "atualizado": "2026-12-13T01:06:01.808Z",
+ "atualizado": "2026-12-14T00:46:11.431Z",
  "roteiros": [
+  {
+   "id": "2026-12-13-1",
+   "criado": "2026-12-14T00:46:11.430Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "CIÊNCIA DO ESTUDO",
+   "recurso": "Caderno de erros",
+   "conteudo": {
+    "tema": "App · Caderno de erros",
+    "nota_viral": 9,
+    "por_que": "Usa a ciência da memória e um erro comum de sinal para mostrar o valor prático do Caderno de Erros do aplicativo.",
+    "ganchos": [
+     "Errou essa conta hoje? Amanhã você vai errar de novo.",
+     "O seu cérebro só aprende de verdade quando você corrige o erro.",
+     "Quer parar de cair na mesma pegadinha de matemática?"
+    ],
+    "texto_capa": "PARE DE ERRAR ISSO",
+    "blocos": [
+     {
+      "tempo": "3–10 s",
+      "cena": "tela",
+      "fala": "Repara só nessa pegadinha: menos três elevado ao quadrado sem parênteses. Muita gente acha que dá nove positivo, mas o resultado certo é menos nove.",
+      "quadro": "-3² = -9",
+      "texto_tela": "CUIDADO COM O SINAL"
+     },
+     {
+      "tempo": "10–18 s",
+      "cena": "tela",
+      "fala": "A ciência da memória mostra que se você só olhar a resposta certa e passar pra frente, o seu cérebro esquece e erra a mesma coisa na semana que vem.",
+      "quadro": "MEMÓRIA E ERROS",
+      "texto_tela": "COMO O CÉREBRO APRENDE"
+     },
+     {
+      "tempo": "18–27 s",
+      "cena": "tela",
+      "fala": "Por isso que no meu app toda questão que você erra vai direto pro Caderno de Erros. Ela só sai de lá quando você acerta duas vezes seguidas.",
+      "quadro": "CADERNO DE ERROS",
+      "texto_tela": "CADERNO DE ERROS"
+     },
+     {
+      "tempo": "27–36 s",
+      "cena": "tela",
+      "fala": "Ó, major, assim você transforma cada falha num aprendizado real e nunca mais perde ponto bobeando numa regra simples de sinal.",
+      "quadro": "FIXAÇÃO REAL",
+      "texto_tela": "APRENDA COM OS ERROS"
+     },
+     {
+      "tempo": "36–45 s",
+      "cena": "tela",
+      "fala": "Você costuma errar esse tipo de sinal? Comenta aí! O link do app está na bio pra você testar. E segue o Delmão Simplifica, que amanhã tem mais.",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Qual regrinha de sinal mais te faz errar questão boba? Me conta nos comentários!",
+    "duracao": "45 s",
+    "legenda": "Como parar de errar sinal na matemática de uma vez por todas\nO segredo pra fixar a matéria é praticar os seus próprios erros até aprender. 🧠💡\nInscreva-se no canal para não perder nenhuma dica e comente o que achou!\nLink do app na bio\n#shorts #matematica #estudos #dicasdeestudo #app #revisao"
+   }
+  },
+  {
+   "id": "2026-12-13-2",
+   "criado": "2026-12-14T00:46:11.431Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "TOUR RÁPIDO",
+   "recurso": "Verdade ou mentira",
+   "conteudo": {
+    "tema": "App · Verdade ou mentira",
+    "nota_viral": 8,
+    "por_que": "Mostra o funcionamento dinâmico do modo Verdade ou Mentira resolvendo um mito clássico sobre raiz quadrada.",
+    "ganchos": [
+     "Testa sua velocidade de raciocínio no meu app agora.",
+     "Você consegue acertar essa afirmação em três segundos?",
+     "Vem ver como funciona o modo Verdade ou Mentira do app."
+    ],
+    "texto_capa": "VERDADE OU MENTIRA?",
+    "blocos": [
+     {
+      "tempo": "3–10 s",
+      "cena": "tela",
+      "fala": "Olha só na tela do celular: aparece uma frase rápida de matemática e você precisa marcar se é Verdade ou Mentira antes que o tempo acabe.",
+      "quadro": "VERDADE OU MENTIRA",
+      "texto_tela": "MODO RÁPIDO DO APP"
+     },
+     {
+      "tempo": "10–18 s",
+      "cena": "tela",
+      "fala": "Se o app perguntar se a raiz quadrada de 64 é igual a mais ou menos 8, o que você marca? Muita gente se afoba e diz que é verdade!",
+      "quadro": "√64 = ±8 ?",
+      "texto_tela": "SERÁ QUE É VERDADE?"
+     },
+     {
+      "tempo": "18–27 s",
+      "cena": "tela",
+      "fala": "Só que é mentira! O símbolo de raiz representa apenas o valor principal positivo, que é 8. Acertou? Ganha pontos e vê a explicação na hora.",
+      "quadro": "√64 = 8 (MENTIRA!)",
+      "texto_tela": "EXPLICAÇÃO NA HORA"
+     },
+     {
+      "tempo": "27–36 s",
+      "cena": "tela",
+      "fala": "Você treina a velocidade de raciocínio, ganha estrelas, acumula foguinho na sequência e revisa a matéria inteira jogando no celular.",
+      "quadro": "REVISÃO DIVERTIDA",
+      "texto_tela": "TREINE SEU RACIOCÍNIO"
+     },
+     {
+      "tempo": "36–45 s",
+      "cena": "tela",
+      "fala": "Você sabia dessa regra da raiz? Comenta aí! O link do app está na bio pra você jogar agora. E segue o Delmão Simplifica pra mais dicas todo dia.",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Você acertaria essa da raiz quadrada de primeira? Responde aqui!",
+    "duracao": "45 s",
+    "legenda": "Raiz quadrada de 64 é mais ou menos 8? Verdade ou mentira?\nTreine seu raciocínio rápido e elimine as pegadinhas com quizzes diários. 📲⚡\nInscreva-se no canal para acompanhar a rotina e comente sua resposta!\nLink do app na bio\n#shorts #matematica #quiz #estudos #aprendaprovas #revisao"
+   }
+  },
+  {
+   "id": "2026-12-13-3",
+   "criado": "2026-12-14T00:46:11.431Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "MITO x VERDADE",
+   "recurso": "Plano ENEM (43 ilhas e nivelamento)",
+   "conteudo": {
+    "tema": "App · Plano ENEM",
+    "nota_viral": 9,
+    "por_que": "Derruba o mito de estudar conteúdos do ENEM fora de ordem e apresenta o recurso do Plano ENEM com 43 ilhas.",
+    "ganchos": [
+     "Achar que precisa decorar cem fórmulas pro ENEM é um erro clássico.",
+     "Sair estudando assuntos do ENEM sem ordem nenhuma vai te travar.",
+     "Você não precisa de dez horas seguidas pra dominar a matemática do ENEM."
+    ],
+    "texto_capa": "ERRO GRAVE NO ENEM",
+    "blocos": [
+     {
+      "tempo": "3–10 s",
+      "cena": "tela",
+      "fala": "Muita gente acha que pra ir bem em matemática no ENEM precisa sair decorando fórmula solta todo dia sem seguir uma ordem lógica.",
+      "quadro": "MITO DAS FÓRMULAS",
+      "texto_tela": "ERRO COMUM NO ENEM"
+     },
+     {
+      "tempo": "10–18 s",
+      "cena": "tela",
+      "fala": "Mas a matemática é como uma escada. Se você tentar aprender probabilidade sem dominar frações e porcentagem antes, você vai se enrolar na certa.",
+      "quadro": "BASE → AVANÇADO",
+      "texto_tela": "A BASE VEM PRIMEIRA"
+     },
+     {
+      "tempo": "18–27 s",
+      "cena": "tela",
+      "fala": "No meu app eu criei o Plano ENEM: um arquipélago de 43 ilhas com os conteúdos na ordem exata pra você avançar sem pular etapas.",
+      "quadro": "43 ILHAS ENEM",
+      "texto_tela": "PLANO ENEM: 43 ILHAS"
+     },
+     {
+      "tempo": "27–36 s",
+      "cena": "tela",
+      "fala": "Você faz um teste de nivelamento no começo, descobre seu ponto de partida e vai liberando os temas do básico até o topo da prova.",
+      "quadro": "NIVELAMENTO INICIAL",
+      "texto_tela": "ESTUDE NA ORDEM CERTA"
+     },
+     {
+      "tempo": "36–45 s",
+      "cena": "tela",
+      "fala": "Qual assunto de matemática do ENEM você acha mais difícil? Comenta aí! O link do app está na bio pra você começar. E segue o Delmão Simplifica pra virar 100%.",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Qual assunto do ENEM é o seu maior pesadelo hoje? Deixa nos comentários!",
+    "duracao": "45 s",
+    "legenda": "Como organizar seus estudos de matemática para o ENEM\nEstudar na ordem certa é a chave pra construir uma base sólida e gabaritar a prova. 🗺️🎯\nInscreva-se no canal para mais orientações de estudo e comente sua maior dúvida!\nLink do app na bio\n#shorts #enem #matematica #enem2024 #estudos #revisao"
+   }
+  },
   {
    "id": "2026-12-12-1",
    "criado": "2026-12-13T01:06:01.807Z",
@@ -1565,159 +1739,6 @@
     "comentario_fixado": "Você acertou de primeira ou caiu na pegadinha da metade de dois? Responde aqui!",
     "duracao": "45 s",
     "legenda": "Pegadinha clássica de matemática resolvida\nTreine sua atenção rápida e nunca mais caia em pegadinhas de matemática. 💡\nInscreva-se no canal e comente se você acertou!\nLink do app na bio\n\n#shorts #matematica #estudos #dicasdeestudo #app"
-   }
-  },
-  {
-   "id": "2026-12-03-1",
-   "criado": "2026-12-03T11:22:37.883Z",
-   "modelo": "gemini-3-flash-preview",
-   "angulo": "DOR DO ALUNO",
-   "recurso": "Quiz relâmpago",
-   "conteudo": {
-    "tema": "App · Quiz relâmpago",
-    "nota_viral": 9,
-    "por_que": "Ataca a frustração comum de esquecer a matéria e apresenta uma solução dinâmica e competitiva do aplicativo.",
-    "ganchos": [
-     "Sabe por que a matemática some da sua cabeça tão rápido?",
-     "Você estuda o dia todo e no outro dia não lembra de nada?",
-     "Para de tentar decorar fórmula e começa a treinar o seu reflexo."
-    ],
-    "texto_capa": "POR QUE VOCÊ ESQUECE TUDO?",
-    "blocos": [
-     {
-      "tempo": "3–13 s",
-      "cena": "tela",
-      "fala": "Macho, você estuda a tarde toda e no outro dia parece que não viu nada. Isso acontece porque o seu cérebro não treinou o reflexo do raciocínio rápido.",
-      "quadro": "ESQUECIMENTO",
-      "texto_tela": "POR QUE A GENTE ESQUECE?"
-     },
-     {
-      "tempo": "13–23 s",
-      "cena": "tela",
-      "fala": "No meu app, eu fiz o Quiz Relâmpago pra resolver isso. É uma disputa contra o relógio onde você resolve contas práticas, tipo 15 por cento de 200.",
-      "quadro": "15% DE 200",
-      "texto_tela": "QUIZ RELÂMPAGO"
-     },
-     {
-      "tempo": "23–33 s",
-      "cena": "tela",
-      "fala": "Sem tempo pra ficar enrolando, o seu cérebro é forçado a fixar a lógica de verdade. Se fizer um desse por dia, o branco na prova nunca mais aparece.",
-      "quadro": "30",
-      "texto_tela": "TREINE SEU REFLEXO"
-     },
-     {
-      "tempo": "33–45 s",
-      "cena": "tela",
-      "fala": "Conseguiu fazer os 15 por cento de cabeça? Comenta o resultado aí, clica no link da bio pra entrar no app e segue o Delmão Simplifica, viu?",
-      "quadro": "LINK NA BIO",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Quanto deu a conta do vídeo? Conseguiu fazer em menos de 5 segundos? 👇",
-    "duracao": "45 s",
-    "legenda": "Como não esquecer a matemática (Dica de Estudo)\n\nSente que a matéria entra por um ouvido e sai pelo outro? O segredo é treinar a velocidade do raciocínio ⚡\n\nComenta aí o resultado da conta e clica no link da bio pra conhecer o meu app de revisão!\n\n#shorts #matematica #estudos #dicasdeestudo #app #revisao"
-   }
-  },
-  {
-   "id": "2026-12-03-2",
-   "criado": "2026-12-03T11:22:37.884Z",
-   "modelo": "gemini-3-flash-preview",
-   "angulo": "DESAFIO RELÂMPAGO",
-   "recurso": "Trilha de estudo com lições, vidas e CONFERIR",
-   "conteudo": {
-    "tema": "App · Trilha e desafio",
-    "nota_viral": 8,
-    "por_que": "Usa uma pegadinha matemática clássica para prender a atenção e mostrar a interface gamificada do app.",
-    "ganchos": [
-     "Você acerta o quadrado de zero vírgula dois em cinco segundos?",
-     "Muita gente trava na hora de elevar número decimal ao quadrado.",
-     "Pausa o vídeo e me diz: quanto é zero vírgula dois ao quadrado?"
-    ],
-    "texto_capa": "VOCÊ ACERTA ESSA CONTA?",
-    "blocos": [
-     {
-      "tempo": "3–13 s",
-      "cena": "tela",
-      "fala": "Muita gente olha rápido pra essa conta e já quer marcar zero vírgula quatro. Mas aí você caiu na pegadinha, major. Repara bem no detalhe.",
-      "quadro": "0,2² = ?",
-      "texto_tela": "PEGADINHA COM VÍRGULA"
-     },
-     {
-      "tempo": "13–23 s",
-      "cena": "tela",
-      "fala": "Zero vírgula dois vezes zero vírgula dois tem que ter duas casas decimais no final. Então o resultado certo é zero vírgula zero quatro. Viu aí?",
-      "quadro": "0,2 × 0,2 = 0,04",
-      "texto_tela": "CUIDADO COM AS CASAS"
-     },
-     {
-      "tempo": "23–33 s",
-      "cena": "tela",
-      "fala": "No meu app, a trilha de estudo é cheia dessas lições curtas. Você tem cinco vidas, ganha estrelas e tem o botão conferir pra aprender na hora.",
-      "quadro": "TRILHA DE ESTUDO",
-      "texto_tela": "APRENDA NA PRÁTICA"
-     },
-     {
-      "tempo": "33–45 s",
-      "cena": "tela",
-      "fala": "Acertou de primeira ou escorregou na vírgula? Comenta aí, corre no link da bio pra baixar o app e segue o Delmão Simplifica pra não perder nada!",
-      "quadro": "LINK NA BIO",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Escorregou na vírgula ou foi 100% nessa? Me conta aí nos comentários! 👇",
-    "duracao": "45 s",
-    "legenda": "Potenciação com decimais (Matemática Básica)\n\nCuidado pra não errar a posição da vírgula nessa conta simples! O segredo é contar as casas decimais 📐\n\nInscreva-se no canal e confira o app no link da bio!\n\n#shorts #matematica #estudos #dicasdeestudo #app #potenciacao"
-   }
-  },
-  {
-   "id": "2026-12-03-3",
-   "criado": "2026-12-03T11:22:37.884Z",
-   "modelo": "gemini-3-flash-preview",
-   "angulo": "CIÊNCIA DO ESTUDO",
-   "recurso": "Caderno de erros",
-   "conteudo": {
-    "tema": "App · Caderno de erros",
-    "nota_viral": 8,
-    "por_que": "Explica um conceito pedagógico valioso e apresenta uma ferramenta exclusiva do app que resolve a insegurança do aluno.",
-    "ganchos": [
-     "O seu erro vale ouro, mas só se você souber o que fazer com ele.",
-     "Apagar o seu erro no caderno é a pior coisa que você pode fazer.",
-     "Sabe qual é o segredo de quem gabarita a prova de matemática?"
-    ],
-    "texto_capa": "O SEU ERRO VALE OURO",
-    "blocos": [
-     {
-      "tempo": "3–13 s",
-      "cena": "tela",
-      "fala": "Apagar o erro no caderno é a pior coisa pra quem estuda. A ciência explica que a gente aprende muito mais quando entende exatamente onde escorregou.",
-      "quadro": "ERRO = APRENDIZADO",
-      "texto_tela": "NÃO APAGUE O ERRO"
-     },
-     {
-      "tempo": "13–23 s",
-      "cena": "tela",
-      "fala": "Por isso eu criei o Caderno de Erros dentro do meu app. Toda questão que você errar no treino vai automaticamente parar lá numa lista especial.",
-      "quadro": "CADERNO DE ERROS",
-      "texto_tela": "REVISÃO INTELIGENTE"
-     },
-     {
-      "tempo": "23–33 s",
-      "cena": "tela",
-      "fala": "E ó, a questão só sai de lá quando você acertar a mesma lógica duas vezes seguidas. É o jeito mais porreta de não vacilar no mesmo ponto de novo.",
-      "quadro": "ACERTE 2 VEZES",
-      "texto_tela": "DOMINE O ASSUNTO"
-     },
-     {
-      "tempo": "33–45 s",
-      "cena": "tela",
-      "fala": "Você costuma revisar o que errou ou só joga fora? Me conta aí nos comentários, o link do app tá na bio e segue o Delmão Simplifica!",
-      "quadro": "LINK NA BIO",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Você tem o costume de refazer as questões que erra? Isso muda o seu jogo! 👇",
-    "duracao": "45 s",
-    "legenda": "Como aprender com os erros (Dica de Matemática)\n\nNão tenha medo de errar, tenha medo de não aprender com o erro! Conheça o Caderno de Erros 📝\n\nLink do app na bio! Inscreva-se para mais dicas de estudo.\n\n#shorts #matematica #estudos #dicasdeestudo #app #produtividade"
    }
   }
  ]
