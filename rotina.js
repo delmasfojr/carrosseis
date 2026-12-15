@@ -1,4 +1,4 @@
-/* 🎬 ROTINA — o cronograma de vídeos do professor, em duas trilhas: 📘 ENEM e 🏛️ Concurso.
+/* 🎬 ROTINA — o cronograma de vídeos do professor, em três trilhas: 📘 ENEM, 🏛️ Concurso e 🧩 Lógica (livro de RLM).
  *
  * Cada semana tem um assunto e um vídeo por dia (seg a dom); grava no DOMINGO anterior e posta 1 por dia.
  *   ENEM:     seg/qua/qui/sex questões do ENEM (fácil → difícil), ter curiosidade, dom aula resumida.
@@ -15,7 +15,7 @@ const Rotina = (() => {
   const BASE_R = new URL('./', location.href).href;
   const ETAPAS = ['ideia', 'roteiro', 'gravado', 'pronto', 'postado'];
   const ROTULO = {ideia: '💡 Falta o roteiro', roteiro: '📝 Roteiro pronto', gravado: '🎙️ Gravado', pronto: '🎬 Vídeo pronto', postado: '✅ Postado'};
-  const TIPO = {enem: '📘 ENEM', curiosidade: '🧠 Curiosidade', concurso: '🏛️ Concurso', macete: '⚡ Macete', vestibular: '🎓 Vestibular', aula: '🖥️ Aula', longo: '🎥 Vídeo longo'};
+  const TIPO = {enem: '📘 ENEM', curiosidade: '🧠 Curiosidade', concurso: '🏛️ Concurso', macete: '⚡ Macete', vestibular: '🎓 Vestibular', aula: '🖥️ Aula', longo: '🎥 Vídeo longo', pegadinha: '🪤 Pegadinha', desafio: '🧩 Desafio', corte: '✂️ Corte'};
   const DIAS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
   const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
   let plano = null, doApp = new Map(), criando = false;
@@ -103,7 +103,7 @@ const Rotina = (() => {
     const feitos = s.itens.filter(x => etapa(x) === 'postado').length;
     const h = document.createElement('div');
     h.className = 'rotsemana';
-    h.innerHTML = `<small>Semana de ${fmt(mais(g, 1))} a ${fmt(mais(g, 7))} · aula ${esc(s.aula)}</small><b>${esc(s.tema)}</b>
+    h.innerHTML = `<small>Semana de ${fmt(mais(g, 1))} a ${fmt(mais(g, 7))}${s.aula ? (/^cap/.test(s.aula) ? ' · livro, ' : ' · aula ') + esc(s.aula) : ''}</small><b>${esc(s.tema)}</b>
       ${s.porque ? `<small>${esc(s.porque)}</small>` : ''}${s.itens.length ? `<div class="ebarra" style="margin-top:8px"><i style="width:${Math.round(100 * feitos / s.itens.length)}%"></i></div><small>${feitos} de ${s.itens.length} postados</small>` : ''}`;
     return h;
   }
@@ -156,6 +156,7 @@ const Rotina = (() => {
   const EXPLICA = {
     enem: 'Toda semana: <b>4 questões do ENEM</b> (fácil → difícil), <b>1 curiosidade</b> e <b>1 aula resumida</b>, no assunto que mais cai.',
     concurso: 'Toda semana: <b>4 questões de concurso</b> (FGV, Cebraspe, Vunesp, Cesgranrio), <b>1 macete</b> e <b>1 aula resumida</b>, na ordem do módulo de concursos.',
+    logica: 'Toda semana, pelo livro de Raciocínio Lógico: <b>2 vídeos longos</b> no YouTube (ter = aula, sex = treino), <b>3 curtos gravados</b> (pegadinha, desafio, curiosidade) e <b>3 cortes</b> dos longos, um curto por dia de seg a sáb no Reels e no Shorts. Grava tudo no domingo.',
   };
   function desenhar() {
     const c = $('#rotconteudo');
@@ -164,7 +165,7 @@ const Rotina = (() => {
     document.querySelectorAll('[data-rt]').forEach(b => b.classList.toggle('on', b.dataset.rt === trilha));
     if (!semanas().length) { c.innerHTML = '<p class="dica">O cronograma ainda não chegou. Abra com internet.</p>'; return; }
     ({hoje: vistaHoje, semana: vistaSemana, calendario: vistaCalendario})[vista](c);
-    c.insertAdjacentHTML('beforeend', `<p class="dica" style="margin-top:18px">${EXPLICA[trilha]} Grava no domingo e posta 1 por dia. Plano de ${plano.atualizado.split('-').reverse().join('/')}.</p>`);
+    c.insertAdjacentHTML('beforeend', `<p class="dica" style="margin-top:18px">${EXPLICA[trilha]}${trilha === 'logica' ? '' : ' Grava no domingo e posta 1 por dia.'} Plano de ${plano.atualizado.split('-').reverse().join('/')}.</p>`);
   }
 
   async function mostrar() {

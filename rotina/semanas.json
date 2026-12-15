@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-04",
+ "atualizado": "2026-12-15",
  "trilhas": {
   "enem": [
    {
@@ -1330,6 +1330,328 @@
     "tema": "Geometria e medidas",
     "aula": "C10",
     "porque": "",
+    "itens": []
+   }
+  ],
+  "logica": [
+   {
+    "grava": "2026-12-20",
+    "tema": "Proposições e tabela-verdade",
+    "aula": "caps. 1–2",
+    "porque": "a base de tudo: sem conectivo não tem lógica",
+    "itens": [
+     {
+      "id": "log-peg-2026-12-20",
+      "dia": 0,
+      "tipo": "pegadinha",
+      "titulo": "“Esta frase é falsa” é proposição? (Ex. 1.5 e 1.10)",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Pegadinha: o que é e o que não é proposição. 'Esta frase é falsa' NÃO é proposição (se fosse verdadeira seria falsa e vice-versa: paradoxo do mentiroso). 'x + 3 = 7' NÃO é (sentença aberta). 'Que calor!' NÃO é (exclamação). 'O número 2 elevado a 100, mais 1, é primo' É proposição (tem valor, é falsa, mesmo sem saber de cabeça). Bônus: 'Ana e Bruno são irmãos' é proposição SIMPLES (não dá para separar), mas 'Ana e Bruno são médicos' é COMPOSTA. Base: livro de Raciocínio Lógico do Delmão. Se for questão 'estilo banca', diga 'no estilo da banca', nunca que caiu na prova. Use EXATAMENTE a resposta dada aqui. No fim, chame para a aula completa no canal do YouTube."
+      }
+     },
+     {
+      "id": "log-l1-2026-12-20",
+      "dia": 1,
+      "tipo": "longo",
+      "titulo": "Aula: Lógica do ZERO para concursos: proposição e os 5 conectivos (Ex. 1.4, 1.6, 1.11, 1.15, 1.17, 1.20, 1.24, 1.27, 1.31–1.33, 1.42; p. 16–25): gravar no Estúdio",
+      "etapa": "roteiro"
+     },
+     {
+      "id": "log-c1-2026-12-20",
+      "dia": 1,
+      "tipo": "corte",
+      "titulo": "Quando o pai mentiu? A promessa do carro (Ex. 1.31, p. 22): cortar da aula (não grava)",
+      "etapa": "roteiro"
+     },
+     {
+      "id": "log-des-2026-12-20",
+      "dia": 2,
+      "tipo": "desafio",
+      "titulo": "Beto mente, Caio mente: quem diz a verdade? (Ex. 1.50)",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Desafio de 30 segundos: são verdadeiras 'Se Beto mente, então Caio mente' e 'Se Caio mente, então Beto diz a verdade'. O que se conclui sobre Beto? Resposta: suponha que Beto mente; pela primeira, Caio mente; pela segunda, Beto diz a verdade: contradição. Logo Beto DIZ A VERDADE. Sobre Caio não dá para concluir nada. Deixe a resposta para o fim, depois de pedir para pausar. Base: livro de Raciocínio Lógico do Delmão. Se for questão 'estilo banca', diga 'no estilo da banca', nunca que caiu na prova. Use EXATAMENTE a resposta dada aqui. No fim, chame para a aula completa no canal do YouTube."
+      }
+     },
+     {
+      "id": "log-c2-2026-12-20",
+      "dia": 3,
+      "tipo": "corte",
+      "titulo": "Condição suficiente × necessária em 60 s (Ex. 1.32): cortar da aula (não grava)",
+      "etapa": "roteiro"
+     },
+     {
+      "id": "log-l2-2026-12-20",
+      "dia": 4,
+      "tipo": "longo",
+      "titulo": "Treino: Tabela-verdade sem sofrer: 5 questões (Ex. 2.2, 2.11, 2.18, 2.22, 1.49; p. 27–36): gravar no Estúdio",
+      "etapa": "roteiro"
+     },
+     {
+      "id": "log-cur-2026-12-20",
+      "dia": 4,
+      "tipo": "curiosidade",
+      "titulo": "A lâmpada da escada é um “ou exclusivo” (Ex. 2.31)",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Curiosidade: a lâmpada da escada, com um interruptor embaixo e outro em cima, onde mexer em qualquer um muda a lâmpada, é a lógica do 'ou exclusivo' (acende quando os interruptores estão em posições diferentes): p ou-exclusivo q = (p e não q) ou (não p e q). O eletricista usa o interruptor 'three-way'. Base: livro de Raciocínio Lógico do Delmão. Se for questão 'estilo banca', diga 'no estilo da banca', nunca que caiu na prova. Use EXATAMENTE a resposta dada aqui. No fim, chame para a aula completa no canal do YouTube."
+      }
+     },
+     {
+      "id": "log-c3-2026-12-20",
+      "dia": 5,
+      "tipo": "corte",
+      "titulo": "Contar linhas falsas sem montar a tabela (Ex. 2.22, p. 36): cortar do treino (não grava)",
+      "etapa": "roteiro"
+     }
+    ]
+   },
+   {
+    "grava": "2026-12-27",
+    "tema": "Equivalências e negações",
+    "aula": "cap. 3",
+    "porque": "o assunto de lógica que MAIS cai em concurso",
+    "itens": [
+     {
+      "id": "log-peg-2026-12-27",
+      "dia": 0,
+      "tipo": "pegadinha",
+      "titulo": "Negar “se…então” trocando por “se não…, não…”? ERRADO (Ex. 3.24)",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Pegadinha: a negação de 'Se o réu confessou, então será condenado' NÃO é 'Se o réu não confessou, então não será condenado'. A negação certa é 'O réu confessou E não será condenado' (mantém a primeira, E, nega a segunda). Base: livro de Raciocínio Lógico do Delmão. Se for questão 'estilo banca', diga 'no estilo da banca', nunca que caiu na prova. Use EXATAMENTE a resposta dada aqui. No fim, chame para a aula completa no canal do YouTube."
+      }
+     },
+     {
+      "id": "log-l1-2026-12-27",
+      "dia": 1,
+      "tipo": "longo",
+      "titulo": "Aula: Se…então tem 3 caras: equivalências que salvam a prova (Ex. 3.7, 3.9, 3.12–3.14, 1.36, 3.16, 3.21; p. 24–45): gravar no Estúdio",
+      "etapa": "roteiro"
+     },
+     {
+      "id": "log-c1-2026-12-27",
+      "dia": 1,
+      "tipo": "corte",
+      "titulo": "A equivalente que a FGV adora (estilo FGV, Ex. 3.16, p. 44): cortar da aula (não grava)",
+      "etapa": "roteiro"
+     },
+     {
+      "id": "log-des-2026-12-27",
+      "dia": 2,
+      "tipo": "desafio",
+      "titulo": "Negue em 30 s: “Se Lia estuda e dorme bem, então passa ou fica na espera” (Ex. 3.28)",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Desafio de 30 segundos: negue 'Se Lia estuda e dorme bem, então passa ou fica na lista de espera'. Resposta: mantém a primeira parte, E, nega a segunda; negar 'passa ou fica' é 'não passa e não fica'. Fica: 'Lia estuda, dorme bem, não passa e não fica na lista de espera'. Deixe a resposta para o fim, depois de pedir para pausar. Base: livro de Raciocínio Lógico do Delmão. Se for questão 'estilo banca', diga 'no estilo da banca', nunca que caiu na prova. Use EXATAMENTE a resposta dada aqui. No fim, chame para a aula completa no canal do YouTube."
+      }
+     },
+     {
+      "id": "log-c2-2026-12-27",
+      "dia": 3,
+      "tipo": "corte",
+      "titulo": "Tabelinha das negações para salvar no celular (resumo do cap. 3): cortar da aula (não grava)",
+      "etapa": "roteiro"
+     },
+     {
+      "id": "log-l2-2026-12-27",
+      "dia": 4,
+      "tipo": "longo",
+      "titulo": "Treino: Negação de TUDO: e, ou, se…então, ou…ou, se e somente se (Ex. 3.24, 3.26, 3.27, 3.28, 3.30, 3.32; p. 46–47): gravar no Estúdio",
+      "etapa": "roteiro"
+     },
+     {
+      "id": "log-cur-2026-12-27",
+      "dia": 4,
+      "tipo": "curiosidade",
+      "titulo": "O computador inteiro com UM conectivo só: a porta NAND (Ex. 1.53–1.54)",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Curiosidade: o conectivo NAND ('não é verdade que p e q'), que só é falso quando as duas são verdadeiras, sozinho faz TODOS os outros: p NAND p = não p; (p NAND q) NAND (p NAND q) = p e q; (p NAND p) NAND (q NAND q) = p ou q. Por isso os chips de computador podem ser feitos só com portas NAND. Base: livro de Raciocínio Lógico do Delmão. Se for questão 'estilo banca', diga 'no estilo da banca', nunca que caiu na prova. Use EXATAMENTE a resposta dada aqui. No fim, chame para a aula completa no canal do YouTube."
+      }
+     },
+     {
+      "id": "log-c3-2026-12-27",
+      "dia": 5,
+      "tipo": "corte",
+      "titulo": "Julgue igual o Cebraspe: negação do condicional (estilo Cebraspe, Ex. 3.30, p. 46): cortar do treino (não grava)",
+      "etapa": "roteiro"
+     }
+    ]
+   },
+   {
+    "grava": "2027-01-03",
+    "tema": "Argumentos e quantificadores",
+    "aula": "caps. 4–5",
+    "porque": "todo, algum, nenhum e validade: presença certa na FGV e no Cebraspe",
+    "itens": [
+     {
+      "id": "log-peg-2027-01-03",
+      "dia": 0,
+      "tipo": "pegadinha",
+      "titulo": "A negação de “Todos” NÃO é “Nenhum” (Ex. 5.14)",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Pegadinha: a negação de 'Todos os servidores são pontuais' NÃO é 'Nenhum servidor é pontual'. É 'Algum servidor NÃO é pontual'. E a negação de 'Nenhum político é honesto' é 'Algum político é honesto'; a de 'Algum aluno gosta de lógica' é 'Nenhum aluno gosta de lógica'. Base: livro de Raciocínio Lógico do Delmão. Se for questão 'estilo banca', diga 'no estilo da banca', nunca que caiu na prova. Use EXATAMENTE a resposta dada aqui. No fim, chame para a aula completa no canal do YouTube."
+      }
+     },
+     {
+      "id": "log-l1-2027-01-03",
+      "dia": 1,
+      "tipo": "longo",
+      "titulo": "Aula: Argumento válido em 1 minuto: o método da conclusão falsa (Ex. 4.10, 4.11, 4.14, 4.16, 4.17, 4.22, 4.31, 4.32; p. 53–58): gravar no Estúdio",
+      "etapa": "roteiro"
+     },
+     {
+      "id": "log-c1-2027-01-03",
+      "dia": 1,
+      "tipo": "corte",
+      "titulo": "“O carro anda, logo tem gasolina”: a falácia que derruba candidato (Ex. 4.31, p. 58): cortar da aula (não grava)",
+      "etapa": "roteiro"
+     },
+     {
+      "id": "log-des-2027-01-03",
+      "dia": 2,
+      "tipo": "desafio",
+      "titulo": "“Todos os gatos são pardos…”: dá para concluir? (Ex. 5.38)",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Desafio de 30 segundos: 'Todos os gatos são pardos. Algum animal pardo não é gato.' Pode-se concluir que 'algum animal não é gato'? Resposta: SIM, sai direto da segunda frase. Mas NÃO dá para concluir que 'algum gato não é pardo' (é falso pela primeira) nem que 'todo pardo é gato' (falso pela segunda). Mostrar com diagrama de círculos. Deixe a resposta para o fim, depois de pedir para pausar. Base: livro de Raciocínio Lógico do Delmão. Se for questão 'estilo banca', diga 'no estilo da banca', nunca que caiu na prova. Use EXATAMENTE a resposta dada aqui. No fim, chame para a aula completa no canal do YouTube."
+      }
+     },
+     {
+      "id": "log-c2-2027-01-03",
+      "dia": 3,
+      "tipo": "corte",
+      "titulo": "Estilo FCC resolvido pelo método (Ex. 4.17, p. 55): cortar da aula (não grava)",
+      "etapa": "roteiro"
+     },
+     {
+      "id": "log-l2-2027-01-03",
+      "dia": 4,
+      "tipo": "longo",
+      "titulo": "Treino: Todo, algum, nenhum: negação e diagramas em 5 questões (Ex. 5.14, 5.17, 5.34, 5.36, 5.39; p. 65–70): gravar no Estúdio",
+      "etapa": "roteiro"
+     },
+     {
+      "id": "log-cur-2027-01-03",
+      "dia": 4,
+      "tipo": "curiosidade",
+      "titulo": "n² + n + 41 dá primo 40 vezes seguidas… e depois falha (Ex. 5.10)",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Curiosidade: Euler viu que n ao quadrado mais n mais 41 dá número primo para n = 0, 1, 2, até 39 (40 vezes seguidas). Mas para n = 40 dá 40 vezes 41 mais 41 = 41 vezes 41 = 1681, que não é primo. Lição de lógica: 40 exemplos não provam um 'para todo'; um único contraexemplo derruba. Base: livro de Raciocínio Lógico do Delmão. Se for questão 'estilo banca', diga 'no estilo da banca', nunca que caiu na prova. Use EXATAMENTE a resposta dada aqui. No fim, chame para a aula completa no canal do YouTube."
+      }
+     },
+     {
+      "id": "log-c3-2027-01-03",
+      "dia": 5,
+      "tipo": "corte",
+      "titulo": "Diagrama com três conjuntos (Ex. 5.39, p. 70): cortar do treino (não grava)",
+      "etapa": "roteiro"
+     }
+    ]
+   },
+   {
+    "grava": "2027-01-10",
+    "tema": "Verdades, mentiras e associação",
+    "aula": "cap. 8",
+    "porque": "lógica sem fórmula: a que o candidato mais gosta de ver resolvida",
+    "itens": [
+     {
+      "id": "log-peg-2027-01-10",
+      "dia": 0,
+      "tipo": "pegadinha",
+      "titulo": "Perguntar “você é veraz?” não serve para nada (Ex. 8.14)",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Pegadinha: numa ilha de verazes (sempre falam a verdade) e mentirosos (sempre mentem), perguntar 'Você é veraz?' não ajuda: os dois respondem 'sim'. Já perguntar '2 + 2 = 4?' resolve: o veraz diz 'sim' e o mentiroso diz 'não'. Uma pergunta só separa os dois se você já sabe a resposta certa. Base: livro de Raciocínio Lógico do Delmão. Se for questão 'estilo banca', diga 'no estilo da banca', nunca que caiu na prova. Use EXATAMENTE a resposta dada aqui. No fim, chame para a aula completa no canal do YouTube."
+      }
+     },
+     {
+      "id": "log-l1-2027-01-10",
+      "dia": 1,
+      "tipo": "longo",
+      "titulo": "Aula: Quem está mentindo? O método da hipótese (Ex. 8.3–8.9, 8.12; p. 100–102): gravar no Estúdio",
+      "etapa": "roteiro"
+     },
+     {
+      "id": "log-c1-2027-01-10",
+      "dia": 1,
+      "tipo": "corte",
+      "titulo": "Quem quebrou o vaso? (Ex. 8.8, p. 101): cortar da aula (não grava)",
+      "etapa": "roteiro"
+     },
+     {
+      "id": "log-des-2027-01-10",
+      "dia": 2,
+      "tipo": "desafio",
+      "titulo": "Duas estradas, um guarda e UMA pergunta (Ex. 8.13)",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Desafio: numa bifurcação, um caminho vai para a cidade e o outro para o abismo. O guarda pode ser veraz ou mentiroso, e você só pode fazer UMA pergunta de sim ou não. Resposta: aponte um caminho e pergunte 'Se eu te perguntasse se este caminho leva à cidade, você diria sim?'. O veraz fala a verdade; o mentiroso mentiria duas vezes e as mentiras se cancelam. Nos dois casos, 'sim' quer dizer que o caminho leva à cidade. Deixe a resposta para o fim, depois de pedir para pausar. Base: livro de Raciocínio Lógico do Delmão. Se for questão 'estilo banca', diga 'no estilo da banca', nunca que caiu na prova. Use EXATAMENTE a resposta dada aqui. No fim, chame para a aula completa no canal do YouTube."
+      }
+     },
+     {
+      "id": "log-c2-2027-01-10",
+      "dia": 3,
+      "tipo": "corte",
+      "titulo": "“Pelo menos um de nós é patife” (Ex. 8.3, p. 100): cortar da aula (não grava)",
+      "etapa": "roteiro"
+     },
+     {
+      "id": "log-l2-2027-01-10",
+      "dia": 4,
+      "tipo": "longo",
+      "titulo": "Treino: Tabela de associação e fila: 5 questões (Ex. 8.17, 8.19, 8.21, 8.24, 8.25; p. 103–104): gravar no Estúdio",
+      "etapa": "roteiro"
+     },
+     {
+      "id": "log-cur-2027-01-10",
+      "dia": 4,
+      "tipo": "curiosidade",
+      "titulo": "Ar-condicionado que pensa em “meio verdadeiro”: a lógica fuzzy (Ex. 6.19)",
+      "etapa": "ideia",
+      "gerar": {
+       "assunto": "Curiosidade: na lógica fuzzy, uma frase pode ser 70% verdadeira. Um ventilador automático tem a regra 'se está quente E úmido, potência máxima'. Com 27 graus, 'quente' vale 0,7; com 70% de umidade, 'úmido' vale 0,75. O 'E' fuzzy pega o menor: 0,7. O ventilador roda a 70% da potência, em vez de liga-desliga. É assim que funcionam ar-condicionado e máquina de lavar 'inteligentes'. Base: livro de Raciocínio Lógico do Delmão. Se for questão 'estilo banca', diga 'no estilo da banca', nunca que caiu na prova. Use EXATAMENTE a resposta dada aqui. No fim, chame para a aula completa no canal do YouTube."
+      }
+     },
+     {
+      "id": "log-c3-2027-01-10",
+      "dia": 5,
+      "tipo": "corte",
+      "titulo": "Mesa redonda: quem senta ao lado de quem? (Ex. 8.25, p. 104): cortar do treino (não grava)",
+      "etapa": "roteiro"
+     }
+    ]
+   },
+   {
+    "grava": "2027-01-17",
+    "tema": "Sequências e padrões",
+    "aula": "cap. 9",
+    "porque": "mês 2",
+    "itens": []
+   },
+   {
+    "grava": "2027-01-24",
+    "tema": "Calendários, relógios e problemas clássicos",
+    "aula": "cap. 10",
+    "porque": "mês 2",
+    "itens": []
+   },
+   {
+    "grava": "2027-01-31",
+    "tema": "Princípios de contagem",
+    "aula": "cap. 11",
+    "porque": "mês 2",
+    "itens": []
+   },
+   {
+    "grava": "2027-02-07",
+    "tema": "Probabilidade",
+    "aula": "cap. 15",
+    "porque": "mês 2",
     "itens": []
    }
   ]
