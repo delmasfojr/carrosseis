@@ -1,6 +1,180 @@
 {
- "atualizado": "2026-12-14T00:46:11.431Z",
+ "atualizado": "2026-12-15T06:30:57.790Z",
  "roteiros": [
+  {
+   "id": "2026-12-15-1",
+   "criado": "2026-12-15T06:30:57.788Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "DESAFIO RELÂMPAGO",
+   "recurso": "Plano ENEM (43 ilhas e nivelamento)",
+   "conteudo": {
+    "tema": "App · Plano ENEM e Desafio",
+    "nota_viral": 9,
+    "por_que": "Começa com uma pegadinha clássica de potência e apresenta o Plano ENEM do app como solução de estudo organizadamente.",
+    "ganchos": [
+     "99% das pessoas erra a metade de 2 elevado a 20.",
+     "Você consegue acertar essa conta de potência em 3 segundos?",
+     "A maioria acha que a metade de 2 elevado a 20 é 2 elevado a 10."
+    ],
+    "texto_capa": "METADE DE 2²⁰?",
+    "blocos": [
+     {
+      "tempo": "3–10 s",
+      "cena": "tela",
+      "fala": "Aí a pessoa olha para 2 elevado a 20 e acha que a metade é 2 elevado a 10 ou 1 elevado a 20. Oxe, peraí!",
+      "quadro": "2²⁰ ÷ 2 = ?",
+      "texto_tela": "QUAL É A METADE DE 2²⁰?"
+     },
+     {
+      "tempo": "10–18 s",
+      "cena": "tela",
+      "fala": "Dividir por 2 é colocar o expoente 1 no divisor, né? Na divisão de mesma base, a gente conserva a base e subtrai os expoentes.",
+      "quadro": "2²⁰ ÷ 2¹",
+      "texto_tela": "REDUÇÃO DE EXPOENTE"
+     },
+     {
+      "tempo": "18–26 s",
+      "cena": "tela",
+      "fala": "Então fica 2 elevado a 20 menos 1, que dá 2 elevado a 19. Viu como a pegadinha te pega desprevenido?",
+      "quadro": "2²⁰⁻¹ = 2¹⁹",
+      "texto_tela": "RESPOSTA: 2¹⁹"
+     },
+     {
+      "tempo": "26–35 s",
+      "cena": "tela",
+      "fala": "No meu app tem o Plano ENEM, com 43 ilhas de assuntos e teste de nivelamento pra você dominar tudo isso sem passar sufoco.",
+      "quadro": "PLANO ENEM · 43 ILHAS",
+      "texto_tela": "PLANO ENEM NO APP"
+     },
+     {
+      "tempo": "35–45 s",
+      "cena": "tela",
+      "fala": "Você já conhecia essa regra? Me conta nos comentários! O link do app tá na bio pra você baixar. E segue o Delmão Simplifica aí!",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Você marcaria 2 elevado a 10 ou 2 elevado a 19 nessa conta? Fala a verdade!",
+    "duracao": "45 s",
+    "legenda": "Como calcular a metade de 2 elevado a 20 (ENEM)\n\nAprenda a resolver divisão de potências de mesma base sem cair em pegadinha! 🧠✨\n\nInscreva-se no canal do Delmão Simplifica para mandar bem em matemática.\nLink do app na bio\n\n#shorts #matematica #enem #potenciacao #estudos"
+   }
+  },
+  {
+   "id": "2026-12-15-2",
+   "criado": "2026-12-15T06:30:57.789Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "CIÊNCIA DO ESTUDO",
+   "recurso": "Flashcards com revisão espaçada e Revisão do dia",
+   "conteudo": {
+    "tema": "App · Flashcards e Memória",
+    "nota_viral": 9,
+    "por_que": "Aborda a curva do esquecimento com uma técnica prática de cálculo mental e apresenta os flashcards como solução.",
+    "ganchos": [
+     "Seu cérebro apaga a matéria que você estudou em poucos dias.",
+     "Estudar matemática por 5 horas seguidas é uma perda de tempo.",
+     "O segredo para nunca mais esquecer uma regra de matemática."
+    ],
+    "texto_capa": "COMO NÃO ESQUECER?",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Quando você aprende algo novo, a memória vai sumindo com os dias se você não der aquele reforço na hora certa, major.",
+      "quadro": "REVISÃO ESPAÇADA",
+      "texto_tela": "CURVA DO ESQUECIMENTO"
+     },
+     {
+      "tempo": "11–20 s",
+      "cena": "tela",
+      "fala": "Por exemplo, pra fazer 35 ao quadrado de cabeça: faz 3 vezes 4 que dá 12 e junta com 25. Deu 1225. Só que amanhã você esquece!",
+      "quadro": "35² = 3×4 | 25 = 1225",
+      "texto_tela": "MACETE DO 35²"
+     },
+     {
+      "tempo": "20–28 s",
+      "cena": "tela",
+      "fala": "Por isso que no meu app os Flashcards aparecem em 1, 3, 7, 15 e 30 dias. O próprio aplicativo monta sua Revisão do dia sozinho.",
+      "quadro": "FLASHCARDS (1, 3, 7, 15...)",
+      "texto_tela": "REVISÃO DO DIA"
+     },
+     {
+      "tempo": "28–36 s",
+      "cena": "tela",
+      "fala": "Assim você gasta dez minutos por dia e fixa a matemática na cabeça pra sempre, sem enrolação.",
+      "quadro": "10 MINUTOS POR DIA",
+      "texto_tela": "FIXE A MATÉRIA"
+     },
+     {
+      "tempo": "36–45 s",
+      "cena": "tela",
+      "fala": "Você costuma esquecer as fórmulas rápido? Comenta aí! O link do app tá na bio. E segue o Delmão Simplifica pra mais dicas!",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Quanto dá 45 ao quadrado usando o macete do vídeo? Responde aí!",
+    "duracao": "45 s",
+    "legenda": "Como não esquecer matemática: revisão espaçada\n\nDescubra como a revisão espaçada ajuda a fixar o conteúdo estudado sem esforço. 💡📘\n\nInscreva-se no canal para acompanhar mais dicas diárias!\nLink do app na bio\n\n#shorts #matematica #estudos #revisao #dicasdeestudo"
+   }
+  },
+  {
+   "id": "2026-12-15-3",
+   "criado": "2026-12-15T06:30:57.790Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "TOUR RÁPIDO",
+   "recurso": "Banco de questões com resolução comentada",
+   "conteudo": {
+    "tema": "App · Tour Banco de Questões",
+    "nota_viral": 8,
+    "por_que": "Mostra a prática imediata de uma conta de porcentagem conectada ao Banco de Questões com resolução passo a passo.",
+    "ganchos": [
+     "Para de tentar aprender matemática só lendo teoria no livro.",
+     "É assim que você resolve qualquer questão de matemática sem travar.",
+     "Quer ver como funciona praticar matemática direto na tela do celular?"
+    ],
+    "texto_capa": "APRENDA NA PRÁTICA!",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Vem comigo no app: você abre o Banco de Questões, escolhe o assunto e cai direto numa questão como 15% de 80.",
+      "quadro": "BANCO DE QUESTÕES",
+      "texto_tela": "QUESTÕES PRÁTICAS"
+     },
+     {
+      "tempo": "11–19 s",
+      "cena": "tela",
+      "fala": "Pra calcular sem papel: 10% de 80 é 8. A metade é 5%, que dá 4. Somou 8 com 4, deu 12. Ficou simples, né?",
+      "quadro": "15% de 80 = 8 + 4 = 12",
+      "texto_tela": "15% DE 80 = 12"
+     },
+     {
+      "tempo": "19–27 s",
+      "cena": "tela",
+      "fala": "Se você errar a resposta, não tem problema: a resolução comentada passo a passo aparece logo em seguida explicando tudo.",
+      "quadro": "RESOLUÇÃO COMENTADA",
+      "texto_tela": "PASSO A PASSO"
+     },
+     {
+      "tempo": "27–36 s",
+      "cena": "tela",
+      "fala": "Você treina com questões no estilo de prova e tira a dúvida na hora, tudo direto no celular, no seu ritmo.",
+      "quadro": "ESTILO DE PROVA",
+      "texto_tela": "NO SEU RITMO"
+     },
+     {
+      "tempo": "36–45 s",
+      "cena": "tela",
+      "fala": "Qual assunto você mais trava nas questões? Me fala nos comentários! O link do app tá na bio. E segue o Delmão Simplifica!",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Quanto é 15% de 60 de cabeça? Deixa a sua resposta nos comentários!",
+    "duracao": "45 s",
+    "legenda": "Porcentagem rápida e questões comentadas na prática\n\nAprenda a resolver porcentagem mentalmente e treine com questões explicadas passo a passo. 📲📐\n\nInscreva-se no canal para dominar a matemática de forma simples.\nLink do app na bio\n\n#shorts #matematica #porcentagem #estudando #app"
+   }
+  },
   {
    "id": "2026-12-13-1",
    "criado": "2026-12-14T00:46:11.430Z",
@@ -1565,180 +1739,6 @@
     "comentario_fixado": "Conseguiu fazer a conversão de centímetros para quilômetros de cabeça?",
     "duracao": "45 s",
     "legenda": "Desafio rápido de escala e conversão de medidas para o ENEM.\nAprenda a transformar centímetros em quilômetros sem enrolação e organize seus estudos com o Plano ENEM. 🗺️\nInscreva-se no canal!\nLink do app na bio.\n\n#shorts #matematica #enem #estudos #app"
-   }
-  },
-  {
-   "id": "2026-12-04-1",
-   "criado": "2026-12-04T17:53:39.531Z",
-   "modelo": "gemini-3.5-flash",
-   "angulo": "TOUR RÁPIDO",
-   "recurso": "Trilha de estudo com lições, vidas e CONFERIR",
-   "conteudo": {
-    "tema": "App · Tour na Trilha de Estudos",
-    "nota_viral": 9,
-    "por_que": "Mostra a interface interativa do aplicativo com um exemplo matemático rápido e prático.",
-    "ganchos": [
-     "Olha como funciona estudar matemática no meu app todo dia.",
-     "Quer aprender matemática sem se cansar? Se liga nesse app.",
-     "É assim que você aprende matemática jogando no celular."
-    ],
-    "texto_capa": "COMO ESTUDAR NO APP",
-    "blocos": [
-     {
-      "tempo": "3–10 s",
-      "cena": "tela",
-      "fala": "Você abre a trilha em bolinhas e escolhe a lição do dia. São doze perguntas bem curtinhas pra você treinar sem cansar a cabeça.",
-      "quadro": "TRILHA DE ESTUDO",
-      "texto_tela": "TRILHA EM BOLINHAS"
-     },
-     {
-      "tempo": "10–18 s",
-      "cena": "tela",
-      "fala": "Aí aparece uma conta prática. Tipo assim: vinte por cento de sessenta. Você lembra que dez por cento é seis, multiplica por dois e acha doze.",
-      "quadro": "20% de 60 = 12",
-      "texto_tela": "20% DE 60"
-     },
-     {
-      "tempo": "18–26 s",
-      "cena": "tela",
-      "fala": "Marcou a resposta? Clica no botão conferir. Se acertar, sobe aquele confete massa e você avança na ilha do mapa.",
-      "quadro": "BOTÃO CONFERIR",
-      "texto_tela": "CLICA EM CONFERIR"
-     },
-     {
-      "tempo": "26–35 s",
-      "cena": "tela",
-      "fala": "E ó, major, se errar não tem drama! Você tem cinco vidas pra recomeçar e aprender no seu tempo sem desespero nenhum.",
-      "quadro": "5 VIDAS",
-      "texto_tela": "SISTEMA DE VIDAS"
-     },
-     {
-      "tempo": "35–45 s",
-      "cena": "tela",
-      "fala": "Você prefere estudar por fases assim ou no livro tradicional? Comenta aí! O link do app tá na bio pra você baixar. E segue o Delmão Simplifica pras melhores dicas.",
-      "quadro": "@DELMAOSIMPLIFICA",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Você gosta de estudar com aplicativo ou prefere papel e caneta? Comenta aí!",
-    "duracao": "45 s",
-    "legenda": "Como funciona a trilha de estudos do app do Delmão\nAprenda matemática de forma prática com lições curtas e desafios diários no celular. 📲\nInscreva-se no canal e comente o que achou!\nLink do app na bio\n\n#shorts #matematica #estudos #dicasdeestudo #app"
-   }
-  },
-  {
-   "id": "2026-12-04-2",
-   "criado": "2026-12-04T17:53:39.531Z",
-   "modelo": "gemini-3.5-flash",
-   "angulo": "MITO x VERDADE",
-   "recurso": "Caderno de erros",
-   "conteudo": {
-    "tema": "App · Mito de Reler x Caderno de Erros",
-    "nota_viral": 9,
-    "por_que": "Desmonta a ideia de que refazer o que já sabe ensina e apresenta a revisão focada em erros.",
-    "ganchos": [
-     "Refazer só o que você já sabe não vai te ensinar matemática.",
-     "Parar de errar a mesma conta começa com este passo simples.",
-     "Sabe por que você continua caindo nas mesmas pegadinhas?"
-    ],
-    "texto_capa": "PARE DE ERRAR ISSO",
-    "blocos": [
-     {
-      "tempo": "3–10 s",
-      "cena": "tela",
-      "fala": "Muita gente acha que estudar é ficar resolvendo a mesma questão fácil dez vezes. Mas o aprendizado de verdade tá no que você erra.",
-      "quadro": "CADERNO DE ERROS",
-      "texto_tela": "ONDE TÁ O APRENDIZADO"
-     },
-     {
-      "tempo": "10–18 s",
-      "cena": "tela",
-      "fala": "Por exemplo: quanto dá menos três ao quadrado sem parênteses? Muita gente coloca nove positivo, mas o certo é menos nove.",
-      "quadro": "-3² = -9",
-      "texto_tela": "-3² NÃO É 9"
-     },
-     {
-      "tempo": "18–26 s",
-      "cena": "tela",
-      "fala": "Quando você erra isso no meu app, a questão vai direto pro seu caderno de erros automático. Ela não some dali de qualquer jeito.",
-      "quadro": "GUARDADO NO CADERNO",
-      "texto_tela": "VAI PRO CADERNO DE ERROS"
-     },
-     {
-      "tempo": "26–35 s",
-      "cena": "tela",
-      "fala": "Ela só sai da sua lista quando você acertar duas vezes seguidas em dias diferentes. É assim que a pegadinha morre de vez, macho.",
-      "quadro": "ACERTE 2 VEZES",
-      "texto_tela": "LIMPE SEUS ERROS"
-     },
-     {
-      "tempo": "35–45 s",
-      "cena": "tela",
-      "fala": "Você costuma anotar onde errou ou deixa passar? Me conta nos comentários! O link do app tá na bio pra você testar. E segue o Delmão Simplifica pra dominar a matéria.",
-      "quadro": "@DELMAOSIMPLIFICA",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Qual é a pegadinha de matemática em que você mais escorrega? Me conta aí!",
-    "duracao": "45 s",
-    "legenda": "Como eliminar seus erros em matemática\nEntenda por que revisar seus erros é o segredo para destravar na matemática. 🎯\nInscreva-se no canal e comente suas dúvidas!\nLink do app na bio\n\n#shorts #matematica #estudos #dicasdeestudo #app"
-   }
-  },
-  {
-   "id": "2026-12-04-3",
-   "criado": "2026-12-04T17:53:39.531Z",
-   "modelo": "gemini-3.5-flash",
-   "angulo": "PEGADINHA",
-   "recurso": "Verdade ou mentira",
-   "conteudo": {
-    "tema": "App · Pegadinha no Verdade ou Mentira",
-    "nota_viral": 8,
-    "por_que": "Explora uma pegadinha clássica de interpretação rápida e apresenta o modo de jogo do app.",
-    "ganchos": [
-     "Cuidado com essa pegadinha de matemática que quase todo mundo cai.",
-     "Você acerta essa pergunta de matemática em cinco segundos?",
-     "A maioria erra essa conta simples por falta de atenção."
-    ],
-    "texto_capa": "VERDADE OU MENTIRA?",
-    "blocos": [
-     {
-      "tempo": "3–10 s",
-      "cena": "tela",
-      "fala": "Se eu te perguntar: a metade de dois mais dois é igual a dois, isso é verdade ou mentira? Pensa rápido aí!",
-      "quadro": "½ de 2 + 2 = ?",
-      "texto_tela": "VERDADE OU MENTIRA?"
-     },
-     {
-      "tempo": "10–18 s",
-      "cena": "tela",
-      "fala": "Muita gente responde verdade sem pensar. Mas a metade de dois é um. Somado com dois dá três! Então a resposta é mentira.",
-      "quadro": "(2 ÷ 2) + 2 = 3",
-      "texto_tela": "DÁ 3 E NÃO 2"
-     },
-     {
-      "tempo": "18–26 s",
-      "cena": "tela",
-      "fala": "No meu app tem o modo verdade ou mentira exatamente pra treinar seu cérebro a ler com atenção sob pressão de tempo.",
-      "quadro": "MODO VERDADE OU MENTIRA",
-      "texto_tela": "TREINE A ATENÇÃO"
-     },
-     {
-      "tempo": "26–35 s",
-      "cena": "tela",
-      "fala": "Você responde rápido contra o relógio e descobre na hora se caiu na pegadinha ou se tá 100% afiado no conteúdo.",
-      "quadro": "CONTRA O RELÓGIO",
-      "texto_tela": "RESPOSTA RÁPIDA"
-     },
-     {
-      "tempo": "35–45 s",
-      "cena": "tela",
-      "fala": "Você teria caído nessa pegadinha do dois? Diz aí nos comentários! O link do app tá na bio pra você treinar agora. E segue o Delmão Simplifica pras melhores dicas.",
-      "quadro": "@DELMAOSIMPLIFICA",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Você acertou de primeira ou caiu na pegadinha da metade de dois? Responde aqui!",
-    "duracao": "45 s",
-    "legenda": "Pegadinha clássica de matemática resolvida\nTreine sua atenção rápida e nunca mais caia em pegadinhas de matemática. 💡\nInscreva-se no canal e comente se você acertou!\nLink do app na bio\n\n#shorts #matematica #estudos #dicasdeestudo #app"
    }
   }
  ]
