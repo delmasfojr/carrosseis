@@ -1,6 +1,180 @@
 {
- "atualizado": "2026-12-16T04:18:48.384Z",
+ "atualizado": "2026-12-17T15:49:54.697Z",
  "roteiros": [
+  {
+   "id": "2026-12-17-1",
+   "criado": "2026-12-17T15:49:54.695Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "DOR DO ALUNO",
+   "recurso": "Banco de questões com resolução comentada",
+   "conteudo": {
+    "tema": "App · Resolução comentada no banco",
+    "nota_viral": 9,
+    "por_que": "Mostra a dor real de travar nas questões e entrega a resolução detalhada direto no aplicativo.",
+    "ganchos": [
+     "Você estuda a matéria toda mas trava no primeiro exercício?",
+     "Sabe quando você acha que entendeu e erra a questão?",
+     "Para de olhar o gabarito sem entender o passo a passo."
+    ],
+    "texto_capa": "TRAVOU NO EXERCÍCIO?",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Aí você estuda a teoria bonitinha, abre a questão de vinte por cento de trinta por cento e marca sessenta por cento. Rapaz, tá errado!",
+      "quadro": "20% de 30% = 60%?",
+      "texto_tela": "ERRO MUITO COMUM"
+     },
+     {
+      "tempo": "11–20 s",
+      "cena": "tela",
+      "fala": "Vinte por cento é vinte sobre cem. Trinta por cento é trinta sobre cem. Multiplicou os dois, dá seis sobre cem, ou seja, seis por cento.",
+      "quadro": "20/100 × 30/100 = 6%",
+      "texto_tela": "PASSO A PASSO CERTO"
+     },
+     {
+      "tempo": "20–29 s",
+      "cena": "tela",
+      "fala": "Saber onde errou muda tudo. Por isso no meu app cada questão do banco tem a resolução comentada detalhe por detalhe.",
+      "quadro": "BANCO DE QUESTÕES",
+      "texto_tela": "RESOLUÇÃO COMENTADA"
+     },
+     {
+      "tempo": "29–37 s",
+      "cena": "tela",
+      "fala": "Você resolve o exercício e já ententede a lógica na hora, sem ficar boiando no gabarito seco do livro.",
+      "quadro": "EXPLICAÇÃO PASSO A PASSO",
+      "texto_tela": "APRENDA SEM TRAVAR"
+     },
+     {
+      "tempo": "37–45 s",
+      "cena": "tela",
+      "fala": "Já passou por isso de travar na questão? Comenta aí! O link do app tá na bio pra você baixar. E segue o Delmão Simplifica!",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Você costuma travar na hora de fazer exercícios sozinho? Me conta nos comentários!",
+    "duracao": "45 s",
+    "legenda": "Como acertar questões de matemática sem travar no gabarito\n\nChega de olhar a resposta e não entender como chegou lá. No aplicativo do Delmão você tem o banco de questões completo com resolução comentada passo a passo.\n\nLink do app na bio\n\n#matematica #estudos #dicasdeestudo #app #revisao"
+   }
+  },
+  {
+   "id": "2026-12-17-2",
+   "criado": "2026-12-17T15:49:54.696Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "DESAFIO RELÂMPAGO",
+   "recurso": "Meu progresso, sequência de dias e conquistas",
+   "conteudo": {
+    "tema": "App · Desafio e sequência de estudo",
+    "nota_viral": 9,
+    "por_que": "O desafio de matemática prende de cara e a gamificação com sequência e conquistas dá vontade de treinar todo dia.",
+    "ganchos": [
+     "Qual é o triplo de 3 elevado a 5? Responda rápido!",
+     "Pausa o vídeo e me diz quanto é o triplo de 3 elevado a 5.",
+     "Você acerta essa conta de potências em 5 segundos?"
+    ],
+    "texto_capa": "QUAL É O TRIPLO DE 3⁵?",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Muita gente vê o triplo de três elevado a cinco e já quer multiplicar a base pra dar nove elevado a cinco. Peraí, major!",
+      "quadro": "3 × 3⁵ = ?",
+      "texto_tela": "QUAL É O RESULTADO?"
+     },
+     {
+      "tempo": "11–20 s",
+      "cena": "tela",
+      "fala": "Triplo é multiplicar por três. E três é três elevado a um. Na mesma base, você conserva o três e soma os expoentes: um mais cinco dá seis!",
+      "quadro": "3¹ × 3⁵ = 3⁶",
+      "texto_tela": "SOMOU OS EXPOENTES"
+     },
+     {
+      "tempo": "20–29 s",
+      "cena": "tela",
+      "fala": "Deu três elevado a seis! No meu app você faz desafios assim todo dia e junta pontos, estrelas e medalhas no seu perfil.",
+      "quadro": "CONQUISTAS E MEDALHAS",
+      "texto_tela": "GANHE MEDALHAS E RECOMPENSAS"
+     },
+     {
+      "tempo": "29–37 s",
+      "cena": "tela",
+      "fala": "O app marca a sua sequência de dias seguidos com o foguinho aceso e mostra a sua evolução em gráficos bem simples.",
+      "quadro": "SEQUÊNCIA DE DIAS 🔥",
+      "texto_tela": "ACOMPANHE SEU PROGRESSO"
+     },
+     {
+      "tempo": "37–45 s",
+      "cena": "tela",
+      "fala": "Você acertaria essa de primeira? Comenta aí quanto deu! Quer manter sua sequência? O link do app tá na bio. E segue o Delmão Simplifica!",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Acertou a conta antes da explicação? Responde aqui nos comentários!",
+    "duracao": "45 s",
+    "legenda": "Desafio rápido de potenciação para testar seu raciocínio\n\nMultiplicação de potências de mesma base é simples quando você pega o jeito. Quer treinar todo dia e acompanhar seu progresso com medalhas?\n\nLink do app na bio\n\n#matematica #estudos #dicasdeestudo #app #revisao"
+   }
+  },
+  {
+   "id": "2026-12-17-3",
+   "criado": "2026-12-17T15:49:54.697Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "CIÊNCIA DO ESTUDO",
+   "recurso": "Quiz relâmpago",
+   "conteudo": {
+    "tema": "App · Treino sob pressão no Quiz",
+    "nota_viral": 8,
+    "por_que": "Conecta a neurociência do raciocínio rápido sob pressão com a prática divertida do Quiz relâmpago.",
+    "ganchos": [
+     "Seu cérebro trava quando precisa pensar rápido sob pressão?",
+     "Testar sua velocidade na matemática treina o raciocínio de verdade.",
+     "O segredo pra não dar branco é treinar com o tempo correndo."
+    ],
+    "texto_capa": "PENSAR RÁPIDO NA MATEMÁTICA",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Quando você estuda sem tempo, o cérebro fica preguiçoso. Mas na hora H, a pressão bate e você erra conta boba por desatenção.",
+      "quadro": "8 - 2 × 3 = ?",
+      "texto_tela": "CÉREBRO SOB PRESSÃO"
+     },
+     {
+      "tempo": "11–20 s",
+      "cena": "tela",
+      "fala": "Ó, tipo essa: oito menos dois vezes três. Multiplicação vem primeiro! Dois vezes três é seis. Oito menos seis dá dois, e não dezoito!",
+      "quadro": "8 - (2 × 3) = 8 - 6 = 2",
+      "texto_tela": "CUIDADO COM A ORDEM"
+     },
+     {
+      "tempo": "20–29 s",
+      "cena": "tela",
+      "fala": "Pra acostumar a sua cabeça a raciocinar rápido, eu criei o Quiz relâmpago no meu app. É você contra o relógio!",
+      "quadro": "QUIZ RELÂMPAGO ⏱️",
+      "texto_tela": "TREINE CONTRA O RELÓGIO"
+     },
+     {
+      "tempo": "29–37 s",
+      "cena": "tela",
+      "fala": "Você responde antes do tempo acabar, ganha agilidade nas contas e nunca mais dá branco em matemática.",
+      "quadro": "VELOCIDADE E FOCO",
+      "texto_tela": "CHEGA DE DAR BRANCO"
+     },
+     {
+      "tempo": "37–45 s",
+      "cena": "tela",
+      "fala": "Quanto tempo você levaria nessa conta? Comenta aí! Quer treinar seu cérebro? O link do app tá na bio. E segue o Delmão Simplifica!",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Você costuma dar branco em matemática sob pressão? Comenta aí!",
+    "duracao": "45 s",
+    "legenda": "Como treinar a velocidade de raciocínio na matemática\n\nTreinar contra o relógio ajuda o cérebro a responder mais rápido e evita desatenção nas operações básicas. Venha testar sua agilidade no Quiz relâmpago!\n\nLink do app na bio\n\n#matematica #estudos #dicasdeestudo #app #revisao"
+   }
+  },
   {
    "id": "2026-12-16-1",
    "criado": "2026-12-16T04:18:48.383Z",
@@ -1565,180 +1739,6 @@
     "comentario_fixado": "Qual assunto da matemática mais te faz empacar nos exercícios? Me conta aí nos comentários!",
     "duracao": "45 s",
     "legenda": "Chega de olhar o gabarito e não entender nada! O banco de questões do meu app tem resolução comentada passo a passo.\n\nLink do app na bio!\n\n#shorts #matematica #estudos #aprendamatematica #dicasdeestudo"
-   }
-  },
-  {
-   "id": "2026-12-06-1",
-   "criado": "2026-12-06T17:49:03.692Z",
-   "modelo": "gemini-flash-latest",
-   "angulo": "CIÊNCIA DO ESTUDO",
-   "recurso": "Verdade ou mentira",
-   "conteudo": {
-    "tema": "App · Verdade ou mentira",
-    "nota_viral": 9,
-    "por_que": "Usa a ciência da tomada rápida de decisão e um teste prático de fração para prender a atenção até o fim.",
-    "ganchos": [
-     "O seu cérebro só fixa matemática de verdade quando é desafiado.",
-     "Assistir aula sem testar a cabeça não faz você aprender nada.",
-     "Você sabe se essa afirmação de matemática é fato ou boato?"
-    ],
-    "texto_capa": "TESTE RÁPIDO DO CÉREBRO",
-    "blocos": [
-     {
-      "tempo": "3–11 s",
-      "cena": "tela",
-      "fala": "A ciência do estudo mostra que aprender não é só ficar olhando resumo. A memória só grava quando a gente é forçado a decidir rápido.",
-      "quadro": "MEMÓRIA ATIVA",
-      "texto_tela": "COMO O CÉREBRO FIXA"
-     },
-     {
-      "tempo": "11–20 s",
-      "cena": "tela",
-      "fala": "Olha essa na tela: a metade de um quarto é um oitavo. Verdade ou mentira? Pensa rápido aí, você tem cinco segundos antes de responder.",
-      "quadro": "½ × ¼ = ⅛ ?",
-      "texto_tela": "VERDADE OU MENTIRA?"
-     },
-     {
-      "tempo": "20–28 s",
-      "cena": "tela",
-      "fala": "É pura verdade! Metade de um quarto é só multiplicar direto, que dá um sobre oito. Se você pensou dois quartos, caiu na pegadinha.",
-      "quadro": "½ × ¼ = ⅛",
-      "texto_tela": "É VERDADE!"
-     },
-     {
-      "tempo": "28–36 s",
-      "cena": "tela",
-      "fala": "Macho véi, é por isso que no meu app tem o modo Verdade ou Mentira: você treina o cérebro a bater o olho e decidir sem medo.",
-      "quadro": "MODO VERDADE OU MENTIRA",
-      "texto_tela": "TREINO RÁPIDO NO APP"
-     },
-     {
-      "tempo": "36–45 s",
-      "cena": "tela",
-      "fala": "Me diz nos comentários se você acertou essa de cabeça. O link do app tá na bio, entra lá e segue o Delmão Simplifica para não perder nada.",
-      "quadro": "APP DO DELMÃO",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Você respondeu verdade ou mentira antes de eu falar? Conta aqui!",
-    "duracao": "45 s",
-    "legenda": "Como o cérebro realmente aprende matemática\n\nFicar só lendo resumo não ativa a memória de longo prazo. O segredo é desafiar a mente a tomar decisões rápidas em questões práticas! 💡\n\nInscreva-se no canal para mais dicas e comente se acertou a fração.\nLink do app na bio!\n#shorts #matematica #estudos #dicasdeestudo #revisao"
-   }
-  },
-  {
-   "id": "2026-12-06-2",
-   "criado": "2026-12-06T17:49:03.693Z",
-   "modelo": "gemini-flash-latest",
-   "angulo": "TOUR RÁPIDO",
-   "recurso": "Plano ENEM (43 ilhas e nivelamento)",
-   "conteudo": {
-    "tema": "App · Plano ENEM",
-    "nota_viral": 9,
-    "por_que": "Mostra a tela do app como um jogo interativo com 43 ilhas, gerando curiosidade imediata sobre nivelamento.",
-    "ganchos": [
-     "Imagina estudar toda a matemática do ENEM como se fosse um jogo.",
-     "Perdido no conteúdo de matemática do ENEM? Olha essa tela aqui.",
-     "Existe um mapa exato pra não se perder na matemática do ENEM."
-    ],
-    "texto_capa": "MAPA DA MATEMÁTICA ENEM",
-    "blocos": [
-     {
-      "tempo": "3–11 s",
-      "cena": "tela",
-      "fala": "Se liga só em como funciona o Plano ENEM no meu app. A primeira coisa que você faz é um teste de nivelamento para descobrir onde você tá.",
-      "quadro": "TESTE DE NIVELAMENTO",
-      "texto_tela": "PASSO 1: DIAGNÓSTICO"
-     },
-     {
-      "tempo": "11–20 s",
-      "cena": "tela",
-      "fala": "Aí o app libera um arquipélago com quarenta e três ilhas, cada uma com um assunto do ENEM na ordem certa, do básico até geometria.",
-      "quadro": "43 ILHAS ENEM",
-      "texto_tela": "ARQUIPÉLAGO DE MATÉRIAS"
-     },
-     {
-      "tempo": "20–29 s",
-      "cena": "tela",
-      "fala": "Você clica na ilha, abre as lições de doze perguntas e vai conquistando estrelas e baús. O mascote Delmão vai te acompanhando em cada fase.",
-      "quadro": "LIÇÃO: 12 PERGUNTAS",
-      "texto_tela": "AULAS PASSO A PASSO"
-     },
-     {
-      "tempo": "29–37 s",
-      "cena": "tela",
-      "fala": "Errou a questão? Não tem estresse, ela vai direto pro caderno de erros pra você refazer depois. Você estuda sem perder tempo com o que não cai.",
-      "quadro": "PROGRESSO GARANTIDO",
-      "texto_tela": "FOCO NO QUE IMPORTA"
-     },
-     {
-      "tempo": "37–45 s",
-      "cena": "tela",
-      "fala": "Comenta aí qual assunto do ENEM mais te trava hoje. O link do app tá na bio pra você começar, e segue o Delmão Simplifica pra mais novidades.",
-      "quadro": "PLANO ENEM",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Qual dessas 43 matérias do ENEM é a mais chata pra você? Me conta aqui!",
-    "duracao": "45 s",
-    "legenda": "Tour completo pelo Plano ENEM no nosso app\n\nChega de estudar matemática sem rumo. Com o mapa de 43 ilhas e teste de nivelamento, você sabe exatamente o que revisar a cada dia. 🎯\n\nInscreva-se no canal para gabaritar e deixe sua dúvida nos comentários.\nLink do app na bio!\n#shorts #matematica #enem #estudos #planoenem"
-   }
-  },
-  {
-   "id": "2026-12-06-3",
-   "criado": "2026-12-06T17:49:03.693Z",
-   "modelo": "gemini-flash-latest",
-   "angulo": "MITO x VERDADE",
-   "recurso": "Flashcards com revisão espaçada e Revisão do dia",
-   "conteudo": {
-    "tema": "App · Flashcards e Revisão",
-    "nota_viral": 8,
-    "por_que": "Quebra a crença de que estudar muitas horas seguidas funciona melhor do que revisões curtas e programadas.",
-    "ganchos": [
-     "Passar quatro horas decorando fórmula não vai salvar sua matemática.",
-     "O maior erro de quem estuda é achar que reler a matéria resolve.",
-     "Você ainda estuda relendo o mesmo resumo todo final de semana?"
-    ],
-    "texto_capa": "MITO DO RESUMO INFINITO",
-    "blocos": [
-     {
-      "tempo": "3–11 s",
-      "cena": "tela",
-      "fala": "Muita gente acha que quanto mais horas seguidas passar relendo fórmula, mais vai aprender. Só que a nossa memória não funciona desse jeito.",
-      "quadro": "RELER NÃO É APRENDER",
-      "texto_tela": "O MITO DO RESUMO"
-     },
-     {
-      "tempo": "11–20 s",
-      "cena": "tela",
-      "fala": "Em poucos dias a gente esquece boa parte do que viu. O segredo de verdade é a repetição espaçada, puxando o assunto no momento certo.",
-      "quadro": "1, 3, 7, 15, 30 DIAS",
-      "texto_tela": "REVISÃO ESPAÇADA"
-     },
-     {
-      "tempo": "20–28 s",
-      "cena": "tela",
-      "fala": "Ó, major, no meu app você não precisa anotar data em papel nenhum. Os flashcards voltam sozinhos depois de um, três, sete, quinze e trinta dias.",
-      "quadro": "REVISÃO DO DIA",
-      "texto_tela": "CARTÕES AUTOMÁTICOS"
-     },
-     {
-      "tempo": "28–36 s",
-      "cena": "tela",
-      "fala": "Você só abre o app, clica na Revisão do Dia e gasta dez minutinhos respondendo os cartões. O que tava quase sumindo da mente fica gravado de vez.",
-      "quadro": "10 MINUTOS POR DIA",
-      "texto_tela": "MEMÓRIA BLINDADA"
-     },
-     {
-      "tempo": "36–45 s",
-      "cena": "tela",
-      "fala": "Qual fórmula de matemática você sempre esquece na hora h? Me fala nos comentários, clica no link do app na bio e segue o Delmão Simplifica.",
-      "quadro": "FLASHCARDS INTELIGENTES",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Qual matéria de matemática parece que evapora da sua cabeça mais rápido? Comenta aí!",
-    "duracao": "45 s",
-    "legenda": "O mito de reler resumos em matemática\n\nEstudar mais horas nem sempre é estudar melhor! A repetição espaçada com flashcards programa as revisões para a hora exata em que sua memória precisa. 🧠\n\nInscreva-se no canal para aprender de verdade e deixe seu comentário.\nLink do app na bio!\n#shorts #matematica #estudos #flashcards #revisao"
    }
   }
  ]
