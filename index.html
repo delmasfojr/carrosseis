@@ -194,6 +194,8 @@ body:not(.gravando-voz) #gtexto p.agora{color:#FFD84D}
 #gbotao.gravando{background:var(--navy)}
 #grelogio{font-weight:700;color:#d62828;text-align:center;margin-top:8px;min-height:1em}
 #gcam{width:38%;border-radius:14px;float:right;margin:0 0 8px 8px;transform:scaleX(-1)}
+#gcontagem{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;font:200px 'Anton',Impact,sans-serif;color:#FF7A00;text-shadow:0 6px 30px #000;pointer-events:none}
+#gcontagem[hidden]{display:none}
 #gplay video,#gplay audio{width:100%;margin-top:8px;border-radius:12px}
 body.gravando-voz nav{display:none}
 /* 🎥 "Com o rosto": a câmera ocupa a tela toda e o texto passa por cima, no alto (perto da lente, o olhar fica na câmera) */
@@ -444,6 +446,7 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
       <div class="gbarra"><button id="ganterior" class="sec">◀ Frase</button><button id="gamenos" class="sec">A−</button><button id="gamais" class="sec">A+</button><button id="gproxima" class="sec">Frase ▶</button></div>
       <button id="gritmo" class="sec" style="width:100%;margin-top:8px"></button>
       <button id="gbotao">⏺ Gravar</button>
+      <div id="gcontagem" hidden></div>
       <div id="grelogio"></div>
       <label id="gzoom" hidden>🔍 <input type="range" min="1" max="1" step="0.1" value="1" aria-label="Zoom da câmera"></label>
       <div id="gtake"></div>

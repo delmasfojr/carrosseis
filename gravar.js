@@ -17,7 +17,17 @@ const Gravar = (() => {
   const $ = s => document.querySelector(s);
   const BASE_G = new URL('./', location.href).href;
   let bloco = 0;  // bloco (cena) atual no modo em blocos
-  let lista = [], atual = null, frase = 0, rec = null, pedacos = [], stream = null, inicio = 0, relogio = null;
+  let lista = [], atual = null, frase = 0, rec = null, pedacos = [], stream = null, inicio = 0, relogio = null, contando = false;
+  let somCtx = null;
+  /** bipe curtinho da contagem (toca antes de a gravação começar, então não entra no áudio) */
+  function bipe(hz) {
+    try {
+      somCtx = somCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = somCtx.createOscillator(), v = somCtx.createGain(), t = somCtx.currentTime;
+      o.frequency.value = hz; v.gain.setValueAtTime(0.25, t); v.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+      o.connect(v); v.connect(somCtx.destination); o.start(t); o.stop(t + 0.16);
+    } catch {}
+  }
 
   /* ---------- guarda local (gravações e status) ---------- */
   const db = () => new Promise((ok, erro) => {
@@ -267,6 +277,29 @@ const Gravar = (() => {
     const prev = $('#gcam');
     prev.hidden = !video;
     if (video) { prev.srcObject = stream; prev.muted = true; prev.play().catch(() => {}); zoomCamera(stream); }
+    // contagem 3, 2, 1 antes de gravar (dá tempo de respirar e ajeitar o celular); tocar em Gravar de novo cancela
+    contando = true;
+    $('#gbotao').textContent = '✖ Cancelar';
+    document.body.classList.add('gravando-voz');
+    document.body.classList.toggle('gravando-rosto', video);
+    const cont = $('#gcontagem');
+    cont.hidden = false;
+    for (const n of [3, 2, 1]) {
+      if (!contando) break;
+      cont.textContent = n; bipe(n === 1 ? 880 : 660);
+      if (navigator.vibrate) navigator.vibrate(40);
+      await new Promise(r => setTimeout(r, 900));
+    }
+    cont.hidden = true;
+    if (!contando) {  // cancelou durante a contagem
+      stream.getTracks().forEach(t => t.stop()); stream = null;
+      prev.hidden = true; $('#gzoom').hidden = true;
+      document.body.classList.remove('gravando-voz', 'gravando-rosto');
+      $('#gbotao').textContent = '⏺ Gravar';
+      if (emBlocos()) mostrarBlocos();
+      return;
+    }
+    contando = false;
     pedacos = [];
     const mime = tipos(video);
     rec = new MediaRecorder(stream, mime ? {mimeType: mime, audioBitsPerSecond: 128000, videoBitsPerSecond: 4_000_000} : undefined);
@@ -362,7 +395,7 @@ const Gravar = (() => {
 
   function iniciar() {
     $('#gvoltar').onclick = voltar;
-    $('#gbotao').onclick = () => (rec && rec.state === 'recording' ? parar(false) : comecar());
+    $('#gbotao').onclick = () => (contando ? (contando = false) : rec && rec.state === 'recording' ? parar(false) : comecar());
     $('#gtexto').onclick = () => irPara(frase + 1);
     const nomeRitmo = () => { $('#gritmo').textContent = (RITMOS[lerLS('gravarRitmo', 'normal')] || RITMOS.normal).nome; };
     $('#gritmo').onclick = () => {
