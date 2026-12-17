@@ -1682,16 +1682,16 @@
       "id": "insta-2026-12-16-d2-9h",
       "dia": 1,
       "hora": "9h",
-      "tipo": "react",
-      "titulo": "\"Onde tem dois sete, dois zeros?\"",
+      "tipo": "react_quiz",
+      "titulo": "R05 · \"Quanto é 30% de 30?\"",
       "etapa": "roteiro",
       "texto": {
-       "fala": "Essa pergunta tá rodando a internet e o povo trava. Onde é que tem dois sete e dois zeros?\nPausa e responde aí.\nÉ a letra A, 7700. Dois algarismos sete, dois algarismos zero. Quem marcou 2720 leu 'dois mil setecentos e vinte'.\nIsso tem nome em concurso: interpretação. A banca não quer saber se você faz conta, quer saber se você lê o que ela perguntou.\nE na prova cai assim: quantos números de 3 algarismos têm exatamente dois setes? Comenta aí quanto deu.",
-       "legenda": "Você acertaria? Na prova a banca faz igualzinho 👀 (vídeo original: @maykefreitas_)",
-       "fixado": "Resposta do desafio: 26 ✅ 77X dá 9, 7X7 dá 9 e X77 dá 8 (X não pode ser 7 nem, no começo, 0)",
-       "questao": "@maykefreitas_ (2,4 mi; a mesma pergunta virou trend em outros perfis)",
-       "como": "tela dividida no CapCut: em cima só o trecho da pergunta (5–10 s), embaixo você. Comece pela sua reação, pause antes da resposta. Marque o perfil original na legenda.",
-       "link": "https://www.instagram.com/reel/Dga5h5YB4Ub/"
+       "fala": "Pergunta na rua: quanto é 30% de 30? Parece fácil, e muita gente trava.\nPausa e responde aí.\nDá 9. E vou te dar o macete que ninguém te ensinou: x% de y é igual a y% de x.\nQuer ver? 8% de 50 é difícil? Inverte: 50% de 8. Metade de 8: 4.\nSalva, que isso cai em toda prova de concurso que tem porcentagem.",
+       "legenda": "Quanto é 30% de 30? Responde sem calculadora 👇 (vídeo original: @uilliamnasruas)",
+       "fixado": "Agora tenta: 4% de 75. Inverte e comenta 👇 (dá 3)",
+       "questao": "@uilliamnasruas (575 mil). Pergunta de rua com resposta certa: 9",
+       "como": "tela dividida no CapCut: em cima só o trecho da pergunta (5–10 s), embaixo você. Pause antes da resposta. Marque o perfil original na legenda.",
+       "link": "https://www.instagram.com/reel/DaC6kblOVCa/"
       },
       "cartao": "rotina/insta/2026-12-16-d2-react.jpg"
      },
@@ -1827,8 +1827,8 @@
       "id": "insta-2026-12-16-d6-9h",
       "dia": 5,
       "hora": "9h",
-      "tipo": "react",
-      "titulo": "\"% é cortar zeros?\"",
+      "tipo": "react_aula",
+      "titulo": "S02 · \"% é cortar zeros?\"",
       "etapa": "roteiro",
       "texto": {
        "fala": "Esse vídeo tem mais de 3 milhões de views, e a ideia é boa: porcentagem é dividir por 100.\nAgora deixa eu te dar o nível 2, que é o que cai em concurso.\nPrimeiro: x% de y é igual a y% de x. 8% de 50 parece difícil? Inverte: 50% de 8. Metade de 8: 4.\nSegundo: aumentar 20% é multiplicar por 1,2. Diminuir 10% é multiplicar por 0,9.\nE a pegadinha: um preço subiu 10% e depois caiu 10%. Voltou ao que era? Não! 1,1 vezes 0,9 dá 0,99. Ficou 1% mais barato.\nSalva, que isso cai em toda prova que tem porcentagem.",
@@ -1997,11 +1997,11 @@
      "id": "extra-react-r04-se-voce-tivesse-nascido-ha-6-a",
      "dia": -1,
      "hora": "",
-     "tipo": "react",
+     "tipo": "react_quiz",
      "titulo": "R04 · \"Se você tivesse nascido há 6 anos...\"",
      "etapa": "roteiro",
      "texto": {
-      "fala": "Olha essa: se você tivesse nascido há 6 anos, quantos anos teria? Ele começou a fazer conta com a idade dele...\nGente, a resposta é 6. Não tem conta! A pergunta já deu a resposta.\nE sabe onde isso derruba gente? Em prova de concurso. A banca enche o enunciado de número pra você sair fazendo conta,\ne às vezes a resposta já está escrita ali.\nLê o enunciado duas vezes, sempre. Comenta 'LI' se você também já caiu nessa.",
+      "fala": "Olha essa: se você tivesse nascido há 6 anos, quantos anos teria? Tem gente que sai fazendo conta com a própria idade...\nGente, a resposta é 6. Não tem conta! A pergunta já deu a resposta.\nE sabe onde isso derruba gente? Em prova de concurso. A banca enche o enunciado de número pra você sair fazendo conta,\ne às vezes a resposta já está escrita ali.\nLê o enunciado duas vezes, sempre. Comenta 'LI' se você também já caiu nessa.",
       "legenda": "Você respondeu de primeira? 😅 (vídeo original: @lukasviniciobr)",
       "fixado": "Comenta \"LI\" se já caiu numa dessas na prova 👇",
       "questao": "@lukasviniciobr (1,25 mi; 6,6 mil comentários)",
@@ -2011,27 +2011,10 @@
      "cartao": "rotina/insta/extra-react-r04-se-voce-tivesse-nascido-ha-6-a.jpg"
     },
     {
-     "id": "extra-react-r05-quanto-e-30-de-30",
-     "dia": -1,
-     "hora": "",
-     "tipo": "react",
-     "titulo": "R05 · \"Quanto é 30% de 30?\"",
-     "etapa": "roteiro",
-     "texto": {
-      "fala": "Pergunta na rua: quanto é 30% de 30? O rapaz disse 'essa é fácil'... e travou.\nVou te dar o macete que ninguém te ensinou: x% de y é igual a y% de x.\nQuer ver? 8% de 50 é difícil? Inverte: 50% de 8. Metade de 8: 4.\n30% de 30: três décimos de 30, dá 9.\nSalva, que isso cai em toda prova de concurso que tem porcentagem.",
-      "legenda": "Quanto é 30% de 30? Responde sem calculadora 👇 (vídeo original: @uilliamnasruas)",
-      "fixado": "Agora tenta: 4% de 75. Inverte e comenta 👇 (dá 3)",
-      "questao": "@uilliamnasruas (575 mil)",
-      "como": "tela dividida: em cima só o trecho da pergunta, embaixo você. Marque o perfil original na legenda.",
-      "link": "https://www.instagram.com/reel/DaC6kblOVCa/"
-     },
-     "cartao": "rotina/insta/extra-react-r05-quanto-e-30-de-30.jpg"
-    },
-    {
      "id": "extra-react-s01-nunca-mais-erre-a-regra-dos-si",
      "dia": -1,
      "hora": "",
-     "tipo": "react",
+     "tipo": "react_aula",
      "titulo": "S01 · \"Nunca mais erre a regra dos sinais\"",
      "etapa": "roteiro",
      "texto": {
@@ -2048,7 +2031,7 @@
      "id": "extra-react-s03-quanto-vale-430-430",
      "dia": -1,
      "hora": "",
-     "tipo": "react",
+     "tipo": "react_aula",
      "titulo": "S03 · \"Quanto vale 4³⁰ + 4³⁰?\"",
      "etapa": "roteiro",
      "texto": {
@@ -2065,7 +2048,7 @@
      "id": "extra-react-s05-equacao-do-2o-grau-sem-bhaskar",
      "dia": -1,
      "hora": "",
-     "tipo": "react",
+     "tipo": "react_aula",
      "titulo": "S05 · \"Equação do 2º grau sem Bhaskara\"",
      "etapa": "roteiro",
      "texto": {
@@ -2081,7 +2064,7 @@
      "id": "extra-react-s06-multiplicacao-por-11",
      "dia": -1,
      "hora": "",
-     "tipo": "react",
+     "tipo": "react_aula",
      "titulo": "S06 · Multiplicação por 11",
      "etapa": "roteiro",
      "texto": {
@@ -2091,56 +2074,6 @@
       "questao": "@manualdomundo (1,1 mi)",
       "como": "tela dividida: em cima o macete dele, embaixo você mostrando o caso que ele não mostrou.",
       "link": "https://www.instagram.com/reel/DEqF9FGM_RZ/"
-     }
-    },
-    {
-     "id": "extra-react-r02-qual-copo-enche-primeiro-assis",
-     "dia": -1,
-     "hora": "",
-     "tipo": "react",
-     "titulo": "R02 · \"Qual copo enche primeiro?\" (assista antes)",
-     "etapa": "roteiro",
-     "texto": {
-      "fala": "14 mil pessoas comentaram essa. Qual copo enche primeiro?\nPausa e pensa.\nO segredo é seguir a água: (mostre o cano tampado ou o que sai alto demais) ... então quem enche primeiro é o copo (resposta).\nEm concurso é a mesma coisa: antes de calcular, olha o caminho todo. Comenta se você acertou.",
-      "legenda": "Qual copo enche primeiro? 👇 (vídeo original: @prof.fergarcia)",
-      "fixado": "(escreva a resposta depois de conferir no vídeo)",
-      "questao": "@prof.fergarcia (1,8 mi; 14 mil comentários). A resposta depende do desenho: confira no vídeo antes de gravar.",
-      "como": "tela dividida. Siga o caminho da água com o dedo na tela: veja se algum cano está tampado ou sai acima do copo.",
-      "link": "https://www.instagram.com/reel/DfUxBP-oNZG/"
-     },
-     "cartao": "rotina/insta/extra-react-r02-qual-copo-enche-primeiro-assis.jpg"
-    },
-    {
-     "id": "extra-react-r03-balanca-das-bolas-vermelhas-as",
-     "dia": -1,
-     "hora": "",
-     "tipo": "react",
-     "titulo": "R03 · Balança das bolas vermelhas (assista antes)",
-     "etapa": "roteiro",
-     "texto": {
-      "fala": "Balança equilibrada. Quanto pesa cada bola?\nMacete: o que é igual dos dois lados, eu tiro. Tiro uma bola de cada lado e tiro 4 kg de cada lado.\nSobra (n − 1) bolas de um lado e 6 kg do outro. Então cada bola pesa (6 dividido pelas bolas que sobraram).\nIsso é equação do 1º grau sem você perceber. Em concurso cai assim, com balança mesmo.",
-      "legenda": "Quanto pesa a bola? Sem chutar 👇 (vídeo original: @lemaodagema)",
-      "fixado": "(escreva a resposta depois de contar as bolas: 4 bolas → 2 kg; 3 → 3 kg; 5 → 1,5 kg)",
-      "questao": "@lemaodagema (1,8 mi). Conte as bolas no vídeo: com n bolas na esquerda, (n − 1)·bola = 6 kg.",
-      "como": "tela dividida: em cima a balança, embaixo você tirando o mesmo peso dos dois lados.",
-      "link": "https://www.instagram.com/reel/Deh7YJftZwD/"
-     },
-     "cartao": "rotina/insta/extra-react-r03-balanca-das-bolas-vermelhas-as.jpg"
-    },
-    {
-     "id": "extra-reacts-r06-a-r09-assista-e-escolha",
-     "dia": -1,
-     "hora": "",
-     "tipo": "react",
-     "titulo": "Reacts R06 a R09 (assista e escolha)",
-     "etapa": "roteiro",
-     "texto": {
-      "fala": "Essa pergunta tá rodando a internet. (pergunta)\nPausa e responde aí.\n(resposta em uma linha)\nE na prova de concurso cai assim: (questão parecida). Comenta tua resposta.",
-      "legenda": "Você acertaria? 👇 (vídeo original: @perfil)",
-      "fixado": "(resposta da questão parecida)",
-      "questao": "vídeos com muitas views que ainda não assisti a fundo: R06 @laniosnapraca \"Perguntinhas de Matemática\" (3,1 mi) · R07 @reidaspegadinhas10 \"Quantas pessoas são...\" (900 mil) · R08 @sr.mirtil \"Quantas pessoas ficam na sala?\" (476 mil) · R09 @euesposito2 \"Qual o resultado correto?\" (727 mil). Links em `8 - Material para react/VÍDEOS PARA REAGIR.md`.",
-      "como": "assista, escolha a melhor pergunta e me mande; eu escrevo o roteiro e confiro a resposta. Ou grave no molde de sempre: sua reação, \"pausa e responde\", resposta rápida e \"na prova cai assim\".",
-      "link": ""
      }
     },
     {

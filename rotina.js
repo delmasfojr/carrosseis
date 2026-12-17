@@ -16,7 +16,7 @@ const Rotina = (() => {
   const BASE_R = new URL('./', location.href).href;
   const ETAPAS = ['ideia', 'roteiro', 'gravado', 'pronto', 'postado'];
   const ROTULO = {ideia: '💡 Falta o roteiro', roteiro: '📝 Roteiro pronto', gravado: '🎙️ Gravado', pronto: '🎬 Vídeo pronto', postado: '✅ Postado'};
-  const TIPO = {enem: '📘 ENEM', curiosidade: '🧠 Curiosidade', concurso: '🏛️ Concurso', macete: '⚡ Macete', vestibular: '🎓 Vestibular', aula: '🖥️ Aula', longo: '🎥 Vídeo longo', pegadinha: '🪤 Pegadinha', desafio: '🧩 Desafio', corte: '✂️ Corte', resposta: '✅ Resposta', vida: '🤳 Matemática da vida', react: '🎭 React', meme: '😂 Meme', comparativo: '⚖️ Comparativo'};
+  const TIPO = {enem: '📘 ENEM', curiosidade: '🧠 Curiosidade', concurso: '🏛️ Concurso', macete: '⚡ Macete', vestibular: '🎓 Vestibular', aula: '🖥️ Aula', longo: '🎥 Vídeo longo', pegadinha: '🪤 Pegadinha', desafio: '🧩 Desafio', corte: '✂️ Corte', resposta: '✅ Resposta', vida: '🤳 Matemática da vida', react: '🎭 React', react_quiz: '❓ React de quiz', react_aula: '🎓 React de aula', meme: '😂 Meme', comparativo: '⚖️ Comparativo'};
   const DIAS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
   const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
   let plano = null, doApp = new Map(), criando = false;
@@ -100,7 +100,7 @@ const Rotina = (() => {
     const tx = x.texto, linha = (rot, t) => t ? `<p><b>${rot}</b> ${esc(t)}</p>` : '';
     div.innerHTML = `<div class="rottopo"><span>${TIPO[x.tipo] || x.tipo}</span>${quando ? `<span>${quando}</span>` : ''}</div>
       <b>${esc(x.titulo)}</b>${tx ? `<details class="rotroteiro"><summary>📄 Roteiro, legenda e cartão</summary>
-        ${linha(x.tipo === 'react' ? 'Vídeo:' : 'Questão:', tx.questao)}${tx.link ? `<p><b>Vídeo original:</b> <a href="${esc(tx.link)}" target="_blank" rel="noopener">abrir no Instagram ↗</a></p>` : ''}${linha('Como gravar:', tx.como)}<p>${esc(tx.fala)}</p>
+        ${linha(/^react/.test(x.tipo) ? 'Vídeo:' : 'Questão:', tx.questao)}${tx.link ? `<p><b>Vídeo original:</b> <a href="${esc(tx.link)}" target="_blank" rel="noopener">abrir no Instagram ↗</a></p>` : ''}${linha('Como gravar:', tx.como)}<p>${esc(tx.fala)}</p>
         ${linha('Legenda:', tx.legenda)}${linha('Comentário fixado:', tx.fixado)}
         ${x.cartao ? `<img loading="lazy" src="${esc(BASE_R + x.cartao)}" alt="cartão">` : ''}</details>` : ''}
       <div class="rotbarra">${ETAPAS.map((n, k) => `<i class="${k <= ETAPAS.indexOf(e) ? 'on' : ''}"></i>`).join('')}</div>
@@ -115,7 +115,7 @@ const Rotina = (() => {
     });
     else if (x.roteiro && e !== 'postado') bt('🎙️ Gravar', 'sec', () => tela('gravar'));
     if (e === 'ideia' && x.gerar) bt('✨ Criar roteiro', 'principal', b => criar(x, b));
-    if (x.cartao && e !== 'postado') bt(x.tipo === 'react' ? '🖼️ Print do vídeo' : '🖼️ Cartão', 'sec', () => window.open(BASE_R + x.cartao, '_blank'));
+    if (x.cartao && e !== 'postado') bt(/^react/.test(x.tipo) ? '🖼️ Print do vídeo' : '🖼️ Cartão', 'sec', () => window.open(BASE_R + x.cartao, '_blank'));
     if (tx && tx.legenda && e !== 'postado') bt('📋 Legenda', 'sec', async b => {
       try { await navigator.clipboard.writeText(tx.legenda); b.textContent = '✔️ Copiada'; } catch { prompt('Copie a legenda:', tx.legenda); }
     });
@@ -212,7 +212,13 @@ const Rotina = (() => {
       const n = ex.reels.filter(x => etapa(x) === 'postado').length;
       det.innerHTML = `<summary><span>🕓</span> <b>Se der tempo</b> <small>${n}/${ex.reels.length} postados · sem data</small></summary>
         <p class="dica">Reels prontos para quando sobrar tempo: reacts, pegadinhas, macete, meme. Grave em qualquer dia e marque ✅ Postei.</p>`;
-      [...ex.reels].sort((a, b) => (etapa(a) === 'postado') - (etapa(b) === 'postado')).forEach(x => det.append(cartao(s, x, false)));
+      const GRUPOS = [['❓ React de quiz', x => x.tipo === 'react_quiz'], ['🎓 React de aula', x => x.tipo === 'react_aula'], ['🪤 Pegadinhas, macete e outros', x => !/^react/.test(x.tipo)]];
+      for (const [nome, f] of GRUPOS) {
+        const g = ex.reels.filter(f);
+        if (!g.length) continue;
+        det.insertAdjacentHTML('beforeend', `<h3 style="margin:14px 0 6px">${nome} <small>(${g.length})</small></h3>`);
+        g.sort((a, b) => (etapa(a) === 'postado') - (etapa(b) === 'postado')).forEach(x => det.append(cartao(s, x, false)));
+      }
       c.append(det);
     }
   }
@@ -220,7 +226,7 @@ const Rotina = (() => {
   const EXPLICA = {
     enem: 'Toda semana: <b>4 questões do ENEM</b> (fácil → difícil), <b>1 curiosidade</b> e <b>1 aula resumida</b>, no assunto que mais cai.',
     concurso: 'Toda semana: <b>4 questões de concurso</b> (FGV, Cebraspe, Vunesp, Cesgranrio), <b>1 macete</b> e <b>1 aula resumida</b>, na ordem do módulo de concursos.',
-    instagram: 'Concursos no Instagram: <b>desafio às 19h</b> e a <b>resposta às 12h do dia seguinte</b> (13 reels em 7 dias, e no último dia a “Matemática da vida”), mais 2 reacts às 9h. Os roteiros já estão prontos: pode gravar vários de uma vez. Em <b>📄 Roteiro</b> estão a fala, a legenda e o comentário fixado; o <b>🖼️ Cartão</b> (fundo transparente) vai por cima do vídeo no CapCut. A resposta sempre começa com o cartão na tela. Nos <b>🎭 React</b> (9h), o vídeo viral fica em cima (só o trecho da pergunta) e você embaixo; o link e o print do original estão no roteiro. Em <b>☑️ Tarefas</b> está o que fazer além de gravar, e em <b>🕓 Se der tempo</b> os reels extras, sem data.',
+    instagram: 'Concursos no Instagram: <b>desafio às 19h</b> e a <b>resposta às 12h do dia seguinte</b> (13 reels em 7 dias, e no último dia a “Matemática da vida”), mais 2 reacts às 9h (um ❓ de quiz e um 🎓 de aula). Os roteiros já estão prontos: pode gravar vários de uma vez. Em <b>📄 Roteiro</b> estão a fala, a legenda e o comentário fixado; o <b>🖼️ Cartão</b> (fundo transparente) vai por cima do vídeo no CapCut. A resposta sempre começa com o cartão na tela. Só reagimos a vídeos virais com resposta certa: <b>❓ React de quiz</b> (pergunta de rua, você responde) e <b>🎓 React de aula</b> (explicação viral, você elogia e complementa). O vídeo viral fica em cima (só o trecho da pergunta) e você embaixo; o link e o print do original estão no roteiro. Em <b>☑️ Tarefas</b> está o que fazer além de gravar, e em <b>🕓 Se der tempo</b> os reels extras, sem data.',
     logica: 'Toda semana, pelo livro de Raciocínio Lógico: <b>2 vídeos longos</b> no YouTube (ter = aula, sex = treino), <b>3 curtos gravados</b> (pegadinha, desafio, curiosidade) e <b>3 cortes</b> dos longos, um curto por dia de seg a sáb no Reels e no Shorts. Grava tudo no domingo.',
   };
   function desenhar() {
