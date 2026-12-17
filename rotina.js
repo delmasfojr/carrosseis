@@ -16,7 +16,7 @@ const Rotina = (() => {
   const BASE_R = new URL('./', location.href).href;
   const ETAPAS = ['ideia', 'roteiro', 'gravado', 'pronto', 'postado'];
   const ROTULO = {ideia: '💡 Falta o roteiro', roteiro: '📝 Roteiro pronto', gravado: '🎙️ Gravado', pronto: '🎬 Vídeo pronto', postado: '✅ Postado'};
-  const TIPO = {enem: '📘 ENEM', curiosidade: '🧠 Curiosidade', concurso: '🏛️ Concurso', macete: '⚡ Macete', vestibular: '🎓 Vestibular', aula: '🖥️ Aula', longo: '🎥 Vídeo longo', pegadinha: '🪤 Pegadinha', desafio: '🧩 Desafio', corte: '✂️ Corte', resposta: '✅ Resposta', vida: '🤳 Matemática da vida', react: '🎭 React'};
+  const TIPO = {enem: '📘 ENEM', curiosidade: '🧠 Curiosidade', concurso: '🏛️ Concurso', macete: '⚡ Macete', vestibular: '🎓 Vestibular', aula: '🖥️ Aula', longo: '🎥 Vídeo longo', pegadinha: '🪤 Pegadinha', desafio: '🧩 Desafio', corte: '✂️ Corte', resposta: '✅ Resposta', vida: '🤳 Matemática da vida', react: '🎭 React', meme: '😂 Meme', comparativo: '⚖️ Comparativo'};
   const DIAS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
   const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
   let plano = null, doApp = new Map(), criando = false;
@@ -181,10 +181,43 @@ const Rotina = (() => {
     }
   }
 
+  /** 📸 Instagram: ☑️ tarefas (o que fazer além de gravar) e 🕓 reels "se der tempo" (sem data), de plano.extras.instagram */
+  function extrasInsta(c) {
+    const ex = plano.extras && plano.extras.instagram;
+    if (!ex) return;
+    const feitas = lerLS('rotinaTarefas', {});
+    if (ex.tarefas && ex.tarefas.length) {
+      const det = document.createElement('details');
+      det.className = 'mais rotcal'; det.open = vista !== 'calendario';
+      const n = ex.tarefas.filter(t => feitas[t.id]).length;
+      det.innerHTML = `<summary><span>☑️</span> <b>Tarefas do Instagram</b> <small>${n}/${ex.tarefas.length} feitas</small></summary>`;
+      for (const t of ex.tarefas) {
+        const l = document.createElement('label');
+        l.className = 'rotitem' + (feitas[t.id] ? ' e-postado' : '');
+        l.style.display = 'block';
+        l.innerHTML = `<div class="rottopo"><span><input type="checkbox" ${feitas[t.id] ? 'checked' : ''}> ${feitas[t.id] ? 'Feito' : 'A fazer'}</span><span>🕒 ${esc(t.quando)}</span></div>
+          <b>${esc(t.titulo)}</b><p style="margin:6px 0 0;font-weight:400">${esc(t.texto)}</p>`;
+        l.querySelector('input').onchange = e => { const f = lerLS('rotinaTarefas', {}); if (e.target.checked) f[t.id] = Date.now(); else delete f[t.id]; gravarLS('rotinaTarefas', f); desenhar(); };
+        det.append(l);
+      }
+      c.append(det);
+    }
+    if (ex.reels && ex.reels.length) {
+      const d = hoje0(), s = {grava: `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`, itens: ex.reels};
+      const det = document.createElement('details');
+      det.className = 'mais rotcal';
+      const n = ex.reels.filter(x => etapa(x) === 'postado').length;
+      det.innerHTML = `<summary><span>🕓</span> <b>Se der tempo</b> <small>${n}/${ex.reels.length} postados · sem data</small></summary>
+        <p class="dica">Reels prontos para quando sobrar tempo: reacts, pegadinhas, macete, meme. Grave em qualquer dia e marque ✅ Postei.</p>`;
+      [...ex.reels].sort((a, b) => (etapa(a) === 'postado') - (etapa(b) === 'postado')).forEach(x => det.append(cartao(s, x, false)));
+      c.append(det);
+    }
+  }
+
   const EXPLICA = {
     enem: 'Toda semana: <b>4 questões do ENEM</b> (fácil → difícil), <b>1 curiosidade</b> e <b>1 aula resumida</b>, no assunto que mais cai.',
     concurso: 'Toda semana: <b>4 questões de concurso</b> (FGV, Cebraspe, Vunesp, Cesgranrio), <b>1 macete</b> e <b>1 aula resumida</b>, na ordem do módulo de concursos.',
-    instagram: 'Concursos no Instagram: <b>desafio às 19h</b> e a <b>resposta às 12h do dia seguinte</b> (13 reels em 7 dias, e no último dia a “Matemática da vida”), mais 2 reacts às 9h. Os roteiros já estão prontos: pode gravar vários de uma vez. Em <b>📄 Roteiro</b> estão a fala, a legenda e o comentário fixado; o <b>🖼️ Cartão</b> (fundo transparente) vai por cima do vídeo no CapCut. A resposta sempre começa com o cartão na tela. Nos <b>🎭 React</b> (9h), o vídeo viral fica em cima (só o trecho da pergunta) e você embaixo; o link e o print do original estão no roteiro.',
+    instagram: 'Concursos no Instagram: <b>desafio às 19h</b> e a <b>resposta às 12h do dia seguinte</b> (13 reels em 7 dias, e no último dia a “Matemática da vida”), mais 2 reacts às 9h. Os roteiros já estão prontos: pode gravar vários de uma vez. Em <b>📄 Roteiro</b> estão a fala, a legenda e o comentário fixado; o <b>🖼️ Cartão</b> (fundo transparente) vai por cima do vídeo no CapCut. A resposta sempre começa com o cartão na tela. Nos <b>🎭 React</b> (9h), o vídeo viral fica em cima (só o trecho da pergunta) e você embaixo; o link e o print do original estão no roteiro. Em <b>☑️ Tarefas</b> está o que fazer além de gravar, e em <b>🕓 Se der tempo</b> os reels extras, sem data.',
     logica: 'Toda semana, pelo livro de Raciocínio Lógico: <b>2 vídeos longos</b> no YouTube (ter = aula, sex = treino), <b>3 curtos gravados</b> (pegadinha, desafio, curiosidade) e <b>3 cortes</b> dos longos, um curto por dia de seg a sáb no Reels e no Shorts. Grava tudo no domingo.',
   };
   function desenhar() {
@@ -194,6 +227,7 @@ const Rotina = (() => {
     document.querySelectorAll('[data-rt]').forEach(b => b.classList.toggle('on', b.dataset.rt === trilha));
     if (!semanas().length) { c.innerHTML = '<p class="dica">O cronograma ainda não chegou. Abra com internet.</p>'; return; }
     ({hoje: vistaHoje, semana: vistaSemana, calendario: vistaCalendario})[vista](c);
+    if (trilha === 'instagram') extrasInsta(c);
     c.insertAdjacentHTML('beforeend', `<p class="dica" style="margin-top:18px">${EXPLICA[trilha]}${trilha === 'logica' || trilha === 'instagram' ? '' : ' Grava no domingo e posta 1 por dia.'} Plano de ${plano.atualizado.split('-').reverse().join('/')}.</p>`);
   }
 

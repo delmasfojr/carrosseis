@@ -1907,5 +1907,387 @@
     ]
    }
   ]
+ },
+ "extras": {
+  "instagram": {
+   "tarefas": [
+    {
+     "id": "tarefa-responder-os-comentarios",
+     "quando": "todo dia, na 1ª hora depois de postar",
+     "titulo": "Responder os comentários",
+     "texto": "Responda quem comentou, principalmente no desafio das 19h. Resposta na primeira hora faz o Instagram mostrar o reel para mais gente. Não entregue o gabarito nos comentários do desafio: diga \"amanhã às 12h eu mostro 👀\"."
+    },
+    {
+     "id": "tarefa-escolher-um-comentario-real-para-abrir-a",
+     "quando": "todo dia, antes de gravar a resposta das 12h",
+     "titulo": "Escolher um comentário real para abrir a resposta",
+     "texto": "Ache no desafio de ontem alguém que marcou a letra errada mais escolhida e abra a resposta com ele: \"O fulano comentou letra B, e foi o que muita gente fez. Olha por quê...\" (valoriza quem comentou e já é o gancho)."
+    },
+    {
+     "id": "tarefa-postar-o-meme-da-ceia-de-natal",
+     "quando": "até qui 24/12",
+     "titulo": "Postar o meme da ceia de Natal",
+     "texto": "Está em 🕓 Se der tempo (\"E aí, já passou no concurso?\"). Só funciona até o Natal."
+    },
+    {
+     "id": "tarefa-anotar-os-numeros-da-semana-1",
+     "quando": "qua 23/12, à noite",
+     "titulo": "Anotar os números da Semana 1",
+     "texto": "No Insights de cada reel: envios, salvamentos e seguidores novos (só você vê esses números). Views, curtidas e comentários eu leio sozinho no dia 23. Pode anotar na tabela do fim de `6 - Semana 1/ROTEIROS DA SEMANA 1.md` ou mandar print para mim."
+    },
+    {
+     "id": "tarefa-me-pedir-a-semana-2",
+     "quando": "qui 24/12",
+     "titulo": "Me pedir a Semana 2",
+     "texto": "Com os números da Semana 1 eu monto a Semana 2 (o que funcionou fica, o que não funcionou sai) e ela aparece aqui na Rotina."
+    },
+    {
+     "id": "tarefa-fixar-no-topo",
+     "quando": "quando um reel passar muito da média",
+     "titulo": "Fixar no topo",
+     "texto": "Fixe no topo do perfil os 3 reels que mais estourarem. Quem chega no perfil vê o melhor primeiro."
+    },
+    {
+     "id": "tarefa-arrumar-a-bio-e-o-link",
+     "quando": "uma vez, quando der",
+     "titulo": "Arrumar a bio e o link",
+     "texto": "Bio em uma linha dizendo o que o perfil entrega (ex.: \"Matemática e RLM de concurso em 30 segundos\") e o link da bio levando para um material seu (lista de questões, livro de RLM ou o canal do YouTube)."
+    },
+    {
+     "id": "tarefa-combinar-um-collab",
+     "quando": "quando der",
+     "titulo": "Combinar um collab",
+     "texto": "\"Desafio relâmpago\": você contra um aluno ou outro professor (de Português, Direito...), 5 perguntas rápidas de RLM em 30 s. Poste em collab (post com dois autores): o reel aparece para os dois públicos de uma vez."
+    }
+   ],
+   "reels": [
+    {
+     "id": "extra-matematica-da-vida-versao-melhorada",
+     "dia": -1,
+     "hora": "",
+     "tipo": "vida",
+     "titulo": "Matemática da vida (versão melhorada)",
+     "etapa": "roteiro",
+     "texto": {
+      "fala": "Melhorar 1% por dia parece nada... até você fazer a conta.\nForte, né?\n1% melhor hoje. 1% amanhã. 1% depois de amanhã.\nNo fim do ano: 1,01 elevado a 365 dá quase 38. Trinta e oito vezes melhor.\nAgora o contrário: 1% pior por dia. 0,99 elevado a 365... sobra 0,03.\nNão é sobre talento. É sobre o 1%.\nDesafio da semana: 1 questão por dia. Só uma.\nPorque 1% parece nada... até você fazer a conta.",
+      "legenda": "1% parece nada... até você fazer a conta 🔥",
+      "fixado": "Comenta \"EU VOU\" se topa 1 questão por dia essa semana 💪",
+      "questao": "versão no molde do reel de 21 milhões do Dailton (frase forte, refrão e volta ao início). Pode usar no lugar da do Dia 7.",
+      "como": "selfie, câmera bem perto, em qualquer lugar. Só o texto no topo, sem cartão.",
+      "link": ""
+     }
+    },
+    {
+     "id": "extra-ceia-de-natal-e-ai-ja-passou-no-concurso",
+     "dia": -1,
+     "hora": "",
+     "tipo": "meme",
+     "titulo": "Ceia de Natal: \"E aí, já passou no concurso?\"",
+     "etapa": "roteiro",
+     "texto": {
+      "fala": "Texto na tela: 'Ceia de Natal. Tio: E aí, já passou no concurso?'\nVocê: sorriso amarelo, olha para a câmera...\n'Tio, passa a farofa.'",
+      "legenda": "Marca aquele parente que pergunta todo ano 😂🎄",
+      "fixado": "Ano que vem a resposta é \"passei\". Bora? 💪",
+      "questao": "meme de identificação (vale até 24/12). Pode ser com o mascote \"facepalm\" ou você fazendo a cara.",
+      "como": "texto no topo \"Ceia de Natal. Tio:\" e você (ou o mascote) reagindo. 7 a 10 s, sem fala ou com uma frase só.",
+      "link": ""
+     }
+    },
+    {
+     "id": "extra-react-r04-se-voce-tivesse-nascido-ha-6-a",
+     "dia": -1,
+     "hora": "",
+     "tipo": "react",
+     "titulo": "R04 · \"Se você tivesse nascido há 6 anos...\"",
+     "etapa": "roteiro",
+     "texto": {
+      "fala": "Olha essa: se você tivesse nascido há 6 anos, quantos anos teria? Ele começou a fazer conta com a idade dele...\nGente, a resposta é 6. Não tem conta! A pergunta já deu a resposta.\nE sabe onde isso derruba gente? Em prova de concurso. A banca enche o enunciado de número pra você sair fazendo conta,\ne às vezes a resposta já está escrita ali.\nLê o enunciado duas vezes, sempre. Comenta 'LI' se você também já caiu nessa.",
+      "legenda": "Você respondeu de primeira? 😅 (vídeo original: @lukasviniciobr)",
+      "fixado": "Comenta \"LI\" se já caiu numa dessas na prova 👇",
+      "questao": "@lukasviniciobr (1,25 mi; 6,6 mil comentários)",
+      "como": "tela dividida: em cima só o trecho da pergunta (5–10 s), embaixo você. Marque o perfil original na legenda.",
+      "link": "https://www.instagram.com/reel/DbUB7eeRdLW/"
+     },
+     "cartao": "rotina/insta/extra-react-r04-se-voce-tivesse-nascido-ha-6-a.jpg"
+    },
+    {
+     "id": "extra-react-r05-quanto-e-30-de-30",
+     "dia": -1,
+     "hora": "",
+     "tipo": "react",
+     "titulo": "R05 · \"Quanto é 30% de 30?\"",
+     "etapa": "roteiro",
+     "texto": {
+      "fala": "Pergunta na rua: quanto é 30% de 30? O rapaz disse 'essa é fácil'... e travou.\nVou te dar o macete que ninguém te ensinou: x% de y é igual a y% de x.\nQuer ver? 8% de 50 é difícil? Inverte: 50% de 8. Metade de 8: 4.\n30% de 30: três décimos de 30, dá 9.\nSalva, que isso cai em toda prova de concurso que tem porcentagem.",
+      "legenda": "Quanto é 30% de 30? Responde sem calculadora 👇 (vídeo original: @uilliamnasruas)",
+      "fixado": "Agora tenta: 4% de 75. Inverte e comenta 👇 (dá 3)",
+      "questao": "@uilliamnasruas (575 mil)",
+      "como": "tela dividida: em cima só o trecho da pergunta, embaixo você. Marque o perfil original na legenda.",
+      "link": "https://www.instagram.com/reel/DaC6kblOVCa/"
+     },
+     "cartao": "rotina/insta/extra-react-r05-quanto-e-30-de-30.jpg"
+    },
+    {
+     "id": "extra-react-s01-nunca-mais-erre-a-regra-dos-si",
+     "dia": -1,
+     "hora": "",
+     "tipo": "react",
+     "titulo": "S01 · \"Nunca mais erre a regra dos sinais\"",
+     "etapa": "roteiro",
+     "texto": {
+      "fala": "Esse macete tem quase 20 milhões de views, e é bom mesmo.\nMas tem uma pegadinha que ele não cobre e que derruba em concurso.\nMenos 2 ao quadrado é menos 4. Agora, menos 2, entre parênteses, ao quadrado, é 4.\nSem parênteses, o expoente pega só o 2. Com parênteses, pega o sinal junto.\nNa prova: quanto é (−3)² − 3²? Comenta aí.",
+      "legenda": "−2² é 4 ou −4? 🤔 (vídeo original: @caffeciencia)",
+      "fixado": "(−3)² − 3² = 9 − 9 = 0 ✅",
+      "questao": "@caffeciencia (19,8 mi)",
+      "como": "tela dividida: em cima o macete dele (5–10 s), embaixo você. Elogie e acrescente a pegadinha.",
+      "link": "https://www.instagram.com/reel/DVHcxwnEecA/"
+     },
+     "cartao": "rotina/insta/extra-react-s01-nunca-mais-erre-a-regra-dos-si.jpg"
+    },
+    {
+     "id": "extra-react-s03-quanto-vale-430-430",
+     "dia": -1,
+     "hora": "",
+     "tipo": "react",
+     "titulo": "S03 · \"Quanto vale 4³⁰ + 4³⁰?\"",
+     "etapa": "roteiro",
+     "texto": {
+      "fala": "4 elevado a 30 mais 4 elevado a 30. Pausa e responde.\nO povo marca 4 elevado a 60, porque soma os expoentes. Errado!\nSomar duas coisas iguais é 2 vezes ela: 2 vezes 4 elevado a 30.\nE 4 é 2 ao quadrado, então 4 elevado a 30 é 2 elevado a 60.\n2 vezes 2 elevado a 60: 2 elevado a 61. Expoente só soma quando MULTIPLICA.",
+      "legenda": "4³⁰ + 4³⁰ = ? A maioria erra 👇 (vídeo original: @rei.matematica)",
+      "fixado": "Resposta: 2⁶¹ ✅ Soma de potências iguais = 2 vezes, não junta expoente",
+      "questao": "@rei.matematica (2,9 mi)",
+      "como": "tela dividida: em cima a pergunta com as alternativas, embaixo você. Pause antes da resposta.",
+      "link": "https://www.instagram.com/reel/DYxDsqXIScf/"
+     },
+     "cartao": "rotina/insta/extra-react-s03-quanto-vale-430-430.jpg"
+    },
+    {
+     "id": "extra-react-s05-equacao-do-2o-grau-sem-bhaskar",
+     "dia": -1,
+     "hora": "",
+     "tipo": "react",
+     "titulo": "S05 · \"Equação do 2º grau sem Bhaskara\"",
+     "etapa": "roteiro",
+     "texto": {
+      "fala": "Soma e produto: funciona muito bem, e é isso que eu uso em prova.\nSó que tem um detalhe: é rápido quando as raízes são inteiras. Quando não são, volta pro Bhaskara, sem vergonha nenhuma.\nNa prova: x² − 5x + 6 = 0. Dois números que somam 5 e multiplicam 6? 2 e 3. Cinco segundos.\nAgora tenta x² − 7x + 12 = 0 e comenta.",
+      "legenda": "Sem Bhaskara em 5 segundos ⚡ (vídeo original: @quintellaeric)",
+      "fixado": "x² − 7x + 12 = 0 → 3 e 4 ✅",
+      "questao": "@quintellaeric (1,1 mi)",
+      "como": "tela dividida: em cima o trecho do macete, embaixo você. Elogie e diga quando NÃO funciona.",
+      "link": "https://www.instagram.com/reel/Dcd7rIhRHPA/"
+     }
+    },
+    {
+     "id": "extra-react-s06-multiplicacao-por-11",
+     "dia": -1,
+     "hora": "",
+     "tipo": "react",
+     "titulo": "S06 · Multiplicação por 11",
+     "etapa": "roteiro",
+     "texto": {
+      "fala": "Multiplicar por 11: separa os algarismos e põe a soma no meio. 11 vezes 23: 2, 2 mais 3 dá 5, 3. Dá 253.\nMas e quando a soma passa de 9? 11 vezes 78: 7 mais 8 dá 15.\nFica o 5 no meio e o 1 vai pro 7: 858.\nAgora tenta: 11 vezes 86. Comenta.",
+      "legenda": "E quando a soma passa de 9? 🤯 (vídeo original: @manualdomundo)",
+      "fixado": "11 × 86 = 946 ✅ (8+6 = 14: fica o 4, o 1 vai pro 8)",
+      "questao": "@manualdomundo (1,1 mi)",
+      "como": "tela dividida: em cima o macete dele, embaixo você mostrando o caso que ele não mostrou.",
+      "link": "https://www.instagram.com/reel/DEqF9FGM_RZ/"
+     }
+    },
+    {
+     "id": "extra-react-r02-qual-copo-enche-primeiro-assis",
+     "dia": -1,
+     "hora": "",
+     "tipo": "react",
+     "titulo": "R02 · \"Qual copo enche primeiro?\" (assista antes)",
+     "etapa": "roteiro",
+     "texto": {
+      "fala": "14 mil pessoas comentaram essa. Qual copo enche primeiro?\nPausa e pensa.\nO segredo é seguir a água: (mostre o cano tampado ou o que sai alto demais) ... então quem enche primeiro é o copo (resposta).\nEm concurso é a mesma coisa: antes de calcular, olha o caminho todo. Comenta se você acertou.",
+      "legenda": "Qual copo enche primeiro? 👇 (vídeo original: @prof.fergarcia)",
+      "fixado": "(escreva a resposta depois de conferir no vídeo)",
+      "questao": "@prof.fergarcia (1,8 mi; 14 mil comentários). A resposta depende do desenho: confira no vídeo antes de gravar.",
+      "como": "tela dividida. Siga o caminho da água com o dedo na tela: veja se algum cano está tampado ou sai acima do copo.",
+      "link": "https://www.instagram.com/reel/DfUxBP-oNZG/"
+     },
+     "cartao": "rotina/insta/extra-react-r02-qual-copo-enche-primeiro-assis.jpg"
+    },
+    {
+     "id": "extra-react-r03-balanca-das-bolas-vermelhas-as",
+     "dia": -1,
+     "hora": "",
+     "tipo": "react",
+     "titulo": "R03 · Balança das bolas vermelhas (assista antes)",
+     "etapa": "roteiro",
+     "texto": {
+      "fala": "Balança equilibrada. Quanto pesa cada bola?\nMacete: o que é igual dos dois lados, eu tiro. Tiro uma bola de cada lado e tiro 4 kg de cada lado.\nSobra (n − 1) bolas de um lado e 6 kg do outro. Então cada bola pesa (6 dividido pelas bolas que sobraram).\nIsso é equação do 1º grau sem você perceber. Em concurso cai assim, com balança mesmo.",
+      "legenda": "Quanto pesa a bola? Sem chutar 👇 (vídeo original: @lemaodagema)",
+      "fixado": "(escreva a resposta depois de contar as bolas: 4 bolas → 2 kg; 3 → 3 kg; 5 → 1,5 kg)",
+      "questao": "@lemaodagema (1,8 mi). Conte as bolas no vídeo: com n bolas na esquerda, (n − 1)·bola = 6 kg.",
+      "como": "tela dividida: em cima a balança, embaixo você tirando o mesmo peso dos dois lados.",
+      "link": "https://www.instagram.com/reel/Deh7YJftZwD/"
+     },
+     "cartao": "rotina/insta/extra-react-r03-balanca-das-bolas-vermelhas-as.jpg"
+    },
+    {
+     "id": "extra-reacts-r06-a-r09-assista-e-escolha",
+     "dia": -1,
+     "hora": "",
+     "tipo": "react",
+     "titulo": "Reacts R06 a R09 (assista e escolha)",
+     "etapa": "roteiro",
+     "texto": {
+      "fala": "Essa pergunta tá rodando a internet. (pergunta)\nPausa e responde aí.\n(resposta em uma linha)\nE na prova de concurso cai assim: (questão parecida). Comenta tua resposta.",
+      "legenda": "Você acertaria? 👇 (vídeo original: @perfil)",
+      "fixado": "(resposta da questão parecida)",
+      "questao": "vídeos com muitas views que ainda não assisti a fundo: R06 @laniosnapraca \"Perguntinhas de Matemática\" (3,1 mi) · R07 @reidaspegadinhas10 \"Quantas pessoas são...\" (900 mil) · R08 @sr.mirtil \"Quantas pessoas ficam na sala?\" (476 mil) · R09 @euesposito2 \"Qual o resultado correto?\" (727 mil). Links em `8 - Material para react/VÍDEOS PARA REAGIR.md`.",
+      "como": "assista, escolha a melhor pergunta e me mande; eu escrevo o roteiro e confiro a resposta. Ou grave no molde de sempre: sua reação, \"pausa e responde\", resposta rápida e \"na prova cai assim\".",
+      "link": ""
+     }
+    },
+    {
+     "id": "extra-relogio-de-6-badaladas",
+     "dia": -1,
+     "hora": "",
+     "tipo": "pegadinha",
+     "titulo": "Relógio de 6 badaladas",
+     "etapa": "roteiro",
+     "texto": {
+      "fala": "Um relógio leva 6 segundos para dar 6 badaladas. Quanto tempo para dar 12? Pausa e responde.\nQuem respondeu 12 caiu. O tempo não está nas badaladas, está nos INTERVALOS.\n6 badaladas têm 5 intervalos: 6 segundos dividido por 5 dá 1,2 segundo cada.\n12 badaladas têm 11 intervalos: 11 vezes 1,2 dá 13,2 segundos. Letra B.\nÉ a mesma lógica das árvores na calçada e dos postes. Salva.",
+      "legenda": "Não é 12 segundos 😏 Salva pra prova 📌",
+      "fixado": "O truque: conta os intervalos, não as batidas ⏱️",
+      "questao": "Um relógio leva 6 s para dar 6 badaladas. Quanto tempo leva para dar 12? A) 12 s B) 13,2 s C) 14 s D) 10 s. Resposta: B.",
+      "como": "igual ao desafio: cartão com a pergunta e as alternativas na tela nos 2 primeiros segundos (pode escrever no Quadro ao Vivo).",
+      "link": ""
+     }
+    },
+    {
+     "id": "extra-negacao-de-estudo-e-passo",
+     "dia": -1,
+     "hora": "",
+     "tipo": "pegadinha",
+     "titulo": "Negação de \"Estudo e passo\"",
+     "etapa": "roteiro",
+     "texto": {
+      "fala": "Nega pra mim: 'Estudo e passo'. Pausa.\nQuem marcou 'não estudo e não passo' caiu.\nPara negar um 'e': nega as duas partes e troca o 'e' por 'ou'.\nNão estudo OU não passo. Letra B.\nBasta uma parte falhar para a frase 'estudo e passo' ser mentira. Salva esse.",
+      "legenda": "Negação do \"e\" em 20 segundos ⚡",
+      "fixado": "Regra: nega tudo e troca E por OU (e OU por E) 📌",
+      "questao": "Negue: \"Estudo e passo\". A) Não estudo e não passo B) Não estudo ou não passo C) Estudo ou não passo D) Não estudo e passo. Resposta: B.",
+      "como": "cartão com a frase e as alternativas na tela desde o começo.",
+      "link": ""
+     }
+    },
+    {
+     "id": "extra-sequencia-2-6-12-20-30",
+     "dia": -1,
+     "hora": "",
+     "tipo": "pegadinha",
+     "titulo": "Sequência 2, 6, 12, 20, 30...",
+     "etapa": "roteiro",
+     "texto": {
+      "fala": "2, 6, 12, 20, 30... qual o próximo? Pausa.\nOlha as diferenças: 4, 6, 8, 10. Sobe de 2 em 2.\nA próxima diferença é 12: 30 mais 12, 42. Letra B.\nQuando a sequência não é óbvia, olha a diferença entre os termos. Salva.",
+      "legenda": "Qual o próximo número? 👇",
+      "fixado": "Diferenças 4, 6, 8, 10, 12 → 42 ✅",
+      "questao": "2, 6, 12, 20, 30, ? A) 40 B) 42 C) 44 D) 36. Resposta: B.",
+      "como": "sequência grande na tela; vá escrevendo as diferenças embaixo.",
+      "link": ""
+     }
+    },
+    {
+     "id": "extra-subiu-50-e-caiu-50",
+     "dia": -1,
+     "hora": "",
+     "tipo": "pegadinha",
+     "titulo": "Subiu 50% e caiu 50%",
+     "etapa": "roteiro",
+     "texto": {
+      "fala": "Subiu 50% e caiu 50%. Voltou ao preço? Pausa.\nTesta com 100 reais. Subiu 50%: 150. Caiu 50% de 150: 75.\nFicou 25% mais barato. Letra B.\nPorque o desconto é sobre um valor maior. Porcentagem não soma, multiplica: 1,5 vezes 0,5 dá 0,75.",
+      "legenda": "Voltou ao preço? Pensa antes 😏",
+      "fixado": "1,5 × 0,5 = 0,75 → 25% mais barato ✅",
+      "questao": "Um preço subiu 50% e depois caiu 50%. Voltou ao que era? A) Sim B) Ficou 25% mais barato C) Ficou 25% mais caro D) Ficou 50% mais barato. Resposta: B. (Grave depois da Semana 1, que já tem a Q4 parecida.)",
+      "como": "cartão com a pergunta; resolva com um exemplo de 100 reais.",
+      "link": ""
+     }
+    },
+    {
+     "id": "extra-quem-diz-a-verdade",
+     "dia": -1,
+     "hora": "",
+     "tipo": "pegadinha",
+     "titulo": "Quem diz a verdade?",
+     "etapa": "roteiro",
+     "texto": {
+      "fala": "Ana diz: a Bia mente. Bia diz: a Carla mente. Carla diz: a Ana e a Bia mentem. Quem fala a verdade? Pausa.\nTesta a Carla verdadeira: então a Bia mente... e aí a Carla mentiria. Contradição! Carla mente.\nSe a Carla mente, a Bia falou a verdade.\nE se a Bia fala a verdade, a Ana mentiu. Só a Bia fala a verdade.\nTruque: começa testando quem fala de mais gente.",
+      "legenda": "Quem fala a verdade? 🕵️ 👇",
+      "fixado": "Só a Bia ✅ (Carla verdadeira dá contradição)",
+      "questao": "Ana diz: \"Bia mente\". Bia diz: \"Carla mente\". Carla diz: \"Ana e Bia mentem\". Quem diz a verdade? Resposta: só Bia.",
+      "como": "as três falas na tela, uma embaixo da outra.",
+      "link": ""
+     }
+    },
+    {
+     "id": "extra-quando-o-ou-e-falso",
+     "dia": -1,
+     "hora": "",
+     "tipo": "pegadinha",
+     "titulo": "Quando o \"ou\" é falso?",
+     "etapa": "roteiro",
+     "texto": {
+      "fala": "'Vou à praia ou estudo.' Quando essa frase é mentira? Pausa.\nO 'ou' é generoso: basta UMA parte acontecer para ser verdade. Até as duas juntas valem.\nEle só é falso quando NADA acontece: não vou à praia e não estudo. Letra B.\nSalva: o 'ou' só é falso quando as duas são falsas.",
+      "legenda": "O \"ou\" só mente em um caso 👇",
+      "fixado": "OU falso = as duas partes falsas ✅",
+      "questao": "\"Vou à praia ou estudo\" é falsa quando...? A) Vou à praia e estudo B) Não vou e não estudo C) Só estudo D) Nunca. Resposta: B.",
+      "como": "cartão com a frase e as alternativas.",
+      "link": ""
+     }
+    },
+    {
+     "id": "extra-leia-de-novo",
+     "dia": -1,
+     "hora": "",
+     "tipo": "pegadinha",
+     "titulo": "Leia de novo",
+     "etapa": "roteiro",
+     "texto": {
+      "fala": "Lê essa frase... Leu? Tem certeza? Lê de novo.\nTem um 'que' repetido, e quase ninguém vê.\nNa prova é igual: a palavra que muda a questão está ali, e a pressa não deixa você ver.",
+      "legenda": "Você viu de primeira? 👀",
+      "fixado": "Comenta \"VI\" ou \"NÃO VI\" com sinceridade 😂",
+      "questao": "brincadeira de atenção, sem conta: frase na tela com uma palavra repetida que quase ninguém vê (\"O concurseiro que que estuda todo dia passa\").",
+      "como": "só a frase na tela por 3 s, e você: \"Leu? Lê de novo.\" Depois destaque o \"que que\".",
+      "link": ""
+     }
+    },
+    {
+     "id": "extra-porcentagem-de-cabeca",
+     "dia": -1,
+     "hora": "",
+     "tipo": "macete",
+     "titulo": "Porcentagem de cabeça",
+     "etapa": "roteiro",
+     "texto": {
+      "fala": "Porcentagem de cabeça, salva esse.\n10%: anda a vírgula uma casa. 10% de 240: 24.\n5%: metade disso. 12.\n15%: soma os dois. 24 mais 12: 36.\nE 20% é o dobro do 10%. Com isso você faz quase toda porcentagem de prova sem calculadora.",
+      "legenda": "SALVA ESSE REEL 📌 Porcentagem sem calculadora",
+      "fixado": "Treina: 15% de 80 = ? (dá 12) 👇",
+      "questao": "10% é tirar uma casa, 5% é a metade disso, 15% é a soma dos dois. Exemplo: 15% de 240 = 24 + 12 = 36.",
+      "como": "escreva no Quadro ao Vivo ou no papel: 10% → 5% → 15%.",
+      "link": ""
+     }
+    },
+    {
+     "id": "extra-dois-concursos-de-nivel-medio-qual-voce-",
+     "dia": -1,
+     "hora": "",
+     "tipo": "comparativo",
+     "titulo": "Dois concursos de nível médio: qual você escolhe?",
+     "etapa": "roteiro",
+     "texto": {
+      "fala": "Nível médio: (concurso A) ou (concurso B)? Olha os números.\nSalário: (A) contra (B). Jornada: (A) contra (B).\nE o que cai de raciocínio lógico: (A) cobra (assunto), (B) cobra (assunto).\nQual você escolhe? Comenta.",
+      "legenda": "Qual você escolhe? 👇",
+      "fixado": "(link do edital ou \"edital previsto para ...\")",
+      "questao": "compare dois concursos de nível médio abertos ou previstos: salário, jornada e o que cai de RLM em cada um. **Confira os editais antes de gravar** (posso pesquisar para você: é só pedir).",
+      "como": "tela dividida em dois lados, um concurso de cada lado, com os 3 números na tela.",
+      "link": ""
+     }
+    }
+   ]
+  }
  }
 }
