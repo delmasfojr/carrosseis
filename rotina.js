@@ -1,4 +1,5 @@
-/* 🎬 ROTINA — o cronograma de vídeos do professor, em três trilhas: 📘 ENEM, 🏛️ Concurso e 🧩 Lógica (livro de RLM).
+/* 🎬 ROTINA — o cronograma de vídeos do professor, em quatro trilhas: 📘 ENEM, 🏛️ Concurso, 🧩 Lógica (livro de RLM)
+ * e 📸 Instagram (concursos: desafio às 19h → resposta às 12h; roteiros já prontos, com cartão PNG, legenda e comentário fixado).
  *
  * Cada semana tem um assunto e um vídeo por dia (seg a dom); grava no DOMINGO anterior e posta 1 por dia.
  *   ENEM:     seg/qua/qui/sex questões do ENEM (fácil → difícil), ter curiosidade, dom aula resumida.
@@ -15,7 +16,7 @@ const Rotina = (() => {
   const BASE_R = new URL('./', location.href).href;
   const ETAPAS = ['ideia', 'roteiro', 'gravado', 'pronto', 'postado'];
   const ROTULO = {ideia: '💡 Falta o roteiro', roteiro: '📝 Roteiro pronto', gravado: '🎙️ Gravado', pronto: '🎬 Vídeo pronto', postado: '✅ Postado'};
-  const TIPO = {enem: '📘 ENEM', curiosidade: '🧠 Curiosidade', concurso: '🏛️ Concurso', macete: '⚡ Macete', vestibular: '🎓 Vestibular', aula: '🖥️ Aula', longo: '🎥 Vídeo longo', pegadinha: '🪤 Pegadinha', desafio: '🧩 Desafio', corte: '✂️ Corte'};
+  const TIPO = {enem: '📘 ENEM', curiosidade: '🧠 Curiosidade', concurso: '🏛️ Concurso', macete: '⚡ Macete', vestibular: '🎓 Vestibular', aula: '🖥️ Aula', longo: '🎥 Vídeo longo', pegadinha: '🪤 Pegadinha', desafio: '🧩 Desafio', corte: '✂️ Corte', resposta: '✅ Resposta', vida: '🤳 Matemática da vida'};
   const DIAS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
   const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
   let plano = null, doApp = new Map(), criando = false;
@@ -80,8 +81,13 @@ const Rotina = (() => {
     const e = etapa(x), d = diaPost(s, x), rs = ligados(x);
     const div = document.createElement('div');
     div.className = 'rotitem e-' + e;
-    div.innerHTML = `<div class="rottopo"><span>${TIPO[x.tipo] || x.tipo}</span>${comData ? `<span>${DIAS[x.dia]} · ${fmt(d)}</span>` : ''}</div>
-      <b>${esc(x.titulo)}</b>
+    const quando = [comData ? `${DIAS[(d.getDay() + 6) % 7]} · ${fmt(d)}` : '', x.hora ? '🕒 ' + x.hora : ''].filter(Boolean).join(' · ');
+    const tx = x.texto, linha = (rot, t) => t ? `<p><b>${rot}</b> ${esc(t)}</p>` : '';
+    div.innerHTML = `<div class="rottopo"><span>${TIPO[x.tipo] || x.tipo}</span>${quando ? `<span>${quando}</span>` : ''}</div>
+      <b>${esc(x.titulo)}</b>${tx ? `<details class="rotroteiro"><summary>📄 Roteiro, legenda e cartão</summary>
+        ${linha('Questão:', tx.questao)}${linha('Como gravar:', tx.como)}<p>${esc(tx.fala)}</p>
+        ${linha('Legenda:', tx.legenda)}${linha('Comentário fixado:', tx.fixado)}
+        ${x.cartao ? `<img loading="lazy" src="${esc(BASE_R + x.cartao)}" alt="cartão">` : ''}</details>` : ''}
       <div class="rotbarra">${ETAPAS.map((n, k) => `<i class="${k <= ETAPAS.indexOf(e) ? 'on' : ''}"></i>`).join('')}</div>
       <div class="rotacoes"><em>${ROTULO[e]}</em></div>`;
     const ac = div.querySelector('.rotacoes');
@@ -92,6 +98,10 @@ const Rotina = (() => {
     });
     else if (x.roteiro && e !== 'postado') bt('🎙️ Gravar', 'sec', () => tela('gravar'));
     if (e === 'ideia' && x.gerar) bt('✨ Criar roteiro', 'principal', b => criar(x, b));
+    if (x.cartao && e !== 'postado') bt('🖼️ Cartão', 'sec', () => window.open(BASE_R + x.cartao, '_blank'));
+    if (tx && tx.legenda && e !== 'postado') bt('📋 Legenda', 'sec', async b => {
+      try { await navigator.clipboard.writeText(tx.legenda); b.textContent = '✔️ Copiada'; } catch { prompt('Copie a legenda:', tx.legenda); }
+    });
     if (e !== 'ideia') bt(e === 'postado' ? '↩︎' : '✅ Postei', e === 'postado' ? 'sec' : 'sec', () => {
       const p = lerLS('rotinaPostado', {}); if (p[x.id]) delete p[x.id]; else p[x.id] = Date.now(); gravarLS('rotinaPostado', p); desenhar();
     });
@@ -113,12 +123,13 @@ const Rotina = (() => {
     const h3 = t => { const h = document.createElement('h3'); h.textContent = t; c.append(h); };
     h3(`📲 Postar hoje · ${DIAS[(d.getDay() + 6) % 7]}, ${fmt(d)}`);
     let achou = false;
-    for (const s of semanas()) s.itens.forEach(x => { if (+diaPost(s, x) === +d) { c.append(cartao(s, x, false)); achou = true; } });
+    for (const s of semanas()) s.itens.filter(x => +diaPost(s, x) === +d).sort((a, b) => (a.hora || '').localeCompare(b.hora || '', 'pt', {numeric: true}))
+      .forEach(x => { c.append(cartao(s, x, false)); achou = true; });
     if (!achou) c.insertAdjacentHTML('beforeend', '<p class="dica">Nada para postar hoje. A semana começa na segunda.</p>');
     const prox = semanas().find(s => data(s.grava) >= d);
     if (prox && prox.itens.length) {
       const dg = data(prox.grava), falta = Math.round((dg - d) / 864e5);
-      h3(falta === 0 ? '🎙️ Gravar hoje' : `🎙️ Próxima gravação · dom, ${fmt(dg)} (em ${falta} dia${falta > 1 ? 's' : ''})`);
+      h3(falta === 0 ? '🎙️ Gravar hoje' : `🎙️ Próxima gravação · ${DIAS[(dg.getDay() + 6) % 7]}, ${fmt(dg)} (em ${falta} dia${falta > 1 ? 's' : ''})`);
       c.append(cabecalho(prox));
       const sem = prox.itens.filter(x => etapa(x) === 'ideia').length;
       if (sem) c.insertAdjacentHTML('beforeend', `<p class="dica">${sem} vídeo${sem > 1 ? 's' : ''} ainda sem roteiro: toque em <b>✨ Criar roteiro</b> e o app monta com o Gemini (de graça).</p>`);
@@ -144,7 +155,7 @@ const Rotina = (() => {
       const det = document.createElement('details');
       det.className = 'mais rotcal' + (passou ? ' passou' : '');
       const n = s.itens.length, feitos = s.itens.filter(x => etapa(x) === 'postado').length;
-      det.innerHTML = `<summary><span>🎙️ dom ${fmt(data(s.grava))}</span> <b>${esc(s.tema)}</b> <small>${n ? `${feitos}/${n} postados` : 'a planejar'}</small></summary>`;
+      det.innerHTML = `<summary><span>🎙️ ${DIAS[(data(s.grava).getDay() + 6) % 7]} ${fmt(data(s.grava))}</span> <b>${esc(s.tema)}</b> <small>${n ? `${feitos}/${n} postados` : 'a planejar'}</small></summary>`;
       det.append(cabecalho(s));
       s.itens.forEach(x => det.append(cartao(s, x)));
       if (!n) det.insertAdjacentHTML('beforeend', '<p class="dica">Questões ainda não escolhidas.</p>');
@@ -156,6 +167,7 @@ const Rotina = (() => {
   const EXPLICA = {
     enem: 'Toda semana: <b>4 questões do ENEM</b> (fácil → difícil), <b>1 curiosidade</b> e <b>1 aula resumida</b>, no assunto que mais cai.',
     concurso: 'Toda semana: <b>4 questões de concurso</b> (FGV, Cebraspe, Vunesp, Cesgranrio), <b>1 macete</b> e <b>1 aula resumida</b>, na ordem do módulo de concursos.',
+    instagram: 'Concursos no Instagram: <b>desafio às 19h</b> e a <b>resposta às 12h do dia seguinte</b> (13 reels em 7 dias, e no último dia a “Matemática da vida”). Os roteiros já estão prontos: pode gravar vários de uma vez. Em <b>📄 Roteiro</b> estão a fala, a legenda e o comentário fixado; o <b>🖼️ Cartão</b> (fundo transparente) vai por cima do vídeo no CapCut. A resposta sempre começa com o cartão na tela.',
     logica: 'Toda semana, pelo livro de Raciocínio Lógico: <b>2 vídeos longos</b> no YouTube (ter = aula, sex = treino), <b>3 curtos gravados</b> (pegadinha, desafio, curiosidade) e <b>3 cortes</b> dos longos, um curto por dia de seg a sáb no Reels e no Shorts. Grava tudo no domingo.',
   };
   function desenhar() {
@@ -165,7 +177,7 @@ const Rotina = (() => {
     document.querySelectorAll('[data-rt]').forEach(b => b.classList.toggle('on', b.dataset.rt === trilha));
     if (!semanas().length) { c.innerHTML = '<p class="dica">O cronograma ainda não chegou. Abra com internet.</p>'; return; }
     ({hoje: vistaHoje, semana: vistaSemana, calendario: vistaCalendario})[vista](c);
-    c.insertAdjacentHTML('beforeend', `<p class="dica" style="margin-top:18px">${EXPLICA[trilha]}${trilha === 'logica' ? '' : ' Grava no domingo e posta 1 por dia.'} Plano de ${plano.atualizado.split('-').reverse().join('/')}.</p>`);
+    c.insertAdjacentHTML('beforeend', `<p class="dica" style="margin-top:18px">${EXPLICA[trilha]}${trilha === 'logica' || trilha === 'instagram' ? '' : ' Grava no domingo e posta 1 por dia.'} Plano de ${plano.atualizado.split('-').reverse().join('/')}.</p>`);
   }
 
   async function mostrar() {

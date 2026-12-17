@@ -212,6 +212,8 @@ body.gravando-voz nav{display:none}
 .rotitem b{display:block;margin:3px 0}
 .rotitem small{display:block;color:#667;font-size:13px}
 .rotbarra{display:flex;gap:4px;margin:8px 0 4px}.rotbarra i{flex:1;height:6px;border-radius:3px;background:var(--cinza)}.rotbarra i.on{background:var(--lar)}
+.rotroteiro{margin:6px 0 8px;font-size:14px}.rotroteiro summary{font-weight:700;color:#3d7bd9;cursor:pointer}
+.rotroteiro p{margin:6px 0;white-space:pre-line}.rotroteiro p b{display:inline}.rotroteiro img{max-width:100%;border-radius:8px;background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/16px 16px;margin-top:6px}
 .rotacoes{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rotacoes em{flex:1;font-style:normal;font-size:14px;font-weight:700}
 .rotacoes button{margin:0;width:auto;padding:8px 14px;font-size:15px}
 .rotcal summary{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}.rotcal summary span{font-size:13px;color:#667}.rotcal summary small{color:var(--lar);margin-left:auto}
@@ -357,6 +359,19 @@ body.gravando-voz nav{display:none}
     <div id="ehoje"></div>
     <div id="eadiantar"></div>
     <details class="mais"><summary>📅 Próximos 7 dias</summary><div id="esemana"></div></details>
+    <details class="mais"><summary>🧭 Estratégia para voltar a estudar (sem tempo)</summary>
+      <p><b>O segredo é não depender de tempo sobrando.</b> Pouco, todo dia, vence muito, de vez em quando.</p>
+      <p><b>1. O mínimo inegociável: 30 min, de segunda a sábado.</b> É um bloco da Lista Única (~8 a 10 questões). Domingo fica livre: é dia de gravar.</p>
+      <p><b>2. Sábado tem revisão:</b> as questões que você anotou como erradas na semana aparecem sozinhas para refazer.</p>
+      <p><b>3. Suba por degraus.</b> Comece no 😮‍💨 <b>Sem tempo</b> (questões todo dia + 2 leituras curtas no livro, ~4 h por semana). Bateu 80% da meta duas semanas seguidas (o relógio avisa)? Suba para 🙂 <b>Normal</b>. Só depois, 🔥.</p>
+      <div id="epresets" class="eprios"></div>
+      <p><b>4. Atrasou? Não existe dívida.</b> O plano só empurra o que falta. Nunca faça dois dias num só para “compensar”: é assim que se larga de novo.</p>
+      <p><b>5. Deixe pronto para encaixar:</b> o PDF da Lista Única no celular ou no tablet e um caderno na bolsa. O bloco cabe no intervalo entre aulas, na espera do médico, antes de dormir.</p>
+      <p><b>6. Ligue o ▶️ do relógio</b> ao começar: o que se mede, melhora.</p>
+      <p><b>7. A escada da Lista Única:</b> em cada assunto você faz um bloco de cada nível, do N1 (concursos) ao N5 (ITA e IME), e passa ao assunto seguinte. Concursos e ENEM vêm primeiro porque é o que você ensina e grava; o ITA/IME no fim mantém a cabeça afiada. Semana apertada? Desligue o N5 em “⚙️ Ajustar o plano”.</p>
+      <p><b>8. Erro vira pauta:</b> a questão que te derrubou é ótima para vídeo. Anote o número e leve para a 🎬 Rotina.</p>
+    </details>
+    <details class="mais"><summary>🎯 Lista Única: progresso por assunto</summary><div id="elu"></div></details>
     <details class="mais"><summary>🗺️ Trilha completa (⭐ = reforço)</summary>
       <p class="dica">⭐ marca a aula em que você sente dificuldade: entram <b>50 min de leitura no livro</b> antes dos slides e <b>30 min dando a aula em voz alta</b> no fim. “✓ Já sei” tira a aula da fila.</p>
       <div id="etrilha"></div></details>
@@ -367,6 +382,10 @@ body.gravando-voz nav{display:none}
       <p><b>Lacerda</b> para aritmética e Matemática Básica; <b>Manual de RLM</b> para lógica. Cada aula com ⭐ já mostra qual livro abrir.</p>
       <p><b>📗 Livros inteiros:</b> além disso, cada capítulo do <b>FME</b> (vol. 1 a 7, 9, 10 e 11) e do <b>Lacerda</b> tem a <b>sua própria trilha</b>, com horário próprio (1 h por dia), andando junto com a das aulas: os capítulos na ordem do curso, com leitura, exercícios propostos e, no fim de cada volume, as questões de vestibular. Nas aulas com ⭐ o capítulo do livro vai para a trilha das aulas, junto da aula. Os volumes com 📌 (em “⚙️ Ajustar o plano”) vêm primeiro, inteiros. O vol. 8 (limites e derivadas) fica de fora porque cálculo não é assunto do curso. O padrão é fazer só os exercícios ímpares; em “⚙️ Ajustar o plano” dá para trocar.</p></details>
     <details class="mais"><summary>⚙️ Ajustar o plano</summary>
+      <label>🎯 Questões (Lista Única): minutos em cada dia</label>
+      <div id="ediasq" class="edias"></div>
+      <label>Níveis da Lista Única que entram</label>
+      <div id="eniveis"></div>
       <label>🖥️ Aulas: minutos em cada dia</label>
       <div id="edias" class="edias"></div>
       <label>📗 Livros: minutos em cada dia</label>
@@ -393,7 +412,7 @@ body.gravando-voz nav{display:none}
 
   <section class="tela" id="rotina" hidden>
     <h2>Rotina <span>de vídeos</span></h2>
-    <div class="seg rottrilha"><button data-rt="enem">📘 ENEM</button><button data-rt="concurso">🏛️ Concurso</button><button data-rt="logica">🧩 Lógica</button></div>
+    <div class="seg rottrilha"><button data-rt="enem">📘 ENEM</button><button data-rt="concurso">🏛️ Concurso</button><button data-rt="logica">🧩 Lógica</button><button data-rt="instagram">📸 Instagram</button></div>
     <div class="seg"><button data-rv="hoje">📲 Hoje</button><button data-rv="semana">🗓️ Semana</button><button data-rv="calendario">📅 Calendário</button></div>
     <div id="rotconteudo"></div>
   </section>

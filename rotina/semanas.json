@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-15",
+ "atualizado": "2026-12-17",
  "trilhas": {
   "enem": [
    {
@@ -1653,6 +1653,224 @@
     "aula": "cap. 15",
     "porque": "mês 2",
     "itens": []
+   }
+  ],
+  "instagram": [
+   {
+    "grava": "2026-12-16",
+    "tema": "Semana 1: desafio às 19h → resposta às 12h",
+    "aula": "",
+    "porque": "teste com 6 questões reais (% de erro do QConcursos) + Matemática da vida",
+    "itens": [
+     {
+      "id": "insta-2026-12-16-d1-19h",
+      "dia": 0,
+      "hora": "19h",
+      "tipo": "desafio",
+      "titulo": "Q1: Selos da refeição",
+      "etapa": "roteiro",
+      "texto": {
+       "fala": "Essa aqui parece conta de padaria... e 78% do povo errou no QConcursos.\nCada refeição custa 20 reais e vem com um selo. Cinco selos valem uma refeição.\nCom 900 reais, quantas refeições dá pra fazer, NO MÁXIMO?\nComenta a tua letra aí. Amanhã meio-dia eu trago a resposta... e o porquê de quase todo mundo ter errado.",
+       "legenda": "Essa é de prova de prefeitura e derrubou 78% de quem tentou. Qual a tua? 👇",
+       "fixado": "Resposta amanhã às 12h 👀 Quem acertar eu respondo!",
+       "questao": "IDHTEC 2023, Pref. de Ilha de Itamaracá-PE (QC Q2342390)",
+       "como": ""
+      },
+      "cartao": "rotina/insta/2026-12-16-d1-desafio.png"
+     },
+     {
+      "id": "insta-2026-12-16-d2-12h",
+      "dia": 1,
+      "hora": "12h",
+      "tipo": "resposta",
+      "titulo": "Q1: Selos da refeição",
+      "etapa": "roteiro",
+      "texto": {
+       "fala": "Ontem eu perguntei: com 900 reais e refeição a 20, quantas refeições no máximo? 73% marcaram 54. E é 56. Bora ver.\n900 dividido por 20: 45 refeições, então 45 selos.\n45 selos dão 9 refeições grátis... e cada uma delas TAMBÉM vem com selo. Mais 9 selos.\n9 selos: troco 5, ganho 1 refeição e 1 selo. Fico com 4 + 1 = 5 selos.\nTroco esses 5: mais 1 refeição. Sobra 1 selo.\nTotal: 45 + 9 + 1 + 1 = 56. Letra D.\nO erro de quem marcou 54 foi esquecer que a refeição de graça também dá selo.\nPegadinha de concurso é assim: a banca não esconde a conta, esconde um detalhe.",
+       "legenda": "Acertou? O detalhe que derrubou 73% foi esse 👆 Salva pra não cair mais.",
+       "fixado": "Hoje às 19h tem outra. Essa é de SEFAZ 👀",
+       "questao": "",
+       "como": ""
+      },
+      "cartao": "rotina/insta/2026-12-16-d2-resposta.png"
+     },
+     {
+      "id": "insta-2026-12-16-d2-19h",
+      "dia": 1,
+      "hora": "19h",
+      "tipo": "desafio",
+      "titulo": "Q2: Negação do \"nenhum\"",
+      "etapa": "roteiro",
+      "texto": {
+       "fala": "Prova de SEFAZ. Negação. 66% erraram.\nQual é a negação de 'Nenhum número natural é primo e é par'?\nCinco alternativas, só uma certa. Lê com calma... e comenta.\nAmanhã meio-dia eu mostro onde quase todo mundo escorregou.",
+       "legenda": "Negação de \"nenhum\" derruba muita gente. Qual a tua? 👇",
+       "fixado": "Resposta amanhã às 12h. Dica: cuidado com o \"ou\" 😏",
+       "questao": "FEPESE 2010, SEFAZ-SC (QC Q67821)",
+       "como": ""
+      },
+      "cartao": "rotina/insta/2026-12-16-d2-desafio.png"
+     },
+     {
+      "id": "insta-2026-12-16-d3-12h",
+      "dia": 2,
+      "hora": "12h",
+      "tipo": "resposta",
+      "titulo": "Q2: Negação do \"nenhum\"",
+      "etapa": "roteiro",
+      "texto": {
+       "fala": "Negação de 'Nenhum número natural é primo e é par'. 35% marcaram a C... e a certa é a A.\nMacete: a negação do NENHUM é EXISTE UM (ou 'algum').\n'Nenhum é primo e par' é o mesmo que dizer 'não existe um que seja primo e par'.\nNegou? 'Existe um que é primo e é par.' Só isso. O resto da frase fica IGUAL.\nQuem marcou a C trocou o 'e' pelo 'ou'. Isso é De Morgan, que é outra história. Aqui não se mexe no meio.\nE olha que coisa: o número 2 é primo e é par. Então a frase original é falsa, e a negação é verdadeira.\nResposta: letra A.",
+       "legenda": "NENHUM → EXISTE UM. O meio da frase não muda. Salva esse macete 📌",
+       "fixado": "Hoje às 19h: questão da PM-SP 🚔",
+       "questao": "",
+       "como": ""
+      },
+      "cartao": "rotina/insta/2026-12-16-d3-resposta.png"
+     },
+     {
+      "id": "insta-2026-12-16-d3-19h",
+      "dia": 2,
+      "hora": "19h",
+      "tipo": "desafio",
+      "titulo": "Q3: Sequência da PM-SP",
+      "etapa": "roteiro",
+      "texto": {
+       "fala": "Questão de Soldado da PM de São Paulo, Vunesp. Quase 1.800 pessoas resolveram no QConcursos e 4 em cada 10 erraram.\n1, 2, 4, 7, 11, 16, 22, 29... qual é o VIGÉSIMO termo?\nSem ficar escrevendo um por um, hein! Comenta a tua.",
+       "legenda": "Dá pra fazer em 10 segundos. Consegue? 👇",
+       "fixado": "Resposta amanhã às 12h com o macete pra não escrever 20 números ✍️",
+       "questao": "VUNESP 2023, PM-SP Soldado (QC Q3545039)",
+       "como": ""
+      },
+      "cartao": "rotina/insta/2026-12-16-d3-desafio.png"
+     },
+     {
+      "id": "insta-2026-12-16-d4-12h",
+      "dia": 3,
+      "hora": "12h",
+      "tipo": "resposta",
+      "titulo": "Q3: Sequência da PM-SP",
+      "etapa": "roteiro",
+      "texto": {
+       "fala": "1, 2, 4, 7, 11... qual é o 20º termo? Resposta: 191, letra E.\nOlha a diferença entre um e outro: +1, +2, +3, +4, +5...\nEntão o 20º termo é o 1 inicial MAIS 1 + 2 + 3 + ... + 19.\nSoma de 1 até 19: pega o primeiro mais o último, 1 + 19 = 20, vezes 19, dividido por 2... dá 190.\n1 + 190 = 191.\nQuem escreveu um por um gastou 3 minutos e ainda errou na conta. Macete: viu a diferença aumentando de 1 em 1? É soma de 1 até n.",
+       "legenda": "Diferença crescendo de 1 em 1 = soma de 1 até n. Salva pra prova 📌",
+       "fixado": "Hoje às 19h: a pegadinha do desconto que pega até quem trabalha com venda 💸",
+       "questao": "",
+       "como": ""
+      },
+      "cartao": "rotina/insta/2026-12-16-d4-resposta.png"
+     },
+     {
+      "id": "insta-2026-12-16-d4-19h",
+      "dia": 3,
+      "hora": "19h",
+      "tipo": "desafio",
+      "titulo": "Q4: 10% de desconto, 10% de aumento...",
+      "etapa": "roteiro",
+      "texto": {
+       "fala": "Essa aqui é a pegadinha preferida das bancas, e 59% erraram.\nDesconto de 10%, depois aumento de 10%, depois mais um desconto de 10%. No total, isso dá um desconto de quanto?\nIgual a 10, maior que 10, menor que 10 ou 20%? Comenta!",
+       "legenda": "Pensa antes de responder, hein 😏 👇",
+       "fixado": "Resposta amanhã às 12h. Spoiler: não é 10% 👀",
+       "questao": "IDESG 2024, CONSPNOR-RJ (QC Q2521366)",
+       "como": ""
+      },
+      "cartao": "rotina/insta/2026-12-16-d4-desafio.png"
+     },
+     {
+      "id": "insta-2026-12-16-d5-12h",
+      "dia": 4,
+      "hora": "12h",
+      "tipo": "resposta",
+      "titulo": "Q4: 10% de desconto, 10% de aumento...",
+      "etapa": "roteiro",
+      "texto": {
+       "fala": "A resposta é B: desconto MAIOR que 10%. Só 41% acertaram.\nPorcentagem não se soma, se MULTIPLICA.\nDesconto de 10% é vezes 0,9. Aumento de 10% é vezes 1,1.\n0,9 vezes 1,1 vezes 0,9... dá 0,891.\nPagou 89,1% do preço, ou seja, desconto de 10,9%. Maior que 10%.\nQuem marcou 'igual a 10%' fez −10 + 10 − 10. Na prova, isso custa a vaga.\nTesta com 100 reais: 90, depois 99, depois 89,10.",
+       "legenda": "Porcentagem não soma, multiplica. Salva e manda pra quem vai fazer prova 📌",
+       "fixado": "Hoje às 19h: uma questão de prova pra PROFESSOR DE MATEMÁTICA... e 81% erraram 😳",
+       "questao": "",
+       "como": ""
+      },
+      "cartao": "rotina/insta/2026-12-16-d5-resposta.png"
+     },
+     {
+      "id": "insta-2026-12-16-d5-19h",
+      "dia": 4,
+      "hora": "19h",
+      "tipo": "desafio",
+      "titulo": "Q5: Prova de professor de matemática",
+      "etapa": "roteiro",
+      "texto": {
+       "fala": "Essa caiu numa prova pra PROFESSOR DE MATEMÁTICA. Mais de 1.700 pessoas resolveram no QConcursos... e 81% erraram.\nTrês afirmações. Quais estão corretas? Lê com calma, que tem armadilha nas três.\nComenta a tua, que amanhã eu desmonto uma por uma.",
+       "legenda": "Prova de professor de matemática. 81% erraram. E você? 👇",
+       "fixado": "Resposta amanhã às 12h. Dica: número negativo existe 😏",
+       "questao": "FUNDATEC 2025, Pref. de Gravataí-RS, Professor de Matemática (QC Q3854252)",
+       "como": ""
+      },
+      "cartao": "rotina/insta/2026-12-16-d5-desafio.png"
+     },
+     {
+      "id": "insta-2026-12-16-d6-12h",
+      "dia": 5,
+      "hora": "12h",
+      "tipo": "resposta",
+      "titulo": "Q5: Prova de professor de matemática",
+      "etapa": "roteiro",
+      "texto": {
+       "fala": "Só 19% acertaram: é APENAS I, letra A.\nI: a está entre 0 e 1, b é positivo. Multiplicar por um número menor que 1 diminui. Então ab é menor que b. Verdadeira.\nII: 'se ab > ac, então b > c'. Testa com a negativo: a = −1, b = 2, c = 3. ab = −2, ac = −3. −2 é maior que −3... mas 2 não é maior que 3. Falsa.\nIII: 'se ab = 0, então a = 0 E b = 0'. Não! Basta UM ser zero: a = 0 e b = 5 já dá zero. Falsa.\nPara provar que é falsa, basta UM exemplo. Esse é o macete.",
+       "legenda": "Para derrubar uma afirmação, basta 1 contraexemplo. Salva 📌",
+       "fixado": "Hoje às 19h: a última da semana, de Assembleia Legislativa 🏛️",
+       "questao": "",
+       "como": ""
+      },
+      "cartao": "rotina/insta/2026-12-16-d6-resposta.png"
+     },
+     {
+      "id": "insta-2026-12-16-d6-19h",
+      "dia": 5,
+      "hora": "19h",
+      "tipo": "desafio",
+      "titulo": "Q6: \"Se... então\" falso",
+      "etapa": "roteiro",
+      "texto": {
+       "fala": "Lógica de Assembleia Legislativa: 63% erraram.\nEm qual desses conjuntos a frase é FALSA?\n'Se algum número é maior que 8 e pelo menos um é par, então existe um número maior que 8 e par.'\nComenta a letra. Amanhã eu mostro o truque do 'se... então'.",
+       "legenda": "Quando é que um \"se... então\" é falso? 👇",
+       "fixado": "Resposta amanhã às 12h 👀",
+       "questao": "FUNDATEC 2018, AL-RS, Analista Legislativo (QC Q882169)",
+       "como": ""
+      },
+      "cartao": "rotina/insta/2026-12-16-d6-desafio.png"
+     },
+     {
+      "id": "insta-2026-12-16-d7-12h",
+      "dia": 6,
+      "hora": "12h",
+      "tipo": "resposta",
+      "titulo": "Q6: \"Se... então\" falso",
+      "etapa": "roteiro",
+      "texto": {
+       "fala": "Letra B. Só 37% acertaram.\nTruque: um 'se... então' só é falso quando a PRIMEIRA parte é verdadeira e a SEGUNDA é falsa. Vera Fischer: Verdade com Falso, dá Falso.\nEntão eu preciso de um conjunto que TENHA número maior que 8, TENHA número par... mas NÃO TENHA nenhum número que seja as duas coisas ao mesmo tempo.\nLetra B: 9, 11, 13 são maiores que 8; 4, 6, 2 são pares; e nenhum par passa de 8. Primeira parte verdadeira, segunda falsa. Frase falsa.\nNas outras, ou não tem maior que 8, ou não tem par, ou tem um par maior que 8, como o 10.",
+       "legenda": "\"Se... então\" só é falso no caso VERDADEIRO → FALSO. Salva 📌",
+       "fixado": "Gostou da semana? Comenta \"MAIS\" que eu faço a próxima 🔥",
+       "questao": "",
+       "como": ""
+      },
+      "cartao": "rotina/insta/2026-12-16-d7-resposta.png"
+     },
+     {
+      "id": "insta-2026-12-16-d7-19h",
+      "dia": 6,
+      "hora": "19h",
+      "tipo": "vida",
+      "titulo": "Matemática da vida",
+      "etapa": "roteiro",
+      "texto": {
+       "fala": "Sabe por que estudar um pouquinho todo dia funciona?\nSe você melhora 1% por dia, no fim do ano você está 1,01 elevado a 365... umas 37 vezes melhor.\nSe você piora 1% por dia, 0,99 elevado a 365... sobra 0,03. Quase nada.\nA diferença entre os dois é só 1% por dia. Concurso é isso: constância.",
+       "legenda": "1% por dia. Simples, né? 🔥",
+       "fixado": "Marca aquele amigo que estuda só na véspera 😂",
+       "questao": "",
+       "como": "selfie, câmera bem perto, em qualquer lugar (carro, sala, rua). Sem cartão de questão, só o texto no topo."
+      },
+      "cartao": "rotina/insta/2026-12-16-d7-vida.png"
+     }
+    ]
    }
   ]
  }

@@ -9,6 +9,8 @@ const Estudo = (() => {
     min: [180, 60, 60, 60, 60, 60, 180],  // domingo..sábado, em minutos
     porSlide: 1, porQuestao: 3, voz: 10,
     minLivros: [60, 60, 60, 60, 60, 60, 60],  // trilha dos livros: 1 h a mais por dia, em paralelo à das aulas
+    minQuestoes: [0, 30, 30, 30, 30, 30, 30],  // 🎯 trilha das questões da Lista Única (domingo livre: é dia de gravar)
+    niveisLU: {1: true, 2: true, 3: true, 4: true, 5: true},
     prioridade: ['FME 5'],  // volumes que abrem a trilha dos livros (inteiros, na ordem marcada): os assuntos difíceis
     livros: 2, porPagina: 1.5,  // livros inteiros (FME + Lacerda): 1 = todos os exercícios, 2 = ímpares, 3 = 1 a cada 3, 0 = fora
     trilhas: {principal: true, enem: true, concursos: true, mb: true},
@@ -19,7 +21,13 @@ const Estudo = (() => {
   const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
   const LIVRO_TRILHA = {mb: 'Lacerda, Praticando a Aritmética (capítulo do tema)', concursos: 'Manual Completo de RLM ou o FME do tema',
     enem: 'refaça as questões erradas olhando a resolução comentada'};
-  let dados = null, st = null;
+  let dados = null, st = null, lu = null, TODAS = new Map();
+  // 🧭 degraus do plano (dom..sáb, em minutos): começa no "sem tempo" e sobe quando bater a meta 2 semanas seguidas
+  const PRESETS = {
+    sem: {nome: '😮‍💨 Sem tempo', min: [0, 0, 0, 0, 0, 0, 0], minLivros: [0, 0, 30, 0, 30, 0, 0], minQuestoes: [0, 30, 30, 30, 30, 30, 30]},
+    normal: {nome: '🙂 Normal', min: [0, 0, 30, 0, 30, 0, 60], minLivros: [0, 40, 0, 40, 0, 40, 0], minQuestoes: [0, 30, 30, 30, 30, 30, 30]},
+    firme: {nome: '🔥 Pegando firme', min: [0, 60, 60, 60, 60, 60, 120], minLivros: [0, 60, 60, 60, 60, 60, 60], minQuestoes: [0, 40, 40, 40, 40, 40, 40]},
+  };
 
   const ler = () => { try { return {...PADRAO, ...JSON.parse(localStorage.getItem(CHAVE) || '{}')}; } catch { return {...PADRAO}; } };
   const gravar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch {} };
@@ -88,6 +96,19 @@ const Estudo = (() => {
     return fila.concat(primeiro, depois);
   }
 
+  /* 🎯 Lista Única: blocos de ~30 min (lista_unica.json, montado por montar_lista_unica.py), na ordem da escada:
+     em cada rodada, cada assunto sobe N1 → N5 com um bloco de cada nível. */
+  const NIV = {1: 'Nível 1 · Concursos', 2: 'Nível 2 · ENEM', 3: 'Nível 3 · Vestibulares regionais', 4: 'Nível 4 · Vestibulares concorridos e militares', 5: 'Nível 5 · ITA e IME'};
+  function tarefasLU() {
+    if (!lu) return [];
+    return lu.blocos.filter(b => st.niveisLU[b.nivel] !== false).map(b => ({id: b.id, aula: 'lu:' + b.assunto, tipo: 'questoes', min: b.min, rodada: b.rodada,
+      nome: `${b.assunto} · N${b.nivel}`,
+      txt: `Lista Única, p. ${b.p[0]}${b.p[1] > b.p[0] ? '–' + b.p[1] : ''}: ${b.q} ${b.q > 1 ? 'questões' : 'questão'}`,
+      det: `${NIV[b.nivel]} (${b.banca.replace(/ \((concursos|vestibular)\)/g, '')}) · rodada ${b.rodada}. ` +
+        (b.gab.length ? `Gabarito na${b.gab.length > 1 ? 's' : ''} p. ${b.gab.join(', ')}. ` : 'Discursiva: o PDF não traz gabarito. ') +
+        'Resolva sem olhar e anote as que errou.'}));
+  }
+
   // encaixa as tarefas que faltam nos dias, a partir de hoje (o que já foi feito hoje continua na lista de hoje)
   function agenda(fila, minutos = st.min, comRev = true, dias = 4000) {
     const pend = fila.filter(t => !st.feito[t.id]), out = [];
@@ -99,7 +120,7 @@ const Estudo = (() => {
       const sab = comRev && d.getDay() === 6 && cap > 0;
       if (sab && (n > 0 || errosAbertos.length || st.feito['rev:' + chave]))
         lista.push({id: 'rev:' + chave, tipo: 'rev', min: 30, nome: 'Revisão da semana', txt: 'Refazer as questões que você errou',
-          det: n === 0 ? (errosAbertos.length ? errosAbertos.map(k => `${(fila.find(t => t.id === k) || {nome: k}).nome.split(' · ')[0]}: ${st.erros[k]}`).join(' · ') : 'Nenhum erro anotado nesta semana. 👏') : 'As questões anotadas como erradas durante a semana.'});
+          det: n === 0 ? (errosAbertos.length ? errosAbertos.map(k => `${(TODAS.get(k) || {nome: k}).nome}: ${st.erros[k]}`).join(' · ') : 'Nenhum erro anotado nesta semana. 👏') : 'As questões anotadas como erradas durante a semana.'});
       let usado = lista.reduce((s, t) => s + t.min, 0);
       while (i < pend.length && cap > 0 && (usado + pend[i].min <= cap + 10 || usado === 0)) { lista.push(pend[i]); usado += pend[i].min; i++; }
       out.push({d, chave, cap, lista, usado});
@@ -108,21 +129,24 @@ const Estudo = (() => {
   }
 
   /* ---------------------------------------------------------------- telas */
-  const ICONE = {livro: '📚', slides: '🖥️', lista: '✏️', voz: '🎤', rev: '🔁'};
+  const ICONE = {livro: '📚', slides: '🖥️', lista: '✏️', voz: '🎤', rev: '🔁', questoes: '🎯'};
   function cartao(t, podeMarcar) {
     const f = !!st.feito[t.id];
     return `<div class="etarefa${f ? ' ok' : ''}" data-id="${esc(t.id)}">
       <label class="echeck">${podeMarcar ? `<input type="checkbox" ${f ? 'checked' : ''}>` : ''}
         <span><small>${esc(t.nome)} · ${hm(t.min)}</small><b>${ICONE[t.tipo]} ${esc(t.txt)}</b><em>${esc(t.det)}</em></span></label>
-      ${t.tipo === 'lista' && f ? `<input class="eerros" type="text" inputmode="numeric" placeholder="Errou alguma? Anote os números (ex.: 3, 7, 12)" value="${esc(st.erros[t.id] || '')}">` : ''}
+      ${(t.tipo === 'lista' || t.tipo === 'questoes') && f ? `<input class="eerros" type="text" inputmode="numeric" placeholder="Errou alguma? Anote os números (ex.: 3, 7, 12)" value="${esc(st.erros[t.id] || '')}">` : ''}
     </div>`;
   }
 
   // duas trilhas em paralelo, cada uma com o seu horário: aulas (slides + listas) e livros (FME + Lacerda).
   // Os capítulos das aulas com ⭐ ficam na trilha das aulas, junto da aula.
   function duas(fila) {
-    const A = fila.filter(t => !t.fase2), L = fila.filter(t => t.fase2);
-    return {A, L, agA: agenda(A, st.min, true), agL: L.length ? agenda(L, st.minLivros, false) : []};
+    const A = fila.filter(t => !t.fase2), L = fila.filter(t => t.fase2), Q = tarefasLU();
+    TODAS = new Map([...fila, ...Q].map(t => [t.id, t]));
+    const revA = st.min[6] > 0;  // a revisão de sábado fica na trilha das aulas; sem aula no sábado, vai para a das questões
+    return {A, L, Q, agA: agenda(A, st.min, revA), agL: L.length ? agenda(L, st.minLivros, false) : [],
+      agQ: Q.length ? agenda(Q, st.minQuestoes, !revA) : []};
   }
   const data = d => d.toLocaleDateString('pt-BR', {day: 'numeric', month: 'long', year: 'numeric'});
   function resumo(nome, f, ag, minutos) {
@@ -139,10 +163,10 @@ const Estudo = (() => {
 
   /* ---------------------------------------------------------------- ⏱️ relógio de estudo
      Conta o tempo de cada trilha. Guarda a hora em que começou, então continua contando com o app fechado. */
-  const TR = {A: '🖥️ Aulas', L: '📗 Livros'};
+  const TR = {A: '🖥️ Aulas', L: '📗 Livros', Q: '🎯 Questões'};
   const relo = s => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(Math.floor(s) % 60).padStart(2, '0')}`;
   const somaDia = (dia, t) => ((st.tempo[dia] || {})[t] || 0) + (st.rel && st.rel.t === t && iso(st.rel.ini) === dia ? (Date.now() - st.rel.ini) / 1000 : 0);
-  const metaDia = (t, d = new Date()) => ((t === 'A' ? st.min : st.minLivros)[dia(d).getDay()] || 0) * 60;
+  const metaDia = (t, d = new Date()) => (({A: st.min, L: st.minLivros, Q: st.minQuestoes}[t] || [])[dia(d).getDay()] || 0) * 60;
   function somar(dia, t, seg) { const x = st.tempo[dia] = st.tempo[dia] || {}; x[t] = Math.max(0, (x[t] || 0) + seg); }
   function pararRelogio() {
     if (!st.rel) return;
@@ -152,16 +176,16 @@ const Estudo = (() => {
   }
   function relogio() {
     const d = hoje(), sem = [...Array(7)].map((_, n) => mais(new Date(), -n));
-    const feitoSem = sem.reduce((s, x) => s + somaDia(iso(x), 'A') + somaDia(iso(x), 'L'), 0);
-    const metaSem = sem.reduce((s, x) => s + metaDia('A', x) + metaDia('L', x), 0);
-    q('#erelogio').innerHTML = Object.entries(TR).map(([t, nome]) => {
+    const feitoSem = sem.reduce((s, x) => s + Object.keys(TR).reduce((a, t) => a + somaDia(iso(x), t), 0), 0);
+    const metaSem = sem.reduce((s, x) => s + Object.keys(TR).reduce((a, t) => a + metaDia(t, x), 0), 0);
+    q('#erelogio').innerHTML = Object.entries(TR).filter(([t]) => t !== 'Q' || lu).map(([t, nome]) => {
       const seg = somaDia(d, t), meta = metaDia(t), on = st.rel && st.rel.t === t, pct = meta ? Math.min(100, 100 * seg / meta) : 0;
       return `<div class="erel${on ? ' on' : ''}" data-t="${t}">
         <button class="erelbt" data-rel="${t}">${on ? '⏸️' : '▶️'}</button>
         <span><b>${nome}</b> <i class="erelt">${relo(seg)}</i><small>${meta ? `meta de hoje: ${hm(meta / 60)}${seg >= meta ? ' ✅' : ''}` : 'sem meta hoje'}</small>
         <em class="ebarra"><i style="width:${pct}%"></i></em></span>
         <span class="erelaj"><button data-aj="${t}:-5">−5</button><button data-aj="${t}:5">+5</button></span></div>`;
-    }).join('') + `<p class="dica">Últimos 7 dias: <b>${hm(feitoSem / 60)}</b> estudados de ${hm(metaSem / 60)} planejados.</p>`;
+    }).join('') + `<p class="dica">Últimos 7 dias: <b>${hm(feitoSem / 60)}</b> estudados de ${hm(metaSem / 60)} planejados.${metaSem && feitoSem >= 0.8 * metaSem ? ' 🔥 Bateu 80% da meta: se bater de novo na próxima semana, suba um degrau em “🧭 Estratégia”.' : ''}</p>`;
   }
   setInterval(() => {  // atualiza só o número do relógio ligado, e avisa quando bater a meta do dia
     if (!st || !st.rel || !q('#erelogio') || q('#estudo').hidden) return;
@@ -173,21 +197,27 @@ const Estudo = (() => {
   function mostrar() {
     if (!dados) { carregar(); return; }
     relogio();
-    const fila = tarefas(), {A, L, agA, agL} = duas(fila);
-    q('#eresumo').innerHTML = resumo('🖥️ Aulas: slides e listas', A, agA, st.min) + (L.length ? resumo('📗 Livros: FME e Lacerda', L, agL, st.minLivros) : '');
-    const hA = agA[0], hL = agL[0];
-    q('#ehojetit').textContent = `Hoje · ${DIAS[hA.d.getDay()]}, ${br(hA.d)} · ${hm(hA.usado + (hL ? hL.usado : 0))}`;
-    q('#ehoje').innerHTML = blocoDia('🖥️ Aulas', hA, true) + blocoDia('📗 Livros', hL, true);
+    const fila = tarefas(), {A, L, Q, agA, agL, agQ} = duas(fila);
+    const tem = m => m.some(x => x > 0);
+    const rod = (Q.find(t => !st.feito[t.id]) || {}).rodada, fimRod = rod && agQ.find(x => x.lista.some(t => t.rodada === rod)) &&
+      [...agQ].reverse().find(x => x.lista.some(t => t.rodada === rod));
+    q('#eresumo').innerHTML = (Q.length && tem(st.minQuestoes) ? resumo('🎯 Questões: Lista Única', Q, agQ, st.minQuestoes) +
+      (fimRod ? `<p class="dica">🎯 Meta realista: fechar a <b>rodada ${rod}</b> (todos os assuntos, um bloco de cada nível) por volta de <b>${data(fimRod.d)}</b>.</p>` : '') : '') +
+      (tem(st.min) ? resumo('🖥️ Aulas: slides e listas', A, agA, st.min) : '') + (L.length && tem(st.minLivros) ? resumo('📗 Livros: FME e Lacerda', L, agL, st.minLivros) : '');
+    const hA = agA[0], hL = agL[0], hQ = agQ[0];
+    q('#ehojetit').textContent = `Hoje · ${DIAS[hA.d.getDay()]}, ${br(hA.d)} · ${hm(hA.usado + (hL ? hL.usado : 0) + (hQ ? hQ.usado : 0))}`;
+    q('#ehoje').innerHTML = blocoDia('🎯 Questões', hQ, true) + blocoDia('🖥️ Aulas', hA, true) + blocoDia('📗 Livros', hL, true);
     const adiantar = (h, ag, rot) => {
       const prox = h && h.lista.length && h.lista.every(t => st.feito[t.id]) && ag[1] ? ag[1].lista.find(t => !t.id.startsWith('rev:')) : null;
       return prox ? `<button class="sec" data-adiantar="${esc(prox.id)}">⏩ ${rot}: adiantar “${esc(prox.nome)} · ${esc(prox.txt)}”</button>` : '';
     };
-    q('#eadiantar').innerHTML = adiantar(hA, agA, 'Aulas') + adiantar(hL, agL, 'Livros');
+    q('#eadiantar').innerHTML = adiantar(hQ, agQ, 'Questões') + adiantar(hA, agA, 'Aulas') + adiantar(hL, agL, 'Livros');
     const li = x => x ? x.lista.map(t => `<li>${ICONE[t.tipo]} ${esc(t.nome)} — ${esc(t.txt)}</li>`).join('') : '';
-    q('#esemana').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => { const a = agA[n], l = agL[n], d = mais(new Date(), n);
-      return `<div class="edia"><b>${DIAS[d.getDay()]}, ${br(d)}</b> <span>${hm((a ? a.usado : 0) + (l ? l.usado : 0))}</span>
-      <ul>${li(a) + li(l) || '<li>sem estudo</li>'}</ul></div>`; }).join('');
+    q('#esemana').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => { const a = agA[n], l = agL[n], z = agQ[n], d = mais(new Date(), n);
+      return `<div class="edia"><b>${DIAS[d.getDay()]}, ${br(d)}</b> <span>${hm((a ? a.usado : 0) + (l ? l.usado : 0) + (z ? z.usado : 0))}</span>
+      <ul>${li(z) + li(a) + li(l) || '<li>sem estudo</li>'}</ul></div>`; }).join('');
     trilhaCompleta(fila);
+    trilhaLU(Q);
     ajustes();
   }
 
@@ -213,7 +243,26 @@ const Estudo = (() => {
     q('#etrilha').innerHTML = html;
   }
 
+  function trilhaLU(Q) {
+    const box = q('#elu');
+    if (!box) return;
+    if (!lu) { box.innerHTML = '<p class="dica">A Lista Única ainda não carregou (abra com internet).</p>'; return; }
+    const ok = Q.filter(t => st.feito[t.id]), rod = (lu.blocos.find(b => !st.feito[b.id] && st.niveisLU[b.nivel] !== false) || {}).rodada;
+    let html = `<p class="dica">${ok.length} de ${Q.length} blocos feitos${rod ? ` · você está na <b>rodada ${rod}</b>` : ''}. Em cada rodada, cada assunto sobe a escada N1 → N5 com um bloco de cada nível.</p>`;
+    lu.assuntos.forEach((a, i) => {
+      const bs = Q.filter(t => t.aula === 'lu:' + a), f = bs.filter(t => st.feito[t.id]).length;
+      const qs = lu.blocos.filter(b => b.assunto === a && st.niveisLU[b.nivel] !== false).reduce((s, b) => s + b.q, 0);
+      if (bs.length) html += `<div class="eaula${f === bs.length ? ' ok' : ''}"><span><b>${String(i + 1).padStart(2, '0')}</b> ${esc(a)}<small>${qs} questões · ${f}/${bs.length} blocos</small><em class="ebarra"><i style="width:${Math.round(100 * f / bs.length)}%"></i></em></span></div>`;
+    });
+    box.innerHTML = html;
+  }
+
   function ajustes() {
+    q('#ediasq').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<label>${DIAS[d].slice(0, 3)}<input type="number" min="0" max="600" step="10" data-diaq="${d}" value="${st.minQuestoes[d]}"></label>`).join('');
+    q('#eniveis').innerHTML = Object.entries(NIV).map(([n, nome]) => `<label class="check"><input type="checkbox" data-nivel="${n}" ${st.niveisLU[n] !== false ? 'checked' : ''}> ${esc(nome)}</label>`).join('');
+    const atual = Object.entries(PRESETS).find(([, p]) => ['min', 'minLivros', 'minQuestoes'].every(k => p[k].join() === st[k].join()));
+    q('#epresets').innerHTML = Object.entries(PRESETS).map(([k, p]) => { const h = ['min', 'minLivros', 'minQuestoes'].reduce((s, c) => s + p[c].reduce((a, b) => a + b, 0), 0);
+      return `<button class="${atual && atual[0] === k ? 'principal' : 'sec'}" data-preset="${k}">${p.nome} · ${hm(h)}/semana</button>`; }).join('');
     q('#edias').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<label>${DIAS[d].slice(0, 3)}<input type="number" min="0" max="600" step="10" data-dia="${d}" value="${st.min[d]}"></label>`).join('');
     q('#ediaslivros').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<label>${DIAS[d].slice(0, 3)}<input type="number" min="0" max="600" step="10" data-dial="${d}" value="${st.minLivros[d]}"></label>`).join('');
     q('#etrilhas').innerHTML = dados.trilhas.map(t => `<label class="check"><input type="checkbox" data-trilha="${t.id}" ${st.trilhas[t.id] !== false ? 'checked' : ''}> ${esc(t.nome)}</label>`).join('');
@@ -237,6 +286,8 @@ const Estudo = (() => {
       if (card && el.type === 'checkbox') return marcar(card.dataset.id, el.checked);
       if (el.classList.contains('eerros')) { st.erros[card.dataset.id] = el.value.trim(); delete st.revisado[card.dataset.id]; gravar(); return; }
       if (el.dataset.dia) st.min[+el.dataset.dia] = Math.max(0, +el.value || 0);
+      else if (el.dataset.diaq) st.minQuestoes[+el.dataset.diaq] = Math.max(0, +el.value || 0);
+      else if (el.dataset.nivel) st.niveisLU = {...st.niveisLU, [el.dataset.nivel]: el.checked};
       else if (el.dataset.dial) st.minLivros[+el.dataset.dial] = Math.max(0, +el.value || 0);
       else if (el.dataset.trilha) st.trilhas[el.dataset.trilha] = el.checked;
       else if (el.id === 'eslide') st.porSlide = Math.max(0.2, +el.value || 1);
@@ -253,6 +304,9 @@ const Estudo = (() => {
       if (b.dataset.rel) { const t = b.dataset.rel, era = st.rel && st.rel.t; pararRelogio();
         if (era !== t) st.rel = {t, ini: Date.now()}; gravar(); return relogio(); }
       if (b.dataset.aj) { const [t, m] = b.dataset.aj.split(':'); somar(hoje(), t, +m * 60); gravar(); return relogio(); }
+      if (b.dataset.preset) { const p = PRESETS[b.dataset.preset];
+        if (!confirm(`Trocar os horários para “${p.nome}”? O progresso continua igual.`)) return;
+        st.min = [...p.min]; st.minLivros = [...p.minLivros]; st.minQuestoes = [...p.minQuestoes]; gravar(); return mostrar(); }
       if (b.dataset.adiantar) { st.feito[b.dataset.adiantar] = hoje(); gravar(); return mostrar(); }
       if (b.dataset.prio) { const l = b.dataset.prio;
         st.prioridade = st.prioridade.includes(l) ? st.prioridade.filter(x => x !== l) : [...st.prioridade, l]; gravar(); return mostrar(); }
@@ -280,6 +334,7 @@ const Estudo = (() => {
     try {
       const r = await fetch(BASE + 'estudo.json', {cache: 'no-cache'});
       dados = await r.json();
+      try { const r2 = await fetch(BASE + 'lista_unica.json', {cache: 'no-cache'}); if (r2.ok) lu = await r2.json(); } catch {}
     } catch (e) { q('#ehoje').innerHTML = `<p class="dica">Não consegui abrir a trilha (${esc(e.message)}).</p>`; return; }
     mostrar();
   }
