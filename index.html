@@ -196,6 +196,13 @@ body:not(.gravando-voz) #gtexto p.agora{color:#FFD84D}
 #gcam{width:38%;border-radius:14px;float:right;margin:0 0 8px 8px;transform:scaleX(-1)}
 #gplay video,#gplay audio{width:100%;margin-top:8px;border-radius:12px}
 body.gravando-voz nav{display:none}
+/* 🎥 "Com o rosto": a câmera ocupa a tela toda e o texto passa por cima, no alto (perto da lente, o olhar fica na câmera) */
+body.gravando-rosto header{display:none}
+body.gravando-rosto #gcam{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;object-fit:cover;border-radius:0;margin:0;float:none;z-index:60;background:#000}
+body.gravando-rosto #gtexto{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:10px;right:10px;margin:0;max-height:36vh;z-index:61;background:#0f1b2d8c;text-shadow:0 2px 6px #000}
+body.gravando-rosto .gbarra{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:61;margin:0;opacity:.85}
+body.gravando-rosto #gbotao{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 14px);width:auto;z-index:61;margin:0;opacity:.9}
+body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom) + 172px);z-index:61;margin:0;background:#fff;border-radius:10px;padding:4px 10px}
 .gblocos{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .gbloco{background:#fff;color:var(--navy);border:2px solid var(--cinza);padding:10px 14px}
 .gbloco.ok{border-color:#2e9e5b}

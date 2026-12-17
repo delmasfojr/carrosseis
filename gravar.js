@@ -264,6 +264,7 @@ const Gravar = (() => {
     $('#gbotao').classList.add('gravando');
     $('#gpronto').hidden = true;
     document.body.classList.add('gravando-voz');
+    document.body.classList.toggle('gravando-rosto', video);  // câmera em tela cheia com o texto por cima
     irPara(emBlocos() ? blocos()[bloco][0] : 0);
     clearTimeout(laco); karaoke();
     relogio = setInterval(() => { const s = Math.round((Date.now() - inicio) / 1000); $('#grelogio').textContent = `⏺ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 500);
@@ -274,7 +275,7 @@ const Gravar = (() => {
     clearInterval(relogio);
     clearTimeout(laco);
     $('#grelogio').textContent = '';
-    document.body.classList.remove('gravando-voz');
+    document.body.classList.remove('gravando-voz', 'gravando-rosto');
     $('#gbotao').textContent = '⏺ Gravar';
     $('#gbotao').classList.remove('gravando');
     if (atual && emBlocos() && descartar) mostrarBlocos();
