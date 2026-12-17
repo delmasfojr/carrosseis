@@ -241,18 +241,32 @@ const Gravar = (() => {
     ? ['video/mp4;codecs=avc1,mp4a', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm']
     : ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm']).find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
 
+  /** 🔍 zoom da câmera (quando o celular deixa): abre no zoom guardado ou no mínimo (o mais aberto) e mostra o controle */
+  async function zoomCamera(s) {
+    const box = $('#gzoom'), t = s.getVideoTracks()[0], caps = t && t.getCapabilities ? t.getCapabilities() : {};
+    box.hidden = !caps.zoom;
+    if (!caps.zoom) return;
+    const r = box.querySelector('input'), z = caps.zoom;
+    r.min = z.min; r.max = z.max; r.step = z.step || 0.1;
+    const aplicar = v => t.applyConstraints({advanced: [{zoom: +v}]}).catch(() => {});
+    r.value = Math.min(z.max, Math.max(z.min, lerLS('gravarZoom', z.min)));
+    await aplicar(r.value);
+    r.oninput = () => { aplicar(r.value); gravarLS('gravarZoom', +r.value); };
+  }
+
   async function comecar() {
     const video = $('#gmodo').value === 'rosto';
     gravarLS('gravarModo', $('#gmodo').value);
     try {
       stream = await navigator.mediaDevices.getUserMedia({
         audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1},
-        video: video ? {facingMode: 'user', width: {ideal: 1080}, height: {ideal: 1920}} : false,
+        // sem forçar 1080×1920: pedir esse formato fazia o celular cortar o sensor (zoom no rosto). resizeMode 'none' = imagem inteira da câmera
+        video: video ? {facingMode: 'user', height: {ideal: 1280}, resizeMode: 'none'} : false,
       });
     } catch (e) { return alert('Não consegui abrir o ' + (video ? 'microfone/câmera' : 'microfone') + ': ' + e.message); }
     const prev = $('#gcam');
     prev.hidden = !video;
-    if (video) { prev.srcObject = stream; prev.muted = true; prev.play().catch(() => {}); }
+    if (video) { prev.srcObject = stream; prev.muted = true; prev.play().catch(() => {}); zoomCamera(stream); }
     pedacos = [];
     const mime = tipos(video);
     rec = new MediaRecorder(stream, mime ? {mimeType: mime, audioBitsPerSecond: 128000, videoBitsPerSecond: 4_000_000} : undefined);
@@ -283,6 +297,7 @@ const Gravar = (() => {
     if (stream) stream.getTracks().forEach(t => t.stop());
     stream = null;
     $('#gcam').hidden = true;
+    $('#gzoom').hidden = true;
   }
 
   async function terminou() {

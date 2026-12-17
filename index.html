@@ -198,10 +198,13 @@ body:not(.gravando-voz) #gtexto p.agora{color:#FFD84D}
 body.gravando-voz nav{display:none}
 /* 🎥 "Com o rosto": a câmera ocupa a tela toda e o texto passa por cima, no alto (perto da lente, o olhar fica na câmera) */
 body.gravando-rosto header{display:none}
-body.gravando-rosto #gcam{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;object-fit:cover;border-radius:0;margin:0;float:none;z-index:60;background:#000}
+body.gravando-rosto #gcam{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;object-fit:contain;border-radius:0;margin:0;float:none;z-index:60;background:#000}
 body.gravando-rosto #gtexto{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:10px;right:10px;margin:0;max-height:36vh;z-index:61;background:#0f1b2d8c;text-shadow:0 2px 6px #000}
 body.gravando-rosto .gbarra{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:61;margin:0;opacity:.85}
 body.gravando-rosto #gbotao{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 14px);width:auto;z-index:61;margin:0;opacity:.9}
+#gzoom{display:none}
+body.gravando-rosto #gzoom:not([hidden]){display:flex;align-items:center;gap:8px;position:fixed;left:14px;right:110px;bottom:calc(env(safe-area-inset-bottom) + 172px);z-index:61;margin:0;background:#0f1b2dcc;color:#fff;border-radius:10px;padding:6px 10px;font-size:18px}
+body.gravando-rosto #gzoom input{flex:1}
 body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom) + 172px);z-index:61;margin:0;background:#fff;border-radius:10px;padding:4px 10px}
 .gblocos{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .gbloco{background:#fff;color:var(--navy);border:2px solid var(--cinza);padding:10px 14px}
@@ -442,6 +445,7 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
       <button id="gritmo" class="sec" style="width:100%;margin-top:8px"></button>
       <button id="gbotao">⏺ Gravar</button>
       <div id="grelogio"></div>
+      <label id="gzoom" hidden>🔍 <input type="range" min="1" max="1" step="0.1" value="1" aria-label="Zoom da câmera"></label>
       <div id="gtake"></div>
       <p class="dica"><b>Em blocos</b>: grava uma cena por vez e regrava só a que errou. <b>De uma vez</b>: lê o roteiro inteiro num take só (bom para vídeos de até 1 min). <b>Errou? Pausa e repete a frase inteira</b>: no PC vale a última vez. Gravando, <b>cada palavra acende no ritmo certo</b> (escolha a velocidade no botão de cima). Errou? Toque na frase para recomeçar nela.</p>
       <div id="gpronto" hidden>
