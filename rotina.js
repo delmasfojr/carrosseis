@@ -40,7 +40,8 @@ const Rotina = (() => {
   function etapa(x) {
     let e = ETAPAS.indexOf(x.etapa || 'ideia');
     for (const r of ligados(x)) e = Math.max(e, r.youtube ? 4 : r.video ? 3 : r.gravado ? 2 : 1);
-    if (lerLS('gravarStatus', {})[x.roteiro] === 'enviado') e = Math.max(e, 2);
+    const gs = lerLS('gravarStatus', {});
+    if (gs[x.roteiro] === 'enviado' || gs['rot-' + x.id]) e = Math.max(e, 2);  // 'rot-': gravado pelo 🎥 da Rotina
     if (lerLS('rotinaPostado', {})[x.id]) e = 4;
     return ETAPAS[Math.max(0, e)];
   }
@@ -77,6 +78,20 @@ const Rotina = (() => {
     // gerarPdf/gerarAssunto já levam para o roteiro pronto; a Rotina se redesenha quando ele voltar
   }
 
+  /** 🎥 o texto deste vídeo no formato do teleprompter da aba Gravar, já com a câmera da frente (ele mesmo se gravando) */
+  function paraGravar(s, x) {
+    if (x.texto && x.texto.fala) {
+      const linhas = x.texto.fala.split('\n').map(l => l.trim()).filter(Boolean), frases = [], cenas = [];
+      for (const l of linhas) { cenas.push(frases.length); frases.push(...(l.match(/[^.!?…]+[.!?…]*["”']?/g) || [l]).map(t => t.trim()).filter(Boolean)); }
+      const d = diaPost(s, x), quando = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      const nome = `${trilha === 'instagram' ? 'Instagram' : 'Rotina'} ${quando}${x.hora ? ' ' + x.hora : ''} - ${TIPO[x.tipo] ? TIPO[x.tipo].replace(/^\S+\s/, '') : x.tipo} - ${x.titulo}`;
+      return {id: 'rot-' + x.id, titulo: x.titulo, arquivo: nome.replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90),
+        tipo: 'Rotina', frases, cenas, segundos: Math.round(frases.join(' ').split(/\s+/).length / 2.2), rosto: true, modo: 'rosto'};
+    }
+    const rs = ligados(x), g = rs.length && typeof Gravar !== 'undefined' ? Gravar.deRoteiro(rs[0]) : null;
+    return g ? {...g, id: 'rot-' + x.id, rosto: true, modo: 'rosto'} : null;
+  }
+
   function cartao(s, x, comData = true) {
     const e = etapa(x), d = diaPost(s, x), rs = ligados(x);
     const div = document.createElement('div');
@@ -92,6 +107,8 @@ const Rotina = (() => {
       <div class="rotacoes"><em>${ROTULO[e]}</em></div>`;
     const ac = div.querySelector('.rotacoes');
     const bt = (txt, cls, fn) => { const b = document.createElement('button'); b.className = cls; b.textContent = txt; b.onclick = () => fn(b); ac.append(b); return b; };
+    const g = ['roteiro', 'gravado'].includes(e) ? paraGravar(s, x) : null;
+    if (g) bt(e === 'gravado' ? '🎥 Regravar' : '🎥 Gravar meu vídeo', e === 'gravado' ? 'sec' : 'principal', () => { tela('gravar'); Gravar.abrir(g); });
     if (rs.length) bt(rs.length > 1 ? `📂 Abrir (${rs.length})` : '📂 Abrir', 'sec', () => {
       if (rs.length > 1) { tela('roteiros'); return; }
       tela('roteiros'); Roteiro.abrir(rs[0].id);

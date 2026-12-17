@@ -96,7 +96,7 @@ const Gravar = (() => {
     atual = x; frase = 0;
     $('#glista').hidden = true; $('#gabas').hidden = true; $('#gfaixa').hidden = false;
     $('#gtitulo').textContent = x.titulo;
-    $('#gmodo').value = lerLS('gravarModo', x.rosto ? 'rosto' : 'voz');
+    $('#gmodo').value = x.modo || lerLS('gravarModo', x.rosto ? 'rosto' : 'voz');  // x.modo: a 🎬 Rotina abre já com a câmera
     montarTexto();
     bloco = 0;
     const salvo = await pegar(x.id);
