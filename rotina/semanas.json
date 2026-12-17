@@ -1679,6 +1679,23 @@
       "cartao": "rotina/insta/2026-12-16-d1-desafio.png"
      },
      {
+      "id": "insta-2026-12-16-d2-9h",
+      "dia": 1,
+      "hora": "9h",
+      "tipo": "react",
+      "titulo": "\"Onde tem dois sete, dois zeros?\"",
+      "etapa": "roteiro",
+      "texto": {
+       "fala": "Essa pergunta tá rodando a internet e o povo trava. Onde é que tem dois sete e dois zeros?\nPausa e responde aí.\nÉ a letra A, 7700. Dois algarismos sete, dois algarismos zero. Quem marcou 2720 leu 'dois mil setecentos e vinte'.\nIsso tem nome em concurso: interpretação. A banca não quer saber se você faz conta, quer saber se você lê o que ela perguntou.\nE na prova cai assim: quantos números de 3 algarismos têm exatamente dois setes? Comenta aí quanto deu.",
+       "legenda": "Você acertaria? Na prova a banca faz igualzinho 👀 (vídeo original: @maykefreitas_)",
+       "fixado": "Resposta do desafio: 26 ✅ 77X dá 9, 7X7 dá 9 e X77 dá 8 (X não pode ser 7 nem, no começo, 0)",
+       "questao": "@maykefreitas_ (2,4 mi; a mesma pergunta virou trend em outros perfis)",
+       "como": "tela dividida no CapCut: em cima só o trecho da pergunta (5–10 s), embaixo você. Comece pela sua reação, pause antes da resposta. Marque o perfil original na legenda.",
+       "link": "https://www.instagram.com/reel/Dga5h5YB4Ub/"
+      },
+      "cartao": "rotina/insta/2026-12-16-d2-react.jpg"
+     },
+     {
       "id": "insta-2026-12-16-d2-12h",
       "dia": 1,
       "hora": "12h",
@@ -1805,6 +1822,23 @@
        "como": ""
       },
       "cartao": "rotina/insta/2026-12-16-d5-desafio.png"
+     },
+     {
+      "id": "insta-2026-12-16-d6-9h",
+      "dia": 5,
+      "hora": "9h",
+      "tipo": "react",
+      "titulo": "\"% é cortar zeros?\"",
+      "etapa": "roteiro",
+      "texto": {
+       "fala": "Esse vídeo tem mais de 3 milhões de views, e a ideia é boa: porcentagem é dividir por 100.\nAgora deixa eu te dar o nível 2, que é o que cai em concurso.\nPrimeiro: x% de y é igual a y% de x. 8% de 50 parece difícil? Inverte: 50% de 8. Metade de 8: 4.\nSegundo: aumentar 20% é multiplicar por 1,2. Diminuir 10% é multiplicar por 0,9.\nE a pegadinha: um preço subiu 10% e depois caiu 10%. Voltou ao que era? Não! 1,1 vezes 0,9 dá 0,99. Ficou 1% mais barato.\nSalva, que isso cai em toda prova que tem porcentagem.",
+       "legenda": "Subiu 10% e caiu 10%: voltou ao preço? 🤔 (vídeo original: @mindset.enem)",
+       "fixado": "Ontem eu resolvi uma questão de concurso com essa pegadinha, tá no perfil 👆",
+       "questao": "@mindset.enem (3,3 mi, de 10/12). Vem no dia seguinte à resposta da Q4 (desconto e aumento), para não entregar a resposta antes",
+       "como": "tela dividida: em cima o trecho em que ele explica (5–10 s), embaixo você. Elogie a pessoa e acrescente o \"nível 2\". Marque o perfil original na legenda.",
+       "link": "https://www.instagram.com/reel/Dgv3ZOhg3sY/"
+      },
+      "cartao": "rotina/insta/2026-12-16-d6-react.jpg"
      },
      {
       "id": "insta-2026-12-16-d6-12h",
