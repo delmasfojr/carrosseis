@@ -143,6 +143,9 @@ const Rotina = (() => {
     for (const s of semanas()) s.itens.filter(x => +diaPost(s, x) === +d).sort((a, b) => (a.hora || '').localeCompare(b.hora || '', 'pt', {numeric: true}))
       .forEach(x => { c.append(cartao(s, x, false)); achou = true; });
     if (!achou) c.insertAdjacentHTML('beforeend', '<p class="dica">Nada para postar hoje. A semana começa na segunda.</p>');
+    const atual = semanas().find(s => d > data(s.grava) && d <= mais(data(s.grava), 7));
+    const vem = atual ? atual.itens.filter(x => diaPost(atual, x) > d && etapa(x) !== 'postado') : [];
+    if (vem.length) { h3('🔜 Próximos dias desta semana'); vem.forEach(x => c.append(cartao(atual, x))); }
     const prox = semanas().find(s => data(s.grava) >= d);
     if (prox && prox.itens.length) {
       const dg = data(prox.grava), falta = Math.round((dg - d) / 864e5);
