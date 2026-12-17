@@ -1,0 +1,328 @@
+/* ✍️ Resolver com a caneta (aba 📝 Questões): vídeo 9:16 de resolução feito no celular com a S Pen.
+   Cena 1 (CHAMADA): câmera da frente em tela cheia + a questão num cartão embaixo ("bora resolver?").
+   Cena 2 (LOUSA): a questão em cima (~30%) e a lousa quadriculada embaixo; só a caneta risca (dedo e palma não),
+                   o botão da S Pen apaga. A câmera desliga; o microfone continua.
+   Uma gravação só (canvas 1080×1920 + microfone → MediaRecorder): sai um MP4 pronto para salvar/compartilhar.
+   Dá para usar a lousa sem gravar (treino). O gabarito aparece só na tela, nunca no vídeo. */
+import {desenharTraco, novoId, espDe} from './tinta.js';
+
+const W = 1080, H = 1920, NAVY = '#0F1B2D', LAR = '#FF7A00', CREME = '#FFF6E6';
+let Q_H = 600;                         // altura da faixa da questão na cena 2: acompanha o recorte (até ~1/3 da tela)
+const CORES = [NAVY, LAR, '#D62828'];
+const TIPOS = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a', 'video/mp4',
+  'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+const tipo = () => TIPOS.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
+const CHAVE_FEITAS = 'questoesResolvidas';
+
+export const resolvidas = () => { try { return new Set(JSON.parse(localStorage.getItem(CHAVE_FEITAS) || '[]')); } catch { return new Set(); } };
+function marcarResolvida(id) { const s = resolvidas(); s.add(id); localStorage.setItem(CHAVE_FEITAS, JSON.stringify([...s])); }
+
+/* gabarito das nossas listas vem em LaTeX: deixa legível na tela */
+function latexLegivel(s) {
+  let t = String(s || '');
+  t = t.replace(/\\[dt]?frac\s*(\d)\s*(\d)/g, '$1/$2');
+  for (let i = 0; i < 4; i++) t = t.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)');
+  const SUP = {0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '-': '⁻'};
+  t = t.replace(/\^\{?(-?\d+)\}?/g, (_, n) => [...n].map(c => SUP[c]).join('')).replace(/\\to\b/g, '→');
+  return t.replace(/\\\\|\\ /g, '\n').replace(/\\(text|mathrm|textbf|mathbf|operatorname)\{([^{}]*)\}/g, '$2')
+    .replace(/\\sqrt\{([^{}]*)\}/g, '√($1)').replace(/\\cdot|\\times/g, '·').replace(/\\div/g, '÷')
+    .replace(/\\le(q)?\b/g, '≤').replace(/\\ge(q)?\b/g, '≥').replace(/\\neq?\b/g, '≠').replace(/\\approx/g, '≈')
+    .replace(/\\pi\b/g, 'π').replace(/\\infty/g, '∞').replace(/\\mathbb\s*\{?([NZQRC])\}?/g, '$1').replace(/\\in\b/g, '∈')
+    .replace(/\\%/g, '%').replace(/\\,|\\;|\\!|~/g, ' ').replace(/\{,\}/g, ',').replace(/\\(left|right)/g, '')
+    .replace(/\\[a-zA-Z]+/g, '').replace(/[{}$]/g, '').replace(/[ \t]+/g, ' ').trim();
+}
+
+const CSS = `
+#resolver{position:fixed;inset:0;z-index:70;background:#111;color:#fff;display:flex;flex-direction:column;font-family:'Open Sans',system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+#resolver .rbar{display:flex;gap:8px;align-items:center;padding:8px 10px;flex:none;flex-wrap:wrap;justify-content:center}
+#resolver .rbar.topo{justify-content:space-between;flex-wrap:nowrap}
+#resolver .rtit{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;text-align:center}
+#resolver button{border:0;border-radius:10px;padding:9px 12px;font:700 14px 'Open Sans',sans-serif;background:#2a3446;color:#fff;cursor:pointer}
+#resolver button.on{outline:3px solid ${LAR}}
+#resolver button.grava{background:#D62828;min-width:120px}
+#resolver button.lar{background:${LAR}}
+#resolver [hidden]{display:none!important}
+#resolver .apagado{opacity:.35;pointer-events:none}
+#resolver .cor{width:34px;height:34px;padding:0;border-radius:50%;border:3px solid #fff}
+#resolver .palco{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+#resolver canvas{max-width:100%;max-height:100%;aspect-ratio:9/16;touch-action:none;background:${CREME};border-radius:6px}
+#resolver .rec{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:#D62828;padding:3px 10px;border-radius:20px;font:700 13px sans-serif;pointer-events:none}
+#resolver .gab{position:absolute;left:12px;right:12px;top:12px;background:#fff;color:${NAVY};border-radius:12px;padding:12px 14px;font-size:15px;white-space:pre-wrap;box-shadow:0 6px 20px #0008;max-height:60%;overflow:auto}
+#resolver .gab b{color:${LAR}}
+#resolver .fim{position:absolute;inset:0;background:#000d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px}
+#resolver .fim video{max-height:62%;max-width:100%;border-radius:8px;background:#000}
+#resolver .fim .linha{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#resolver .aviso{font-size:12px;opacity:.75;text-align:center;padding:0 10px 6px}
+`;
+
+let ampliada = false, ultToque = 0, ui, cv, cx, fundo, fx, img, q, video, stream, rec, partes, cena, paginas, pag, atual, cor, esp, borracha, gravando, t0, laco, wake;
+const $ = s => ui.querySelector(s);
+
+/** abre a tela. dados = {id, img (url do recorte), titulo, gabarito (texto), aoFim()} */
+export async function abrir(dados) {
+  if (ui) return;
+  q = dados;
+  if (!document.getElementById('resolver-css')) {
+    const st = document.createElement('style'); st.id = 'resolver-css'; st.textContent = CSS; document.head.appendChild(st);
+  }
+  ui = document.createElement('div'); ui.id = 'resolver';
+  ui.innerHTML = `
+    <div class="rbar topo"><button id="rx">✕</button><div class="rtit"></div><button id="rgab">👁 Gabarito</button></div>
+    <div class="palco"><canvas width="${W}" height="${H}"></canvas><div class="rec" hidden>● REC 0:00</div></div>
+    <div class="rbar" id="rferr" hidden>
+      ${CORES.map((c, i) => `<button class="cor${i ? '' : ' on'}" data-cor="${c}" style="background:${c}"></button>`).join('')}
+      <button id="resp" title="espessura">✏️ média</button><button id="rborr">🧽</button><button id="rdesf">↶</button><button id="rpag">📄 Nova</button>
+    </div>
+    <div class="rbar">
+      <button id="rlousa" class="lar">✍️ Ir para a lousa</button>
+      <button id="rgrava" class="grava">⏺ Gravar</button>
+    </div>
+    <div class="aviso" id="raviso">Cena 1: faça a chamada olhando para a câmera. Depois toque em “Ir para a lousa”.</div>`;
+  document.body.appendChild(ui);
+  $('.rtit').textContent = q.titulo || '';
+  cv = ui.querySelector('canvas'); cx = cv.getContext('2d');
+  fundo = document.createElement('canvas'); fundo.width = W; fundo.height = H; fx = fundo.getContext('2d');
+  ampliada = false; paginas = [[]]; pag = 0; atual = null; cor = NAVY; esp = espDe(22); borracha = false; gravando = false; cena = 'chamada';
+  video = document.createElement('video'); video.muted = true; video.playsInline = true;
+
+  img = new Image(); img.crossOrigin = 'anonymous';
+  await new Promise(ok => { img.onload = ok; img.onerror = ok; img.src = dados.img; });
+  img = aparar(img);
+  // faixa da questão do tamanho do recorte (questão curta = mais lousa), entre 300 e 640 px
+  Q_H = img.naturalWidth ? Math.round(Math.min(640, Math.max(300, encaixe(img.naturalWidth, img.naturalHeight, W - 88, 560)[1] + 80))) : 300;
+
+  $('#rx').onclick = fechar;
+  $('#rgab').onclick = mostrarGabarito;
+  $('#rlousa').onclick = irParaLousa;
+  $('#rgrava').onclick = () => gravando ? parar() : gravar();
+  ui.querySelectorAll('[data-cor]').forEach(b => b.onclick = () => {
+    cor = b.dataset.cor; borracha = false; ui.querySelectorAll('#rferr button').forEach(x => x.classList.remove('on')); b.classList.add('on');
+  });
+  const ESPS = [['fina', 12], ['média', 22], ['grossa', 38]];
+  let ie = 1;
+  $('#resp').onclick = () => { ie = (ie + 1) % 3; esp = espDe(ESPS[ie][1]); $('#resp').textContent = '✏️ ' + ESPS[ie][0]; };
+  $('#rborr').onclick = () => { borracha = !borracha; $('#rborr').classList.toggle('on', borracha); };
+  $('#rdesf').onclick = () => { paginas[pag].pop(); redesenharFundo(); };
+  $('#rpag').onclick = () => { if (!paginas[pag].length) return; paginas.push([]); pag = paginas.length - 1; redesenharFundo(); };
+  ligarCaneta();
+  redesenharFundo();
+  laco = requestAnimationFrame(quadro);
+  await ligarCamera();  // pode esperar a permissão: o quadro já está desenhando
+}
+
+async function ligarCamera() {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: {facingMode: 'user', width: {ideal: 1280}, height: {ideal: 720}, frameRate: {ideal: 30}},
+      audio: {echoCancellation: true, noiseSuppression: true, autoGainControl: true}});
+  } catch (e) {
+    try { stream = await navigator.mediaDevices.getUserMedia({audio: true}); } catch { stream = null; }
+    if (ui) $('#raviso').textContent = 'Não consegui abrir a câmera' + (stream ? '' : ' nem o microfone') + ': ' + e.message;
+  }
+  if (!ui) { stream?.getTracks().forEach(t => t.stop()); stream = null; return; }  // fechou antes de a câmera abrir
+  if (stream && stream.getVideoTracks().length && cena === 'chamada') { video.srcObject = stream; await video.play().catch(() => {}); }
+}
+function desligarCamera() {
+  if (!stream) return;
+  stream.getVideoTracks().forEach(t => { t.stop(); stream.removeTrack(t); });
+  video.srcObject = null;
+}
+
+/* tira a margem branca do recorte (muitas questões têm alternativas curtas e sobra branco à direita):
+   assim a questão aparece maior no vídeo. Devolve um canvas com naturalWidth/naturalHeight, como uma imagem. */
+function aparar(im) {
+  if (!im.naturalWidth) return im;
+  const w = im.naturalWidth, h = im.naturalHeight, k = document.createElement('canvas');
+  k.width = w; k.height = h;
+  const g = k.getContext('2d', {willReadFrequently: true}); g.drawImage(im, 0, 0);
+  let d; try { d = g.getImageData(0, 0, w, h).data; } catch { return im; }
+  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4;
+    if (d[i] < 235 || d[i + 1] < 235 || d[i + 2] < 235) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  if (x1 < 0) return im;
+  const m = 14; x0 = Math.max(0, x0 - m); y0 = Math.max(0, y0 - m); x1 = Math.min(w - 1, x1 + m); y1 = Math.min(h - 1, y1 + m);
+  const c = document.createElement('canvas'); c.width = x1 - x0 + 1; c.height = y1 - y0 + 1;
+  const cc = c.getContext('2d'); cc.fillStyle = '#fff'; cc.fillRect(0, 0, c.width, c.height);
+  cc.drawImage(im, x0, y0, c.width, c.height, 0, 0, c.width, c.height);
+  c.naturalWidth = c.width; c.naturalHeight = c.height;
+  return c;
+}
+
+/* ---------- desenho do quadro ---------- */
+function encaixe(iw, ih, w, h) { const k = Math.min(w / iw, h / ih, 2.2); return [iw * k, ih * k]; }
+function retArred(c, x, y, w, h, r) { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
+function etiqueta(c, txt, x, y) {
+  c.font = '700 34px "Open Sans", sans-serif';
+  const w = c.measureText(txt).width + 40;
+  c.fillStyle = NAVY; retArred(c, x, y, w, 56, 28); c.fill();
+  c.fillStyle = '#fff'; c.textBaseline = 'middle'; c.fillText(txt, x + 20, y + 29);
+}
+function desenharQuestao(c, x, y, w, h) {
+  if (!img.naturalWidth) return;
+  const [iw, ih] = encaixe(img.naturalWidth, img.naturalHeight, w, h);
+  c.drawImage(img, x + (w - iw) / 2, y, iw, ih);
+  return ih;
+}
+/* cena 2: questão + lousa + traços já terminados (fica pronto num canvas de fundo; cada quadro só cola) */
+function redesenharFundo() {
+  const c = fx;
+  c.fillStyle = CREME; c.fillRect(0, 0, W, H);
+  // cartão da questão
+  c.fillStyle = '#fff'; retArred(c, 24, 24, W - 48, Q_H - 40, 22); c.fill();
+  c.strokeStyle = '#D9DDE3'; c.lineWidth = 2; c.stroke();
+  desenharQuestao(c, 44, 44, W - 88, Q_H - 80);
+  // lousa quadriculada
+  c.fillStyle = '#fff'; c.fillRect(0, Q_H, W, H - Q_H);
+  c.strokeStyle = '#E6F1FF'; c.lineWidth = 2;
+  c.beginPath();
+  for (let x = 40; x < W; x += 60) { c.moveTo(x, Q_H); c.lineTo(x, H); }
+  for (let y = Q_H + 40; y < H; y += 60) { c.moveTo(0, y); c.lineTo(W, y); }
+  c.stroke();
+  c.fillStyle = LAR; c.fillRect(0, Q_H - 6, W, 6);
+  if (paginas.length > 1) { c.font = '700 26px "Open Sans", sans-serif'; c.fillStyle = '#8892a0'; c.textAlign = 'right'; c.fillText(`página ${pag + 1}`, W - 24, H - 24); c.textAlign = 'left'; }
+  for (const t of paginas[pag]) desenharTraco(c, t);
+}
+function quadro() {
+  laco = requestAnimationFrame(quadro);
+  if (cena === 'chamada') {
+    cx.fillStyle = NAVY; cx.fillRect(0, 0, W, H);
+    if (video.videoWidth) {  // câmera cobrindo a tela toda, espelhada (como selfie)
+      const k = Math.max(W / video.videoWidth, H / video.videoHeight), vw = video.videoWidth * k, vh = video.videoHeight * k;
+      cx.save(); cx.translate(W, 0); cx.scale(-1, 1); cx.drawImage(video, (W - vw) / 2, (H - vh) / 2, vw, vh); cx.restore();
+    }
+    // cartão com a questão no terço de baixo
+    if (img.naturalWidth) {
+      const [iw, ih] = encaixe(img.naturalWidth, img.naturalHeight, W - 120, 620);
+      const y = H - ih - 150;
+      cx.fillStyle = '#fff'; retArred(cx, 40, y - 30, W - 80, ih + 60, 26); cx.fill();
+      cx.drawImage(img, (W - iw) / 2, y, iw, ih);
+      etiqueta(cx, q.titulo || 'Bora resolver?', 60, y - 100);
+    }
+  } else if (ampliada) {  // questão em tela cheia (toque na questão): para ler com calma no vídeo
+    cx.fillStyle = CREME; cx.fillRect(0, 0, W, H);
+    const [iw, ih] = encaixe(img.naturalWidth || 1, img.naturalHeight || 1, W - 80, H - 160);
+    cx.fillStyle = '#fff'; retArred(cx, 20, (H - ih) / 2 - 30, W - 40, ih + 60, 24); cx.fill();
+    if (img.naturalWidth) cx.drawImage(img, (W - iw) / 2, (H - ih) / 2, iw, ih);
+  } else {
+    cx.drawImage(fundo, 0, 0);
+    if (atual) desenharTraco(cx, atual);
+  }
+  if (gravando) {
+    const s = Math.floor((performance.now() - t0) / 1000);
+    $('.rec').textContent = `● REC ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  }
+}
+
+/* ---------- caneta: só pen (ou mouse, para testar no PC); dedo e palma não riscam ---------- */
+function ponto(e) {
+  const r = cv.getBoundingClientRect();
+  return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height, e.pointerType === 'pen' ? (e.pressure || .5) : .5];
+}
+function apagarEm(p) {
+  const raio = 30, antes = paginas[pag].length;
+  paginas[pag] = paginas[pag].filter(t => !t.pts.some(a => Math.hypot(a[0] - p[0], a[1] - p[1]) < raio + t.esp / 2));
+  if (paginas[pag].length !== antes) redesenharFundo();
+}
+function ligarCaneta() {
+  let apagando = false;
+  cv.addEventListener('pointerdown', e => {
+    if (cena !== 'lousa') return;
+    const p = ponto(e);
+    // tocar na questão (dedo ou caneta) amplia; tocar de novo em qualquer lugar volta para a lousa
+    if (ampliada || p[1] < Q_H) {
+      if (performance.now() - ultToque < 400) return;  // um toque só (alguns aparelhos mandam dois eventos)
+      ultToque = performance.now(); ampliada = !ampliada; $('#rferr').classList.toggle('apagado', ampliada); return; }
+    if (e.pointerType === 'touch') return;
+    e.preventDefault(); cv.setPointerCapture(e.pointerId);
+    // botão lateral da S Pen (barril = 2) ou ponta-borracha (32) apaga
+    apagando = borracha || (e.buttons & 2) || (e.buttons & 32);
+    if (apagando) { apagarEm(p); return; }
+    atual = {id: novoId(), tipo: 'caneta', cor, esp, pr: e.pointerType === 'pen', pts: [p]};
+  });
+  cv.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    if (apagando && e.buttons) { (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).forEach(k => apagarEm(ponto(k))); return; }
+    if (!atual) return;
+    for (const k of (e.getCoalescedEvents ? e.getCoalescedEvents() : [e])) {
+      const p = ponto(k); p[1] = Math.max(Q_H + 4, p[1]); atual.pts.push(p);
+    }
+  });
+  const soltar = () => {
+    apagando = false;
+    if (!atual) return;
+    paginas[pag].push(atual); atual = null; redesenharFundo();
+  };
+  cv.addEventListener('pointerup', soltar);
+  cv.addEventListener('pointercancel', soltar);
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+}
+
+/* ---------- cenas e gravação ---------- */
+function irParaLousa() {
+  cena = 'lousa'; desligarCamera(); redesenharFundo();
+  $('#rlousa').hidden = true; $('#rferr').hidden = false;
+  $('#raviso').textContent = 'Cena 2: só a S Pen risca (o dedo não). Botão da caneta apertado = borracha. Toque na questão para ampliar.';
+}
+async function gravar() {
+  if (!stream || !stream.getAudioTracks().length) {
+    try { const a = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}}); a.getAudioTracks().forEach(t => (stream ||= new MediaStream()).addTrack(t)); }
+    catch (e) { return alert('Preciso do microfone para gravar: ' + e.message); }
+  }
+  const saida = new MediaStream([...cv.captureStream(30).getVideoTracks(), ...stream.getAudioTracks()]);
+  const mt = tipo();
+  partes = [];
+  rec = new MediaRecorder(saida, {...(mt ? {mimeType: mt} : {}), videoBitsPerSecond: 6e6, audioBitsPerSecond: 128000});
+  rec.ondataavailable = e => { if (e.data.size) partes.push(e.data); };
+  rec.start(1000);
+  gravando = true; t0 = performance.now();
+  $('.rec').hidden = false; $('#rgrava').textContent = '⏹ Parar';
+  try { wake = await navigator.wakeLock?.request('screen'); } catch {}
+}
+async function parar() {
+  if (!rec) return;
+  const fim = new Promise(ok => { rec.onstop = ok; });
+  rec.stop(); await fim;
+  gravando = false; $('.rec').hidden = true; $('#rgrava').textContent = '⏺ Gravar';
+  try { await wake?.release(); } catch {} wake = null;
+  const ext = (rec.mimeType || '').includes('mp4') ? 'mp4' : 'webm';
+  const blob = new Blob(partes, {type: (rec.mimeType || 'video/webm').split(';')[0]});
+  rec = null;
+  marcarResolvida(q.id);
+  const nome = `${(q.titulo || 'Questão').replace(/[\\/:*?"<>|·]+/g, '-').replace(/\s+/g, ' ').trim()} - resolução.${ext}`;
+  const arq = new File([blob], nome, {type: blob.type});
+  const url = URL.createObjectURL(blob);
+  const fim_ = document.createElement('div'); fim_.className = 'fim';
+  fim_.innerHTML = `<b>Vídeo pronto (${Math.round(blob.size / 1e6 * 10) / 10} MB)</b><video src="${url}" controls playsinline></video>
+    <div class="linha"><button id="rcomp" class="lar">📲 Compartilhar</button><a id="rbaixar" download="${nome}" href="${url}"><button>⬇️ Salvar</button></a></div>
+    <div class="linha"><button id="rcont">✍️ Continuar na lousa</button><button id="rsair">Fechar</button></div>`;
+  $('.palco').appendChild(fim_);
+  fim_.querySelector('#rcomp').onclick = async () => {
+    if (navigator.canShare && navigator.canShare({files: [arq]})) { try { await navigator.share({files: [arq], title: nome}); } catch {} }
+    else fim_.querySelector('#rbaixar').click();
+  };
+  fim_.querySelector('#rcont').onclick = () => fim_.remove();
+  fim_.querySelector('#rsair').onclick = fechar;
+}
+function mostrarGabarito() {
+  const ja = $('.gab');
+  if (ja) return ja.remove();
+  const d = document.createElement('div'); d.className = 'gab';
+  d.innerHTML = '<b>Gabarito (só você vê; não sai no vídeo)</b>\n';
+  d.appendChild(document.createTextNode(q.gabarito || 'Sem gabarito para esta questão.'));
+  d.onclick = () => d.remove();
+  $('.palco').appendChild(d);
+}
+function fechar() {
+  if (gravando && !confirm('Parar e descartar a gravação?')) return;
+  try { if (rec && rec.state !== 'inactive') rec.stop(); } catch {}
+  try { wake?.release(); } catch {}
+  cancelAnimationFrame(laco);
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = null; rec = null; gravando = false;
+  ui.remove(); ui = null;
+  if (q && q.aoFim) q.aoFim();
+}
+
+window.Resolver = {abrir, resolvidas, latexLegivel};

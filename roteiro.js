@@ -711,6 +711,8 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
       const r = await fetch(BASE + BANCOS[f].arq, {cache: 'no-cache'});
       if (!r.ok) throw new Error(`não achei o banco de questões (${BANCOS[f].arq}).`);
       bancoQ[f] = await r.json();
+      // nas nossas listas ficam só as de uma resposta (múltipla escolha ou enunciado direto): sai quem tem itens a), b), c)…
+      if (f === 'basicas') bancoQ[f] = bancoQ[f].filter(q => !String(q.tex || '').includes('\\item'));
     }
     return bancoQ[f];
   }
@@ -744,7 +746,7 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
       localStorage.setItem('qassunto-' + f, selA.value); localStorage.setItem('qano-' + f, selN.value); localStorage.setItem('qesconder', chk.checked ? '1' : '0');
       mostrarQuestoes();
     };
-    const feitas = new Set(ler('questoesFeitas', []));
+    const feitas = new Set(ler('questoesFeitas', [])), resol = window.Resolver ? window.Resolver.resolvidas() : new Set();
     let doFiltro = qs.filter(q => (!selA.value || grupo(q) === selA.value) && (!selN.value || sub(q) === selN.value));
     if (f === 'enem') doFiltro = doFiltro.sort((a, b) => b.ano - a.ano || a.q - b.q);
     const lista_ = doFiltro.filter(q => !(chk.checked && feitas.has(q.id)));
@@ -756,8 +758,9 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
     $('#vlista').innerHTML = `<p class="dica">${lista_.length} questões${nFeitas ? ` · ${nFeitas} já viraram vídeo (escondidas)` : ''}.</p>` +
       lista_.slice(0, qMostrar).map(q => `<div class="qcard ${feitas.has(q.id) ? 'usado' : ''}">
         <div class="qimg"><img src="${BASE}${B.pasta}/${q.id}.jpg" loading="lazy" alt="${esc(titulo(q))}"></div>
-        <b>${esc(titulo(q))}${feitas.has(q.id) ? ' · já virou vídeo ✓' : ''}</b>${linhas(q)}
-        <button class="principal" data-q="${q.id}">🎬 Fazer vídeo</button></div>`).join('') +
+        <b>${esc(titulo(q))}${feitas.has(q.id) ? ' · já virou vídeo ✓' : ''}${resol.has(q.id) ? ' · resolvida com a caneta ✍️' : ''}</b>${linhas(q)}
+        <button class="principal" data-q="${q.id}">🎬 Fazer vídeo</button>
+        <button class="sec qcaneta" data-caneta="${q.id}">✍️ Resolver com a caneta</button></div>`).join('') +
       (lista_.length > qMostrar ? '<button id="qmais" class="sec" style="width:100%;margin-top:12px">Mostrar mais</button>' : '');
     $('#vlista').querySelectorAll('.qimg').forEach(d => {
       const im = d.querySelector('img'), medir = () => d.classList.toggle('curta', im.offsetHeight <= d.clientHeight + 2);
@@ -765,6 +768,13 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
       d.onclick = () => { if (!d.classList.contains('curta')) d.classList.toggle('aberta'); };
     });
     $('#vlista').querySelectorAll('[data-q]').forEach(b => b.onclick = () => videoDaQuestao(f, b.dataset.q, b));
+    $('#vlista').querySelectorAll('[data-caneta]').forEach(b => b.onclick = () => {
+      const q = qs.find(x => x.id === b.dataset.caneta);
+      if (!window.Resolver) return alert('A lousa ainda está carregando. Tente de novo em 1 segundo.');
+      window.Resolver.abrir({id: q.id, img: `${BASE}${B.pasta}/${q.id}.jpg`, titulo: titulo(q),
+        gabarito: f === 'enem' ? `Letra ${q.gab}${q.extraoficial ? ' (extraoficial)' : ''}` : window.Resolver.latexLegivel(q.res),
+        aoFim: () => mostrarQuestoes()});
+    });
     if ($('#qmais')) $('#qmais').onclick = () => mostrarQuestoes(true);
   }
   async function videoDaQuestao(f, id, botao) {
