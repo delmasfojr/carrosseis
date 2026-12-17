@@ -42,6 +42,8 @@ const CSS = `
 #resolver button.grava{background:#D62828;min-width:120px}
 #resolver button.lar{background:${LAR}}
 #resolver [hidden]{display:none!important}
+#resolver button:disabled{opacity:.35}
+#resolver #rnum{font:700 14px 'Open Sans',sans-serif;min-width:34px;text-align:center}
 #resolver .apagado{opacity:.35;pointer-events:none}
 #resolver .cor{width:34px;height:34px;padding:0;border-radius:50%;border:3px solid #fff}
 #resolver .palco{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
@@ -71,13 +73,14 @@ export async function abrir(dados) {
     <div class="palco"><canvas width="${W}" height="${H}"></canvas><div class="rec" hidden>● REC 0:00</div></div>
     <div class="rbar" id="rferr" hidden>
       ${CORES.map((c, i) => `<button class="cor${i ? '' : ' on'}" data-cor="${c}" style="background:${c}"></button>`).join('')}
-      <button id="resp" title="espessura">✏️ média</button><button id="rborr">🧽</button><button id="rdesf">↶</button><button id="rpag">📄 Nova</button>
+      <button id="resp" title="espessura">✏️ média</button><button id="rborr">🧽</button><button id="rdesf">↶</button><button id="rant">◀</button><span id="rnum">1/1</span><button id="rprox">▶</button><button id="rpag">📄 Nova</button>
     </div>
+    <div class="rbar" id="rposi"><button data-pos="0">⬆️ Em cima</button><button data-pos="0.5">↕️ Meio</button><button data-pos="1">⬇️ Embaixo</button></div>
     <div class="rbar">
       <button id="rlousa" class="lar">✍️ Ir para a lousa</button>
       <button id="rgrava" class="grava">⏺ Gravar</button>
     </div>
-    <div class="aviso" id="raviso">Cena 1: faça a chamada olhando para a câmera. Depois toque em “Ir para a lousa”.</div>`;
+    <div class="aviso" id="raviso">Cena 1: faça a chamada olhando para a câmera. Arraste a questão com o dedo para onde quiser. Depois toque em “Ir para a lousa”.</div>`;
   document.body.appendChild(ui);
   $('.rtit').textContent = q.titulo || '';
   cv = ui.querySelector('canvas'); cx = cv.getContext('2d');
@@ -103,7 +106,14 @@ export async function abrir(dados) {
   $('#resp').onclick = () => { ie = (ie + 1) % 3; esp = espDe(ESPS[ie][1]); $('#resp').textContent = '✏️ ' + ESPS[ie][0]; };
   $('#rborr').onclick = () => { borracha = !borracha; $('#rborr').classList.toggle('on', borracha); };
   $('#rdesf').onclick = () => { paginas[pag].pop(); redesenharFundo(); };
-  $('#rpag').onclick = () => { if (!paginas[pag].length) return; paginas.push([]); pag = paginas.length - 1; redesenharFundo(); };
+  // páginas: ◀ ▶ andam entre as páginas; "Nova" cria uma página logo depois da atual
+  const irPag = n => { if (n < 0 || n >= paginas.length) return; pag = n; atual = null; redesenharFundo(); atualizarPag(); };
+  $('#rant').onclick = () => irPag(pag - 1);
+  $('#rprox').onclick = () => irPag(pag + 1);
+  $('#rpag').onclick = () => { if (!paginas[pag].length) return; paginas.splice(pag + 1, 0, []); irPag(pag + 1); };
+  atualizarPag();
+  ui.querySelectorAll('[data-pos]').forEach(b => b.onclick = () => moverCartao(+b.dataset.pos));
+  moverCartao(posCartao);
   ligarCaneta();
   redesenharFundo();
   laco = requestAnimationFrame(quadro);
@@ -150,6 +160,18 @@ function aparar(im) {
   return c;
 }
 
+/* posição do cartão da questão na cena do rosto: 0 = colado em cima, 1 = colado embaixo (fica guardada) */
+let posCartao = Math.min(1, Math.max(0, +(localStorage.getItem('resolverPos') ?? 1)));
+function cartao() {
+  const [iw, ih] = encaixe(img.naturalWidth || 1, img.naturalHeight || 1, W - 120, 620);
+  const yMin = 140, yMax = H - ih - 80;              // etiqueta fica 100 px acima da imagem
+  return {iw, ih, yMin, yMax, y: yMin + (yMax - yMin) * posCartao};
+}
+function moverCartao(v) {
+  posCartao = Math.min(1, Math.max(0, v)); localStorage.setItem('resolverPos', posCartao.toFixed(3));
+  ui.querySelectorAll('[data-pos]').forEach(b => b.classList.toggle('on', Math.abs(+b.dataset.pos - posCartao) < .02));
+}
+
 /* ---------- desenho do quadro ---------- */
 function encaixe(iw, ih, w, h) { const k = Math.min(w / iw, h / ih, 2.2); return [iw * k, ih * k]; }
 function retArred(c, x, y, w, h, r) { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
@@ -192,10 +214,9 @@ function quadro() {
       const k = Math.max(W / video.videoWidth, H / video.videoHeight), vw = video.videoWidth * k, vh = video.videoHeight * k;
       cx.save(); cx.translate(W, 0); cx.scale(-1, 1); cx.drawImage(video, (W - vw) / 2, (H - vh) / 2, vw, vh); cx.restore();
     }
-    // cartão com a questão no terço de baixo
+    // cartão com a questão onde o professor escolheu (arrastando ou pelos botões em cima/meio/embaixo)
     if (img.naturalWidth) {
-      const [iw, ih] = encaixe(img.naturalWidth, img.naturalHeight, W - 120, 620);
-      const y = H - ih - 150;
+      const {iw, ih, y} = cartao();
       cx.fillStyle = '#fff'; retArred(cx, 40, y - 30, W - 80, ih + 60, 26); cx.fill();
       cx.drawImage(img, (W - iw) / 2, y, iw, ih);
       etiqueta(cx, q.titulo || 'Bora resolver?', 60, y - 100);
@@ -227,7 +248,13 @@ function apagarEm(p) {
 }
 function ligarCaneta() {
   let apagando = false;
+  let arrasto = null;  // {dy}: arrastando o cartão da questão na cena do rosto
   cv.addEventListener('pointerdown', e => {
+    if (cena === 'chamada' && img.naturalWidth) {
+      const p = ponto(e), c = cartao();
+      if (p[1] > c.y - 110 && p[1] < c.y + c.ih + 40) { e.preventDefault(); cv.setPointerCapture(e.pointerId); arrasto = {dy: p[1] - c.y}; }
+      return;
+    }
     if (cena !== 'lousa') return;
     const p = ponto(e);
     // tocar na questão (dedo ou caneta) amplia; tocar de novo em qualquer lugar volta para a lousa
@@ -242,6 +269,7 @@ function ligarCaneta() {
     atual = {id: novoId(), tipo: 'caneta', cor, esp, pr: e.pointerType === 'pen', pts: [p]};
   });
   cv.addEventListener('pointermove', e => {
+    if (arrasto) { const c = cartao(); moverCartao((ponto(e)[1] - arrasto.dy - c.yMin) / Math.max(1, c.yMax - c.yMin)); return; }
     if (e.pointerType === 'touch') return;
     if (apagando && e.buttons) { (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).forEach(k => apagarEm(ponto(k))); return; }
     if (!atual) return;
@@ -250,7 +278,7 @@ function ligarCaneta() {
     }
   });
   const soltar = () => {
-    apagando = false;
+    apagando = false; arrasto = null;
     if (!atual) return;
     paginas[pag].push(atual); atual = null; redesenharFundo();
   };
@@ -260,9 +288,13 @@ function ligarCaneta() {
 }
 
 /* ---------- cenas e gravação ---------- */
+function atualizarPag() {
+  $('#rnum').textContent = `${pag + 1}/${paginas.length}`;
+  $('#rant').disabled = pag === 0; $('#rprox').disabled = pag === paginas.length - 1;
+}
 function irParaLousa() {
   cena = 'lousa'; desligarCamera(); redesenharFundo();
-  $('#rlousa').hidden = true; $('#rferr').hidden = false;
+  $('#rlousa').hidden = true; $('#rposi').hidden = true; $('#rferr').hidden = false;
   $('#raviso').textContent = 'Cena 2: só a S Pen risca (o dedo não). Botão da caneta apertado = borracha. Toque na questão para ampliar.';
 }
 async function gravar() {
