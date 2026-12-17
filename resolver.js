@@ -57,7 +57,7 @@ const CSS = `
 #resolver .aviso{font-size:12px;opacity:.75;text-align:center;padding:0 10px 6px}
 `;
 
-let ampliada = false, ultToque = 0, ui, cv, cx, fundo, fx, img, q, video, stream, rec, partes, cena, paginas, pag, atual, cor, esp, borracha, gravando, t0, laco, wake;
+let ampliada = false, ultToque = 0, vz = 1, vx = 0, vy = 0, ui, cv, cx, fundo, fx, img, q, video, stream, rec, partes, cena, paginas, pag, atual, cor, esp, borracha, gravando, t0, laco, wake;
 const $ = s => ui.querySelector(s);
 
 /** abre a tela. dados = {id, img (url do recorte), titulo, gabarito (texto), aoFim()} */
@@ -73,7 +73,7 @@ export async function abrir(dados) {
     <div class="palco"><canvas width="${W}" height="${H}"></canvas><div class="rec" hidden>● REC 0:00</div></div>
     <div class="rbar" id="rferr" hidden>
       ${CORES.map((c, i) => `<button class="cor${i ? '' : ' on'}" data-cor="${c}" style="background:${c}"></button>`).join('')}
-      <button id="resp" title="espessura">✏️ média</button><button id="rborr">🧽</button><button id="rdesf">↶</button><button id="rant">◀</button><span id="rnum">1/1</span><button id="rprox">▶</button><button id="rpag">📄 Nova</button>
+      <button id="resp" title="espessura">✏️ média</button><button id="rborr">🧽</button><button id="rdesf">↶</button><button id="rzoom" title="voltar ao tamanho normal">🔍 1×</button><button id="rant">◀</button><span id="rnum">1/1</span><button id="rprox">▶</button><button id="rpag">📄 Nova</button>
     </div>
     <div class="rbar" id="rposi"><button data-pos="0">⬆️ Em cima</button><button data-pos="0.5">↕️ Meio</button><button data-pos="1">⬇️ Embaixo</button></div>
     <div class="rbar">
@@ -85,7 +85,7 @@ export async function abrir(dados) {
   $('.rtit').textContent = q.titulo || '';
   cv = ui.querySelector('canvas'); cx = cv.getContext('2d');
   fundo = document.createElement('canvas'); fundo.width = W; fundo.height = H; fx = fundo.getContext('2d');
-  ampliada = false; paginas = [[]]; pag = 0; atual = null; cor = NAVY; esp = espDe(22); borracha = false; gravando = false; cena = 'chamada';
+  ampliada = false; vz = 1; vx = vy = 0; paginas = [[]]; pag = 0; atual = null; cor = NAVY; esp = espDe(22); borracha = false; gravando = false; cena = 'chamada';
   video = document.createElement('video'); video.muted = true; video.playsInline = true;
 
   img = new Image(); img.crossOrigin = 'anonymous';
@@ -112,6 +112,7 @@ export async function abrir(dados) {
   $('#rprox').onclick = () => irPag(pag + 1);
   $('#rpag').onclick = () => { if (!paginas[pag].length) return; paginas.splice(pag + 1, 0, []); irPag(pag + 1); };
   atualizarPag();
+  $('#rzoom').onclick = () => { vz = 1; vx = vy = 0; limitarVista(); redesenharFundo(); };
   ui.querySelectorAll('[data-pos]').forEach(b => b.onclick = () => moverCartao(+b.dataset.pos));
   moverCartao(posCartao);
   ligarCaneta();
@@ -187,6 +188,19 @@ function desenharQuestao(c, x, y, w, h) {
   c.drawImage(img, x + (w - iw) / 2, y, iw, ih);
   return ih;
 }
+/* ---------- zoom da lousa (dois dedos): vz = aumento, (vx, vy) = canto da parte da página que aparece.
+   O vídeo mostra o que aparece na tela. Os traços ficam guardados em coordenadas da página. */
+const LH = () => H - Q_H;
+function limitarVista() {
+  vz = Math.min(4, Math.max(1, vz));
+  vx = Math.min(W - W / vz, Math.max(0, vx)); vy = Math.min(LH() - LH() / vz, Math.max(0, vy));
+  const b = ui && $('#rzoom'); if (b) b.textContent = '🔍 ' + (Math.round(vz * 10) / 10).toString().replace('.', ',') + '×';
+}
+function paraPagina(p) { return [p[0] / vz + vx, (p[1] - Q_H) / vz + vy + Q_H, p[2]]; }
+function aplicarVista(c) {
+  c.beginPath(); c.rect(0, Q_H, W, LH()); c.clip();
+  c.translate(0, Q_H); c.scale(vz, vz); c.translate(-vx, -vy - Q_H);
+}
 /* cena 2: questão + lousa + traços já terminados (fica pronto num canvas de fundo; cada quadro só cola) */
 function redesenharFundo() {
   const c = fx;
@@ -195,16 +209,18 @@ function redesenharFundo() {
   c.fillStyle = '#fff'; retArred(c, 24, 24, W - 48, Q_H - 40, 22); c.fill();
   c.strokeStyle = '#D9DDE3'; c.lineWidth = 2; c.stroke();
   desenharQuestao(c, 44, 44, W - 88, Q_H - 80);
-  // lousa quadriculada
+  // lousa quadriculada (com o zoom)
+  c.save(); aplicarVista(c);
   c.fillStyle = '#fff'; c.fillRect(0, Q_H, W, H - Q_H);
   c.strokeStyle = '#E6F1FF'; c.lineWidth = 2;
   c.beginPath();
   for (let x = 40; x < W; x += 60) { c.moveTo(x, Q_H); c.lineTo(x, H); }
   for (let y = Q_H + 40; y < H; y += 60) { c.moveTo(0, y); c.lineTo(W, y); }
   c.stroke();
+  for (const t of paginas[pag]) desenharTraco(c, t);
+  c.restore();
   c.fillStyle = LAR; c.fillRect(0, Q_H - 6, W, 6);
   if (paginas.length > 1) { c.font = '700 26px "Open Sans", sans-serif'; c.fillStyle = '#8892a0'; c.textAlign = 'right'; c.fillText(`página ${pag + 1}`, W - 24, H - 24); c.textAlign = 'left'; }
-  for (const t of paginas[pag]) desenharTraco(c, t);
 }
 function quadro() {
   laco = requestAnimationFrame(quadro);
@@ -228,7 +244,7 @@ function quadro() {
     if (img.naturalWidth) cx.drawImage(img, (W - iw) / 2, (H - ih) / 2, iw, ih);
   } else {
     cx.drawImage(fundo, 0, 0);
-    if (atual) desenharTraco(cx, atual);
+    if (atual) { cx.save(); aplicarVista(cx); desenharTraco(cx, atual); cx.restore(); }
   }
   if (gravando) {
     const s = Math.floor((performance.now() - t0) / 1000);
@@ -236,13 +252,14 @@ function quadro() {
   }
 }
 
+const eventos = e => { const l = e.getCoalescedEvents ? e.getCoalescedEvents() : []; return l.length ? l : [e]; };
 /* ---------- caneta: só pen (ou mouse, para testar no PC); dedo e palma não riscam ---------- */
 function ponto(e) {
   const r = cv.getBoundingClientRect();
   return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height, e.pointerType === 'pen' ? (e.pressure || .5) : .5];
 }
 function apagarEm(p) {
-  const raio = 30, antes = paginas[pag].length;
+  const raio = 30 / vz, antes = paginas[pag].length;
   paginas[pag] = paginas[pag].filter(t => !t.pts.some(a => Math.hypot(a[0] - p[0], a[1] - p[1]) < raio + t.esp / 2));
   if (paginas[pag].length !== antes) redesenharFundo();
 }
@@ -257,6 +274,7 @@ function ligarCaneta() {
     }
     if (cena !== 'lousa') return;
     const p = ponto(e);
+    if (e.pointerType === 'touch' && !ampliada && p[1] >= Q_H) { dedoDesce(e); return; }
     // tocar na questão (dedo ou caneta) amplia; tocar de novo em qualquer lugar volta para a lousa
     if (ampliada || p[1] < Q_H) {
       if (performance.now() - ultToque < 400) return;  // um toque só (alguns aparelhos mandam dois eventos)
@@ -265,19 +283,23 @@ function ligarCaneta() {
     e.preventDefault(); cv.setPointerCapture(e.pointerId);
     // botão lateral da S Pen (barril = 2) ou ponta-borracha (32) apaga
     apagando = borracha || (e.buttons & 2) || (e.buttons & 32);
-    if (apagando) { apagarEm(p); return; }
-    atual = {id: novoId(), tipo: 'caneta', cor, esp, pr: e.pointerType === 'pen', pts: [p]};
+    canetaEm = performance.now(); dedos.clear(); pinca = null;
+    if (apagando) { apagarEm(paraPagina(p)); return; }
+    // com zoom, o traço fica mais fino na página (na tela parece do mesmo tamanho): dá para escrever miúdo
+    atual = {id: novoId(), tipo: 'caneta', cor, esp: esp / vz, pr: e.pointerType === 'pen', pts: [paraPagina(p)]};
   });
   cv.addEventListener('pointermove', e => {
     if (arrasto) { const c = cartao(); moverCartao((ponto(e)[1] - arrasto.dy - c.yMin) / Math.max(1, c.yMax - c.yMin)); return; }
-    if (e.pointerType === 'touch') return;
-    if (apagando && e.buttons) { (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).forEach(k => apagarEm(ponto(k))); return; }
+    if (e.pointerType === 'touch') { dedoMove(e); return; }
+    if (atual || apagando) canetaEm = performance.now();
+    if (apagando && e.buttons) { eventos(e).forEach(k => apagarEm(paraPagina(ponto(k)))); return; }
     if (!atual) return;
-    for (const k of (e.getCoalescedEvents ? e.getCoalescedEvents() : [e])) {
-      const p = ponto(k); p[1] = Math.max(Q_H + 4, p[1]); atual.pts.push(p);
+    for (const k of eventos(e)) {
+      const p = ponto(k); p[1] = Math.max(Q_H + 4, p[1]); atual.pts.push(paraPagina(p));
     }
   });
-  const soltar = () => {
+  const soltar = e => {
+    if (e && e.pointerType === 'touch') { dedos.delete(e.pointerId); if (dedos.size < 2) pinca = null; }
     apagando = false; arrasto = null;
     if (!atual) return;
     paginas[pag].push(atual); atual = null; redesenharFundo();
@@ -285,6 +307,40 @@ function ligarCaneta() {
   cv.addEventListener('pointerup', soltar);
   cv.addEventListener('pointercancel', soltar);
   cv.addEventListener('contextmenu', e => e.preventDefault());
+  // no PC: rodinha do mouse dá zoom na lousa (para testar)
+  cv.addEventListener('wheel', e => {
+    if (cena !== 'lousa' || ampliada) return;
+    const p = ponto(e); if (p[1] < Q_H) return;
+    e.preventDefault(); zoomEm(p, vz * (e.deltaY < 0 ? 1.15 : 1 / 1.15));
+  }, {passive: false});
+}
+/* dois dedos: pinça = zoom, arrastar = mover a página. A palma (toque largo) e toques logo depois da caneta não contam. */
+const dedos = new Map();
+let pinca = null, canetaEm = 0;
+function dedoDesce(e) {
+  if (performance.now() - canetaEm < 600 || atual || (e.width || 0) > 45) return;
+  dedos.set(e.pointerId, ponto(e));
+  if (dedos.size === 2) {
+    const [a, b] = [...dedos.values()], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    pinca = {d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, z: vz, alvo: paraPagina(m)};
+  }
+}
+function dedoMove(e) {
+  if (!dedos.has(e.pointerId)) return;
+  dedos.set(e.pointerId, ponto(e));
+  if (!pinca || dedos.size !== 2) return;
+  const [a, b] = [...dedos.values()], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  vz = pinca.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinca.d;
+  vz = Math.min(4, Math.max(1, vz));
+  // o ponto da página que estava entre os dedos continua entre os dedos
+  vx = pinca.alvo[0] - m[0] / vz; vy = pinca.alvo[1] - Q_H - (m[1] - Q_H) / vz;
+  limitarVista(); redesenharFundo();
+}
+function zoomEm(p, z) {
+  const alvo = paraPagina(p);
+  vz = Math.min(4, Math.max(1, z));
+  vx = alvo[0] - p[0] / vz; vy = alvo[1] - Q_H - (p[1] - Q_H) / vz;
+  limitarVista(); redesenharFundo();
 }
 
 /* ---------- cenas e gravação ---------- */
@@ -295,7 +351,7 @@ function atualizarPag() {
 function irParaLousa() {
   cena = 'lousa'; desligarCamera(); redesenharFundo();
   $('#rlousa').hidden = true; $('#rposi').hidden = true; $('#rferr').hidden = false;
-  $('#raviso').textContent = 'Cena 2: só a S Pen risca (o dedo não). Botão da caneta apertado = borracha. Toque na questão para ampliar.';
+  $('#raviso').textContent = 'Cena 2: só a S Pen risca (o dedo não). Botão da caneta apertado = borracha. Toque na questão para ampliar. Dois dedos = zoom na lousa.';
 }
 async function gravar() {
   if (!stream || !stream.getAudioTracks().length) {
