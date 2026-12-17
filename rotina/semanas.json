@@ -1660,7 +1660,7 @@
     "grava": "2026-12-16",
     "tema": "Semana 1: desafio às 19h → resposta às 12h",
     "aula": "",
-    "porque": "teste com 6 questões reais (% de erro do QConcursos) + Matemática da vida",
+    "porque": "teste com 6 questões reais (% de erro) + Matemática da vida",
     "itens": [
      {
       "id": "insta-2026-12-16-d1-19h",
@@ -1670,7 +1670,7 @@
       "titulo": "Q1: Selos da refeição",
       "etapa": "roteiro",
       "texto": {
-       "fala": "Essa aqui parece conta de padaria... e 78% do povo errou no QConcursos.\nCada refeição custa 20 reais e vem com um selo. Cinco selos valem uma refeição.\nCom 900 reais, quantas refeições dá pra fazer, NO MÁXIMO?\nComenta a tua letra aí. Amanhã meio-dia eu trago a resposta... e o porquê de quase todo mundo ter errado.",
+       "fala": "Essa aqui parece conta de padaria... e 78% das pessoas erram.\nCada refeição custa 20 reais e vem com um selo. Cinco selos valem uma refeição.\nCom 900 reais, quantas refeições dá pra fazer, NO MÁXIMO?\nComenta a tua letra aí. Amanhã meio-dia eu trago a resposta... e o porquê de quase todo mundo ter errado.",
        "legenda": "Essa é de prova de prefeitura e derrubou 78% de quem tentou. Qual a tua? 👇",
        "fixado": "Resposta amanhã às 12h 👀 Quem acertar eu respondo!",
        "questao": "IDHTEC 2023, Pref. de Ilha de Itamaracá-PE (QC Q2342390)",
@@ -1734,7 +1734,7 @@
       "titulo": "Q3: Sequência da PM-SP",
       "etapa": "roteiro",
       "texto": {
-       "fala": "Questão de Soldado da PM de São Paulo, Vunesp. Quase 1.800 pessoas resolveram no QConcursos e 4 em cada 10 erraram.\n1, 2, 4, 7, 11, 16, 22, 29... qual é o VIGÉSIMO termo?\nSem ficar escrevendo um por um, hein! Comenta a tua.",
+       "fala": "Questão de Soldado da PM de São Paulo, Vunesp. E 4 em cada 10 pessoas erram.\n1, 2, 4, 7, 11, 16, 22, 29... qual é o VIGÉSIMO termo?\nSem ficar escrevendo um por um, hein! Comenta a tua.",
        "legenda": "Dá pra fazer em 10 segundos. Consegue? 👇",
        "fixado": "Resposta amanhã às 12h com o macete pra não escrever 20 números ✍️",
        "questao": "VUNESP 2023, PM-SP Soldado (QC Q3545039)",
@@ -1798,7 +1798,7 @@
       "titulo": "Q5: Prova de professor de matemática",
       "etapa": "roteiro",
       "texto": {
-       "fala": "Essa caiu numa prova pra PROFESSOR DE MATEMÁTICA. Mais de 1.700 pessoas resolveram no QConcursos... e 81% erraram.\nTrês afirmações. Quais estão corretas? Lê com calma, que tem armadilha nas três.\nComenta a tua, que amanhã eu desmonto uma por uma.",
+       "fala": "Essa caiu numa prova pra PROFESSOR DE MATEMÁTICA. E 81% das pessoas erram.\nTrês afirmações. Quais estão corretas? Lê com calma, que tem armadilha nas três.\nComenta a tua, que amanhã eu desmonto uma por uma.",
        "legenda": "Prova de professor de matemática. 81% erraram. E você? 👇",
        "fixado": "Resposta amanhã às 12h. Dica: número negativo existe 😏",
        "questao": "FUNDATEC 2025, Pref. de Gravataí-RS, Professor de Matemática (QC Q3854252)",

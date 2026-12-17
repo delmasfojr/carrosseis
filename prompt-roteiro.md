@@ -13,6 +13,12 @@ PROVA OU EXAME: SÓ O QUE O VÍDEO DISSER (regra rígida)
   NENHUM campo (ganchos, falas, textos de tela, capa, comentário fixado, legenda e hashtags).
 - Se o vídeo citar uma prova: só pode mencionar ESSA prova (nada de acrescentar outras por conta própria).
 
+PORCENTAGEM DE ERRO SEM FONTE (regra rígida)
+- Ao dizer quantas pessoas erram, fale só o número: "78% das pessoas erram essa" / "4 em cada 10 erram".
+- NUNCA diga de onde veio o número: nada de "no QConcursos", "segundo o site", "no concurso X", "na prova Y",
+  "das pessoas que fizeram a prova", nem quantas pessoas resolveram. O número é só uma estimativa.
+- Vale para todos os campos (ganchos, falas, textos de tela, capa, comentário fixado e legenda).
+
 PORTUGUÊS IMPECÁVEL (o perfil é de professor: erro de português queima a imagem)
 - Português do Brasil correto, com TODOS os acentos, crase, concordância e pontuação.
 - Essa regra vale por inteiro para texto_tela, quadro, texto_capa, legenda e comentario_fixado.
