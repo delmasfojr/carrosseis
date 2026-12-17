@@ -461,7 +461,8 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
       : atual.video ? '🎥 Regravar ou remontar' : nt ? `🎥 Continuar a gravação (${nt} de ${nb} blocos)` : vz ? '🎙 Gravar a voz (vídeo só com visual)' : '🎥 Gravar o vídeo';
     $('#rsemvoz').hidden = !atual.visual || !!atual.semVoz;
     $('#rrobo').hidden = !atual.visual || !!atual.robo;
-    $('#rdenovo').hidden = !(nt || atual.video);
+    $('#rminhavoz').hidden = !(atual.robo || atual.semVoz);  // questão do banco nasce com voz robô/musiquinha: dá para trocar pela voz do professor
+    $('#rdenovo').hidden = !(nt || atual.video) || !!(atual.robo || atual.semVoz);
     if (urlVideo) { URL.revokeObjectURL(urlVideo); urlVideo = null; }
     if (atual.video) {
       urlVideo = URL.createObjectURL(atual.video);
@@ -885,6 +886,13 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
       $('#rrobo').disabled = true;
       try { await Gravador.prepararComVoz(atual, aviso); await salvarR(atual); aviso(''); Gravador.abrir(atual, salvarR, () => abrir(atual.id)); }
       catch (e) { aviso(''); alert('A voz robô não deu certo: ' + e.message); } finally { $('#rrobo').disabled = false; }
+    };
+    $('#rminhavoz').onclick = async () => {
+      if (!confirm('Gravar este roteiro com a SUA voz? A narração robô (ou a musiquinha) sai, e o gravador abre no bloco 1.\nO roteiro, a figura, a legenda e a música ficam.')) return;
+      atual.takes = []; delete atual.video; delete atual.semVoz; delete atual.robo; atual.gravado = false;
+      Object.assign(atual.edicao || (atual.edicao = {}), {soVoz: true, voz: true, legendaVoz: true, legenda: true, volMusica: 0.15});
+      await salvarR(atual);
+      Gravador.abrir(atual, salvarR, () => abrir(atual.id));
     };
     $('#rdenovo').onclick = async () => {
       if (!confirm('Apagar tudo o que já foi gravado deste roteiro e começar do bloco 1?\nO roteiro, a legenda, os estilos e a música ficam. (não dá para desfazer)')) return;
