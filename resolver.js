@@ -2,6 +2,9 @@
    Cena 1 (CHAMADA): câmera da frente em tela cheia + a questão num cartão embaixo ("bora resolver?").
    Cena 2 (LOUSA): a questão em cima (~30%) e a lousa quadriculada embaixo; só a caneta risca (dedo e palma não),
                    o botão da S Pen apaga. A câmera desliga; o microfone continua.
+   Cena 3 (ENCERRAMENTO, opcional): a câmera volta em tela cheia, sem a questão, para a despedida.
+   Na lousa, tocar na questão a amplia, e a S Pen risca em cima dela (sublinhar dados, circular a alternativa);
+   esses riscos aparecem também na questão pequena e saem no vídeo.
    Uma gravação só (canvas 1080×1920 + microfone → MediaRecorder): sai um MP4 pronto para salvar/compartilhar.
    Dá para usar a lousa sem gravar (treino). O gabarito aparece só na tela, nunca no vídeo. */
 import {desenharTraco, novoId, espDe} from './tinta.js';
@@ -58,7 +61,7 @@ const CSS = `
 #resolver .aviso{font-size:12px;opacity:.75;text-align:center;padding:0 10px 6px}
 `;
 
-let ampliada = false, ultToque = 0, vz = 1, vx = 0, vy = 0, ui, cv, cx, fundo, fx, img, q, video, stream, rec, partes, cena, paginas, pag, atual, cor, esp, borracha, gravando, t0, laco, wake;
+let notas = [], camVid = null, ampliada = false, ultToque = 0, vz = 1, vx = 0, vy = 0, ui, cv, cx, fundo, fx, img, q, video, stream, rec, partes, cena, paginas, pag, atual, cor, esp, borracha, gravando, t0, laco, wake;
 const $ = s => ui.querySelector(s);
 
 /** abre a tela. dados = {id, img (url do recorte), titulo, gabarito (texto), aoFim()} */
@@ -74,11 +77,12 @@ export async function abrir(dados) {
     <div class="palco"><canvas width="${W}" height="${H}"></canvas><div class="rec" hidden>● REC 0:00</div></div>
     <div class="rbar" id="rferr" hidden>
       ${CORES.map((c, i) => `<button class="cor${i ? '' : ' on'}" data-cor="${c}" style="background:${c}"></button>`).join('')}
-      <button id="resp" title="espessura">✏️ média</button><button id="rborr">🧽</button><button id="rdesf">↶</button><button id="rzoom" title="voltar ao tamanho normal">🔍 1×</button><button id="rant">◀</button><span id="rnum">1/1</span><button id="rprox">▶</button><button id="rpag">📄 Nova</button><button id="rq" class="on" title="mostrar ou esconder a questão em cima da lousa">🙈 Esconder questão</button>
+      <button id="resp" title="espessura">✏️ média</button><button id="rborr">🧽</button><button id="rdesf">↶</button><button id="rzoom" title="voltar ao tamanho normal">🔍 1×</button><button id="rant">◀</button><span id="rnum">1/1</span><button id="rprox">▶</button><button id="rpag">📄 Nova</button><button id="rq" class="on" title="mostrar ou esconder a questão em cima da lousa">🙈 Esconder questão</button><button id="ramp" title="questão em tela cheia, para riscar nela">🔎 Questão grande</button>
     </div>
     <div class="rbar" id="rposi"><button data-pos="0">⬆️ Em cima</button><button data-pos="0.5">↕️ Meio</button><button data-pos="1">⬇️ Embaixo</button></div>
     <div class="rbar">
       <button id="rlousa" class="lar">✍️ Ir para a lousa</button>
+      <button id="rfim" hidden>🎥 Encerramento</button>
       <button id="rgrava" class="grava">⏺ Gravar</button>
     </div>
     <div class="aviso" id="raviso">Cena 1: faça a chamada olhando para a câmera. Arraste a questão com o dedo para onde quiser. Depois toque em “Ir para a lousa”.</div>`;
@@ -86,7 +90,7 @@ export async function abrir(dados) {
   $('.rtit').textContent = q.titulo || '';
   cv = ui.querySelector('canvas'); cx = cv.getContext('2d');
   fundo = document.createElement('canvas'); fundo.width = W; fundo.height = H; fx = fundo.getContext('2d');
-  ampliada = false; vz = 1; vx = vy = 0; paginas = [[]]; pag = 0; atual = null; cor = NAVY; esp = espDe(22); borracha = false; gravando = false; cena = 'chamada';
+  ampliada = false; notas = []; vz = 1; vx = vy = 0; paginas = [[]]; pag = 0; atual = null; cor = NAVY; esp = espDe(22); borracha = false; gravando = false; cena = 'chamada';
   video = document.createElement('video'); video.muted = true; video.playsInline = true;
 
   img = new Image(); img.crossOrigin = 'anonymous';
@@ -98,6 +102,8 @@ export async function abrir(dados) {
   $('#rx').onclick = fechar;
   $('#rgab').onclick = mostrarGabarito;
   $('#rlousa').onclick = irParaLousa;
+  $('#rfim').onclick = irParaEncerramento;
+  $('#ramp').onclick = () => ampliar(!ampliada);
   $('#rgrava').onclick = () => gravando ? parar() : gravar();
   ui.querySelectorAll('[data-cor]').forEach(b => b.onclick = () => {
     cor = b.dataset.cor; borracha = false; ui.querySelectorAll('#rferr button').forEach(x => x.classList.remove('on')); b.classList.add('on');
@@ -106,7 +112,7 @@ export async function abrir(dados) {
   let ie = 1;
   $('#resp').onclick = () => { ie = (ie + 1) % 3; esp = espDe(ESPS[ie][1]); $('#resp').textContent = '✏️ ' + ESPS[ie][0]; };
   $('#rborr').onclick = () => { borracha = !borracha; $('#rborr').classList.toggle('on', borracha); };
-  $('#rdesf').onclick = () => { paginas[pag].pop(); redesenharFundo(); };
+  $('#rdesf').onclick = () => { (ampliada ? notas : paginas[pag]).pop(); redesenharFundo(); };
   // páginas: ◀ ▶ andam entre as páginas; "Nova" cria uma página logo depois da atual
   const irPag = n => { if (n < 0 || n >= paginas.length) return; pag = n; atual = null; redesenharFundo(); atualizarPag(); };
   $('#rant').onclick = () => irPag(pag - 1);
@@ -117,7 +123,7 @@ export async function abrir(dados) {
   // questão em cima da lousa: aparece ou some (sumindo, a lousa ocupa a tela toda; os traços ficam onde estão)
   $('#rq').onclick = () => {
     if (atual) return;
-    Q_H = Q_H ? 0 : Q_CARD; ampliada = false;
+    Q_H = Q_H ? 0 : Q_CARD; ampliar(false);
     $('#rq').textContent = Q_H ? '🙈 Esconder questão' : '👁 Mostrar questão'; $('#rq').classList.toggle('on', !!Q_H);
     limitarVista(); redesenharFundo();
   };
@@ -142,9 +148,17 @@ async function ligarCamera() {
   if (stream && stream.getVideoTracks().length && cena === 'chamada') { video.srcObject = stream; await video.play().catch(() => {}); }
 }
 function desligarCamera() {
-  if (!stream) return;
-  stream.getVideoTracks().forEach(t => { t.stop(); stream.removeTrack(t); });
+  camVid?.getTracks().forEach(t => t.stop()); camVid = null;
+  if (stream) stream.getVideoTracks().forEach(t => { t.stop(); stream.removeTrack(t); });
   video.srcObject = null;
+}
+/* encerramento: pede só o vídeo de novo (o microfone que está gravando continua o mesmo) */
+async function religarCamera() {
+  try {
+    camVid = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'user', width: {ideal: 1280}, height: {ideal: 720}, frameRate: {ideal: 30}}});
+  } catch (e) { if (ui) $('#raviso').textContent = 'Não consegui abrir a câmera: ' + e.message; return; }
+  if (!ui || cena !== 'fim') { camVid.getTracks().forEach(t => t.stop()); camVid = null; return; }
+  video.srcObject = camVid; await video.play().catch(() => {});
 }
 
 /* tira a margem branca do recorte (muitas questões têm alternativas curtas e sobra branco à direita):
@@ -194,7 +208,31 @@ function desenharQuestao(c, x, y, w, h) {
   if (!img.naturalWidth) return;
   const [iw, ih] = encaixe(img.naturalWidth, img.naturalHeight, w, h);
   c.drawImage(img, x + (w - iw) / 2, y, iw, ih);
+  riscosQuestao(c, x + (w - iw) / 2, y, iw, ih);
   return ih;
+}
+/* riscos feitos na questão grande: guardados numa régua fixa (largura da questão = UQ), então servem nos dois tamanhos.
+   (A tinta tem medidas em pixels; por isso a régua tem o tamanho da questão grande, e não 0–1.) */
+const UQ = 1000;
+function geoAmp() {
+  const [iw, ih] = encaixe(img.naturalWidth || 1, img.naturalHeight || 1, W - 80, H - 160);
+  return {x0: (W - iw) / 2, y0: (H - ih) / 2, iw, ih};
+}
+function riscosQuestao(c, x0, y0, iw, ih, comAtual) {
+  if (!notas.length && !comAtual) return;
+  c.save();
+  c.beginPath(); c.rect(x0 - 20, y0 - 20, iw + 40, ih + 40); c.clip();
+  c.translate(x0, y0); c.scale(iw / UQ, iw / UQ);
+  for (const t of notas) desenharTraco(c, t);
+  if (comAtual && atual) desenharTraco(c, atual);
+  c.restore();
+}
+function ampliar(v) {
+  ampliada = !!v && !!img.naturalWidth;
+  ultToque = performance.now();
+  const b = ui && $('#ramp'); if (b) { b.textContent = ampliada ? '↩ Voltar à lousa' : '🔎 Questão grande'; b.classList.toggle('on', ampliada); }
+  ui && ['#rant', '#rprox', '#rpag', '#rzoom', '#rq'].forEach(s => $(s).disabled = ampliada || (s === '#rant' && pag === 0) || (s === '#rprox' && pag === paginas.length - 1));
+  if (!ampliada) redesenharFundo();
 }
 /* ---------- zoom da lousa (dois dedos): vz = aumento, (vx, vy) = canto da parte da página que aparece.
    O vídeo mostra o que aparece na tela. Os traços ficam guardados em coordenadas da página. */
@@ -234,24 +272,25 @@ function redesenharFundo() {
 }
 function quadro() {
   laco = requestAnimationFrame(quadro);
-  if (cena === 'chamada') {
+  if (cena === 'chamada' || cena === 'fim') {
     cx.fillStyle = NAVY; cx.fillRect(0, 0, W, H);
     if (video.videoWidth) {  // câmera cobrindo a tela toda, espelhada (como selfie)
       const k = Math.max(W / video.videoWidth, H / video.videoHeight), vw = video.videoWidth * k, vh = video.videoHeight * k;
       cx.save(); cx.translate(W, 0); cx.scale(-1, 1); cx.drawImage(video, (W - vw) / 2, (H - vh) / 2, vw, vh); cx.restore();
     }
     // cartão com a questão onde o professor escolheu (arrastando ou pelos botões em cima/meio/embaixo)
-    if (img.naturalWidth) {
+    if (cena === 'chamada' && img.naturalWidth) {
       const {iw, ih, y} = cartao();
       cx.fillStyle = '#fff'; retArred(cx, 40, y - 30, W - 80, ih + 60, 26); cx.fill();
       cx.drawImage(img, (W - iw) / 2, y, iw, ih);
       etiqueta(cx, q.titulo || 'Bora resolver?', 60, y - 100);
     }
-  } else if (ampliada) {  // questão em tela cheia (toque na questão): para ler com calma no vídeo
+  } else if (ampliada) {  // questão em tela cheia (toque na questão): para ler com calma e riscar nela
     cx.fillStyle = CREME; cx.fillRect(0, 0, W, H);
-    const [iw, ih] = encaixe(img.naturalWidth || 1, img.naturalHeight || 1, W - 80, H - 160);
-    cx.fillStyle = '#fff'; retArred(cx, 20, (H - ih) / 2 - 30, W - 40, ih + 60, 24); cx.fill();
-    if (img.naturalWidth) cx.drawImage(img, (W - iw) / 2, (H - ih) / 2, iw, ih);
+    const {x0, y0, iw, ih} = geoAmp();
+    cx.fillStyle = '#fff'; retArred(cx, 20, y0 - 30, W - 40, ih + 60, 24); cx.fill();
+    cx.drawImage(img, x0, y0, iw, ih);
+    riscosQuestao(cx, x0, y0, iw, ih, true);
   } else {
     cx.drawImage(fundo, 0, 0);
     if (atual) { cx.save(); aplicarVista(cx); desenharTraco(cx, atual); cx.restore(); }
@@ -273,6 +312,10 @@ function apagarEm(p) {
   paginas[pag] = paginas[pag].filter(t => !t.pts.some(a => Math.hypot(a[0] - p[0], a[1] - p[1]) < raio + t.esp / 2));
   if (paginas[pag].length !== antes) redesenharFundo();
 }
+function apagarNota(u) {
+  const raio = 30 * UQ / geoAmp().iw;
+  notas = notas.filter(t => !t.pts.some(a => Math.hypot(a[0] - u[0], a[1] - u[1]) < raio + t.esp / 2));
+}
 function ligarCaneta() {
   let apagando = false;
   let arrasto = null;  // {dy}: arrastando o cartão da questão na cena do rosto
@@ -285,10 +328,20 @@ function ligarCaneta() {
     if (cena !== 'lousa') return;
     const p = ponto(e);
     if (e.pointerType === 'touch' && !ampliada && p[1] >= Q_H) { dedoDesce(e); return; }
-    // tocar na questão (dedo ou caneta) amplia; tocar de novo em qualquer lugar volta para a lousa
-    if (ampliada || p[1] < Q_H) {
+    // questão grande: a caneta risca nela; o dedo (um toque) volta para a lousa
+    if (ampliada) {
+      if (e.pointerType === 'touch') { if (performance.now() - ultToque > 400 && (e.width || 0) <= 45) ampliar(false); return; }
+      e.preventDefault(); cv.setPointerCapture(e.pointerId);
+      const {x0, y0, iw} = geoAmp(), u = k => [(k[0] - x0) * UQ / iw, (k[1] - y0) * UQ / iw, k[2]];
+      apagando = borracha || (e.buttons & 2) || (e.buttons & 32);
+      if (apagando) { apagarNota(u(p)); return; }
+      atual = {id: novoId(), tipo: 'caneta', cor, esp: esp * UQ / iw, pr: e.pointerType === 'pen', pts: [u(p)], amp: u};
+      return;
+    }
+    // tocar na questão pequena (dedo ou caneta) amplia
+    if (p[1] < Q_H) {
       if (performance.now() - ultToque < 400) return;  // um toque só (alguns aparelhos mandam dois eventos)
-      ultToque = performance.now(); ampliada = !ampliada; $('#rferr').classList.toggle('apagado', ampliada); return; }
+      ampliar(true); return; }
     if (e.pointerType === 'touch') return;
     e.preventDefault(); cv.setPointerCapture(e.pointerId);
     // botão lateral da S Pen (barril = 2) ou ponta-borracha (32) apaga
@@ -302,8 +355,13 @@ function ligarCaneta() {
     if (arrasto) { const c = cartao(); moverCartao((ponto(e)[1] - arrasto.dy - c.yMin) / Math.max(1, c.yMax - c.yMin)); return; }
     if (e.pointerType === 'touch') { dedoMove(e); return; }
     if (atual || apagando) canetaEm = performance.now();
-    if (apagando && e.buttons) { eventos(e).forEach(k => apagarEm(paraPagina(ponto(k)))); return; }
+    if (apagando && e.buttons) {
+      if (ampliada) { const {x0, y0, iw} = geoAmp(); eventos(e).forEach(k => { const p = ponto(k); apagarNota([(p[0] - x0) * UQ / iw, (p[1] - y0) * UQ / iw]); }); }
+      else eventos(e).forEach(k => apagarEm(paraPagina(ponto(k))));
+      return;
+    }
     if (!atual) return;
+    if (atual.amp) { for (const k of eventos(e)) atual.pts.push(atual.amp(ponto(k))); return; }
     for (const k of eventos(e)) {
       const p = ponto(k); p[1] = Math.max(Q_H + 4, p[1]); atual.pts.push(paraPagina(p));
     }
@@ -312,6 +370,7 @@ function ligarCaneta() {
     if (e && e.pointerType === 'touch') { dedos.delete(e.pointerId); if (dedos.size < 2) pinca = null; }
     apagando = false; arrasto = null;
     if (!atual) return;
+    if (atual.amp) { delete atual.amp; notas.push(atual); atual = null; return; }
     paginas[pag].push(atual); atual = null; redesenharFundo();
   };
   cv.addEventListener('pointerup', soltar);
@@ -360,8 +419,16 @@ function atualizarPag() {
 }
 function irParaLousa() {
   cena = 'lousa'; desligarCamera(); redesenharFundo();
-  $('#rlousa').hidden = true; $('#rposi').hidden = true; $('#rferr').hidden = false;
-  $('#raviso').textContent = 'Cena 2: só a S Pen risca (o dedo não). Botão da caneta apertado = borracha. Toque na questão para ampliar. Dois dedos = zoom na lousa.';
+  $('#rlousa').hidden = true; $('#rposi').hidden = true; $('#rferr').hidden = false; $('#rfim').hidden = false;
+  $('#raviso').textContent = 'Cena 2: só a S Pen risca (o dedo não). Botão da caneta = borracha. Toque na questão para ampliar e riscar nela; um toque com o dedo volta. Dois dedos = zoom na lousa. No fim, 🎥 Encerramento volta para a câmera.';
+}
+function irParaEncerramento() {
+  if (atual) return;
+  ampliar(false); cena = 'fim';
+  $('#rferr').hidden = true; $('#rfim').hidden = true;
+  $('#rlousa').hidden = false; $('#rlousa').textContent = '✍️ Voltar à lousa';
+  $('#raviso').textContent = 'Encerramento: só você na tela, sem a questão. Despeça-se e toque em ⏹ Parar.';
+  religarCamera();
 }
 async function gravar() {
   if (!stream || !stream.getAudioTracks().length) {
@@ -418,6 +485,7 @@ function fechar() {
   try { wake?.release(); } catch {}
   cancelAnimationFrame(laco);
   if (stream) stream.getTracks().forEach(t => t.stop());
+  camVid?.getTracks().forEach(t => t.stop()); camVid = null;
   stream = null; rec = null; gravando = false;
   ui.remove(); ui = null;
   if (q && q.aoFim) q.aoFim();
