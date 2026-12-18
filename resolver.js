@@ -8,6 +8,7 @@
    Uma gravação só (canvas 1080×1920 + microfone → MediaRecorder): sai um MP4 pronto para salvar/compartilhar.
    Dá para usar a lousa sem gravar (treino). O gabarito aparece só na tela, nunca no vídeo. */
 import {desenharTraco, novoId, espDe} from './tinta.js';
+import {videoComVozLimpa} from './som-limpo.js';
 
 const W = 1080, H = 1920, NAVY = '#0F1B2D', LAR = '#FF7A00', CREME = '#FFF6E6';
 let Q_H = 600;                         // altura da faixa da questão na cena 2 (0 = questão escondida: lousa na tela toda)
@@ -17,6 +18,9 @@ const TIPOS = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,
   'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
 const tipo = () => TIPOS.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
 const CHAVE_FEITAS = 'questoesResolvidas';
+/* microfone cru: com eco/ruído/ganho automático ligados o Android grava em "modo ligação" (voz abafada, robótica,
+   sobe e desce). A limpeza boa vem depois, em som-limpo.js (a mesma do gravador). */
+const MIC = {echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1};
 
 export const resolvidas = () => { try { return new Set(JSON.parse(localStorage.getItem(CHAVE_FEITAS) || '[]')); } catch { return new Set(); } };
 function marcarResolvida(id) { const s = resolvidas(); s.add(id); localStorage.setItem(CHAVE_FEITAS, JSON.stringify([...s])); }
@@ -58,6 +62,8 @@ const CSS = `
 #resolver .fim{position:absolute;inset:0;background:#000d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px}
 #resolver .fim video{max-height:62%;max-width:100%;border-radius:8px;background:#000}
 #resolver .fim .linha{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#resolver .fim p{color:#fff;margin:0;text-align:center;max-width:90%}
+#resolver .fim .orig{color:#ccc;font-size:13px}
 #resolver .aviso{font-size:12px;opacity:.75;text-align:center;padding:0 10px 6px}
 `;
 
@@ -139,9 +145,9 @@ async function ligarCamera() {
   try {
     stream = await navigator.mediaDevices.getUserMedia({
       video: {facingMode: 'user', width: {ideal: 1280}, height: {ideal: 720}, frameRate: {ideal: 30}},
-      audio: {echoCancellation: true, noiseSuppression: true, autoGainControl: true}});
+      audio: MIC});
   } catch (e) {
-    try { stream = await navigator.mediaDevices.getUserMedia({audio: true}); } catch { stream = null; }
+    try { stream = await navigator.mediaDevices.getUserMedia({audio: MIC}); } catch { stream = null; }
     if (ui) $('#raviso').textContent = 'Não consegui abrir a câmera' + (stream ? '' : ' nem o microfone') + ': ' + e.message;
   }
   if (!ui) { stream?.getTracks().forEach(t => t.stop()); stream = null; return; }  // fechou antes de a câmera abrir
@@ -432,7 +438,7 @@ function irParaEncerramento() {
 }
 async function gravar() {
   if (!stream || !stream.getAudioTracks().length) {
-    try { const a = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}}); a.getAudioTracks().forEach(t => (stream ||= new MediaStream()).addTrack(t)); }
+    try { const a = await navigator.mediaDevices.getUserMedia({audio: MIC}); a.getAudioTracks().forEach(t => (stream ||= new MediaStream()).addTrack(t)); }
     catch (e) { return alert('Preciso do microfone para gravar: ' + e.message); }
   }
   const saida = new MediaStream([...cv.captureStream(30).getVideoTracks(), ...stream.getAudioTracks()]);
@@ -452,17 +458,23 @@ async function parar() {
   gravando = false; $('.rec').hidden = true; $('#rgrava').textContent = '⏺ Gravar';
   try { await wake?.release(); } catch {} wake = null;
   const ext = (rec.mimeType || '').includes('mp4') ? 'mp4' : 'webm';
-  const blob = new Blob(partes, {type: (rec.mimeType || 'video/webm').split(';')[0]});
+  const cru = new Blob(partes, {type: (rec.mimeType || 'video/webm').split(';')[0]});
   rec = null;
   marcarResolvida(q.id);
   const nome = `${(q.titulo || 'Questão').replace(/[\\/:*?"<>|·]+/g, '-').replace(/\s+/g, ' ').trim()} - resolução.${ext}`;
+  const fim_ = document.createElement('div'); fim_.className = 'fim';
+  fim_.innerHTML = '<b>🎙️ Limpando a voz…</b><p>Tirando ruído e eco do som (uns segundos por minuto de vídeo).</p>';
+  $('.palco').appendChild(fim_);
+  let blob = cru, aviso = '';
+  try { blob = await videoComVozLimpa(cru); }
+  catch (e) { console.warn('limpeza da voz:', e); aviso = '<p>Não deu para limpar a voz neste aparelho; o vídeo saiu com o som original.</p>'; }
+  if (!ui) return;
   const arq = new File([blob], nome, {type: blob.type});
   const url = URL.createObjectURL(blob);
-  const fim_ = document.createElement('div'); fim_.className = 'fim';
-  fim_.innerHTML = `<b>Vídeo pronto (${Math.round(blob.size / 1e6 * 10) / 10} MB)</b><video src="${url}" controls playsinline></video>
+  const original = blob !== cru ? `<a class="orig" download="${nome.replace(' - resolução', ' - som original')}" href="${URL.createObjectURL(cru)}">som original</a>` : '';
+  fim_.innerHTML = `<b>Vídeo pronto (${Math.round(blob.size / 1e6 * 10) / 10} MB)${blob !== cru ? ' · voz limpa' : ''}</b>${aviso}<video src="${url}" controls playsinline></video>
     <div class="linha"><button id="rcomp" class="lar">📲 Compartilhar</button><a id="rbaixar" download="${nome}" href="${url}"><button>⬇️ Salvar</button></a></div>
-    <div class="linha"><button id="rcont">✍️ Continuar na lousa</button><button id="rsair">Fechar</button></div>`;
-  $('.palco').appendChild(fim_);
+    <div class="linha"><button id="rcont">✍️ Continuar na lousa</button><button id="rsair">Fechar</button></div>${original}`;
   fim_.querySelector('#rcomp').onclick = async () => {
     if (navigator.canShare && navigator.canShare({files: [arq]})) { try { await navigator.share({files: [arq], title: nome}); } catch {} }
     else fim_.querySelector('#rbaixar').click();
