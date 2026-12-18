@@ -1931,19 +1931,19 @@
       }
      },
      {
-      "id": "caneta-EM029",
+      "id": "caneta-EM012",
       "dia": 0,
       "hora": "19h",
       "tipo": "caneta",
       "etapa": "roteiro",
-      "titulo": "Probabilidade ★★★ · EM029 (letra C)",
+      "titulo": "Logaritmos ★★★ · EM012 (letra C)",
       "caneta": {
-       "id": "EM029"
+       "id": "EM012"
       },
-      "cartao": "cards/EM029.jpg",
+      "cartao": "cards/EM012.jpg",
       "texto": {
        "fala": "",
-       "legenda": "probabilidade do jeito que cai na vida real. Qual é a resposta? #matematica #enem #ensinomedio #vestibular"
+       "legenda": "Você resolve essa sem calculadora? Comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
       }
      },
      {
@@ -1963,19 +1963,19 @@
       }
      },
      {
-      "id": "caneta-EM027",
+      "id": "caneta-EM011",
       "dia": 1,
       "hora": "19h",
       "tipo": "caneta",
       "etapa": "roteiro",
-      "titulo": "Logaritmos ★★★ · EM027 (letra E)",
+      "titulo": "Função exponencial ★★ · EM011 (letra D)",
       "caneta": {
-       "id": "EM027"
+       "id": "EM011"
       },
-      "cartao": "cards/EM027.jpg",
+      "cartao": "cards/EM011.jpg",
       "texto": {
        "fala": "",
-       "legenda": "Bora treinar logaritmos? Pausa, resolve e comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
+       "legenda": "função exponencial do jeito que cai na vida real. Qual é a resposta? #matematica #enem #ensinomedio #vestibular"
       }
      },
      {
@@ -1995,219 +1995,19 @@
       }
      },
      {
-      "id": "caneta-EM024",
+      "id": "caneta-EM009",
       "dia": 2,
       "hora": "19h",
       "tipo": "caneta",
       "etapa": "roteiro",
-      "titulo": "Função quadrática ★★★ · EM024 (letra B)",
+      "titulo": "Juros compostos ★★ · EM009 (letra B)",
       "caneta": {
-       "id": "EM024"
+       "id": "EM009"
       },
-      "cartao": "cards/EM024.jpg",
+      "cartao": "cards/EM009.jpg",
       "texto": {
        "fala": "",
-       "legenda": "Você resolve essa sem calculadora? Comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
-      }
-     },
-     {
-      "id": "caneta-EM013",
-      "dia": 3,
-      "hora": "12h",
-      "tipo": "caneta",
-      "etapa": "roteiro",
-      "titulo": "Probabilidade ★ · EM013 (letra B)",
-      "caneta": {
-       "id": "EM013"
-      },
-      "cartao": "cards/EM013.jpg",
-      "texto": {
-       "fala": "",
-       "legenda": "Essa parece fácil… parece. Qual é a sua resposta? 👇 #matematica #enem #ensinomedio #vestibular"
-      }
-     },
-     {
-      "id": "caneta-EM015",
-      "dia": 3,
-      "hora": "19h",
-      "tipo": "caneta",
-      "etapa": "roteiro",
-      "titulo": "Análise combinatória ★★★ · EM015 (letra A)",
-      "caneta": {
-       "id": "EM015"
-      },
-      "cartao": "cards/EM015.jpg",
-      "texto": {
-       "fala": "",
-       "legenda": "Bora treinar análise combinatória? Pausa, resolve e comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
-      }
-     },
-     {
-      "id": "caneta-EM014",
-      "dia": 4,
-      "hora": "12h",
-      "tipo": "caneta",
-      "etapa": "roteiro",
-      "titulo": "Análise combinatória ★ · EM014 (letra E)",
-      "caneta": {
-       "id": "EM014"
-      },
-      "cartao": "cards/EM014.jpg",
-      "texto": {
-       "fala": "",
-       "legenda": "Desafio do dia: análise combinatória. Comenta a letra antes de ver a resolução! #matematica #enem #ensinomedio #vestibular"
-      }
-     },
-     {
-      "id": "caneta-EM012",
-      "dia": 4,
-      "hora": "19h",
-      "tipo": "caneta",
-      "etapa": "roteiro",
-      "titulo": "Logaritmos ★★★ · EM012 (letra C)",
-      "caneta": {
-       "id": "EM012"
-      },
-      "cartao": "cards/EM012.jpg",
-      "texto": {
-       "fala": "",
-       "legenda": "Você resolve essa sem calculadora? Comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
-      }
-     },
-     {
-      "id": "caneta-EM016",
-      "dia": 5,
-      "hora": "12h",
-      "tipo": "caneta",
-      "etapa": "roteiro",
-      "titulo": "Teorema de Pitágoras ★ · EM016 (letra C)",
-      "caneta": {
-       "id": "EM016"
-      },
-      "cartao": "cards/EM016.jpg",
-      "texto": {
-       "fala": "",
-       "legenda": "Quem acerta essa de primeira? 🤔 Comenta a letra! #matematica #enem #ensinomedio #vestibular"
-      }
-     },
-     {
-      "id": "caneta-EM030",
-      "dia": 5,
-      "hora": "19h",
-      "tipo": "caneta",
-      "etapa": "roteiro",
-      "titulo": "MMC ★★ · EM030 (letra D)",
-      "caneta": {
-       "id": "EM030"
-      },
-      "cartao": "cards/EM030.jpg",
-      "texto": {
-       "fala": "",
-       "legenda": "Você resolve essa sem calculadora? Comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
-      }
-     }
-    ]
-   },
-   {
-    "grava": "2026-12-27",
-    "tema": "Resoluções com a caneta: ensino médio",
-    "aula": "",
-    "porque": "2 por dia: 12h mais leve, 19h mais puxada",
-    "itens": [
-     {
-      "id": "caneta-EM018",
-      "dia": 0,
-      "hora": "12h",
-      "tipo": "caneta",
-      "etapa": "roteiro",
-      "titulo": "Regra de três ★ · EM018 (letra A)",
-      "caneta": {
-       "id": "EM018"
-      },
-      "cartao": "cards/EM018.jpg",
-      "texto": {
-       "fala": "",
-       "legenda": "Você resolve essa sem calculadora? Comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
-      }
-     },
-     {
-      "id": "caneta-EM028",
-      "dia": 0,
-      "hora": "19h",
-      "tipo": "caneta",
-      "etapa": "roteiro",
-      "titulo": "Conjuntos ★★ · EM028 (letra B)",
-      "caneta": {
-       "id": "EM028"
-      },
-      "cartao": "cards/EM028.jpg",
-      "texto": {
-       "fala": "",
-       "legenda": "Quem acerta essa de primeira? 🤔 Comenta a letra! #matematica #enem #ensinomedio #vestibular"
-      }
-     },
-     {
-      "id": "caneta-EM021",
-      "dia": 1,
-      "hora": "12h",
-      "tipo": "caneta",
-      "etapa": "roteiro",
-      "titulo": "Média ★ · EM021 (letra D)",
-      "caneta": {
-       "id": "EM021"
-      },
-      "cartao": "cards/EM021.jpg",
-      "texto": {
-       "fala": "",
-       "legenda": "Bora treinar média? Pausa, resolve e comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
-      }
-     },
-     {
-      "id": "caneta-EM026",
-      "dia": 1,
-      "hora": "19h",
-      "tipo": "caneta",
-      "etapa": "roteiro",
-      "titulo": "Sistemas ★★ · EM026 (letra D)",
-      "caneta": {
-       "id": "EM026"
-      },
-      "cartao": "cards/EM026.jpg",
-      "texto": {
-       "fala": "",
-       "legenda": "Desafio do dia: sistemas. Comenta a letra antes de ver a resolução! #matematica #enem #ensinomedio #vestibular"
-      }
-     },
-     {
-      "id": "caneta-EM023",
-      "dia": 2,
-      "hora": "12h",
-      "tipo": "caneta",
-      "etapa": "roteiro",
-      "titulo": "Porcentagem ★ · EM023 (letra A)",
-      "caneta": {
-       "id": "EM023"
-      },
-      "cartao": "cards/EM023.jpg",
-      "texto": {
-       "fala": "",
-       "legenda": "porcentagem do jeito que cai na vida real. Qual é a resposta? #matematica #enem #ensinomedio #vestibular"
-      }
-     },
-     {
-      "id": "caneta-EM025",
-      "dia": 2,
-      "hora": "19h",
-      "tipo": "caneta",
-      "etapa": "roteiro",
-      "titulo": "Trigonometria ★★ · EM025 (letra C)",
-      "caneta": {
-       "id": "EM025"
-      },
-      "cartao": "cards/EM025.jpg",
-      "texto": {
-       "fala": "",
-       "legenda": "Essa parece fácil… parece. Qual é a sua resposta? 👇 #matematica #enem #ensinomedio #vestibular"
+       "legenda": "Bora treinar juros compostos? Pausa, resolve e comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
       }
      },
      {
@@ -2227,19 +2027,19 @@
       }
      },
      {
-      "id": "caneta-EM022",
+      "id": "caneta-EM008",
       "dia": 3,
       "hora": "19h",
       "tipo": "caneta",
       "etapa": "roteiro",
-      "titulo": "Média e mediana ★★ · EM022 (letra C)",
+      "titulo": "Progressão geométrica ★★ · EM008 (letra E)",
       "caneta": {
-       "id": "EM022"
+       "id": "EM008"
       },
-      "cartao": "cards/EM022.jpg",
+      "cartao": "cards/EM008.jpg",
       "texto": {
        "fala": "",
-       "legenda": "Quem acerta essa de primeira? 🤔 Comenta a letra! #matematica #enem #ensinomedio #vestibular"
+       "legenda": "Desafio do dia: progressão geométrica. Comenta a letra antes de ver a resolução! #matematica #enem #ensinomedio #vestibular"
       }
      },
      {
@@ -2259,19 +2059,19 @@
       }
      },
      {
-      "id": "caneta-EM020",
+      "id": "caneta-EM007",
       "dia": 4,
       "hora": "19h",
       "tipo": "caneta",
       "etapa": "roteiro",
-      "titulo": "Função afim ★★ · EM020 (letra E)",
+      "titulo": "Progressão aritmética ★★ · EM007 (letra C)",
       "caneta": {
-       "id": "EM020"
+       "id": "EM007"
       },
-      "cartao": "cards/EM020.jpg",
+      "cartao": "cards/EM007.jpg",
       "texto": {
        "fala": "",
-       "legenda": "Desafio do dia: função afim. Comenta a letra antes de ver a resolução! #matematica #enem #ensinomedio #vestibular"
+       "legenda": "Essa parece fácil… parece. Qual é a sua resposta? 👇 #matematica #enem #ensinomedio #vestibular"
       }
      },
      {
@@ -2291,8 +2091,176 @@
       }
      },
      {
-      "id": "caneta-EM019",
+      "id": "caneta-EM005",
       "dia": 5,
+      "hora": "19h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Função quadrática ★★ · EM005 (letra A)",
+      "caneta": {
+       "id": "EM005"
+      },
+      "cartao": "cards/EM005.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "função quadrática do jeito que cai na vida real. Qual é a resposta? #matematica #enem #ensinomedio #vestibular"
+      }
+     }
+    ]
+   },
+   {
+    "grava": "2026-12-27",
+    "tema": "Resoluções com a caneta: ensino médio",
+    "aula": "",
+    "porque": "2 por dia: 12h mais leve, 19h mais puxada",
+    "itens": [
+     {
+      "id": "caneta-EM013",
+      "dia": 0,
+      "hora": "12h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Probabilidade ★ · EM013 (letra B)",
+      "caneta": {
+       "id": "EM013"
+      },
+      "cartao": "cards/EM013.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Essa parece fácil… parece. Qual é a sua resposta? 👇 #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM024",
+      "dia": 0,
+      "hora": "19h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Função quadrática ★★★ · EM024 (letra B)",
+      "caneta": {
+       "id": "EM024"
+      },
+      "cartao": "cards/EM024.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Você resolve essa sem calculadora? Comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM014",
+      "dia": 1,
+      "hora": "12h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Análise combinatória ★ · EM014 (letra E)",
+      "caneta": {
+       "id": "EM014"
+      },
+      "cartao": "cards/EM014.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Desafio do dia: análise combinatória. Comenta a letra antes de ver a resolução! #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM015",
+      "dia": 1,
+      "hora": "19h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Análise combinatória ★★★ · EM015 (letra A)",
+      "caneta": {
+       "id": "EM015"
+      },
+      "cartao": "cards/EM015.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Bora treinar análise combinatória? Pausa, resolve e comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM016",
+      "dia": 2,
+      "hora": "12h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Teorema de Pitágoras ★ · EM016 (letra C)",
+      "caneta": {
+       "id": "EM016"
+      },
+      "cartao": "cards/EM016.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Quem acerta essa de primeira? 🤔 Comenta a letra! #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM022",
+      "dia": 2,
+      "hora": "19h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Média e mediana ★★ · EM022 (letra C)",
+      "caneta": {
+       "id": "EM022"
+      },
+      "cartao": "cards/EM022.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Quem acerta essa de primeira? 🤔 Comenta a letra! #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM018",
+      "dia": 3,
+      "hora": "12h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Regra de três ★ · EM018 (letra A)",
+      "caneta": {
+       "id": "EM018"
+      },
+      "cartao": "cards/EM018.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Você resolve essa sem calculadora? Comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM020",
+      "dia": 3,
+      "hora": "19h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Função afim ★★ · EM020 (letra E)",
+      "caneta": {
+       "id": "EM020"
+      },
+      "cartao": "cards/EM020.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Desafio do dia: função afim. Comenta a letra antes de ver a resolução! #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM021",
+      "dia": 4,
+      "hora": "12h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Média ★ · EM021 (letra D)",
+      "caneta": {
+       "id": "EM021"
+      },
+      "cartao": "cards/EM021.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Bora treinar média? Pausa, resolve e comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM019",
+      "dia": 4,
       "hora": "19h",
       "tipo": "caneta",
       "etapa": "roteiro",
@@ -2305,34 +2273,26 @@
        "fala": "",
        "legenda": "Essa parece fácil… parece. Qual é a sua resposta? 👇 #matematica #enem #ensinomedio #vestibular"
       }
-     }
-    ]
-   },
-   {
-    "grava": "2027-01-03",
-    "tema": "Resoluções com a caneta: ensino médio",
-    "aula": "",
-    "porque": "2 por dia: 12h mais leve, 19h mais puxada",
-    "itens": [
+     },
      {
-      "id": "caneta-EM005",
-      "dia": 0,
+      "id": "caneta-EM023",
+      "dia": 5,
       "hora": "12h",
       "tipo": "caneta",
       "etapa": "roteiro",
-      "titulo": "Função quadrática ★★ · EM005 (letra A)",
+      "titulo": "Porcentagem ★ · EM023 (letra A)",
       "caneta": {
-       "id": "EM005"
+       "id": "EM023"
       },
-      "cartao": "cards/EM005.jpg",
+      "cartao": "cards/EM023.jpg",
       "texto": {
        "fala": "",
-       "legenda": "função quadrática do jeito que cai na vida real. Qual é a resposta? #matematica #enem #ensinomedio #vestibular"
+       "legenda": "porcentagem do jeito que cai na vida real. Qual é a resposta? #matematica #enem #ensinomedio #vestibular"
       }
      },
      {
       "id": "caneta-EM017",
-      "dia": 0,
+      "dia": 5,
       "hora": "19h",
       "tipo": "caneta",
       "etapa": "roteiro",
@@ -2345,69 +2305,557 @@
        "fala": "",
        "legenda": "áreas do jeito que cai na vida real. Qual é a resposta? #matematica #enem #ensinomedio #vestibular"
       }
-     },
+     }
+    ]
+   },
+   {
+    "grava": "2027-01-03",
+    "tema": "Resoluções com a caneta: ensino médio",
+    "aula": "",
+    "porque": "2 por dia: 12h mais leve, 19h mais puxada",
+    "itens": [
      {
-      "id": "caneta-EM007",
-      "dia": 1,
+      "id": "caneta-EM025",
+      "dia": 0,
       "hora": "12h",
       "tipo": "caneta",
       "etapa": "roteiro",
-      "titulo": "Progressão aritmética ★★ · EM007 (letra C)",
+      "titulo": "Trigonometria ★★ · EM025 (letra C)",
       "caneta": {
-       "id": "EM007"
+       "id": "EM025"
       },
-      "cartao": "cards/EM007.jpg",
+      "cartao": "cards/EM025.jpg",
       "texto": {
        "fala": "",
        "legenda": "Essa parece fácil… parece. Qual é a sua resposta? 👇 #matematica #enem #ensinomedio #vestibular"
       }
      },
      {
-      "id": "caneta-EM011",
+      "id": "caneta-EM032",
+      "dia": 0,
+      "hora": "19h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Produtos notáveis ★★★ · EM032 (letra C)",
+      "caneta": {
+       "id": "EM032"
+      },
+      "cartao": "cards/EM032.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Desafio do dia: produtos notáveis. Comenta a letra antes de ver a resolução! #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM026",
+      "dia": 1,
+      "hora": "12h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Sistemas ★★ · EM026 (letra D)",
+      "caneta": {
+       "id": "EM026"
+      },
+      "cartao": "cards/EM026.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Desafio do dia: sistemas. Comenta a letra antes de ver a resolução! #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM029",
       "dia": 1,
       "hora": "19h",
       "tipo": "caneta",
       "etapa": "roteiro",
-      "titulo": "Função exponencial ★★ · EM011 (letra D)",
+      "titulo": "Probabilidade ★★★ · EM029 (letra C)",
       "caneta": {
-       "id": "EM011"
+       "id": "EM029"
       },
-      "cartao": "cards/EM011.jpg",
+      "cartao": "cards/EM029.jpg",
       "texto": {
        "fala": "",
-       "legenda": "função exponencial do jeito que cai na vida real. Qual é a resposta? #matematica #enem #ensinomedio #vestibular"
+       "legenda": "probabilidade do jeito que cai na vida real. Qual é a resposta? #matematica #enem #ensinomedio #vestibular"
       }
      },
      {
-      "id": "caneta-EM008",
+      "id": "caneta-EM028",
       "dia": 2,
       "hora": "12h",
       "tipo": "caneta",
       "etapa": "roteiro",
-      "titulo": "Progressão geométrica ★★ · EM008 (letra E)",
+      "titulo": "Conjuntos ★★ · EM028 (letra B)",
       "caneta": {
-       "id": "EM008"
+       "id": "EM028"
       },
-      "cartao": "cards/EM008.jpg",
+      "cartao": "cards/EM028.jpg",
       "texto": {
        "fala": "",
-       "legenda": "Desafio do dia: progressão geométrica. Comenta a letra antes de ver a resolução! #matematica #enem #ensinomedio #vestibular"
+       "legenda": "Quem acerta essa de primeira? 🤔 Comenta a letra! #matematica #enem #ensinomedio #vestibular"
       }
      },
      {
-      "id": "caneta-EM009",
+      "id": "caneta-EM027",
       "dia": 2,
       "hora": "19h",
       "tipo": "caneta",
       "etapa": "roteiro",
-      "titulo": "Juros compostos ★★ · EM009 (letra B)",
+      "titulo": "Logaritmos ★★★ · EM027 (letra E)",
       "caneta": {
-       "id": "EM009"
+       "id": "EM027"
       },
-      "cartao": "cards/EM009.jpg",
+      "cartao": "cards/EM027.jpg",
       "texto": {
        "fala": "",
-       "legenda": "Bora treinar juros compostos? Pausa, resolve e comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
+       "legenda": "Bora treinar logaritmos? Pausa, resolve e comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM030",
+      "dia": 3,
+      "hora": "12h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "MMC ★★ · EM030 (letra D)",
+      "caneta": {
+       "id": "EM030"
+      },
+      "cartao": "cards/EM030.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Você resolve essa sem calculadora? Comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM036",
+      "dia": 3,
+      "hora": "19h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Equação do 1º grau ★★ · EM036 (letra E)",
+      "caneta": {
+       "id": "EM036"
+      },
+      "cartao": "cards/EM036.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Você resolve essa sem calculadora? Comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM031",
+      "dia": 4,
+      "hora": "12h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Produtos notáveis ★★ · EM031 (letra B)",
+      "caneta": {
+       "id": "EM031"
+      },
+      "cartao": "cards/EM031.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Essa parece fácil… parece. Qual é a sua resposta? 👇 #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM035",
+      "dia": 4,
+      "hora": "19h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Porcentagem ★★ · EM035 (letra C)",
+      "caneta": {
+       "id": "EM035"
+      },
+      "cartao": "cards/EM035.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "porcentagem do jeito que cai na vida real. Qual é a resposta? #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM033",
+      "dia": 5,
+      "hora": "12h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Produtos notáveis ★★ · EM033 (letra D)",
+      "caneta": {
+       "id": "EM033"
+      },
+      "cartao": "cards/EM033.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Bora treinar produtos notáveis? Pausa, resolve e comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM034",
+      "dia": 5,
+      "hora": "19h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Equação do 1º grau ★★ · EM034 (letra A)",
+      "caneta": {
+       "id": "EM034"
+      },
+      "cartao": "cards/EM034.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Quem acerta essa de primeira? 🤔 Comenta a letra! #matematica #enem #ensinomedio #vestibular"
+      }
+     }
+    ]
+   },
+   {
+    "grava": "2027-01-10",
+    "tema": "Resoluções com a caneta: ensino médio",
+    "aula": "",
+    "porque": "2 por dia: 12h mais leve, 19h mais puxada",
+    "itens": [
+     {
+      "id": "caneta-EM038",
+      "dia": 0,
+      "hora": "12h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Sistemas ★★ · EM038 (letra A)",
+      "caneta": {
+       "id": "EM038"
+      },
+      "cartao": "cards/EM038.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Desafio do dia: sistemas. Comenta a letra antes de ver a resolução! #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM046",
+      "dia": 0,
+      "hora": "19h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Equação irracional ★★★ · EM046 (letra D)",
+      "caneta": {
+       "id": "EM046"
+      },
+      "cartao": "cards/EM046.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Quem acerta essa de primeira? 🤔 Comenta a letra! #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM043",
+      "dia": 1,
+      "hora": "12h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Inequações ★★ · EM043 (letra B)",
+      "caneta": {
+       "id": "EM043"
+      },
+      "cartao": "cards/EM043.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Essa parece fácil… parece. Qual é a sua resposta? 👇 #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM044",
+      "dia": 1,
+      "hora": "19h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Desigualdade das médias ★★★ · EM044 (letra E)",
+      "caneta": {
+       "id": "EM044"
+      },
+      "cartao": "cards/EM044.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Desafio do dia: desigualdade das médias. Comenta a letra antes de ver a resolução! #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM045",
+      "dia": 2,
+      "hora": "12h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Módulo ★★ · EM045 (letra B)",
+      "caneta": {
+       "id": "EM045"
+      },
+      "cartao": "cards/EM045.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Bora treinar módulo? Pausa, resolve e comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM042",
+      "dia": 2,
+      "hora": "19h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Função quadrática ★★★ · EM042 (letra C)",
+      "caneta": {
+       "id": "EM042"
+      },
+      "cartao": "cards/EM042.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Você resolve essa sem calculadora? Comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM047",
+      "dia": 3,
+      "hora": "12h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Razão e proporção ★★ · EM047 (letra C)",
+      "caneta": {
+       "id": "EM047"
+      },
+      "cartao": "cards/EM047.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "razão e proporção do jeito que cai na vida real. Qual é a resposta? #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM041",
+      "dia": 3,
+      "hora": "19h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Função quadrática ★★★ · EM041 (letra B)",
+      "caneta": {
+       "id": "EM041"
+      },
+      "cartao": "cards/EM041.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "função quadrática do jeito que cai na vida real. Qual é a resposta? #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM048",
+      "dia": 4,
+      "hora": "12h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Equação do 1º grau ★★ · EM048 (letra D)",
+      "caneta": {
+       "id": "EM048"
+      },
+      "cartao": "cards/EM048.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Você resolve essa sem calculadora? Comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM040",
+      "dia": 4,
+      "hora": "19h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Equação do 2º grau ★★★ · EM040 (letra E)",
+      "caneta": {
+       "id": "EM040"
+      },
+      "cartao": "cards/EM040.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Quem acerta essa de primeira? 🤔 Comenta a letra! #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM037",
+      "dia": 5,
+      "hora": "12h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Equação diofantina ★★★ · EM037 (letra D)",
+      "caneta": {
+       "id": "EM037"
+      },
+      "cartao": "cards/EM037.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Essa parece fácil… parece. Qual é a sua resposta? 👇 #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM039",
+      "dia": 5,
+      "hora": "19h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Sistemas ★★★ · EM039 (letra D)",
+      "caneta": {
+       "id": "EM039"
+      },
+      "cartao": "cards/EM039.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Bora treinar sistemas? Pausa, resolve e comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
+      }
+     }
+    ]
+   },
+   {
+    "grava": "2027-01-17",
+    "tema": "Resoluções com a caneta: ensino médio",
+    "aula": "",
+    "porque": "2 por dia: 12h mais leve, 19h mais puxada",
+    "itens": [
+     {
+      "id": "caneta-EM049",
+      "dia": 0,
+      "hora": "12h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Equação do 1º grau ★ · EM049 (letra E)",
+      "caneta": {
+       "id": "EM049"
+      },
+      "cartao": "cards/EM049.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Essa parece fácil… parece. Qual é a sua resposta? 👇 #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM057",
+      "dia": 0,
+      "hora": "19h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Porcentagem ★★★ · EM057 (letra A)",
+      "caneta": {
+       "id": "EM057"
+      },
+      "cartao": "cards/EM057.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Bora treinar porcentagem? Pausa, resolve e comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM051",
+      "dia": 1,
+      "hora": "12h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Equação do 2º grau ★★ · EM051 (letra A)",
+      "caneta": {
+       "id": "EM051"
+      },
+      "cartao": "cards/EM051.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Bora treinar equação do 2º grau? Pausa, resolve e comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM055",
+      "dia": 1,
+      "hora": "19h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Médias ★★★ · EM055 (letra A)",
+      "caneta": {
+       "id": "EM055"
+      },
+      "cartao": "cards/EM055.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Essa parece fácil… parece. Qual é a sua resposta? 👇 #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM053",
+      "dia": 2,
+      "hora": "12h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Produtos notáveis ★★ · EM053 (letra D)",
+      "caneta": {
+       "id": "EM053"
+      },
+      "cartao": "cards/EM053.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "produtos notáveis do jeito que cai na vida real. Qual é a resposta? #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM054",
+      "dia": 2,
+      "hora": "19h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Inequações ★★★ · EM054 (letra C)",
+      "caneta": {
+       "id": "EM054"
+      },
+      "cartao": "cards/EM054.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Você resolve essa sem calculadora? Comenta a letra 👇 #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM056",
+      "dia": 3,
+      "hora": "12h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Equação do 1º grau ★★ · EM056 (letra B)",
+      "caneta": {
+       "id": "EM056"
+      },
+      "cartao": "cards/EM056.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Desafio do dia: equação do 1º grau. Comenta a letra antes de ver a resolução! #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM052",
+      "dia": 3,
+      "hora": "19h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Produtos notáveis ★★★ · EM052 (letra C)",
+      "caneta": {
+       "id": "EM052"
+      },
+      "cartao": "cards/EM052.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Quem acerta essa de primeira? 🤔 Comenta a letra! #matematica #enem #ensinomedio #vestibular"
+      }
+     },
+     {
+      "id": "caneta-EM050",
+      "dia": 4,
+      "hora": "12h",
+      "tipo": "caneta",
+      "etapa": "roteiro",
+      "titulo": "Equação biquadrada ★★★ · EM050 (letra E)",
+      "caneta": {
+       "id": "EM050"
+      },
+      "cartao": "cards/EM050.jpg",
+      "texto": {
+       "fala": "",
+       "legenda": "Desafio do dia: equação biquadrada. Comenta a letra antes de ver a resolução! #matematica #enem #ensinomedio #vestibular"
       }
      }
     ]
