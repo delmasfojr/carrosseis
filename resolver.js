@@ -11,8 +11,10 @@ import {desenharTraco, novoId, espDe} from './tinta.js';
 import {videoComVozLimpa} from './som-limpo.js';
 
 const W = 1080, H = 1920, NAVY = '#0F1B2D', LAR = '#FF7A00', CREME = '#FFF6E6';
-let Q_H = 600;                         // altura da faixa da questão na cena 2 (0 = questão escondida: lousa na tela toda)
+let Q_H = 600;                         // onde a lousa começa na cena 2 (faixa do rosto + faixa da questão; 0 = lousa na tela toda)
 let Q_CARD = 600;                      // altura da faixa quando a questão aparece: acompanha o card (até ~40% da tela)
+let qVis = true;                       // questão visível em cima da lousa
+const FAIXA = 540;                     // tela dividida: altura da faixa do rosto, em cima de tudo
 const CORES = [NAVY, LAR, '#D62828'];
 const TIPOS = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a', 'video/mp4',
   'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
@@ -59,7 +61,7 @@ const CSS = `
 #resolver .palco{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
 #resolver canvas{max-width:100%;max-height:100%;aspect-ratio:9/16;touch-action:none;background:${CREME};border-radius:6px}
 #resolver .rec{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:#D62828;padding:3px 10px;border-radius:20px;font:700 13px sans-serif;pointer-events:none}
-#resolver .gab{position:absolute;left:12px;right:12px;top:12px;background:#fff;color:${NAVY};border-radius:12px;padding:12px 14px;font-size:15px;white-space:pre-wrap;box-shadow:0 6px 20px #0008;max-height:60%;overflow:auto}
+#resolver .gab,#rcamtela{position:absolute;left:12px;right:12px;top:12px;background:#fff;color:${NAVY};border-radius:12px;padding:12px 14px;font-size:15px;white-space:pre-wrap;box-shadow:0 6px 20px #0008;max-height:60%;overflow:auto}
 #resolver .gab b{color:${LAR}}
 #resolver .fim{position:absolute;inset:0;background:#000d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px}
 #resolver .fim video{max-height:62%;max-width:100%;border-radius:8px;background:#000}
@@ -67,6 +69,10 @@ const CSS = `
 #resolver .fim p{color:#fff;margin:0;text-align:center;max-width:90%}
 #resolver .fim .som-info{color:#fff;font-size:14px}
 #resolver .fim button:disabled{opacity:.5}
+#rcamtela{max-height:92%!important;text-align:center}
+#rcamtela .qr svg{width:210px;height:210px;display:block;margin:8px auto}
+#rcamtela .link{display:block;word-break:break-all;font-size:11px;opacity:.6;margin-bottom:6px}
+#rcamtela #rcamest{display:block;margin:8px 0;color:${NAVY}}
 #resolver .aviso{font-size:12px;opacity:.75;text-align:center;padding:0 10px 6px}
 `;
 
@@ -90,6 +96,8 @@ export async function abrir(dados) {
     </div>
     <div class="rbar" id="rposi"><button data-pos="0">⬆️ Em cima</button><button data-pos="0.5">↕️ Meio</button><button data-pos="1">⬇️ Embaixo</button></div>
     <div class="rbar">
+      <button id="rcam" title="usar outro celular como câmera">📱 Câmera</button>
+      <button id="rrosto" hidden title="como o rosto aparece na lousa">👤 Bolinha</button>
       <button id="rlousa" class="lar">✍️ Ir para a lousa</button>
       <button id="rfim" hidden>🎥 Encerramento</button>
       <button id="rgrava" class="grava">⏺ Gravar</button>
@@ -99,14 +107,15 @@ export async function abrir(dados) {
   $('.rtit').textContent = q.titulo || '';
   cv = ui.querySelector('canvas'); cx = cv.getContext('2d');
   fundo = document.createElement('canvas'); fundo.width = W; fundo.height = H; fx = fundo.getContext('2d');
-  ampliada = false; notas = []; vz = 1; vx = vy = 0; paginas = [[]]; pag = 0; atual = null; cor = NAVY; esp = espDe(22); borracha = false; gravando = false; cena = 'chamada';
+  ampliada = false; qVis = true; notas = []; vz = 1; vx = vy = 0; paginas = [[]]; pag = 0; atual = null; cor = NAVY; esp = espDe(22); borracha = false; gravando = false; cena = 'chamada';
   video = document.createElement('video'); video.muted = true; video.playsInline = true;
 
   img = new Image(); img.crossOrigin = 'anonymous';
   await new Promise(ok => { img.onload = ok; img.onerror = ok; img.src = dados.img; });
   img = aparar(img);
   // faixa da questão do tamanho do recorte (questão curta = mais lousa), entre 300 e 640 px
-  Q_CARD = Q_H = img.naturalWidth ? Math.round(Math.min(760, Math.max(300, encaixe(img.naturalWidth, img.naturalHeight, W - 88, 680)[1] + 80))) : 300;
+  Q_CARD = img.naturalWidth ? Math.round(Math.min(760, Math.max(300, encaixe(img.naturalWidth, img.naturalHeight, W - 88, 680)[1] + 80))) : 300;
+  medirTopo();
 
   $('#rx').onclick = fechar;
   $('#rgab').onclick = mostrarGabarito;
@@ -132,10 +141,19 @@ export async function abrir(dados) {
   // questão em cima da lousa: aparece ou some (sumindo, a lousa ocupa a tela toda; os traços ficam onde estão)
   $('#rq').onclick = () => {
     if (atual) return;
-    Q_H = Q_H ? 0 : Q_CARD; ampliar(false);
-    $('#rq').textContent = Q_H ? '🙈 Esconder questão' : '👁 Mostrar questão'; $('#rq').classList.toggle('on', !!Q_H);
-    limitarVista(); redesenharFundo();
+    qVis = !qVis; ampliar(false);
+    $('#rq').textContent = qVis ? '🙈 Esconder questão' : '👁 Mostrar questão'; $('#rq').classList.toggle('on', qVis);
+    medirTopo(); limitarVista(); redesenharFundo();
   };
+  $('#rcam').onclick = abrirPareamento;
+  $('#rrosto').onclick = () => {
+    if (atual) return;
+    const i = ROSTOS.findIndex(r => r[0] === rosto);
+    rosto = ROSTOS[(i + 1) % ROSTOS.length][0]; localStorage.setItem(CHAVE_ROSTO, rosto);
+    atualizarRosto(); medirTopo(); limitarVista(); redesenharFundo();
+  };
+  atualizarRosto();
+  if (localStorage.getItem('resolver-codigo')) ligarPeerR();  // já pareou antes: o outro celular volta sozinho
   ui.querySelectorAll('[data-pos]').forEach(b => b.onclick = () => moverCartao(+b.dataset.pos));
   moverCartao(posCartao);
   ligarCaneta();
@@ -146,8 +164,8 @@ export async function abrir(dados) {
 
 async function ligarCamera() {
   try {
-    stream = await navigator.mediaDevices.getUserMedia({
-      video: {facingMode: 'user', width: {ideal: 1280}, height: {ideal: 720}, frameRate: {ideal: 30}},
+    stream = await navigator.mediaDevices.getUserMedia({  // com o outro celular ligado, aqui só o microfone
+      video: remotoOk() ? false : {facingMode: 'user', width: {ideal: 1280}, height: {ideal: 720}, frameRate: {ideal: 30}},
       audio: MIC});
   } catch (e) {
     try { stream = await navigator.mediaDevices.getUserMedia({audio: MIC}); } catch { stream = null; }
@@ -161,14 +179,159 @@ function desligarCamera() {
   if (stream) stream.getVideoTracks().forEach(t => { t.stop(); stream.removeTrack(t); });
   video.srcObject = null;
 }
-/* encerramento: pede só o vídeo de novo (o microfone que está gravando continua o mesmo) */
+/* encerramento (ou a câmera do outro celular caiu na chamada): pede só o vídeo de novo (o microfone continua o mesmo) */
 async function religarCamera() {
+  if (remotoOk() || camVid || cena === 'lousa') return;
   try {
     camVid = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'user', width: {ideal: 1280}, height: {ideal: 720}, frameRate: {ideal: 30}}});
   } catch (e) { if (ui) $('#raviso').textContent = 'Não consegui abrir a câmera: ' + e.message; return; }
-  if (!ui || cena !== 'fim') { camVid.getTracks().forEach(t => t.stop()); camVid = null; return; }
+  if (!ui || cena === 'lousa' || remotoOk()) { camVid.getTracks().forEach(t => t.stop()); camVid = null; return; }
   video.srcObject = camVid; await video.play().catch(() => {});
 }
+
+/* ---------- câmera em outro celular (a mesma ponte PeerJS do Estúdio) ----------
+   Este celular espera com um código fixo; o outro abre aparelho.html#r.código (QR code) e manda só o vídeo.
+   O som continua no microfone deste (perto da boca, sem atraso). A ligação fica viva entre uma questão e outra. */
+const STUN = [{urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302']}, {urls: 'stun:stun.cloudflare.com:3478'}];
+const CHAVE_ROSTO = 'resolverRosto';
+const ROSTOS = [['bolinha', '👤 Bolinha'], ['dividida', '👤 Tela dividida'], ['nada', '👤 Sem rosto']];
+let rosto = ROSTOS.some(r => r[0] === localStorage.getItem(CHAVE_ROSTO)) ? localStorage.getItem(CHAVE_ROSTO) : 'bolinha';
+let peerR = null, camRemota = null, chamadaR = null, estadoR = '', bolinha = null;
+const vidRemoto = document.createElement('video'); vidRemoto.muted = true; vidRemoto.playsInline = true;
+const remotoOk = () => !!(camRemota && camRemota.getVideoTracks().some(t => t.readyState === 'live') && vidRemoto.videoWidth
+  && (!chamadaR?.peerConnection || chamadaR.peerConnection.connectionState === 'connected'));
+const codigoR = () => {
+  let c = localStorage.getItem('resolver-codigo');
+  if (!c) {
+    const l = 'abcdefghjkmnpqrstuvwxyz23456789';
+    c = Array.from(crypto.getRandomValues(new Uint8Array(6)), b => l[b % l.length]).join('');
+    localStorage.setItem('resolver-codigo', c);
+  }
+  return c;
+};
+const lerTurn = () => localStorage.getItem('estudio-turn') || '';
+const b64 = v => btoa(encodeURIComponent(v)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const linkCamera = () => new URL('aparelho.html', location.href).href + '#r.' + codigoR() + (lerTurn() ? '~' + b64(lerTurn()) : '');
+function carregarScript(src, pronto) {
+  if (pronto()) return Promise.resolve(true);
+  return new Promise(ok => { const s = document.createElement('script'); s.src = src; s.onload = () => ok(pronto()); s.onerror = () => ok(false); document.head.appendChild(s); });
+}
+function avisoR(t) {
+  estadoR = t;
+  const e = ui && $('#rcamest'); if (e) e.textContent = t;
+}
+async function ligarPeerR() {
+  if (peerR && !peerR.destroyed) return;
+  if (!(await carregarScript('vendor/peerjs.min.js', () => !!window.Peer))) return avisoR('Sem a biblioteca de conexão (sem internet?).');
+  let ice = STUN;
+  try {
+    const v = lerTurn().trim();
+    if (v) { let l = /^https:\/\//.test(v) ? await (await fetch(v)).json() : JSON.parse(v); if (l && !Array.isArray(l)) l = l.iceServers || [l]; if (Array.isArray(l)) ice = STUN.concat(l); }
+  } catch {}
+  if (peerR && !peerR.destroyed) return;
+  peerR = new window.Peer('delmao-resolver-' + codigoR(), {debug: 0, config: {iceServers: ice}});
+  avisoR('Ligando…');
+  peerR.on('open', () => avisoR(remotoOk() ? '✅ Câmera do outro celular ligada.' : 'Esperando o outro celular… Leia o QR code com ele.'));
+  peerR.on('error', e => avisoR(e.type === 'unavailable-id' ? 'O Resolver já está aberto em outra aba deste celular. Feche a outra.'
+    : e.type === 'network' || e.type === 'server-error' || e.type === 'socket-error' ? 'Sem internet para parear. Confira o Wi-Fi.' : 'Conexão: ' + e.type));
+  peerR.on('disconnected', () => setTimeout(() => peerR && !peerR.destroyed && peerR.reconnect(), 2000));
+  peerR.on('connection', conn => conn.on('open', () => { try { conn.send({t: 'msg', texto: '✅ Câmera ligada no celular da caneta. Pode deixar este de pé, apontado para você.'}); } catch {} }));
+  peerR.on('call', call => {
+    call.answer();
+    call.on('stream', s => {
+      try { chamadaR && chamadaR !== call && chamadaR.close(); } catch {}
+      chamadaR = call; camRemota = s; vidRemoto.srcObject = s;
+      vidRemoto.play().catch(() => {});
+      const pronto = () => {
+        if (chamadaR !== call || !remotoOk()) return;
+        avisoR('✅ Câmera do outro celular ligada.');
+        if (!ui) return;
+        if (camVid || video.srcObject) desligarCamera();  // a câmera da frente deste celular não precisa mais
+        $('#rcamtela')?.remove();
+        atualizarRosto(); medirTopo(); limitarVista(); redesenharFundo();
+      };
+      vidRemoto.videoWidth ? pronto() : vidRemoto.addEventListener('loadedmetadata', pronto, {once: true});
+      // a rede caiu (ou o outro celular fechou): a imagem congelaria no vídeo, então o rosto some na hora;
+      // se a rede voltar, ele volta
+      const pc = call.peerConnection;
+      pc?.addEventListener('connectionstatechange', () => {
+        if (chamadaR !== call) return;
+        if (pc.connectionState === 'connected') pronto();
+        else if (['disconnected', 'failed', 'closed'].includes(pc.connectionState)) {
+          if (pc.connectionState !== 'disconnected') { try { call.close(); } catch {} }
+          caiuR(call);
+        }
+      });
+    });
+    call.on('close', () => { if (chamadaR === call) { chamadaR = null; camRemota = null; vidRemoto.srcObject = null; } caiuR(call); });
+  });
+}
+function caiuR() {
+  avisoR('A câmera do outro celular caiu. Ela tenta voltar sozinha.');
+  if (!ui) return;
+  atualizarRosto(); medirTopo(); limitarVista(); redesenharFundo();
+  religarCamera();  // na chamada/encerramento, volta a câmera da frente deste celular
+}
+async function abrirPareamento() {
+  if ($('#rcamtela')) return $('#rcamtela').remove();
+  const d = document.createElement('div'); d.id = 'rcamtela';
+  d.innerHTML = `<b>📱 Outro celular como câmera</b>
+<div class="qr"></div><small class="link"></small>
+No outro celular: leia o QR code, abra no Chrome e toque em “Usar como câmera”. Deixe-o de pé, apontado para você.
+O som continua no microfone deste celular. Na lousa, o botão 👤 troca entre bolinha, tela dividida e sem rosto.
+<b id="rcamest"></b>
+<button id="rcamok" class="lar">OK</button>`;
+  $('.palco').appendChild(d);
+  d.querySelector('.link').textContent = linkCamera();
+  d.querySelector('#rcamest').textContent = estadoR;
+  d.querySelector('#rcamok').onclick = () => d.remove();
+  if (await carregarScript('vendor/qrcode.js', () => !!window.qrcode)) {
+    const qr = window.qrcode(0, 'M'); qr.addData(linkCamera()); qr.make();
+    d.querySelector('.qr').innerHTML = qr.createSvgTag({cellSize: 5, margin: 2, scalable: true});
+  }
+  ligarPeerR();
+}
+function atualizarRosto() {
+  const b = ui && $('#rrosto'); if (!b) return;
+  b.hidden = !remotoOk() || cena === 'chamada' || cena === 'fim';
+  b.textContent = ROSTOS.find(r => r[0] === rosto)[1];
+  $('#rcam').classList.toggle('on', remotoOk());
+}
+const faixaRosto = () => cena === 'lousa' && rosto === 'dividida' && remotoOk() ? FAIXA : 0;
+function medirTopo() { Q_H = faixaRosto() + (qVis ? Q_CARD : 0); }
+/* bolinha do rosto: posição guardada (centro, 0–1); o dedo arrasta */
+const RB = 170;
+function geoBolinha() {
+  if (!bolinha) { try { bolinha = JSON.parse(localStorage.getItem('resolverBolinha')); } catch {} bolinha ||= {x: (W - RB - 30) / W, y: (H - RB - 30) / H}; }
+  return {x: Math.min(W - RB - 10, Math.max(RB + 10, bolinha.x * W)), y: Math.min(H - RB - 10, Math.max(RB + 10, bolinha.y * H))};
+}
+/* desenha o vídeo cobrindo o retângulo (corta o que sobra; rosto costuma ficar no terço de cima) */
+function cobrir(c, v, x, y, w, h, altoY = .5) {
+  const k = Math.max(w / v.videoWidth, h / v.videoHeight), vw = v.videoWidth * k, vh = v.videoHeight * k;
+  c.drawImage(v, x + (w - vw) / 2, y + (h - vh) * altoY, vw, vh);
+}
+function desenharRosto(c, emBolinha) {
+  if (!remotoOk() || rosto === 'nada') return;
+  if (!emBolinha && rosto === 'dividida') {
+    c.save(); c.beginPath(); c.rect(0, 0, W, FAIXA); c.clip();
+    c.fillStyle = NAVY; c.fillRect(0, 0, W, FAIXA);
+    cobrir(c, vidRemoto, 0, 0, W, FAIXA, .35);
+    c.restore();
+    c.fillStyle = LAR; c.fillRect(0, FAIXA - 6, W, 6);
+    return;
+  }
+  const {x, y} = geoBolinha();
+  c.save();
+  c.shadowColor = '#0006'; c.shadowBlur = 24;
+  c.beginPath(); c.arc(x, y, RB + 10, 0, Math.PI * 2); c.fillStyle = LAR; c.fill();
+  c.shadowColor = 'transparent';
+  c.beginPath(); c.arc(x, y, RB + 4, 0, Math.PI * 2); c.fillStyle = '#fff'; c.fill();
+  c.beginPath(); c.arc(x, y, RB - 2, 0, Math.PI * 2); c.clip();
+  c.fillStyle = NAVY; c.fillRect(x - RB, y - RB, RB * 2, RB * 2);
+  cobrir(c, vidRemoto, x - RB, y - RB, RB * 2, RB * 2, .4);
+  c.restore();
+}
+const naBolinha = p => { if (rosto === 'nada' || !remotoOk() || (rosto === 'dividida' && !ampliada)) return false; const g = geoBolinha(); return Math.hypot(p[0] - g.x, p[1] - g.y) < RB + 10; };
 
 /* tira a margem branca do recorte (muitas questões têm alternativas curtas e sobra branco à direita):
    assim a questão aparece maior no vídeo. Devolve um canvas com naturalWidth/naturalHeight, como uma imagem. */
@@ -260,11 +423,12 @@ function aplicarVista(c) {
 function redesenharFundo() {
   const c = fx;
   c.fillStyle = CREME; c.fillRect(0, 0, W, H);
-  // cartão da questão (se não estiver escondida)
-  if (Q_H) {
-    c.fillStyle = '#fff'; retArred(c, 24, 24, W - 48, Q_H - 40, 22); c.fill();
+  // cartão da questão (se não estiver escondida), abaixo da faixa do rosto quando a tela é dividida
+  const F = faixaRosto();
+  if (qVis) {
+    c.fillStyle = '#fff'; retArred(c, 24, F + 24, W - 48, Q_CARD - 40, 22); c.fill();
     c.strokeStyle = '#D9DDE3'; c.lineWidth = 2; c.stroke();
-    desenharQuestao(c, 44, 44, W - 88, Q_H - 80);
+    desenharQuestao(c, 44, F + 44, W - 88, Q_CARD - 80);
   }
   // lousa quadriculada (com o zoom)
   c.save(); aplicarVista(c);
@@ -283,7 +447,8 @@ function quadro() {
   laco = requestAnimationFrame(quadro);
   if (cena === 'chamada' || cena === 'fim') {
     cx.fillStyle = NAVY; cx.fillRect(0, 0, W, H);
-    if (video.videoWidth) {  // câmera cobrindo a tela toda, espelhada (como selfie)
+    if (remotoOk()) cobrir(cx, vidRemoto, 0, 0, W, H);  // câmera do outro celular (sem espelhar: texto ao fundo sai legível)
+    else if (video.videoWidth) {  // câmera cobrindo a tela toda, espelhada (como selfie)
       const k = Math.max(W / video.videoWidth, H / video.videoHeight), vw = video.videoWidth * k, vh = video.videoHeight * k;
       cx.save(); cx.translate(W, 0); cx.scale(-1, 1); cx.drawImage(video, (W - vw) / 2, (H - vh) / 2, vw, vh); cx.restore();
     }
@@ -300,9 +465,11 @@ function quadro() {
     cx.fillStyle = '#fff'; retArred(cx, 20, y0 - 30, W - 40, ih + 60, 24); cx.fill();
     cx.drawImage(img, x0, y0, iw, ih);
     riscosQuestao(cx, x0, y0, iw, ih, true);
+    desenharRosto(cx, true);
   } else {
     cx.drawImage(fundo, 0, 0);
     if (atual) { cx.save(); aplicarVista(cx); desenharTraco(cx, atual); cx.restore(); }
+    desenharRosto(cx, false);
   }
   if (gravando) {
     const s = Math.floor((performance.now() - t0) / 1000);
@@ -328,6 +495,7 @@ function apagarNota(u) {
 function ligarCaneta() {
   let apagando = false;
   let arrasto = null;  // {dy}: arrastando o cartão da questão na cena do rosto
+  let arrastoB = null; // {dx, dy}: arrastando a bolinha do rosto na lousa
   cv.addEventListener('pointerdown', e => {
     if (cena === 'chamada' && img.naturalWidth) {
       const p = ponto(e), c = cartao();
@@ -336,6 +504,12 @@ function ligarCaneta() {
     }
     if (cena !== 'lousa') return;
     const p = ponto(e);
+    // dedo na bolinha do rosto: arrasta (a caneta continua riscando por baixo dela)
+    if (e.pointerType !== 'pen' && naBolinha(p) && !atual) {
+      e.preventDefault(); cv.setPointerCapture(e.pointerId);
+      const g = geoBolinha(); arrastoB = {dx: p[0] - g.x, dy: p[1] - g.y}; return;
+    }
+    if (!ampliada && p[1] < faixaRosto()) return;  // faixa do rosto (tela dividida): nada acontece
     if (e.pointerType === 'touch' && !ampliada && p[1] >= Q_H) { dedoDesce(e); return; }
     // questão grande: a caneta risca nela; o dedo (um toque) volta para a lousa
     if (ampliada) {
@@ -362,6 +536,7 @@ function ligarCaneta() {
   });
   cv.addEventListener('pointermove', e => {
     if (arrasto) { const c = cartao(); moverCartao((ponto(e)[1] - arrasto.dy - c.yMin) / Math.max(1, c.yMax - c.yMin)); return; }
+    if (arrastoB) { const p = ponto(e); bolinha = {x: (p[0] - arrastoB.dx) / W, y: (p[1] - arrastoB.dy) / H}; const g = geoBolinha(); bolinha = {x: g.x / W, y: g.y / H}; return; }
     if (e.pointerType === 'touch') { dedoMove(e); return; }
     if (atual || apagando) canetaEm = performance.now();
     if (apagando && e.buttons) {
@@ -378,6 +553,7 @@ function ligarCaneta() {
   const soltar = e => {
     if (e && e.pointerType === 'touch') { dedos.delete(e.pointerId); if (dedos.size < 2) pinca = null; }
     apagando = false; arrasto = null;
+    if (arrastoB) { arrastoB = null; localStorage.setItem('resolverBolinha', JSON.stringify(bolinha)); ultToque = performance.now(); }
     if (!atual) return;
     if (atual.amp) { delete atual.amp; notas.push(atual); atual = null; return; }
     paginas[pag].push(atual); atual = null; redesenharFundo();
@@ -427,13 +603,13 @@ function atualizarPag() {
   $('#rant').disabled = pag === 0; $('#rprox').disabled = pag === paginas.length - 1;
 }
 function irParaLousa() {
-  cena = 'lousa'; desligarCamera(); redesenharFundo();
+  cena = 'lousa'; desligarCamera(); medirTopo(); limitarVista(); redesenharFundo(); atualizarRosto();
   $('#rlousa').hidden = true; $('#rposi').hidden = true; $('#rferr').hidden = false; $('#rfim').hidden = false;
   $('#raviso').textContent = 'Cena 2: só a S Pen risca (o dedo não). Botão da caneta = borracha. Toque na questão para ampliar e riscar nela; um toque com o dedo volta. Dois dedos = zoom na lousa. No fim, 🎥 Encerramento volta para a câmera.';
 }
 function irParaEncerramento() {
   if (atual) return;
-  ampliar(false); cena = 'fim';
+  ampliar(false); cena = 'fim'; atualizarRosto();
   $('#rferr').hidden = true; $('#rfim').hidden = true;
   $('#rlousa').hidden = false; $('#rlousa').textContent = '✍️ Voltar à lousa';
   $('#raviso').textContent = 'Encerramento: só você na tela, sem a questão. Despeça-se e toque em ⏹ Parar.';

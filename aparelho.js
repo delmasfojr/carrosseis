@@ -7,7 +7,10 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const W = 1920, H = 1080;
 const [hashCod, hashTurn] = (location.hash.slice(1) || '').split('~');
-const codigo = (hashCod || '').replace(/[^a-z0-9]/g, '');
+/* aparelho.html#r.código = câmera do ✍️ Resolver com a caneta (o outro celular é quem grava, não o PC) */
+const praResolver = /^r\./.test(hashCod || '');
+const ALVO = praResolver ? 'o celular da caneta' : 'o PC';
+const codigo = (praResolver ? hashCod.slice(2) : hashCod || '').replace(/[^a-z0-9]/g, '');
 /* servidores de rede: STUN público + o servidor de retransmissão (TURN) que o professor cadastrou no PC */
 const STUN = [{urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302']}, {urls: 'stun:stun.cloudflare.com:3478'}];
 let iceServers = STUN, temTurn = false;
@@ -23,7 +26,7 @@ async function carregarTurn() {
   } catch (e) { console.warn('turn', e); }
 }
 const turnPronto = carregarTurn();
-const pcId = 'delmao-estudio-' + codigo;
+const pcId = (praResolver ? 'delmao-resolver-' : 'delmao-estudio-') + codigo;
 
 const ua = navigator.userAgent;
 const ehIpad = /iPad/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
@@ -49,7 +52,9 @@ function ligarPeer() {
     peer = new Peer({debug: 0, config: {iceServers}});
     peer.on('open', () => ok(true));
     peer.on('error', e => {
-      if (e.type === 'peer-unavailable') status('O Estúdio não está aberto no PC (ou o código mudou). Abra o Estúdio e leia o QR code de novo.', true);
+      if (e.type === 'peer-unavailable') status(praResolver
+        ? 'O Resolver não está aberto no celular da caneta. Abra uma questão em ✍️ Resolver com a caneta (tentando de novo sozinho…)'
+        : 'O Estúdio não está aberto no PC (ou o código mudou). Abra o Estúdio e leia o QR code de novo.', true);
       else if (e.type === 'network' || e.type === 'server-error' || e.type === 'socket-error') status('Sem internet no aparelho (ou o servidor de pareamento caiu). Confira o Wi-Fi.', true);
       else status('Erro de conexão: ' + e.type, true);
       ok(false);
@@ -173,7 +178,7 @@ function ligarChamada() {
   $('#camaviso').textContent = 'Conectando a câmera…';
   const pc = chamada.peerConnection;
   pc.addEventListener('connectionstatechange', () => {
-    if (pc.connectionState === 'connected') { $('#camaviso').textContent = '✅ Câmera ligada no PC'; qualidade(); }
+    if (pc.connectionState === 'connected') { $('#camaviso').textContent = '✅ Câmera ligada n' + ALVO; qualidade(); }
     if (pc.connectionState === 'failed') diagnosticar(pc).then(t => { $('#camaviso').textContent = t; });
   });
   chamada.on('close', () => caiu());
@@ -205,7 +210,7 @@ $('#modocam').onclick = async () => {
   catch (e) { status(explicarErro(e), true); modo = null; $('#modocam').querySelector('small').textContent = 'Toque aqui para tentar de novo.'; return; }
   mostrar('cam');
   manterAcesa();
-  status('Procurando o PC…');
+  status('Procurando ' + ALVO + '…');
   await turnPronto;
   if (!(await ligarPeer()) || !(await conectar('camera'))) { caiu(); return; }
   ligarChamada();
@@ -598,6 +603,13 @@ $('#modomesa').onclick = async () => {
 if (!codigo) {
   status('Abra esta página pelo QR code do Estúdio, no PC.', true);
   $('#modocam').disabled = $('#modomesa').disabled = true;
+} else if (praResolver) {
+  // só câmera: a frontal (o professor vê o próprio enquadramento) em 720p, de pé, de frente para ele
+  frente = true; alta = false;
+  $('#modomesa').style.display = 'none';
+  $('h1').innerHTML = 'CÂMERA DO <span>RESOLVER</span>';
+  $('#modocam').querySelector('small').textContent = 'Este celular filma o seu rosto; o vídeo é gravado no celular da caneta. Deixe-o de pé, apontado para você.';
+  turnPronto.then(ligarPeer).then(ok => { if (ok) status(`Pronto (${nome}). Toque em “Usar como câmera”.`); });
 } else {
   turnPronto.then(ligarPeer).then(ok => { if (ok) status(`Pronto para conectar (${nome}). Escolha:`); });
 }
