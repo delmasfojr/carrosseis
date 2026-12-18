@@ -1,5 +1,6 @@
 /* Som limpo para os vídeos gravados com MediaRecorder (✍️ Resolver com a caneta):
-   tira o som do vídeo, passa pelo limpador de voz (voz-nucleo.mjs num worker: RNNoise + tira-eco + porta + nível)
+   tira o som do vídeo, passa pelo limpador de voz (voz-nucleo.mjs num worker, modo LEVE: só grave/agudo, pausas −6 dB e nível;
+   o modo normal, com RNNoise + tira-eco, deixou a voz robótica)
    e regrava só o som, copiando a imagem sem refazer. Mesmo caminho do gravador (gravador.js vozLimpa/trocarSom). */
 let operario = null, pedido = 0, actx = null;
 const esperando = new Map();
@@ -62,7 +63,7 @@ async function trocarSom(blob, som) {
 }
 
 /* devolve uma cópia do vídeo com a voz limpa (o original não muda) */
-export async function videoComVozLimpa(blob, modo = 'normal') {
+export async function videoComVozLimpa(blob, modo = 'leve') {
   const som = await limparSom(await mono48(blob), modo);
   return trocarSom(blob, som);
 }

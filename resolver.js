@@ -463,7 +463,7 @@ async function parar() {
   marcarResolvida(q.id);
   const nome = `${(q.titulo || 'Questão').replace(/[\\/:*?"<>|·]+/g, '-').replace(/\s+/g, ' ').trim()} - resolução.${ext}`;
   const fim_ = document.createElement('div'); fim_.className = 'fim';
-  fim_.innerHTML = '<b>🎙️ Limpando a voz…</b><p>Tirando ruído e eco do som (uns segundos por minuto de vídeo).</p>';
+  fim_.innerHTML = '<b>🎙️ Limpando a voz…</b><p>Acertando o volume e o grave da voz (uns segundos por minuto de vídeo).</p>';
   $('.palco').appendChild(fim_);
   let blob = cru, aviso = '';
   try { blob = await videoComVozLimpa(cru); }
@@ -472,7 +472,7 @@ async function parar() {
   const arq = new File([blob], nome, {type: blob.type});
   const url = URL.createObjectURL(blob);
   const original = blob !== cru ? `<a class="orig" download="${nome.replace(' - resolução', ' - som original')}" href="${URL.createObjectURL(cru)}">som original</a>` : '';
-  fim_.innerHTML = `<b>Vídeo pronto (${Math.round(blob.size / 1e6 * 10) / 10} MB)${blob !== cru ? ' · voz limpa' : ''}</b>${aviso}<video src="${url}" controls playsinline></video>
+  fim_.innerHTML = `<b>Vídeo pronto (${Math.round(blob.size / 1e6 * 10) / 10} MB)${blob !== cru ? ' · voz ajustada' : ''}</b>${aviso}<video src="${url}" controls playsinline></video>
     <div class="linha"><button id="rcomp" class="lar">📲 Compartilhar</button><a id="rbaixar" download="${nome}" href="${url}"><button>⬇️ Salvar</button></a></div>
     <div class="linha"><button id="rcont">✍️ Continuar na lousa</button><button id="rsair">Fechar</button></div>${original}`;
   fim_.querySelector('#rcomp').onclick = async () => {

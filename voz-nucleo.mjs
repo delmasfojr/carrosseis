@@ -144,6 +144,8 @@ function nivelar(x, chance, desloc) {
 export const MODOS = {
   normal: {mistura: 0.97, t60: 0.5, eco: 1.0, pisoEco: 0.25, porta: 0.2},
   forte: {mistura: 1, t60: 0.7, eco: 1.6, pisoEco: 0.1, porta: 0.06},
+  // leve: a rede só diz onde há fala (não mexe no som, que é o que deixava robótico); sem tira-eco; pausa só −6 dB
+  leve: {mistura: 0, eco: 0, porta: 0.5},
 };
 export function limpar(x, rn, modo = 'normal') {
   const m = MODOS[modo] || MODOS.normal;
@@ -152,7 +154,7 @@ export function limpar(x, rn, modo = 'normal') {
   let pico = 0; for (const v of x) pico = Math.max(pico, Math.abs(v));
   if (pico > 0 && pico < 0.3) for (let n = 0; n < x.length; n++) x[n] *= 0.3 / pico;  // gravou baixinho: a rede entende melhor mais alto
   const r = tirarRuido(x, rn, m.mistura);
-  const y = tirarEco(r.out, m.t60, m.eco, m.pisoEco);
+  const y = m.eco ? tirarEco(r.out, m.t60, m.eco, m.pisoEco) : r.out;
   porta(y, r.chance, r.desloc, m.porta);
   filtro(y, 'pico', 280, 0.9, -2.5);   // tira o "dentro da caixa"
   filtro(y, 'pico', 3400, 0.9, 2.5);   // presença
