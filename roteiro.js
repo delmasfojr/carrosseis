@@ -733,12 +733,12 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
     let qs;
     try { qs = await carregarQuestoes(f); } catch (e) { $('#vlista').innerHTML = `<p class="dica">${esc(e.message)}</p>`; return; }
     const selA = $('#qassunto'), selN = $('#qano'), chk = $('#qesconder');
-    const grupo = q => f === 'enem' ? q.aula : f === 'em' ? q.tema : q.lista,
+    const grupo = q => f === 'enem' ? q.aula : f === 'em' ? (q.assunto || q.tema) : q.lista,
       sub = q => f === 'enem' ? String(q.ano) : f === 'em' ? ESTR(q.estrelas) : q.nivel;
     if (selA.dataset.fonte !== f) {
       selA.dataset.fonte = f;
       const por = new Map();
-      qs.forEach(q => { const g = grupo(q); if (!por.has(g)) por.set(g, {nome: f === 'enem' ? q.assunto : f === 'em' ? q.tema : `${g.replace(/^A/, 'Aula ')} · ${q.tema}`, n: 0, aula: q.aula}); por.get(g).n++; });
+      qs.forEach(q => { const g = grupo(q); if (!por.has(g)) por.set(g, {nome: f === 'enem' ? q.assunto : f === 'em' ? (q.assunto || q.tema) : `${g.replace(/^A/, 'Aula ')} · ${q.tema}`, n: 0, aula: q.aula}); por.get(g).n++; });
       const ordem = f === 'enem' ? [...por].sort((a, b) => a[0].localeCompare(b[0])) : f === 'em' ? [...por].sort((a, b) => a[1].aula.localeCompare(b[1].aula)) : [...por];
       selA.innerHTML = `<option value="">${f === 'basicas' ? 'Todas as listas' : 'Todos os assuntos'}</option>` + ordem.map(([k, x]) => `<option value="${k}">${esc(x.nome)} (${x.n})</option>`).join('');
       const subs = [...new Set(qs.map(sub))];
