@@ -7,7 +7,8 @@
 import {desenharTraco, novoId, espDe} from './tinta.js';
 
 const W = 1080, H = 1920, NAVY = '#0F1B2D', LAR = '#FF7A00', CREME = '#FFF6E6';
-let Q_H = 600;                         // altura da faixa da questão na cena 2: acompanha o recorte (até ~1/3 da tela)
+let Q_H = 600;                         // altura da faixa da questão na cena 2 (0 = questão escondida: lousa na tela toda)
+let Q_CARD = 600;                      // altura da faixa quando a questão aparece: acompanha o card (até ~40% da tela)
 const CORES = [NAVY, LAR, '#D62828'];
 const TIPOS = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a', 'video/mp4',
   'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
@@ -73,7 +74,7 @@ export async function abrir(dados) {
     <div class="palco"><canvas width="${W}" height="${H}"></canvas><div class="rec" hidden>● REC 0:00</div></div>
     <div class="rbar" id="rferr" hidden>
       ${CORES.map((c, i) => `<button class="cor${i ? '' : ' on'}" data-cor="${c}" style="background:${c}"></button>`).join('')}
-      <button id="resp" title="espessura">✏️ média</button><button id="rborr">🧽</button><button id="rdesf">↶</button><button id="rzoom" title="voltar ao tamanho normal">🔍 1×</button><button id="rant">◀</button><span id="rnum">1/1</span><button id="rprox">▶</button><button id="rpag">📄 Nova</button>
+      <button id="resp" title="espessura">✏️ média</button><button id="rborr">🧽</button><button id="rdesf">↶</button><button id="rzoom" title="voltar ao tamanho normal">🔍 1×</button><button id="rant">◀</button><span id="rnum">1/1</span><button id="rprox">▶</button><button id="rpag">📄 Nova</button><button id="rq" class="on" title="mostrar ou esconder a questão em cima da lousa">🙈 Esconder questão</button>
     </div>
     <div class="rbar" id="rposi"><button data-pos="0">⬆️ Em cima</button><button data-pos="0.5">↕️ Meio</button><button data-pos="1">⬇️ Embaixo</button></div>
     <div class="rbar">
@@ -92,7 +93,7 @@ export async function abrir(dados) {
   await new Promise(ok => { img.onload = ok; img.onerror = ok; img.src = dados.img; });
   img = aparar(img);
   // faixa da questão do tamanho do recorte (questão curta = mais lousa), entre 300 e 640 px
-  Q_H = img.naturalWidth ? Math.round(Math.min(640, Math.max(300, encaixe(img.naturalWidth, img.naturalHeight, W - 88, 560)[1] + 80))) : 300;
+  Q_CARD = Q_H = img.naturalWidth ? Math.round(Math.min(760, Math.max(300, encaixe(img.naturalWidth, img.naturalHeight, W - 88, 680)[1] + 80))) : 300;
 
   $('#rx').onclick = fechar;
   $('#rgab').onclick = mostrarGabarito;
@@ -113,6 +114,13 @@ export async function abrir(dados) {
   $('#rpag').onclick = () => { if (!paginas[pag].length) return; paginas.splice(pag + 1, 0, []); irPag(pag + 1); };
   atualizarPag();
   $('#rzoom').onclick = () => { vz = 1; vx = vy = 0; limitarVista(); redesenharFundo(); };
+  // questão em cima da lousa: aparece ou some (sumindo, a lousa ocupa a tela toda; os traços ficam onde estão)
+  $('#rq').onclick = () => {
+    if (atual) return;
+    Q_H = Q_H ? 0 : Q_CARD; ampliada = false;
+    $('#rq').textContent = Q_H ? '🙈 Esconder questão' : '👁 Mostrar questão'; $('#rq').classList.toggle('on', !!Q_H);
+    limitarVista(); redesenharFundo();
+  };
   ui.querySelectorAll('[data-pos]').forEach(b => b.onclick = () => moverCartao(+b.dataset.pos));
   moverCartao(posCartao);
   ligarCaneta();
@@ -205,21 +213,23 @@ function aplicarVista(c) {
 function redesenharFundo() {
   const c = fx;
   c.fillStyle = CREME; c.fillRect(0, 0, W, H);
-  // cartão da questão
-  c.fillStyle = '#fff'; retArred(c, 24, 24, W - 48, Q_H - 40, 22); c.fill();
-  c.strokeStyle = '#D9DDE3'; c.lineWidth = 2; c.stroke();
-  desenharQuestao(c, 44, 44, W - 88, Q_H - 80);
+  // cartão da questão (se não estiver escondida)
+  if (Q_H) {
+    c.fillStyle = '#fff'; retArred(c, 24, 24, W - 48, Q_H - 40, 22); c.fill();
+    c.strokeStyle = '#D9DDE3'; c.lineWidth = 2; c.stroke();
+    desenharQuestao(c, 44, 44, W - 88, Q_H - 80);
+  }
   // lousa quadriculada (com o zoom)
   c.save(); aplicarVista(c);
   c.fillStyle = '#fff'; c.fillRect(0, Q_H, W, H - Q_H);
   c.strokeStyle = '#E6F1FF'; c.lineWidth = 2;
   c.beginPath();
-  for (let x = 40; x < W; x += 60) { c.moveTo(x, Q_H); c.lineTo(x, H); }
-  for (let y = Q_H + 40; y < H; y += 60) { c.moveTo(0, y); c.lineTo(W, y); }
+  for (let x = 40; x < W; x += 60) { c.moveTo(x, 0); c.lineTo(x, H); }
+  for (let y = 40; y < H; y += 60) { c.moveTo(0, y); c.lineTo(W, y); }
   c.stroke();
   for (const t of paginas[pag]) desenharTraco(c, t);
   c.restore();
-  c.fillStyle = LAR; c.fillRect(0, Q_H - 6, W, 6);
+  if (Q_H) { c.fillStyle = LAR; c.fillRect(0, Q_H - 6, W, 6); }
   if (paginas.length > 1) { c.font = '700 26px "Open Sans", sans-serif'; c.fillStyle = '#8892a0'; c.textAlign = 'right'; c.fillText(`página ${pag + 1}`, W - 24, H - 24); c.textAlign = 'left'; }
 }
 function quadro() {

@@ -255,9 +255,9 @@ ${res ? `4. NÃO RESOLVA SOZINHO. A resolução CERTA, conferida pelo professor,
       aviso('📄 Lendo o arquivo…');
       const {questao, roteiros, partes} = await pedirPdf(arquivo, numero, pagina, obs, res, extra.gab || '');
       const conteudo = roteiros[0];
-      const bq = extra.enem || extra.basica || extra.concurso;
+      const bq = extra.enem || extra.basica || extra.concurso || extra.em;
       const item = {id: `${Date.now()}-0`, criado: new Date().toISOString(), link: '',
-        assunto: extra.enem ? `ENEM ${extra.enem.ano} · Questão ${numero} · ${extra.enem.assunto}` : extra.concurso ? `${extra.concurso.banca} ${extra.concurso.ano} · Questão ${numero} · ${extra.concurso.assunto}` : extra.basica ? `${extra.basica.lista.replace(/^A/, 'Aula ')} · Questão ${numero} · ${extra.basica.tema}` : `Questão ${numero} de ${arquivo.name}`,
+        assunto: extra.enem ? `ENEM ${extra.enem.ano} · Questão ${numero} · ${extra.enem.assunto}` : extra.concurso ? `${extra.concurso.banca} ${extra.concurso.ano} · Questão ${numero} · ${extra.concurso.assunto}` : extra.basica ? `${extra.basica.lista.replace(/^A/, 'Aula ')} · Questão ${numero} · ${extra.basica.tema}` : extra.em ? `Ensino médio · ${extra.em.id} · ${extra.em.tema}` : `Questão ${numero} de ${arquivo.name}`,
         ...(bq ? {questaoBanco: bq.id} : {}),
         conteudo, gancho: 0, visual: true, edicao: {soVoz: true}, questao,
         enunciado: [questao.enunciado, questao.alternativas, questao.figura_descricao ? 'FIGURA: ' + questao.figura_descricao : ''].filter(Boolean).join('\n')};
@@ -702,10 +702,15 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
       expl: 'Questões do ENEM (2017–2026), recortadas da prova. Toque em <b>🎬 Fazer vídeo</b>: a IA resolve (tem de bater com o gabarito oficial), escreve o roteiro e desenha a figura. O vídeo sai narrado por uma voz robô, com uma musiquinha baixa.'},
     basicas: {arq: 'basicas.json', pasta: 'basicas', rotA: 'Lista', rotN: 'Nível',
       expl: 'Questões das NOSSAS listas (Bloco 01 e Matemática Básica): frações, potências, notação científica, razão e proporção, porcentagem, álgebra… O vídeo segue o NOSSO gabarito comentado: a IA não resolve, só transforma em roteiro. O vídeo sai narrado por uma voz robô, com uma musiquinha baixa.'},
+    em: {arq: 'em.json', pasta: 'cards', rotA: 'Assunto', rotN: 'Dificuldade',
+      expl: 'Questões NOVAS de ensino médio, feitas para o formato 9:16: enunciado curto, situação do dia a dia, alternativas em fichas. A dificuldade vai de ★ (pra quem está chegando) a ★★★ (pra quem gosta de desafio).'},
   };
+  /* imagem da questão: o CARD 9:16 (montar_cards.py) quando existe; senão o recorte da folha A4 */
+  const imgQ = (f, q) => `${BASE}${q.card ? 'cards' : BANCOS[f].pasta}/${q.id}.jpg`;
+  const ESTR = n => '★'.repeat(n) + '☆'.repeat(3 - n);
   const bancoQ = {};
   let fazendoQuestao = false, qMostrar = 20;
-  const fonteQ = () => localStorage.getItem('qfonte') === 'enem' ? 'enem' : 'basicas';
+  const fonteQ = () => ({enem: 'enem', em: 'em'})[localStorage.getItem('qfonte')] || 'basicas';
   async function carregarQuestoes(f) {
     if (!bancoQ[f]) {
       const r = await fetch(BASE + BANCOS[f].arq, {cache: 'no-cache'});
@@ -728,15 +733,17 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
     let qs;
     try { qs = await carregarQuestoes(f); } catch (e) { $('#vlista').innerHTML = `<p class="dica">${esc(e.message)}</p>`; return; }
     const selA = $('#qassunto'), selN = $('#qano'), chk = $('#qesconder');
-    const grupo = q => f === 'enem' ? q.aula : q.lista, sub = q => f === 'enem' ? String(q.ano) : q.nivel;
+    const grupo = q => f === 'enem' ? q.aula : f === 'em' ? q.tema : q.lista,
+      sub = q => f === 'enem' ? String(q.ano) : f === 'em' ? ESTR(q.estrelas) : q.nivel;
     if (selA.dataset.fonte !== f) {
       selA.dataset.fonte = f;
       const por = new Map();
-      qs.forEach(q => { const g = grupo(q); if (!por.has(g)) por.set(g, {nome: f === 'enem' ? q.assunto : `${g.replace(/^A/, 'Aula ')} · ${q.tema}`, n: 0}); por.get(g).n++; });
-      const ordem = f === 'enem' ? [...por].sort((a, b) => a[0].localeCompare(b[0])) : [...por];
-      selA.innerHTML = `<option value="">${f === 'enem' ? 'Todos os assuntos' : 'Todas as listas'}</option>` + ordem.map(([k, x]) => `<option value="${k}">${esc(x.nome)} (${x.n})</option>`).join('');
+      qs.forEach(q => { const g = grupo(q); if (!por.has(g)) por.set(g, {nome: f === 'enem' ? q.assunto : f === 'em' ? q.tema : `${g.replace(/^A/, 'Aula ')} · ${q.tema}`, n: 0, aula: q.aula}); por.get(g).n++; });
+      const ordem = f === 'enem' ? [...por].sort((a, b) => a[0].localeCompare(b[0])) : f === 'em' ? [...por].sort((a, b) => a[1].aula.localeCompare(b[1].aula)) : [...por];
+      selA.innerHTML = `<option value="">${f === 'basicas' ? 'Todas as listas' : 'Todos os assuntos'}</option>` + ordem.map(([k, x]) => `<option value="${k}">${esc(x.nome)} (${x.n})</option>`).join('');
       const subs = [...new Set(qs.map(sub))];
       if (f === 'enem') subs.sort((a, b) => b - a);
+      if (f === 'em') subs.sort().reverse();
       selN.innerHTML = `<option value="">${f === 'enem' ? 'Todos os anos' : 'Todos os níveis'}</option>` + subs.map(a => `<option>${esc(a)}</option>`).join('');
       selA.value = localStorage.getItem('qassunto-' + f) || ''; selN.value = localStorage.getItem('qano-' + f) || '';
       if (selA.selectedIndex < 0) selA.value = ''; if (selN.selectedIndex < 0) selN.value = '';
@@ -752,12 +759,13 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
     const lista_ = doFiltro.filter(q => !(chk.checked && feitas.has(q.id)));
     const nFeitas = doFiltro.length - lista_.length;
     if (!lista_.length) { $('#vlista').innerHTML = `<p class="dica">Nenhuma questão aqui${nFeitas ? ` (as ${nFeitas} deste filtro já viraram vídeo)` : ''}. Troque o filtro.</p>`; return; }
-    const titulo = q => f === 'enem' ? `ENEM ${q.ano} · Questão ${q.q}` : `${q.lista.replace(/^A/, 'Aula ')} · Questão ${q.q}`;
+    const titulo = q => f === 'enem' ? `ENEM ${q.ano} · Questão ${q.q}` : f === 'em' ? `Ensino médio · ${q.id}` : `${q.lista.replace(/^A/, 'Aula ')} · Questão ${q.q}`;
     const linhas = q => f === 'enem' ? `<small>${esc(q.assunto)} · ${esc(q.cobra)}</small><small>Gabarito: ${esc(q.gab)}${q.extraoficial ? ' (extraoficial)' : ''}</small>`
+      : f === 'em' ? `<small>${esc(q.tema)} · Aula ${esc(q.aula)} · ${ESTR(q.estrelas)}</small><small>Gabarito: ${esc(q.gab)}</small>`
       : `<small>${esc(q.tema)} · ${esc(q.nivel)}</small>`;
     $('#vlista').innerHTML = `<p class="dica">${lista_.length} questões${nFeitas ? ` · ${nFeitas} já viraram vídeo (escondidas)` : ''}.</p>` +
       lista_.slice(0, qMostrar).map(q => `<div class="qcard ${feitas.has(q.id) ? 'usado' : ''}">
-        <div class="qimg"><img src="${BASE}${B.pasta}/${q.id}.jpg" loading="lazy" alt="${esc(titulo(q))}"></div>
+        <div class="qimg"><img src="${imgQ(f, q)}" loading="lazy" alt="${esc(titulo(q))}"></div>
         <b>${esc(titulo(q))}${feitas.has(q.id) ? ' · já virou vídeo ✓' : ''}${resol.has(q.id) ? ' · resolvida com a caneta ✍️' : ''}</b>${linhas(q)}
         <button class="principal" data-q="${q.id}">🎬 Fazer vídeo</button>
         <button class="sec qcaneta" data-caneta="${q.id}">✍️ Resolver com a caneta</button></div>`).join('') +
@@ -771,7 +779,7 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
     $('#vlista').querySelectorAll('[data-caneta]').forEach(b => b.onclick = () => {
       const q = qs.find(x => x.id === b.dataset.caneta);
       if (!window.Resolver) return alert('A lousa ainda está carregando. Tente de novo em 1 segundo.');
-      window.Resolver.abrir({id: q.id, img: `${BASE}${B.pasta}/${q.id}.jpg`, titulo: titulo(q),
+      window.Resolver.abrir({id: q.id, img: imgQ(f, q), titulo: titulo(q),
         gabarito: f === 'enem' ? `Letra ${q.gab}${q.extraoficial ? ' (extraoficial)' : ''}` : window.Resolver.latexLegivel(q.res),
         aoFim: () => mostrarQuestoes()});
     });
@@ -785,8 +793,8 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
     fazendoQuestao = true;
     const antes = botao.textContent; botao.disabled = true; botao.textContent = '⏳ Montando o roteiro… (1 a 2 min)';
     try {
-      const r = await fetch(`${BASE}${BANCOS[f].pasta}/${id}.jpg`);
-      if (!r.ok) throw new Error('não consegui abrir o recorte da questão.');
+      const r = await fetch(imgQ(f, q));
+      if (!r.ok) throw new Error('não consegui abrir a imagem da questão.');
       const blob = await r.blob();
       if (f === 'enem') {
         const arq = new File([blob], `ENEM ${q.ano} - Questão ${q.q}.jpg`, {type: 'image/jpeg'});
@@ -794,6 +802,14 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
           'A imagem é o recorte da própria prova: a questão inteira, com as alternativas.' + '\nO VÍDEO É NARRADO por uma voz sintética (robô), SEM legenda, com música baixinha. Escreva cada fala para ser OUVIDA: '
           + 'frases curtas e claras (até 22 palavras por bloco), em português falado, sem emojis e sem símbolos (escreva "vezes", "dividido por", "por cento", "igual a"). '
           + 'Os números e as contas também aparecem na tela (quadro). O gancho: uma pergunta curta que desafia.', '', {gab: q.gab, enem: q});
+      } else if (f === 'em') {
+        const arq = new File([blob], `Ensino médio ${q.id}.jpg`, {type: 'image/jpeg'});
+        await gerarPdf(arq, q.id, '', `É a questão ${q.id} do banco de ENSINO MÉDIO do professor Delmão (assunto: ${q.tema}): questão ORIGINAL, curta e do dia a dia, não é de prova (prova_citada = ""). ` +
+          `Dificuldade: ${q.estrelas} de 3 estrelas. Gabarito: letra ${q.gab}. A imagem é o card da questão. O enunciado em LaTeX (para ler sem erro): """${q.tex}"""\n` +
+          'Fale para o aluno de ensino médio que rola o Reels: gancho que puxa pelo cotidiano, resolução rápida e clara, mostrando o porquê.' + '\nO VÍDEO É NARRADO por uma voz sintética (robô), SEM legenda, com música baixinha. Escreva cada fala para ser OUVIDA: '
+          + 'frases curtas e claras (até 22 palavras por bloco), em português falado, sem emojis e sem símbolos (escreva "vezes", "dividido por", "por cento", "igual a"). '
+          + 'Os números e as contas também aparecem na tela (quadro). O gancho: uma pergunta curta que desafia.',
+          q.res, {em: q, gab: q.gab});
       } else {
         const nome = q.lista.replace(/^A/, 'Aula ');
         const arq = new File([blob], `${nome} - Questão ${q.q}.jpg`, {type: 'image/jpeg'});

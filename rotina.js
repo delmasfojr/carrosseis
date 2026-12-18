@@ -16,7 +16,7 @@ const Rotina = (() => {
   const BASE_R = new URL('./', location.href).href;
   const ETAPAS = ['ideia', 'roteiro', 'gravado', 'pronto', 'postado'];
   const ROTULO = {ideia: '💡 Falta o roteiro', roteiro: '📝 Roteiro pronto', gravado: '🎙️ Gravado', pronto: '🎬 Vídeo pronto', postado: '✅ Postado'};
-  const TIPO = {enem: '📘 ENEM', curiosidade: '🧠 Curiosidade', concurso: '🏛️ Concurso', macete: '⚡ Macete', vestibular: '🎓 Vestibular', aula: '🖥️ Aula', longo: '🎥 Vídeo longo', pegadinha: '🪤 Pegadinha', desafio: '🧩 Desafio', corte: '✂️ Corte', resposta: '✅ Resposta', vida: '🤳 Matemática da vida', react: '🎭 React', react_quiz: '❓ React de quiz', react_aula: '🎓 React de aula', meme: '😂 Meme', comparativo: '⚖️ Comparativo'};
+  const TIPO = {enem: '📘 ENEM', curiosidade: '🧠 Curiosidade', concurso: '🏛️ Concurso', macete: '⚡ Macete', vestibular: '🎓 Vestibular', aula: '🖥️ Aula', longo: '🎥 Vídeo longo', pegadinha: '🪤 Pegadinha', desafio: '🧩 Desafio', corte: '✂️ Corte', resposta: '✅ Resposta', vida: '🤳 Matemática da vida', react: '🎭 React', react_quiz: '❓ React de quiz', react_aula: '🎓 React de aula', meme: '😂 Meme', comparativo: '⚖️ Comparativo', caneta: '✍️ Resolução'};
   const DIAS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
   const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
   let plano = null, doApp = new Map(), criando = false;
@@ -42,6 +42,7 @@ const Rotina = (() => {
     for (const r of ligados(x)) e = Math.max(e, r.youtube ? 4 : r.video ? 3 : r.gravado ? 2 : 1);
     const gs = lerLS('gravarStatus', {});
     if (gs[x.roteiro] === 'enviado' || gs['rot-' + x.id]) e = Math.max(e, 2);  // 'rot-': gravado pelo 🎥 da Rotina
+    if (x.caneta && window.Resolver && window.Resolver.resolvidas().has(x.caneta.id)) e = Math.max(e, 2);  // gravou na lousa
     if (lerLS('rotinaPostado', {})[x.id]) e = 4;
     return ETAPAS[Math.max(0, e)];
   }
@@ -104,7 +105,7 @@ const Rotina = (() => {
         ${linha('Legenda:', tx.legenda)}${linha('Comentário fixado:', tx.fixado)}
         ${x.cartao ? `<img loading="lazy" src="${esc(BASE_R + x.cartao)}" alt="cartão">` : ''}</details>` : ''}
       <div class="rotbarra">${ETAPAS.map((n, k) => `<i class="${k <= ETAPAS.indexOf(e) ? 'on' : ''}"></i>`).join('')}</div>
-      <div class="rotacoes"><em>${ROTULO[e]}</em></div>`;
+      <div class="rotacoes"><em>${x.caneta && e === 'roteiro' ? '✍️ Pronta pra resolver' : ROTULO[e]}</em></div>`;
     const ac = div.querySelector('.rotacoes');
     const bt = (txt, cls, fn) => { const b = document.createElement('button'); b.className = cls; b.textContent = txt; b.onclick = () => fn(b); ac.append(b); return b; };
     const g = ['roteiro', 'gravado'].includes(e) ? paraGravar(s, x) : null;
@@ -115,6 +116,7 @@ const Rotina = (() => {
     });
     else if (x.roteiro && e !== 'postado') bt('🎙️ Gravar', 'sec', () => tela('gravar'));
     if (e === 'ideia' && x.gerar) bt('✨ Criar roteiro', 'principal', b => criar(x, b));
+    if (x.caneta && e !== 'postado') bt(e === 'gravado' ? '✍️ Resolver de novo' : '✍️ Resolver com a caneta', e === 'gravado' ? 'sec' : 'principal', b => resolver(x, b));
     if (x.cartao && e !== 'postado') bt(/^react/.test(x.tipo) ? '🖼️ Print do vídeo' : '🖼️ Cartão', 'sec', () => window.open(BASE_R + x.cartao, '_blank'));
     if (tx && tx.legenda && e !== 'postado') bt('📋 Legenda', 'sec', async b => {
       try { await navigator.clipboard.writeText(tx.legenda); b.textContent = '✔️ Copiada'; } catch { prompt('Copie a legenda:', tx.legenda); }
@@ -125,6 +127,18 @@ const Rotina = (() => {
     return div;
   }
 
+  /** ✍️ abre a lousa (Resolver com a caneta) com o card da questão do banco de ensino médio */
+  let bancoEM = null;
+  async function resolver(x, botao) {
+    if (!window.Resolver) return alert('A lousa ainda está carregando. Tente de novo em 1 segundo.');
+    try {
+      if (!bancoEM) { const r = await fetch(BASE_R + 'em.json', {cache: 'no-cache'}); if (!r.ok) throw new Error(); bancoEM = await r.json(); }
+    } catch { return alert('Não consegui abrir o banco de questões. Confira a internet.'); }
+    const q = bancoEM.find(k => k.id === x.caneta.id);
+    if (!q) return alert('Essa questão saiu do banco.');
+    window.Resolver.abrir({id: q.id, img: `${BASE_R}cards/${q.id}.jpg`, titulo: `${q.tema} · ${q.id}`,
+      gabarito: `Letra ${q.gab}\n` + window.Resolver.latexLegivel(q.res), aoFim: () => desenhar()});
+  }
   function cabecalho(s) {
     const g = data(s.grava);
     const feitos = s.itens.filter(x => etapa(x) === 'postado').length;
@@ -227,6 +241,7 @@ const Rotina = (() => {
     enem: 'Toda semana: <b>4 questões do ENEM</b> (fácil → difícil), <b>1 curiosidade</b> e <b>1 aula resumida</b>, no assunto que mais cai.',
     concurso: 'Toda semana: <b>4 questões de concurso</b> (FGV, Cebraspe, Vunesp, Cesgranrio), <b>1 macete</b> e <b>1 aula resumida</b>, na ordem do módulo de concursos.',
     instagram: 'Concursos no Instagram: <b>desafio às 19h</b> e a <b>resposta às 12h do dia seguinte</b> (13 reels em 7 dias, e no último dia a “Matemática da vida”), mais 2 reacts às 9h (um ❓ de quiz e um 🎓 de aula). Os roteiros já estão prontos: pode gravar vários de uma vez. Em <b>📄 Roteiro</b> estão a fala, a legenda e o comentário fixado; o <b>🖼️ Cartão</b> (fundo transparente) vai por cima do vídeo no CapCut. A resposta sempre começa com o cartão na tela. Só reagimos a vídeos virais com resposta certa: <b>❓ React de quiz</b> (pergunta de rua, você responde) e <b>🎓 React de aula</b> (explicação viral, você elogia e complementa). O vídeo viral fica em cima (só o trecho da pergunta) e você embaixo; o link e o print do original estão no roteiro. Em <b>☑️ Tarefas</b> está o que fazer além de gravar, e em <b>🕓 Se der tempo</b> os reels extras, sem data.',
+    caneta: 'Toda semana, de seg a sáb: <b>2 resoluções por dia</b> com a caneta (12h uma mais leve, 19h uma mais puxada), com as questões novas de ensino médio em card 9:16. Toque em <b>✍️ Resolver com a caneta</b>: abre a lousa já com a questão. Depois de gravar, poste e marque <b>✅ Postei</b>. Domingo livre.',
     logica: 'Toda semana, pelo livro de Raciocínio Lógico: <b>2 vídeos longos</b> no YouTube (ter = aula, sex = treino), <b>3 curtos gravados</b> (pegadinha, desafio, curiosidade) e <b>3 cortes</b> dos longos, um curto por dia de seg a sáb no Reels e no Shorts. Grava tudo no domingo.',
   };
   function desenhar() {
@@ -237,7 +252,7 @@ const Rotina = (() => {
     if (!semanas().length) { c.innerHTML = '<p class="dica">O cronograma ainda não chegou. Abra com internet.</p>'; return; }
     ({hoje: vistaHoje, semana: vistaSemana, calendario: vistaCalendario})[vista](c);
     if (trilha === 'instagram') extrasInsta(c);
-    c.insertAdjacentHTML('beforeend', `<p class="dica" style="margin-top:18px">${EXPLICA[trilha]}${trilha === 'logica' || trilha === 'instagram' ? '' : ' Grava no domingo e posta 1 por dia.'} Plano de ${plano.atualizado.split('-').reverse().join('/')}.</p>`);
+    c.insertAdjacentHTML('beforeend', `<p class="dica" style="margin-top:18px">${EXPLICA[trilha]}${['logica', 'instagram', 'caneta'].includes(trilha) ? '' : ' Grava no domingo e posta 1 por dia.'} Plano de ${plano.atualizado.split('-').reverse().join('/')}.</p>`);
   }
 
   async function mostrar() {
