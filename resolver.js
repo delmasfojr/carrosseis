@@ -20,6 +20,8 @@ const tipo = () => TIPOS.find(t => window.MediaRecorder && MediaRecorder.isTypeS
 const CHAVE_FEITAS = 'questoesResolvidas';
 /* microfone cru: com eco/ruído/ganho automático ligados o Android grava em "modo ligação" (voz abafada, robótica,
    sobe e desce). A limpeza boa vem depois, em som-limpo.js (a mesma do gravador). */
+const CHAVE_SOM = 'resolverSom';
+const SONS = [['original', 'Original'], ['leve', 'Leve'], ['medio', 'Médio'], ['normal', 'Forte']];
 const MIC = {echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1};
 
 export const resolvidas = () => { try { return new Set(JSON.parse(localStorage.getItem(CHAVE_FEITAS) || '[]')); } catch { return new Set(); } };
@@ -63,7 +65,8 @@ const CSS = `
 #resolver .fim video{max-height:62%;max-width:100%;border-radius:8px;background:#000}
 #resolver .fim .linha{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 #resolver .fim p{color:#fff;margin:0;text-align:center;max-width:90%}
-#resolver .fim .orig{color:#ccc;font-size:13px}
+#resolver .fim .som-info{color:#fff;font-size:14px}
+#resolver .fim button:disabled{opacity:.5}
 #resolver .aviso{font-size:12px;opacity:.75;text-align:center;padding:0 10px 6px}
 `;
 
@@ -463,24 +466,41 @@ async function parar() {
   marcarResolvida(q.id);
   const nome = `${(q.titulo || 'Questão').replace(/[\\/:*?"<>|·]+/g, '-').replace(/\s+/g, ' ').trim()} - resolução.${ext}`;
   const fim_ = document.createElement('div'); fim_.className = 'fim';
-  fim_.innerHTML = '<b>🎙️ Limpando a voz…</b><p>Acertando o volume e o grave da voz (uns segundos por minuto de vídeo).</p>';
   $('.palco').appendChild(fim_);
-  let blob = cru, aviso = '';
-  try { blob = await videoComVozLimpa(cru); }
-  catch (e) { console.warn('limpeza da voz:', e); aviso = '<p>Não deu para limpar a voz neste aparelho; o vídeo saiu com o som original.</p>'; }
-  if (!ui) return;
-  const arq = new File([blob], nome, {type: blob.type});
-  const url = URL.createObjectURL(blob);
-  const original = blob !== cru ? `<a class="orig" download="${nome.replace(' - resolução', ' - som original')}" href="${URL.createObjectURL(cru)}">som original</a>` : '';
-  fim_.innerHTML = `<b>Vídeo pronto (${Math.round(blob.size / 1e6 * 10) / 10} MB)${blob !== cru ? ' · voz ajustada' : ''}</b>${aviso}<video src="${url}" controls playsinline></video>
-    <div class="linha"><button id="rcomp" class="lar">📲 Compartilhar</button><a id="rbaixar" download="${nome}" href="${url}"><button>⬇️ Salvar</button></a></div>
-    <div class="linha"><button id="rcont">✍️ Continuar na lousa</button><button id="rsair">Fechar</button></div>${original}`;
-  fim_.querySelector('#rcomp').onclick = async () => {
-    if (navigator.canShare && navigator.canShare({files: [arq]})) { try { await navigator.share({files: [arq], title: nome}); } catch {} }
-    else fim_.querySelector('#rbaixar').click();
-  };
-  fim_.querySelector('#rcont').onclick = () => fim_.remove();
-  fim_.querySelector('#rsair').onclick = fechar;
+  /* som: o professor escolhe ouvindo (fica guardado para a próxima). Cada versão é feita uma vez só. */
+  const versoes = {original: Promise.resolve(cru)};
+  const fazer = m => versoes[m] ||= videoComVozLimpa(cru, m);
+  let modo = SONS.some(s => s[0] === localStorage.getItem(CHAVE_SOM)) ? localStorage.getItem(CHAVE_SOM) : 'medio';
+  let blob = cru, url = '';
+  async function mostrar(m) {
+    fim_.querySelectorAll('[data-som]').forEach(b => { b.disabled = true; b.classList.toggle('lar', b.dataset.som === m); });
+    const v = fim_.querySelector('video'), info = fim_.querySelector('.som-info');
+    if (info) info.textContent = '🎙️ Preparando o som…';
+    if (!v) fim_.innerHTML = '<b>🎙️ Preparando o som…</b><p>Uns segundos por minuto de vídeo.</p>';
+    try { blob = await fazer(m); modo = m; localStorage.setItem(CHAVE_SOM, m); }
+    catch (e) { console.warn('limpeza da voz:', e); delete versoes[m]; if (m !== 'original') return mostrar('original'); }
+    if (!ui) return;
+    if (url) URL.revokeObjectURL(url);
+    url = URL.createObjectURL(blob);
+    desenharFim();
+  }
+  function desenharFim() {
+    const nomeSom = SONS.find(s => s[0] === modo)[1];
+    fim_.innerHTML = `<b>Vídeo pronto (${Math.round(blob.size / 1e6 * 10) / 10} MB)</b><video src="${url}" controls playsinline></video>
+      <div class="som-info">Som: ${nomeSom}. Ouça e troque se quiser:</div>
+      <div class="linha">${SONS.map(([m, n]) => `<button data-som="${m}" class="${m === modo ? 'lar' : ''}">${n}</button>`).join('')}</div>
+      <div class="linha"><button id="rcomp" class="lar">📲 Compartilhar</button><a id="rbaixar" download="${nome}" href="${url}"><button>⬇️ Salvar</button></a></div>
+      <div class="linha"><button id="rcont">✍️ Continuar na lousa</button><button id="rsair">Fechar</button></div>`;
+    fim_.querySelectorAll('[data-som]').forEach(b => b.onclick = () => b.dataset.som !== modo && mostrar(b.dataset.som));
+    fim_.querySelector('#rcomp').onclick = async () => {
+      const arq = new File([blob], nome, {type: blob.type});
+      if (navigator.canShare && navigator.canShare({files: [arq]})) { try { await navigator.share({files: [arq], title: nome}); } catch {} }
+      else fim_.querySelector('#rbaixar').click();
+    };
+    fim_.querySelector('#rcont').onclick = () => fim_.remove();
+    fim_.querySelector('#rsair').onclick = fechar;
+  }
+  await mostrar(modo);
 }
 function mostrarGabarito() {
   const ja = $('.gab');

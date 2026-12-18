@@ -63,7 +63,7 @@ async function trocarSom(blob, som) {
 }
 
 /* devolve uma cópia do vídeo com a voz limpa (o original não muda) */
-export async function videoComVozLimpa(blob, modo = 'leve') {
+export async function videoComVozLimpa(blob, modo = 'medio') {
   const som = await limparSom(await mono48(blob), modo);
   return trocarSom(blob, som);
 }

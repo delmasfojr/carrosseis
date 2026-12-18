@@ -146,6 +146,8 @@ export const MODOS = {
   forte: {mistura: 1, t60: 0.7, eco: 1.6, pisoEco: 0.1, porta: 0.06},
   // leve: a rede só diz onde há fala (não mexe no som, que é o que deixava robótico); sem tira-eco; pausa só −6 dB
   leve: {mistura: 0, eco: 0, porta: 0.5},
+  // médio: metade do som limpo pela rede + metade do original (tira boa parte do chiado sem ficar robótico); sem tira-eco
+  medio: {mistura: 0.6, eco: 0, porta: 0.25},
 };
 export function limpar(x, rn, modo = 'normal') {
   const m = MODOS[modo] || MODOS.normal;
