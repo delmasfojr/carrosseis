@@ -1,0 +1,326 @@
+{
+  "atualizado": "2026-12-19",
+  "macetes": [
+    {
+      "id": "mac01-porcentagem-10",
+      "assunto": "Porcentagem",
+      "titulo": "Porcentagem de cabeça: comece pelos 10%",
+      "gancho": "Calcular 35% de 240 sem calculadora em 5 segundos? Bora!",
+      "macete": ["Ache os 10%: é só andar a vírgula uma casa para a esquerda.", "Monte o resto com pedaços: 20% é o dobro, 5% é a metade, 1% anda duas casas.", "Some os pedaços."],
+      "exemplos": [
+        {"conta": "35% de 240", "passos": "10% = 24 → 30% = 72 → 5% = 12 → 72 + 12 = 84"},
+        {"conta": "15% de 80", "passos": "10% = 8 → 5% = 4 → 8 + 4 = 12"},
+        {"conta": "3% de 350", "passos": "1% = 3,5 → 3% = 10,5"}
+      ],
+      "porque": "10% é 10/100 = 1/10: dividir por 10 é andar a vírgula uma casa.",
+      "cuidado": "Não esqueça de somar os pedaços no final: 30% + 5% = 35%.",
+      "blocos": [
+        ["Calcular 35% de 240 sem calculadora, em 5 segundos? Bora!"],
+        ["O segredo é começar sempre pelos 10%.", "E 10% é fácil demais: é só andar a vírgula uma casa pra esquerda.", "10% de 240 é 24."],
+        ["Agora monta o resto com pedaços.", "30% é três vezes 10%: 72.", "Falta 5%, que é a metade dos 10%: 12."],
+        ["Soma tudo: 72 mais 12, 84.", "35% de 240 é 84. Pronto!"],
+        ["Testa você: 15% de 80.", "10% é 8, 5% é 4. Deu 12."],
+        ["Salva esse vídeo e manda pra quem ainda puxa a calculadora pra calcular porcentagem!"]
+      ]
+    },
+    {
+      "id": "mac02-porcentagem-1-5-50",
+      "assunto": "Porcentagem",
+      "titulo": "As porcentagens que já vêm prontas: 50%, 25%, 20%, 12,5%",
+      "gancho": "Tem porcentagem que você nem precisa calcular: é só dividir.",
+      "macete": ["50% = metade (÷ 2).", "25% = um quarto (÷ 4).", "20% = um quinto (÷ 5).", "12,5% = um oitavo (÷ 8).", "75% = três quartos (÷ 4 e × 3)."],
+      "exemplos": [
+        {"conta": "25% de 64", "passos": "64 ÷ 4 = 16"},
+        {"conta": "20% de 45", "passos": "45 ÷ 5 = 9"},
+        {"conta": "12,5% de 72", "passos": "72 ÷ 8 = 9"},
+        {"conta": "75% de 48", "passos": "48 ÷ 4 = 12 → 12 × 3 = 36"}
+      ],
+      "porque": "25% = 25/100 = 1/4; 20% = 20/100 = 1/5; 12,5% = 12,5/100 = 1/8.",
+      "cuidado": "20% é dividir por 5, não por 20!",
+      "blocos": [
+        ["Tem porcentagem que você nem precisa calcular: é só dividir."],
+        ["50% é a metade. Divide por 2.", "25% é um quarto. Divide por 4.", "25% de 64? 64 dividido por 4, 16."],
+        ["20% é um quinto. Divide por 5.", "20% de 45? 45 dividido por 5, 9.", "Olha a pegadinha: 20% é dividir por 5, não por 20!"],
+        ["E a que pouca gente sabe: 12,5% é um oitavo.", "12,5% de 72? 72 dividido por 8, 9."],
+        ["75%? Divide por 4 e multiplica por 3.", "75% de 48: 48 dividido por 4 dá 12, vezes 3, 36."],
+        ["Decora essa tabelinha que ela cai em toda prova. Salva aí!"]
+      ]
+    },
+    {
+      "id": "mac03-porcentagem-troca",
+      "assunto": "Porcentagem",
+      "titulo": "O truque da troca: 8% de 50 = 50% de 8",
+      "gancho": "8% de 50 parece difícil. Mas e se eu te disser que é igual a 50% de 8?",
+      "macete": ["Em “a% de b” você pode trocar os números de lugar: a% de b = b% de a.", "Escolha o lado mais fácil de calcular."],
+      "exemplos": [
+        {"conta": "8% de 50", "passos": "= 50% de 8 = 4"},
+        {"conta": "4% de 75", "passos": "= 75% de 4 = 3"},
+        {"conta": "16% de 25", "passos": "= 25% de 16 = 4"}
+      ],
+      "porque": "a% de b = a·b/100 = b% de a: a multiplicação não liga para a ordem.",
+      "cuidado": "Só vale para “de” (multiplicação). Não serve para aumento ou desconto direto.",
+      "blocos": [
+        ["8% de 50 parece chato, né?", "Mas e se eu te disser que é a mesma coisa que 50% de 8?"],
+        ["50% de 8 é a metade de 8: 4.", "Então 8% de 50 também é 4."],
+        ["Por que funciona?", "Porcentagem é multiplicação: 8 vezes 50, dividido por 100.", "E na multiplicação, a ordem não muda o resultado."],
+        ["Mais uma: 4% de 75.", "Troca: 75% de 4, que é três quartos de 4. Deu 3."],
+        ["Quando a conta ficar feia, troca os números de lugar e vê se fica bonita.", "Manda esse macete pra aquele amigo que odeia porcentagem!"]
+      ]
+    },
+    {
+      "id": "mac04-fator-multiplicativo",
+      "assunto": "Porcentagem",
+      "titulo": "Aumento e desconto numa conta só: o fator",
+      "gancho": "Dois descontos de 10% dão 20% de desconto? Não! E eu te mostro por quê.",
+      "macete": ["Aumento de x%: multiplica por (1 + x/100). Ex.: +20% → × 1,2.", "Desconto de x%: multiplica por (1 − x/100). Ex.: −30% → × 0,7.", "Vários aumentos/descontos: multiplica os fatores."],
+      "exemplos": [
+        {"conta": "R$ 150 com aumento de 20%", "passos": "150 × 1,2 = 180"},
+        {"conta": "R$ 200 com desconto de 30%", "passos": "200 × 0,7 = 140"},
+        {"conta": "dois descontos de 10%", "passos": "0,9 × 0,9 = 0,81 → desconto total de 19%"},
+        {"conta": "aumenta 10% e depois desconta 10%", "passos": "1,1 × 0,9 = 0,99 → perde 1%"}
+      ],
+      "porque": "Pagar com 30% de desconto é pagar 70% do preço: 70% = 0,7.",
+      "cuidado": "Porcentagens sucessivas não se somam: elas se multiplicam.",
+      "blocos": [
+        ["Dois descontos seguidos de 10% dão 20% de desconto?", "Não! E eu te provo agora."],
+        ["Primeiro o macete do fator.", "Desconto de 30%? Você paga 70%. Então multiplica por 0,7.", "Aumento de 20%? Você paga 120%. Multiplica por 1,2."],
+        ["200 reais com 30% de desconto: 200 vezes 0,7, 140 reais."],
+        ["Agora os dois descontos de 10%.", "Cada um é vezes 0,9.", "0,9 vezes 0,9 dá 0,81.", "Você paga 81%. O desconto foi de 19%, não de 20%."],
+        ["E a mais traiçoeira: aumenta 10% e depois desconta 10%.", "1,1 vezes 0,9 dá 0,99. Você perdeu 1%!"],
+        ["Porcentagem seguida não se soma, se multiplica. Essa cai muito, salva aí!"]
+      ]
+    },
+    {
+      "id": "mac05-quanto-por-cento",
+      "assunto": "Porcentagem",
+      "titulo": "Quanto por cento é? Faça a fração virar /100",
+      "gancho": "Acertou 18 de 60 questões. Quantos por cento é isso? Sem regra de três!",
+      "macete": ["Escreva a fração parte/todo.", "Simplifique até um número conhecido, ou faça o denominador virar 100.", "O numerador sobre 100 é a porcentagem."],
+      "exemplos": [
+        {"conta": "18 de 60", "passos": "18/60 = 3/10 = 30/100 = 30%"},
+        {"conta": "12 de 48", "passos": "12/48 = 1/4 = 25%"},
+        {"conta": "7 de 20", "passos": "7/20 = 35/100 = 35% (× 5 em cima e embaixo)"}
+      ],
+      "porque": "Porcentagem é só uma fração com denominador 100.",
+      "cuidado": "A parte vai em cima e o todo embaixo: 18 de 60 é 18/60, nunca 60/18.",
+      "blocos": [
+        ["Acertou 18 de 60 questões. Quantos por cento é isso?", "Sem regra de três, olha só."],
+        ["Escreve a fração: 18 sobre 60.", "Simplifica por 6: 3 sobre 10.", "3 sobre 10 é 30 sobre 100. 30%!"],
+        ["Porcentagem é isso: uma fração com 100 embaixo.", "Seu trabalho é só fazer o de baixo virar 100."],
+        ["7 de 20? Multiplica em cima e embaixo por 5.", "35 sobre 100. 35%."],
+        ["12 de 48? Simplifica: um quarto. E um quarto é 25%."],
+        ["Viu como é simples? Salva e treina com as suas notas!"]
+      ]
+    },
+    {
+      "id": "mac06-vezes-11",
+      "assunto": "Multiplicação",
+      "titulo": "Multiplicar por 11: abre e soma no meio",
+      "gancho": "63 vezes 11 de cabeça? Abre o número no meio e pronto.",
+      "macete": ["Número de dois algarismos: separe os algarismos.", "No meio, coloque a soma dos dois.", "Se a soma passar de 9, o “vai um” sobe para o algarismo da esquerda."],
+      "exemplos": [
+        {"conta": "63 × 11", "passos": "6 | 6+3 | 3 → 693"},
+        {"conta": "45 × 11", "passos": "4 | 9 | 5 → 495"},
+        {"conta": "87 × 11", "passos": "8 | 15 | 7 → vai um → 957"}
+      ],
+      "porque": "× 11 = × 10 + × 1: 630 + 63; os algarismos se somam na casa do meio.",
+      "cuidado": "Quando a soma do meio dá 10 ou mais, não esqueça o vai um.",
+      "blocos": [
+        ["63 vezes 11, de cabeça, em 2 segundos. Quer ver?"],
+        ["Abre o 63: o 6 de um lado, o 3 do outro.", "No meio, coloca a soma: 6 mais 3, 9.", "693. Acabou!"],
+        ["Por que funciona?", "Vezes 11 é vezes 10 mais vezes 1: 630 mais 63.", "No meio, os dois algarismos se somam."],
+        ["Agora o cuidado: 87 vezes 11.", "8 mais 7 dá 15. O 5 fica no meio e o 1 vai pro 8, que vira 9.", "957."],
+        ["Testa aí: 45 vezes 11. Comenta o resultado!"]
+      ]
+    },
+    {
+      "id": "mac07-vezes-5",
+      "assunto": "Multiplicação",
+      "titulo": "Vezes 5 é metade de vezes 10",
+      "gancho": "Multiplicar por 5 é a coisa mais fácil do mundo. Olha o atalho.",
+      "macete": ["× 5: multiplique por 10 (põe um zero) e divida por 2.", "÷ 5: multiplique por 2 e divida por 10 (anda a vírgula).", "× 25: multiplique por 100 e divida por 4."],
+      "exemplos": [
+        {"conta": "48 × 5", "passos": "480 ÷ 2 = 240"},
+        {"conta": "86 × 5", "passos": "860 ÷ 2 = 430"},
+        {"conta": "135 ÷ 5", "passos": "270 ÷ 10 = 27"},
+        {"conta": "36 × 25", "passos": "3600 ÷ 4 = 900"}
+      ],
+      "porque": "5 = 10/2 e 25 = 100/4.",
+      "cuidado": "Na divisão por 5 é o contrário: dobra primeiro, depois divide por 10.",
+      "blocos": [
+        ["Multiplicar por 5 é a coisa mais fácil do mundo. Olha o atalho."],
+        ["5 é a metade de 10.", "Então multiplica por 10 e tira a metade.", "48 vezes 5: 480, metade, 240."],
+        ["E pra dividir por 5, faz o contrário: dobra e divide por 10.", "135 dividido por 5: o dobro é 270, divide por 10, 27."],
+        ["Bônus: vezes 25 é vezes 100 dividido por 4.", "36 vezes 25: 3600 dividido por 4, 900."],
+        ["Salva esse e treina no mercado, no troco, em tudo!"]
+      ]
+    },
+    {
+      "id": "mac08-vezes-9",
+      "assunto": "Multiplicação",
+      "titulo": "Vezes 9 e vezes 99: multiplica por 10 e tira um",
+      "gancho": "9 vezes 47? Esquece a tabuada: faz 470 menos 47.",
+      "macete": ["× 9 = × 10 − o número.", "× 99 = × 100 − o número.", "× 999 = × 1000 − o número."],
+      "exemplos": [
+        {"conta": "9 × 47", "passos": "470 − 47 = 423"},
+        {"conta": "9 × 86", "passos": "860 − 86 = 774"},
+        {"conta": "99 × 23", "passos": "2300 − 23 = 2277"}
+      ],
+      "porque": "9 = 10 − 1, então 9 × n = 10n − n.",
+      "cuidado": "Tira o número original (47), não o 9.",
+      "blocos": [
+        ["9 vezes 47 de cabeça? Esquece a tabuada."],
+        ["9 é 10 menos 1.", "Então faz vezes 10 e tira o número uma vez.", "470 menos 47: 423."],
+        ["Funciona com 99 também.", "99 vezes 23: 2300 menos 23, 2277."],
+        ["O cuidado é só um: você tira o número, não o 9."],
+        ["Comenta aí quanto dá 9 vezes 86!"]
+      ]
+    },
+    {
+      "id": "mac09-perto-de-100",
+      "assunto": "Multiplicação",
+      "titulo": "Números perto de 100: 97 × 96 em segundos",
+      "gancho": "97 vezes 96 de cabeça. Parece mágica, mas é só ver quanto falta pra 100.",
+      "macete": ["Veja quanto falta para 100 em cada número.", "Primeira parte: um número menos o que falta no outro.", "Últimos dois algarismos: multiplique o que falta (com dois dígitos)."],
+      "exemplos": [
+        {"conta": "97 × 96", "passos": "faltam 3 e 4 → 97 − 4 = 93 → 3 × 4 = 12 → 9312"},
+        {"conta": "98 × 95", "passos": "faltam 2 e 5 → 93 → 2 × 5 = 10 → 9310"},
+        {"conta": "92 × 93", "passos": "faltam 8 e 7 → 85 → 8 × 7 = 56 → 8556"}
+      ],
+      "porque": "(100 − a)(100 − b) = 100·(100 − a − b) + a·b.",
+      "cuidado": "O produto do que falta ocupa duas casas: 2 × 3 = 6 vira 06 (98 × 97 = 9506).",
+      "blocos": [
+        ["97 vezes 96, de cabeça. Parece mágica, mas não é."],
+        ["Pra 100, falta 3 no 97 e falta 4 no 96."],
+        ["Primeira parte: 97 menos 4, ou 96 menos 3. Os dois dão 93."],
+        ["Última parte: multiplica o que falta. 3 vezes 4, 12.", "Junta tudo: 9312."],
+        ["Cuidado: a última parte sempre tem dois algarismos.", "98 vezes 97: 95 e depois 2 vezes 3, 06. Fica 9506."],
+        ["Esse é pra mostrar pros amigos. Salva aí!"]
+      ]
+    },
+    {
+      "id": "mac10-terminado-em-5",
+      "assunto": "Potenciação",
+      "titulo": "Quadrado de número terminado em 5",
+      "gancho": "35 ao quadrado? 1225. E eu fiz de cabeça. Te ensino.",
+      "macete": ["Pegue o que vem antes do 5 e multiplique pelo seu sucessor.", "Cole 25 no final."],
+      "exemplos": [
+        {"conta": "35²", "passos": "3 × 4 = 12 → 1225"},
+        {"conta": "65²", "passos": "6 × 7 = 42 → 4225"},
+        {"conta": "105²", "passos": "10 × 11 = 110 → 11025"}
+      ],
+      "porque": "(10a + 5)² = 100a² + 100a + 25 = 100·a(a + 1) + 25.",
+      "cuidado": "Multiplica pelo próximo número (3 × 4), não pelo próprio (3 × 3).",
+      "blocos": [
+        ["35 ao quadrado? 1225. Fiz de cabeça, e te ensino agora."],
+        ["Pega o que vem antes do 5: o 3.", "Multiplica pelo próximo número: 3 vezes 4, 12.", "Cola 25 no final: 1225."],
+        ["65 ao quadrado: 6 vezes 7, 42. Cola 25: 4225."],
+        ["Funciona até com número grande.", "105 ao quadrado: 10 vezes 11, 110. Fica 11025."],
+        ["O erro clássico é fazer 3 vezes 3. É vezes o próximo!", "Comenta quanto dá 45 ao quadrado!"]
+      ]
+    },
+    {
+      "id": "mac11-divisibilidade-3-9",
+      "assunto": "Divisibilidade",
+      "titulo": "Divide por 3? Divide por 9? Soma os algarismos",
+      "gancho": "2871 divide por 9? Descobre em 3 segundos sem fazer a conta.",
+      "macete": ["Some os algarismos do número.", "Se a soma for múltipla de 3, o número divide por 3.", "Se a soma for múltipla de 9, divide por 9.", "Soma grande? Some de novo."],
+      "exemplos": [
+        {"conta": "2871", "passos": "2+8+7+1 = 18 → divide por 3 e por 9 (2871 = 9 × 319)"},
+        {"conta": "4123", "passos": "4+1+2+3 = 10 → não divide por 3"},
+        {"conta": "5742", "passos": "5+7+4+2 = 18 → divide por 9"}
+      ],
+      "porque": "10, 100, 1000… deixam resto 1 na divisão por 9 (e por 3); por isso o resto do número é o resto da soma dos algarismos.",
+      "cuidado": "Todo número que divide por 9 divide por 3, mas não o contrário (12 divide por 3 e não por 9).",
+      "blocos": [
+        ["2871 divide por 9? Descobre em 3 segundos, sem fazer a conta."],
+        ["Soma os algarismos: 2 mais 8 mais 7 mais 1, 18.", "18 está na tabuada do 9. Então 2871 divide por 9."],
+        ["A mesma regra vale pro 3.", "4123: a soma dá 10. 10 não divide por 3, então 4123 também não."],
+        ["E guarda isso: quem divide por 9 divide por 3.", "Mas 12 divide por 3 e não divide por 9."],
+        ["Esse cai direto em MMC, fração e concurso. Salva!"]
+      ]
+    },
+    {
+      "id": "mac12-comparar-fracoes",
+      "assunto": "Frações",
+      "titulo": "Qual fração é maior? Multiplica em cruz",
+      "gancho": "3/5 ou 4/7: qual é maior? Sem tirar MMC!",
+      "macete": ["Multiplique em cruz: numerador de uma pelo denominador da outra.", "O lado com o maior produto é o da fração maior."],
+      "exemplos": [
+        {"conta": "3/5 ou 4/7", "passos": "3 × 7 = 21 e 5 × 4 = 20 → 3/5 é maior"},
+        {"conta": "5/8 ou 7/11", "passos": "5 × 11 = 55 e 8 × 7 = 56 → 7/11 é maior"}
+      ],
+      "porque": "É o mesmo que pôr as duas no denominador comum 5 × 7 = 35 e comparar os numeradores: 21/35 e 20/35.",
+      "cuidado": "Cada produto fica do lado do NUMERADOR que você usou.",
+      "blocos": [
+        ["3 quintos ou 4 sétimos: qual é maior? Sem tirar MMC."],
+        ["Multiplica em cruz.", "3 vezes 7, 21. Esse resultado fica do lado do 3 quintos.", "5 vezes 4, 20. Fica do lado do 4 sétimos."],
+        ["21 é maior que 20. Então 3 quintos é maior."],
+        ["Por que funciona? É como pôr as duas com denominador 35.", "Vira 21 sobre 35 contra 20 sobre 35."],
+        ["Testa: 5 oitavos ou 7 onze avos? Comenta!"]
+      ]
+    },
+    {
+      "id": "mac13-dividir-por-decimal",
+      "assunto": "Números decimais",
+      "titulo": "Dividir por 0,5 é dobrar",
+      "gancho": "7 dividido por 0,5 dá 3,5? Errado! Dá 14.",
+      "macete": ["÷ 0,5 = × 2.", "÷ 0,25 = × 4.", "÷ 0,1 = × 10.", "Dividir por um número menor que 1 AUMENTA o resultado."],
+      "exemplos": [
+        {"conta": "7 ÷ 0,5", "passos": "7 × 2 = 14"},
+        {"conta": "12 ÷ 0,25", "passos": "12 × 4 = 48"},
+        {"conta": "3,6 ÷ 0,1", "passos": "3,6 × 10 = 36"}
+      ],
+      "porque": "0,5 = 1/2, e dividir por uma fração é multiplicar pelo inverso: 7 ÷ 1/2 = 7 × 2.",
+      "cuidado": "Dividir por 0,5 é diferente de dividir por 2 (isso seria tirar a metade).",
+      "blocos": [
+        ["7 dividido por 0,5 dá 3,5? Errado! Dá 14."],
+        ["Pensa assim: quantas metades cabem em 7?", "Em cada inteiro cabem duas metades. Em 7, cabem 14."],
+        ["Então dividir por 0,5 é multiplicar por 2.", "E dividir por 0,25 é multiplicar por 4: 12 dividido por 0,25, 48."],
+        ["Dividir por número menor que 1 aumenta o resultado. Não estranha!"],
+        ["Manda pra quem errou essa na prova!"]
+      ]
+    },
+    {
+      "id": "mac14-soma-de-gauss",
+      "assunto": "Sequências",
+      "titulo": "Somar de 1 a 100 em segundos (o truque do Gauss)",
+      "gancho": "Somar todos os números de 1 a 100? Um menino de 9 anos fez em segundos.",
+      "macete": ["Junte o primeiro com o último: 1 + 100 = 101.", "Conte quantos pares assim existem: metade da quantidade de números.", "Soma = n × (n + 1) ÷ 2."],
+      "exemplos": [
+        {"conta": "1 + 2 + … + 100", "passos": "50 pares de 101 → 5050"},
+        {"conta": "1 + 2 + … + 40", "passos": "40 × 41 ÷ 2 = 820"}
+      ],
+      "porque": "1 + 100, 2 + 99, 3 + 98… todos os pares dão 101, e são 50 pares.",
+      "cuidado": "A fórmula n(n + 1)/2 é só para começar do 1 e ir de 1 em 1.",
+      "blocos": [
+        ["Somar todos os números de 1 a 100? Diz a história que um menino de 9 anos, o Gauss, fez em segundos."],
+        ["Junta o primeiro com o último: 1 mais 100, 101.", "O segundo com o penúltimo: 2 mais 99, 101 de novo.", "Todo par dá 101!"],
+        ["De 1 a 100 são 100 números, então são 50 pares.", "50 vezes 101: 5050."],
+        ["A fórmula é n vezes n mais 1, dividido por 2.", "De 1 a 40: 40 vezes 41, dividido por 2, 820."],
+        ["Salva esse, que ele volta lá em progressão aritmética!"]
+      ]
+    },
+    {
+      "id": "mac15-regra-de-tres-unidade",
+      "assunto": "Razão e proporção",
+      "titulo": "Regra de três sem regra de três: ache quanto vale 1",
+      "gancho": "3 kg custam R$ 12. Quanto custam 7 kg? Sem montar regra de três.",
+      "macete": ["Descubra quanto vale UMA unidade (divida).", "Multiplique pela quantidade pedida.", "Às vezes é mais rápido achar um “pedaço esperto” (metade, dobro)."],
+      "exemplos": [
+        {"conta": "3 kg = R$ 12; 7 kg = ?", "passos": "1 kg = 4 → 7 kg = 28"},
+        {"conta": "5 canetas = R$ 8; 15 canetas = ?", "passos": "15 é o triplo de 5 → 3 × 8 = 24"},
+        {"conta": "4 horas = 260 km; 6 horas = ?", "passos": "1 h = 65 km → 6 h = 390 km"}
+      ],
+      "porque": "Em grandezas diretamente proporcionais, o valor por unidade é constante.",
+      "cuidado": "Só vale se as grandezas forem diretamente proporcionais (mais kg, mais caro). Proporção inversa fica para outro vídeo.",
+      "blocos": [
+        ["3 quilos custam 12 reais. Quanto custam 7 quilos?", "Sem montar regra de três."],
+        ["Primeiro, quanto custa 1 quilo?", "12 dividido por 3: 4 reais."],
+        ["Agora é só multiplicar: 7 vezes 4, 28 reais."],
+        ["Às vezes nem precisa achar o 1.", "5 canetas custam 8 reais. 15 canetas é o triplo: 24 reais."],
+        ["Só cuidado: isso vale quando as duas coisas crescem juntas.", "Salva e segue que amanhã tem mais macete!"]
+      ]
+    }
+  ]
+}

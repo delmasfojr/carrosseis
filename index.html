@@ -79,6 +79,17 @@ details.mais .check{margin-top:4px}
 .rodape .perigo{padding:8px 0}
 select{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--cinza);border-radius:12px;background:#fff;color:var(--navy)}
 #termos{min-height:150px}
+.mcard{background:#fff;border:2px solid var(--cinza);border-radius:14px;padding:12px 14px;margin:12px 0}
+.mcard.usado{opacity:.6}
+.mcard .mass{display:inline-block;background:#E6F1FF;color:var(--navy);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700}
+.mcard h4{margin:6px 0 4px;font-size:17px;color:var(--navy)}
+.mcard .mgancho{margin:0 0 8px;color:#FF7A00;font-style:italic}
+.mcard .mbox{background:#FFF6E6;border-left:4px solid #FF7A00;border-radius:8px;padding:8px 10px;margin:8px 0}
+.mcard .mbox ol,.mcard .mbox ul{margin:4px 0 0;padding-left:20px}
+.mcard .mex{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.mcard .macoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.mcard .macoes .principal{grid-column:1/-1}
+.mcard details{margin-top:6px}
 .qcard{background:#fff;border-radius:12px;padding:10px;margin-top:10px}
 .qcard.usado{opacity:.6}
 .qcard .qimg{max-height:230px;overflow:hidden;border-radius:8px;border:1px solid #D9DDE3;position:relative;cursor:zoom-in}
@@ -326,6 +337,7 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
   <section class="tela" id="virais" hidden>
     <h2>Ideias <span>de vídeo</span></h2>
     <div class="seg" id="vmodo"><button data-vm="virais">🔥 Viralizando</button><button data-vm="curioso">🧠 Curiosidades</button><button data-vm="questoes">📝 Questões</button></div>
+    <div class="seg" id="csub" hidden><button data-cs="youtube">🔎 Do YouTube</button><button data-cs="macetes">⚡ Macetes</button></div>
     <p id="vexpl" style="margin:-4px 0 0;color:#556"></p>
     <div id="vsovirais"><label for="termos">O que buscar no YouTube (um termo por linha)</label>
     <textarea id="termos" spellcheck="false"></textarea></div>

@@ -586,6 +586,8 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
   const MATEMATICA = /matem|math|n[úu]mero|number|teorema|theorem|conjectur|hip[óo]tese|hypothesis|equa[çc]|equation|geometr|[áa]lgebra|algebra|primo|prime|infinit|paradox|probabil|fractal|fibonacci|\bpi\b|riemann|euler|gauss|ramanujan|fermat|galois|g[öo]del|cantor|noether|topolog|cripto|crypto|l[óo]gica|logic|prova|proof|collatz|goldbach|\bzero\b|c[áa]lculo|calculus|teoria|theory|fields|p vs|p versus/i;
   const modoV = () => { const m = localStorage.getItem('vmodo'); return m === 'curioso' || m === 'questoes' ? m : 'virais'; };
   const guardaV = () => modoV() === 'curioso' ? 'curiosos' : 'virais';
+  const subC = () => localStorage.getItem('csub') === 'macetes' ? 'macetes' : 'youtube';
+  const emMacetes = () => modoV() === 'curioso' && subC() === 'macetes';
   const vistos = () => new Set(ler('vistos', []));
   function aplicarModoV() {
     const c = modoV() === 'curioso';
@@ -598,6 +600,12 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
     const qz = modoV() === 'questoes';
     $('#vsoquestoes').hidden = !qz; $('#vbusca').hidden = qz;
     if (qz) { $('#vsovirais').hidden = $('#vsocurioso').hidden = true; $('#vexpl').textContent = 'Vídeo resolvendo uma questão, sem você aparecer: a questão da prova na tela, a resolução se desenhando e a sua voz.'; }
+    $('#csub').hidden = !c;
+    document.querySelectorAll('#csub button').forEach(b => b.classList.toggle('on', b.dataset.cs === subC()));
+    if (emMacetes()) {
+      $('#vsocurioso').hidden = $('#vbusca').hidden = true;
+      $('#vexpl').innerHTML = 'Aulinhas curtas de <b>macetes de matemática básica</b>, com o roteiro de fala pronto. Toque em <b>🎙️ Gravar</b> e leia no teleprompter.';
+    }
   }
   function pedidosCuriosos() {  // o que procurar: assunto do professor, ou 3 temas + novidades
     const tema = $('#vtema').value.trim(), en = $('#vingles').checked;
@@ -671,7 +679,7 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
       } else res = todos.filter(v => v.views >= 5000).sort((a, b) => b.vezes - a.vezes).slice(0, 40);
       gravar(chaveGuarda, {quando: new Date().toISOString(), res, escondidos, temas: curioso ? pedidos.map(p => p.q) : null});
       gravar('vistos', [...new Set([...vistos(), ...res.map(v => v.id)])].slice(-2000));
-      mostrarVirais();
+      if (!emMacetes()) mostrarVirais();
       aviso('');
     } catch (e) {
       aviso('');
@@ -685,6 +693,7 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
   function abrirVirais() {
     if (!$('#vlista')) return;
     if (modoV() === 'questoes') return mostrarQuestoes();
+    if (emMacetes()) return mostrarMacetes();
     const v = ler(guardaV(), null);
     if (!chaveYT()) {
       $('#vlista').innerHTML = '<p class="dica">Falta a <b>chave do YouTube</b>: toque na <b>⚙️</b> (no alto, à direita), cole a chave na parte “Chave do YouTube” e toque em Salvar.</p>';
@@ -846,6 +855,50 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
     } catch (e) { alert('Deu erro: ' + e.message); }
     finally { fazendoQuestao = false; botao.disabled = false; botao.textContent = antes; }
   }
+  /* ---------------------------------------------------------------- ⚡ Macetes (aulinhas de matemática básica)
+     macetes.json: cada aulinha tem o macete, exemplos e os blocos de fala (um bloco = uma cena no teleprompter). */
+  let macetes = null;
+  function macParaGravar(m) {
+    const frases = [], cenas = [];
+    for (const b of m.blocos) { cenas.push(frases.length); frases.push(...b); }
+    const palavras = frases.join(' ').split(/\s+/).length;
+    const nome = 'Macete - ' + m.titulo.replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+    return {id: m.id, titulo: '⚡ ' + m.titulo, arquivo: nome + ' (minha voz)', tipo: 'Macete (Reels)', frases, cenas, segundos: Math.round(palavras / 2.2), rosto: true};
+  }
+  const textoMacete = m => [m.titulo, '', 'O MACETE:', ...m.macete.map((x, i) => `${i + 1}. ${x}`), '', 'EXEMPLOS:', ...m.exemplos.map(e => `• ${e.conta}: ${e.passos}`),
+    '', 'POR QUE FUNCIONA: ' + m.porque, 'CUIDADO: ' + m.cuidado, '', 'ROTEIRO (fala):', ...m.blocos.map((b, i) => `[Cena ${i + 1}] ${b.join(' ')}`)].join('\n');
+  async function mostrarMacetes() {
+    if (!macetes) {
+      $('#vlista').innerHTML = '<p class="dica">Abrindo os macetes…</p>';
+      try { macetes = (await fetch(BASE + 'macetes.json').then(r => { if (!r.ok) throw new Error(); return r.json(); })).macetes; }
+      catch { $('#vlista').innerHTML = '<p class="dica">Não consegui abrir os macetes. Confira a internet e toque de novo em ⚡ Macetes.</p>'; return; }
+    }
+    if (!emMacetes()) return;
+    const feitos = new Set(ler('macetesGravados', []));
+    const ordem = [...macetes.filter(m => !feitos.has(m.id)), ...macetes.filter(m => feitos.has(m.id))];
+    $('#vlista').innerHTML = `<p class="dica">${macetes.length} aulinhas · ${feitos.size} já gravadas (vão para o fim da lista).</p>` +
+      ordem.map(m => `<div class="mcard ${feitos.has(m.id) ? 'usado' : ''}">
+        <span class="mass">${esc(m.assunto)}</span>${feitos.has(m.id) ? ' <small>· já gravado ✓</small>' : ''}
+        <h4>${esc(m.titulo)}</h4>
+        <p class="mgancho">“${esc(m.gancho)}”</p>
+        <div class="mbox"><b>⚡ O macete</b><ol>${m.macete.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
+        <b>✍️ Exemplos</b><ul class="mex">${m.exemplos.map(e => `<li><b>${esc(e.conta)}</b>: ${esc(e.passos)}</li>`).join('')}</ul>
+        <small>🤔 <b>Por que funciona:</b> ${esc(m.porque)}</small><br>
+        <small>⚠️ <b>Cuidado:</b> ${esc(m.cuidado)}</small>
+        <details><summary>🎬 Roteiro de fala (${m.blocos.length} cenas · ~${macParaGravar(m).segundos} s)</summary>
+          ${m.blocos.map((b, i) => `<p style="margin:6px 0"><b>Cena ${i + 1}.</b> ${esc(b.join(' '))}</p>`).join('')}</details>
+        <div class="macoes"><button class="principal" data-mg="${m.id}">🎙️ Gravar (teleprompter)</button>
+          <button class="sec" data-mc="${m.id}">📋 Copiar</button><button class="sec" data-mf="${m.id}">${feitos.has(m.id) ? '↩️ Desmarcar' : '✓ Já gravei'}</button></div>
+      </div>`).join('');
+    const achar = id => macetes.find(m => m.id === id);
+    $('#vlista').querySelectorAll('[data-mg]').forEach(b => b.onclick = () => { tela('gravar'); Gravar.abrir(macParaGravar(achar(b.dataset.mg))); });
+    $('#vlista').querySelectorAll('[data-mc]').forEach(b => b.onclick = async () => alert(await copiar(textoMacete(achar(b.dataset.mc))) ? 'Aulinha copiada!' : 'Não consegui copiar.'));
+    $('#vlista').querySelectorAll('[data-mf]').forEach(b => b.onclick = () => {
+      const f = new Set(ler('macetesGravados', [])), id = b.dataset.mf;
+      f.has(id) ? f.delete(id) : f.add(id); gravar('macetesGravados', [...f]); mostrarMacetes();
+    });
+  }
+
   function mostrarVirais() {
     const v = ler(guardaV(), null), u = usados(), curioso = modoV() === 'curioso';
     if (!v) { $('#vlista').innerHTML = `<p class="dica">Toque em <b>${curioso ? '🧠 Buscar curiosidades' : '🔥 Buscar virais'}</b> para ver os vídeos.</p>`; return; }
@@ -891,7 +944,12 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
       if ($('#buscar').disabled) return;
       localStorage.setItem('vmodo', b.dataset.vm); aplicarModoV(); abrirVirais();
     });
-    if (modoV() !== 'questoes') mostrarVirais();
+    document.querySelectorAll('#csub button').forEach(b => b.onclick = () => {
+      if ($('#buscar').disabled) return;
+      localStorage.setItem('csub', b.dataset.cs); aplicarModoV(); abrirVirais();
+    });
+    if (emMacetes()) mostrarMacetes();
+    else if (modoV() !== 'questoes') mostrarVirais();
     $('#rvoltar').onclick = () => tela('roteiros');
     $('#rtp').onclick = abrirTP;
     if ($('#rsovoz')) $('#rsovoz').onclick = () => { const x = Gravar.deRoteiro(atual); if (!x) return alert('Este roteiro não tem falas para gravar.'); tela('gravar'); Gravar.abrir(x); };
