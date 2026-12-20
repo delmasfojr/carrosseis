@@ -20,9 +20,12 @@ const BANCO = [
   ['Quentes', ['#FF7A00', '#FFB000', '#FFD60A', '#D62828', '#E63973', '#B5179E']],
   ['Frias', ['#1E9E4A', '#2EC4B6', '#06A3DA', '#1F6FEB', '#3A0CA3', '#7B2CBF']],
   ['Suaves', ['#94D82D', '#8FD3FE', '#FF8FAB', '#FFC6A5', '#C8B6FF', '#A0522D']]];
-const CHAVE_CORES = 'resolverCores', CHAVE_AUTO = 'resolverAutoForma', CHAVE_CAMZ = 'resolverCamZ';
+const CHAVE_ESP = 'resolverEsp', CHAVE_CORES = 'resolverCores', CHAVE_AUTO = 'resolverAutoForma', CHAVE_CAMZ = 'resolverCamAbre';
 const coresAtalho = () => { try { const c = JSON.parse(localStorage.getItem(CHAVE_CORES)); if (Array.isArray(c) && c.length) return c.slice(0, 6); } catch {} return [...CORES_PADRAO]; };
-const ZOOMS_CAM = [1, .8, .65, .5];  // 1 = câmera enchendo a tela; menor = afasta (aparece mais de você)
+/* câmera da frente: pede o sensor inteiro (4:3) e em alta. Em 16:9 o celular já corta as laterais da selfie,
+   e aí "afastar" só encolhia a mesma imagem. 0 = enche a tela; 1 = imagem inteira na largura (mostra mais de você). */
+const CAM = {facingMode: 'user', width: {ideal: 1920}, height: {ideal: 1440}, aspectRatio: {ideal: 4 / 3}, frameRate: {ideal: 30}};
+const ZOOMS_CAM = [0, .5, 1], NOMES_CAM = ['normal', 'aberta', 'máxima'];
 const TIPOS = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a', 'video/mp4',
   'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
 const tipo = () => TIPOS.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
@@ -67,6 +70,19 @@ const CSS = `
 #resolver .cor{width:34px;height:34px;padding:0;border-radius:50%;border:3px solid #fff;flex:none}
 #resolver .cor.on{outline:3px solid ${LAR};outline-offset:2px}
 #resolver #rcores{display:flex;gap:6px}
+#resolver #resp{display:flex;align-items:center;gap:6px;min-width:64px;justify-content:center}
+#resolver #resp .bol{display:block;border-radius:50%;background:#fff;flex:none}
+#resolver .espessura{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:#1b2433;border-radius:16px;padding:12px 16px 14px;box-shadow:0 8px 30px #000a;z-index:3;width:min(94%,380px)}
+#resolver .espessura .topo{display:flex;justify-content:space-between;align-items:center;font:700 13px 'Open Sans',sans-serif;margin-bottom:6px}
+#resolver .espessura .previa{height:84px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+#resolver .espessura .previa i{display:block;border-radius:999px;width:70%}
+#resolver .espessura input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;margin:0}
+#resolver .espessura input[type=range]::-webkit-slider-runnable-track{height:16px;background:linear-gradient(to top left,#8b98ad 50%,transparent 51%) bottom/100% 100% no-repeat}
+#resolver .espessura input[type=range]::-moz-range-track{height:12px;border-radius:6px;background:#5b6880}
+#resolver .espessura input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-8px;border-radius:50%;background:var(--c,#FF7A00);border:4px solid #fff;box-shadow:0 2px 8px #000a}
+#resolver .espessura input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--c,#FF7A00);border:4px solid #fff}
+#resolver .espessura .rapidas{display:flex;justify-content:space-between;margin-top:8px}
+#resolver .espessura .rapidas button{padding:6px 10px;font-size:12px}
 #resolver .banco{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:#1b2433;border-radius:16px;padding:12px 14px;box-shadow:0 8px 30px #000a;z-index:3;width:min(94%,380px)}
 #resolver .banco h4{margin:6px 0 4px;font:700 12px 'Open Sans',sans-serif;opacity:.7;text-transform:uppercase}
 #resolver .banco .grade{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;justify-items:center}
@@ -94,8 +110,7 @@ const CSS = `
 #resolver .aviso{font-size:12px;opacity:.75;text-align:center;padding:0 10px 6px}
 `;
 
-const borrao = Object.assign(document.createElement('canvas'), {width: 27, height: 48});
-let autoForma = false, camZ = 1, seguraTimer = null;
+let espN = 22, autoForma = false, camZ = 0, seguraTimer = null;
 let notas = [], camVid = null, ampliada = false, ultToque = 0, vz = 1, vx = 0, vy = 0, ui, cv, cx, fundo, fx, img, q, video, stream, rec, partes, cena, paginas, pag, atual, cor, esp, borracha, gravando, t0, laco, wake;
 const $ = s => ui.querySelector(s);
 
@@ -112,7 +127,7 @@ export async function abrir(dados) {
     <div class="palco"><canvas width="${W}" height="${H}"></canvas><div class="rec" hidden>● REC 0:00</div></div>
     <div class="rbar" id="rferr" hidden>
       <button id="rparar" class="grava" hidden>⏹ Parar</button><span id="rcores"></span><button id="rbanco" title="banco de cores">🎨</button>
-      <button id="resp" title="espessura">✏️ média</button><button id="rborr">🧽</button><button id="rdesf">↶</button><button id="rzoom" title="voltar ao tamanho normal">🔍 1×</button><button id="rant">◀</button><span id="rnum">1/1</span><button id="rprox">▶</button><button id="rpag">📄 Nova</button><button id="rq" class="on" title="mostrar ou esconder a questão em cima da lousa">🙈 Esconder questão</button><button id="ramp" title="questão em tela cheia, para riscar nela">🔎 Questão grande</button><button id="rauto" title="ligado: todo desenho grande vira forma ao soltar a caneta. Desligado: segure a caneta parada no fim do traço">📐 Formas: segurar</button><button id="rcheia" title="esconde as barras e aumenta a lousa">⛶ Tela cheia</button>
+      <button id="resp" title="espessura da caneta"><i class="bol"></i><span></span></button><button id="rborr">🧽</button><button id="rdesf">↶</button><button id="rzoom" title="voltar ao tamanho normal">🔍 1×</button><button id="rant">◀</button><span id="rnum">1/1</span><button id="rprox">▶</button><button id="rpag">📄 Nova</button><button id="rq" class="on" title="mostrar ou esconder a questão em cima da lousa">🙈 Esconder questão</button><button id="ramp" title="questão em tela cheia, para riscar nela">🔎 Questão grande</button><button id="rauto" title="ligado: todo desenho grande vira forma ao soltar a caneta. Desligado: segure a caneta parada no fim do traço">📐 Formas: segurar</button><button id="rcheia" title="esconde as barras e aumenta a lousa">⛶ Tela cheia</button>
     </div>
     <div class="rbar" id="rposi"><button data-pos="0">⬆️ Em cima</button><button data-pos="0.5">↕️ Meio</button><button data-pos="1">⬇️ Embaixo</button></div>
     <div class="rbar acoes">
@@ -147,11 +162,10 @@ export async function abrir(dados) {
   $('#rauto').onclick = () => { autoForma = !autoForma; localStorage.setItem(CHAVE_AUTO, autoForma ? '1' : '0'); mostrarAuto(); };
   $('#rcheia').onclick = () => telaCheia(!ui.classList.contains('cheia'));
   $('#rparar').onclick = () => { telaCheia(false); parar(); };
-  camZ = ZOOMS_CAM.includes(+localStorage.getItem(CHAVE_CAMZ)) ? +localStorage.getItem(CHAVE_CAMZ) : 1; mostrarCamZ();
+  camZ = ZOOMS_CAM.includes(+localStorage.getItem(CHAVE_CAMZ)) ? +localStorage.getItem(CHAVE_CAMZ) : 0; mostrarCamZ();
   $('#rcamz').onclick = () => { camZ = ZOOMS_CAM[(ZOOMS_CAM.indexOf(camZ) + 1) % ZOOMS_CAM.length]; localStorage.setItem(CHAVE_CAMZ, camZ); mostrarCamZ(); };
-  const ESPS = [['fina', 12], ['média', 22], ['grossa', 38]];
-  let ie = 1;
-  $('#resp').onclick = () => { ie = (ie + 1) % 3; esp = espDe(ESPS[ie][1]); $('#resp').textContent = '✏️ ' + ESPS[ie][0]; };
+  espN = Math.min(100, Math.max(1, +localStorage.getItem(CHAVE_ESP) || 22)); esp = espDe(espN); mostrarEsp();
+  $('#resp').onclick = abrirEspessura;
   $('#rborr').onclick = () => { borracha = !borracha; $('#rborr').classList.toggle('on', borracha); marcarCor(); };
   $('#rdesf').onclick = () => { (ampliada ? notas : paginas[pag]).pop(); redesenharFundo(); };
   // páginas: ◀ ▶ andam entre as páginas; "Nova" cria uma página logo depois da atual
@@ -180,7 +194,7 @@ export async function abrir(dados) {
 async function ligarCamera() {
   try {
     stream = await navigator.mediaDevices.getUserMedia({
-      video: {facingMode: 'user', width: {ideal: 1280}, height: {ideal: 720}, frameRate: {ideal: 30}},
+      video: CAM,
       audio: MIC});
   } catch (e) {
     try { stream = await navigator.mediaDevices.getUserMedia({audio: MIC}); } catch { stream = null; }
@@ -188,7 +202,10 @@ async function ligarCamera() {
   }
   if (!ui) { stream?.getTracks().forEach(t => t.stop()); stream = null; return; }  // fechou antes de a câmera abrir
   if (stream) stream.getVideoTracks().forEach(zoomMinimo);
-  if (stream && stream.getVideoTracks().length && cena === 'chamada') { video.srcObject = stream; await video.play().catch(() => {}); }
+  if (stream && stream.getVideoTracks().length && cena === 'chamada') {
+    video.srcObject = stream; await video.play().catch(() => {});
+    mostrarCamZ();  // agora se sabe o tamanho real: avisa se a câmera não abre mais
+  }
 }
 function desligarCamera() {
   camVid?.getTracks().forEach(t => t.stop()); camVid = null;
@@ -198,7 +215,7 @@ function desligarCamera() {
 /* encerramento: pede só o vídeo de novo (o microfone que está gravando continua o mesmo) */
 async function religarCamera() {
   try {
-    camVid = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'user', width: {ideal: 1280}, height: {ideal: 720}, frameRate: {ideal: 30}}});
+    camVid = await navigator.mediaDevices.getUserMedia({video: CAM});
   } catch (e) { if (ui) $('#raviso').textContent = 'Não consegui abrir a câmera: ' + e.message; return; }
   if (!ui || cena !== 'fim') { camVid.getTracks().forEach(t => t.stop()); camVid = null; return; }
   camVid.getVideoTracks().forEach(zoomMinimo);
@@ -326,18 +343,20 @@ function quadro() {
   if (cena === 'chamada' || cena === 'fim') {
     cx.fillStyle = NAVY; cx.fillRect(0, 0, W, H);
     if (video.videoWidth) {  // câmera cobrindo a tela toda, espelhada (como selfie)
-      // camZ < 1 afasta: a câmera encolhe (até caber inteira) e o fundo é ela mesma desfocada
-      const kc = Math.max(W / video.videoWidth, H / video.videoHeight), kf = Math.min(W / video.videoWidth, H / video.videoHeight);
-      const k = Math.max(kf, kc * camZ), vw = video.videoWidth * k, vh = video.videoHeight * k;
+      // camZ abre o ângulo: vai de "enche a tela" até "imagem inteira na largura". A câmera fica colada em cima,
+      // e a sobra embaixo é uma faixa navy lisa com o @ (é onde o cartão da questão fica na chamada)
+      const {k} = escalaCam(), vw = video.videoWidth * k, vh = video.videoHeight * k;
+      const y = vh < H - 1 ? 0 : (H - vh) / 2;
       cx.save(); cx.translate(W, 0); cx.scale(-1, 1);
-      if (k < kc - .001) {
-        // desfoque barato: a câmera num quadrinho de 27×48 esticado (sem filtro pesado no celular)
-        borrao.getContext('2d').drawImage(video, 0, 0, borrao.width, borrao.height);
-        const bw = video.videoWidth * kc, bh = video.videoHeight * kc;
-        cx.imageSmoothingQuality = 'high'; cx.drawImage(borrao, (W - bw) / 2, (H - bh) / 2, bw, bh);
-        cx.fillStyle = 'rgba(15,27,45,.35)'; cx.fillRect(0, 0, W, H);
+      cx.imageSmoothingQuality = 'high';
+      cx.drawImage(video, (W - vw) / 2, y, vw, vh); cx.restore();
+      if (vh < H - 120) {
+        cx.fillStyle = LAR; cx.fillRect(0, vh, W, 6);
+        if (cena === 'fim' || !img.naturalWidth) {
+          cx.font = '700 46px "Open Sans", sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+          cx.fillStyle = '#fff'; cx.fillText('@DELMAOSIMPLIFICA', W / 2, vh + (H - vh) / 2); cx.textAlign = 'left';
+        }
       }
-      cx.drawImage(video, (W - vw) / 2, (H - vh) / 2, vw, vh); cx.restore();
     }
     // cartão com a questão onde o professor escolheu (arrastando ou pelos botões em cima/meio/embaixo)
     if (cena === 'chamada' && img.naturalWidth) {
@@ -398,7 +417,7 @@ function ligarCaneta() {
       return;
     }
     if (cena !== 'lousa') return;
-    $('.banco')?.remove();
+    $('.banco')?.remove(); $('.espessura')?.remove();
     const p = ponto(e);
     if (e.pointerType === 'touch' && !ampliada && p[1] >= Q_H) { dedoDesce(e); return; }
     // questão grande: a caneta risca nela; o dedo (um toque) volta para a lousa
@@ -498,6 +517,7 @@ function pintarCores() {
   marcarCor();
 }
 function marcarCor() {
+  if ($('#resp .bol')) mostrarEsp();
   ui.querySelectorAll('.cor').forEach(b => b.classList.toggle('on', !borracha && b.dataset.cor?.toLowerCase() === cor.toLowerCase()));
 }
 function escolherCor(c, doBanco) {
@@ -510,6 +530,7 @@ function escolherCor(c, doBanco) {
 }
 function abrirBanco() {
   const ja = $('.banco'); if (ja) return ja.remove();
+  $('.espessura')?.remove();
   const d = document.createElement('div'); d.className = 'banco';
   d.innerHTML = BANCO.map(([n, cs]) => `<h4>${n}</h4><div class="grade">${cs.map(c => `<button class="cor" data-cor="${c}" style="background:${c}"></button>`).join('')}</div>`).join('') +
     `<div class="linha"><label>Outra cor: <input type="color" value="${cor}"></label><button id="rbfecha">Fechar</button></div>`;
@@ -518,8 +539,43 @@ function abrirBanco() {
   d.querySelector('#rbfecha').onclick = () => d.remove();
   $('.palco').appendChild(d); marcarCor();
 }
+/* ---------- espessura: bolinha deslizando na barra (1 a 100, mesma escala do Estúdio) ---------- */
+function mostrarEsp() {
+  const b = $('#resp'), d = Math.max(4, Math.min(22, 3 + espN * .22));
+  const bol = b.querySelector('.bol'); bol.style.width = bol.style.height = d + 'px'; bol.style.background = borracha ? '#fff' : cor;
+  b.querySelector('span').textContent = espN;
+}
+function abrirEspessura() {
+  const ja = $('.espessura'); if (ja) return ja.remove();
+  $('.banco')?.remove();
+  const d = document.createElement('div'); d.className = 'espessura';
+  d.innerHTML = `<div class="topo"><span>Espessura da caneta</span><b></b></div><div class="previa"><i></i></div>
+    <input type="range" min="1" max="100" step="1" value="${espN}">
+    <div class="rapidas">${[[6, 'Fininha'], [14, 'Fina'], [22, 'Média'], [34, 'Grossa'], [55, 'Pincel']].map(([n, t]) => `<button data-n="${n}">${t}</button>`).join('')}<button id="rok" class="lar">OK</button></div>`;
+  const r = d.querySelector('input');
+  const pinta = () => {
+    // prévia no tamanho em que o traço aparece na tela (o canvas de 1080 px é mostrado menor)
+    const k = cv.getBoundingClientRect().width / W, px = Math.max(2, esp * k * (ampliada ? 1 : vz));
+    const i = d.querySelector('.previa i'); i.style.height = px + 'px'; i.style.background = cor;
+    d.querySelector('.topo b').textContent = espN; r.style.setProperty('--c', cor);
+  };
+  const muda = n => { espN = Math.min(100, Math.max(1, Math.round(n))); esp = espDe(espN); r.value = espN; localStorage.setItem(CHAVE_ESP, espN); mostrarEsp(); pinta(); };
+  r.oninput = () => muda(+r.value);
+  d.querySelectorAll('[data-n]').forEach(b => b.onclick = () => muda(+b.dataset.n));
+  d.querySelector('#rok').onclick = () => d.remove();
+  $('.palco').appendChild(d); pinta();
+}
 function mostrarAuto() { const b = $('#rauto'); b.textContent = autoForma ? '📐 Formas: auto' : '📐 Formas: segurar'; b.classList.toggle('on', autoForma); }
-function mostrarCamZ() { $('#rcamz').textContent = '🔭 Câmera ' + (camZ === 1 ? '1×' : String(camZ).replace('.', ',') + '×'); $('#rcamz').classList.toggle('on', camZ !== 1); }
+function escalaCam() {
+  const vw = video.videoWidth || 1, vh = video.videoHeight || 1;
+  const kc = Math.max(W / vw, H / vh), kl = Math.min(kc, W / vw);  // kl: largura inteira (sem cortar as laterais)
+  return {k: kc + (kl - kc) * camZ, kc, kl};
+}
+function mostrarCamZ() {
+  const {kc, kl} = escalaCam(), sem = video.videoWidth && kl >= kc - .001;
+  $('#rcamz').textContent = '🔭 Câmera ' + NOMES_CAM[ZOOMS_CAM.indexOf(camZ)] + (sem && camZ ? ' (no limite)' : '');
+  $('#rcamz').classList.toggle('on', camZ !== 0);
+}
 
 /* ---------- tela cheia: só a lousa e uma barra fina de ferramentas ---------- */
 function telaCheia(v) {
