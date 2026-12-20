@@ -17,10 +17,17 @@ export const espMarca = esp => Math.min(200, Math.max(10, esp * 4)); // marca-te
 /* ---------- desenho ---------- */
 function caminhoTinta(t) {
   // pressão só com caneta de verdade; mínimo 0,2 (algumas mesas mandam 0 no primeiro ponto e o traço nascia fiozinho)
-  const pts = t.pts.map(p => [p[0], p[1], t.pr ? Math.max(.2, Math.min(1, p[2] ?? .5)) : .5]);
+  // a pressão passa por uma média móvel: a S Pen oscila um pouco e o traço ficava "tremido" na largura
+  let pm = null;
+  const pts = t.pts.map(p => {
+    const v = t.pr ? Math.max(.2, Math.min(1, p[2] ?? .5)) : .5;
+    pm = pm === null ? v : pm + (v - pm) * .35;
+    return [p[0], p[1], pm];
+  });
   // canetinha: largura = t.esp (igual ao ponto e às formas), sem afinar com a velocidade do mouse,
-  // sem "rabicho" que aparecia de repente ao soltar, e o traço chega até a ponta (last) enquanto desenha
-  const o = getStroke(pts, {size: t.esp, thinning: t.pr ? .5 : 0, smoothing: .5, streamline: .3,
+  // sem "rabicho" que aparecia de repente ao soltar, e o traço chega até a ponta (last) enquanto desenha.
+  // smoothing/streamline mais altos = curva mais lisa (tira o serrilhado da mão), sem atrasar demais a ponta
+  const o = getStroke(pts, {size: t.esp, thinning: t.pr ? .38 : 0, smoothing: .68, streamline: .48,
     simulatePressure: false, last: true, start: {taper: 0, cap: true}, end: {taper: 0, cap: true}});
   const path = new Path2D();
   if (o.length < 3) return path;
@@ -72,7 +79,7 @@ export function desenharTraco(cx, t) {
       const c = contorno(t);
       cx.beginPath();
       c.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1]));
-      if (f.k !== 'reta' && f.k !== 'seta') cx.closePath();
+      if (f.k !== 'reta' && f.k !== 'seta' && f.k !== 'arco') cx.closePath();
       cx.stroke();
       if (f.k === 'seta') cabecaSeta(cx, f.a, f.b, t.esp);
     }
@@ -100,6 +107,11 @@ export function contorno(t) {
   if (f.k === 'elipse') {
     const r = [];
     for (let i = 0; i <= 64; i++) { const a = i / 64 * Math.PI * 2; r.push([f.cx + f.rx * Math.cos(a), f.cy + f.ry * Math.sin(a)]); }
+    return r;
+  }
+  if (f.k === 'arco') {
+    const r = [], n = Math.max(12, Math.ceil(Math.abs(f.v) / (Math.PI * 2) * 64));
+    for (let i = 0; i <= n; i++) { const a = f.a0 + f.v * i / n; r.push([f.cx + f.r * Math.cos(a), f.cy + f.r * Math.sin(a)]); }
     return r;
   }
   if (f.k === 'ret') return [[f.x, f.y], [f.x + f.w, f.y], [f.x + f.w, f.y + f.h], [f.x, f.y + f.h], [f.x, f.y]];
@@ -184,7 +196,7 @@ export function reconhecer(pts) {
       const resto = comprimento(s.slice(1));
       if (corpo > resto * 2.2) return {k: 'seta', a: s[0], b: s[1]};
     }
-    return null;
+    return arco(P);
   }
   // fechado: círculo/elipse se for "redondo"; senão polígono pelos cantos
   let area = 0;
@@ -193,17 +205,77 @@ export function reconhecer(pts) {
   const circ = 4 * Math.PI * area / (L * L);
   const s = rdp([...P, P[0]], diag * .09).slice(0, -1);
   const cantos = s.length;
-  if (circ > .8 || cantos > 5) {
+  // quanto os pontos fogem da elipse que cabe na caixa (0 = elipse perfeita)
+  const ecx = x0 + w / 2, ecy = y0 + h / 2;
+  let fuga = 0;
+  for (const p of P) fuga += (Math.hypot((p[0] - ecx) / (w / 2), (p[1] - ecy) / (h / 2)) - 1) ** 2;
+  fuga = Math.sqrt(fuga / P.length);
+  if (fuga < .05 || (cantos > 5 && circ > .7)) {
     const r = (w + h) / 4, quaseCirculo = Math.abs(w - h) / Math.max(w, h) < .18;
+    const bola = fechouArco(P, w, h); if (bola) return bola;
     return quaseCirculo ? {k: 'elipse', cx: x0 + w / 2, cy: y0 + h / 2, rx: r, ry: r}
       : {k: 'elipse', cx: x0 + w / 2, cy: y0 + h / 2, rx: w / 2, ry: h / 2};
   }
-  if (cantos === 3) return {k: 'poli', p: s};
+  if (cantos === 3) return {k: 'poli', p: endireitar(s)};
   if (cantos === 4) {
     // retângulo "em pé": lados quase horizontais/verticais → usa a caixa
     const alinhado = s.every((p, i) => { const q = s[(i + 1) % 4]; const ang = Math.abs(Math.atan2(q[1] - p[1], q[0] - p[0])) % (Math.PI / 2); return ang < .22 || ang > Math.PI / 2 - .22; });
-    return alinhado ? {k: 'ret', x: x0, y: y0, w, h} : {k: 'poli', p: s};
+    if (!alinhado) return {k: 'poli', p: endireitar(s)};
+    // quase quadrado (lados com até 12% de diferença) → quadrado de verdade
+    if (Math.abs(w - h) / Math.max(w, h) < .12) { const l = (w + h) / 2; return {k: 'ret', x: x0 + (w - l) / 2, y: y0 + (h - l) / 2, w: l, h: l}; }
+    return {k: 'ret', x: x0, y: y0, w, h};
   }
-  if (cantos === 5) return {k: 'poli', p: s};
+  if (cantos === 5) return {k: 'poli', p: endireitar(s)};
   return null;
+}
+
+/* lados quase horizontais/verticais ficam retinhos (base do triângulo, altura etc.) */
+function endireitar(s) {
+  const p = s.map(q => [q[0], q[1]]), TOL = 8 * Math.PI / 180;
+  for (let i = 0; i < p.length; i++) {
+    const a = p[i], b = p[(i + 1) % p.length], ang = Math.abs(Math.atan2(b[1] - a[1], b[0] - a[0]));
+    if (ang < TOL || ang > Math.PI - TOL) { const y = (a[1] + b[1]) / 2; a[1] = b[1] = y; }
+    else if (Math.abs(ang - Math.PI / 2) < TOL) { const x = (a[0] + b[0]) / 2; a[0] = b[0] = x; }
+  }
+  return p;
+}
+/* círculo que passa por todos os pontos (mínimos quadrados) → {cx, cy, r, erro relativo} */
+function ajustarCirculo(P) {
+  let mx = 0, my = 0;
+  for (const p of P) { mx += p[0]; my += p[1]; }
+  mx /= P.length; my /= P.length;
+  let suu = 0, svv = 0, suv = 0, suuu = 0, svvv = 0, suvv = 0, svuu = 0;
+  for (const p of P) {
+    const u = p[0] - mx, v = p[1] - my;
+    suu += u * u; svv += v * v; suv += u * v; suuu += u * u * u; svvv += v * v * v; suvv += u * v * v; svuu += v * u * u;
+  }
+  const det = suu * svv - suv * suv;
+  if (Math.abs(det) < 1e-9) return null;
+  const b1 = (suuu + suvv) / 2, b2 = (svvv + svuu) / 2;
+  const uc = (b1 * svv - b2 * suv) / det, vc = (b2 * suu - b1 * suv) / det;
+  const cx = uc + mx, cy = vc + my, r = Math.sqrt(uc * uc + vc * vc + (suu + svv) / P.length);
+  let e = 0;
+  for (const p of P) e += (Math.hypot(p[0] - cx, p[1] - cy) - r) ** 2;
+  return {cx, cy, r, erro: Math.sqrt(e / P.length) / r};
+}
+/* traço aberto e curvo como um pedaço de circunferência → arco (semicírculo, arco de ângulo…) */
+function arco(P) {
+  const c = ajustarCirculo(P);
+  if (!c || c.erro > .07 || c.r < 25) return null;
+  let v = 0, ant = Math.atan2(P[0][1] - c.cy, P[0][0] - c.cx);
+  for (let i = 1; i < P.length; i++) {
+    const a = Math.atan2(P[i][1] - c.cy, P[i][0] - c.cx);
+    let d = a - ant; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI;
+    v += d; ant = a;
+  }
+  if (Math.abs(v) < Math.PI / 4) return null;                    // curvinha à toa: fica traço
+  const a0 = Math.atan2(P[0][1] - c.cy, P[0][0] - c.cx);
+  if (Math.abs(v) > Math.PI * 1.75) return {k: 'elipse', cx: c.cx, cy: c.cy, rx: c.r, ry: c.r}; // quase fechou: círculo
+  return {k: 'arco', cx: c.cx, cy: c.cy, r: c.r, a0, v};
+}
+/* "bola" bem redonda → circunferência exata, com o centro e o raio do ajuste (melhor que a caixa) */
+function fechouArco(P, w, h) {
+  if (Math.abs(w - h) / Math.max(w, h) > .18) return null;
+  const c = ajustarCirculo(P);
+  return c && c.erro < .09 ? {k: 'elipse', cx: c.cx, cy: c.cy, rx: c.r, ry: c.r} : null;
 }
