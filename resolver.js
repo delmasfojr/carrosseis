@@ -24,7 +24,19 @@ const CHAVE_ESP = 'resolverEsp', CHAVE_CORES = 'resolverCores', CHAVE_AUTO = 're
 const coresAtalho = () => { try { const c = JSON.parse(localStorage.getItem(CHAVE_CORES)); if (Array.isArray(c) && c.length) return c.slice(0, 6); } catch {} return [...CORES_PADRAO]; };
 /* câmera da frente: pede o sensor inteiro (4:3) e em alta. Em 16:9 o celular já corta as laterais da selfie,
    e aí "afastar" só encolhia a mesma imagem. 0 = enche a tela; 1 = imagem inteira na largura (mostra mais de você). */
-const CAM = {facingMode: 'user', width: {ideal: 1920}, height: {ideal: 1440}, aspectRatio: {ideal: 4 / 3}, frameRate: {ideal: 30}};
+// zoom: true = pede ao Chrome o zoom da própria câmera (sem isso ele nem aparece em getCapabilities).
+// Tenta 4:3 obrigatório; se a câmera recusar, aceita o que vier.
+const CAM_4X3 = {facingMode: 'user', width: {ideal: 1920}, height: {ideal: 1440}, aspectRatio: {exact: 4 / 3}, frameRate: {ideal: 30}, zoom: true};
+const CAM_LIVRE = {facingMode: 'user', width: {ideal: 1920}, height: {ideal: 1440}, frameRate: {ideal: 30}, zoom: true};
+async function pedirCamera(comMic) {
+  let erro;
+  for (const v of [CAM_4X3, CAM_LIVRE, {facingMode: 'user'}]) {
+    try { return await navigator.mediaDevices.getUserMedia({video: v, ...(comMic ? {audio: MIC} : {})}); }
+    catch (e) { erro = e; if (e.name === 'NotAllowedError') break; }
+  }
+  throw erro;
+}
+let zCam = null;  // zoom da própria câmera: {tr, min, max, base} (base = como ela abre)
 const ZOOMS_CAM = [0, .5, 1], NOMES_CAM = ['normal', 'aberta', 'máxima'];
 const TIPOS = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a', 'video/mp4',
   'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
@@ -163,7 +175,7 @@ export async function abrir(dados) {
   $('#rcheia').onclick = () => telaCheia(!ui.classList.contains('cheia'));
   $('#rparar').onclick = () => { telaCheia(false); parar(); };
   camZ = ZOOMS_CAM.includes(+localStorage.getItem(CHAVE_CAMZ)) ? +localStorage.getItem(CHAVE_CAMZ) : 0; mostrarCamZ();
-  $('#rcamz').onclick = () => { camZ = ZOOMS_CAM[(ZOOMS_CAM.indexOf(camZ) + 1) % ZOOMS_CAM.length]; localStorage.setItem(CHAVE_CAMZ, camZ); mostrarCamZ(); };
+  $('#rcamz').onclick = () => { camZ = ZOOMS_CAM[(ZOOMS_CAM.indexOf(camZ) + 1) % ZOOMS_CAM.length]; localStorage.setItem(CHAVE_CAMZ, camZ); aplicarZoomCam(); };
   espN = Math.min(100, Math.max(1, +localStorage.getItem(CHAVE_ESP) || 22)); esp = espDe(espN); mostrarEsp();
   $('#resp').onclick = abrirEspessura;
   $('#rborr').onclick = () => { borracha = !borracha; $('#rborr').classList.toggle('on', borracha); marcarCor(); };
@@ -193,15 +205,13 @@ export async function abrir(dados) {
 
 async function ligarCamera() {
   try {
-    stream = await navigator.mediaDevices.getUserMedia({
-      video: CAM,
-      audio: MIC});
+    stream = await pedirCamera(true);
   } catch (e) {
     try { stream = await navigator.mediaDevices.getUserMedia({audio: MIC}); } catch { stream = null; }
     if (ui) $('#raviso').textContent = 'Não consegui abrir a câmera' + (stream ? '' : ' nem o microfone') + ': ' + e.message;
   }
   if (!ui) { stream?.getTracks().forEach(t => t.stop()); stream = null; return; }  // fechou antes de a câmera abrir
-  if (stream) stream.getVideoTracks().forEach(zoomMinimo);
+  if (stream) stream.getVideoTracks().forEach(prepararZoom);
   if (stream && stream.getVideoTracks().length && cena === 'chamada') {
     video.srcObject = stream; await video.play().catch(() => {});
     mostrarCamZ();  // agora se sabe o tamanho real: avisa se a câmera não abre mais
@@ -215,18 +225,26 @@ function desligarCamera() {
 /* encerramento: pede só o vídeo de novo (o microfone que está gravando continua o mesmo) */
 async function religarCamera() {
   try {
-    camVid = await navigator.mediaDevices.getUserMedia({video: CAM});
+    camVid = await pedirCamera(false);
   } catch (e) { if (ui) $('#raviso').textContent = 'Não consegui abrir a câmera: ' + e.message; return; }
   if (!ui || cena !== 'fim') { camVid.getTracks().forEach(t => t.stop()); camVid = null; return; }
-  camVid.getVideoTracks().forEach(zoomMinimo);
+  camVid.getVideoTracks().forEach(prepararZoom);
   video.srcObject = camVid; await video.play().catch(() => {});
 }
-/* se a câmera da frente tiver zoom óptico/digital, começa no mais aberto (alguns celulares abrem já "apertado") */
-function zoomMinimo(tr) {
+/* zoom da própria câmera (ex.: selfie larga da Samsung): "normal" = como ela abre; "máxima" = o mínimo que ela deixa */
+function prepararZoom(tr) {
+  zCam = null;
   try {
-    const z = tr.getCapabilities?.().zoom, atual = tr.getSettings?.().zoom;
-    if (z && z.min != null && (atual == null || z.min < atual)) tr.applyConstraints({advanced: [{zoom: z.min}]}).catch(() => {});
+    const z = tr.getCapabilities?.().zoom, base = tr.getSettings?.().zoom;
+    if (z && z.min != null) zCam = {tr, min: z.min, max: z.max, base: base ?? Math.max(1, z.min)};
   } catch {}
+  aplicarZoomCam();
+  video.addEventListener('loadedmetadata', mostrarCamZ, {once: true});
+}
+function aplicarZoomCam() {
+  if (!zCam || zCam.tr.readyState !== 'live' || zCam.min >= zCam.base - .01) return mostrarCamZ();
+  const z = +(zCam.base + (zCam.min - zCam.base) * camZ).toFixed(2);
+  zCam.tr.applyConstraints({advanced: [{zoom: z}]}).catch(() => {}).finally(() => setTimeout(mostrarCamZ, 300));
 }
 
 /* tira a margem branca do recorte (muitas questões têm alternativas curtas e sobra branco à direita):
@@ -572,9 +590,19 @@ function escalaCam() {
   return {k: kc + (kl - kc) * camZ, kc, kl};
 }
 function mostrarCamZ() {
-  const {kc, kl} = escalaCam(), sem = video.videoWidth && kl >= kc - .001;
+  if (!ui) return;
+  const {kc, kl} = escalaCam(), semImagem = video.videoWidth && kl >= kc - .001;
+  const semZoom = !zCam || zCam.min >= zCam.base - .01, sem = semImagem && semZoom;
   $('#rcamz').textContent = '🔭 Câmera ' + NOMES_CAM[ZOOMS_CAM.indexOf(camZ)] + (sem && camZ ? ' (no limite)' : '');
   $('#rcamz').classList.toggle('on', camZ !== 0);
+  // diagnóstico: se o zoom não abrir no celular, uma foto desta linha diz o porquê
+  let info = $('#rinfo');
+  if (!info) { info = document.createElement('div'); info.id = 'rinfo'; info.className = 'aviso'; $('#raviso').after(info); }
+  const st = zCam?.tr.getSettings?.() || {};
+  info.hidden = cena === 'lousa';
+  info.textContent = video.videoWidth ? `Câmera: ${video.videoWidth}×${video.videoHeight}` +
+    (zCam ? ` · zoom da câmera ${zCam.min}–${zCam.max}, abriu em ${zCam.base}, agora ${st.zoom ?? '?'}` : ' · a câmera não oferece zoom') +
+    (semImagem ? ' · imagem sem sobra nas laterais' : ' · imagem com sobra nas laterais') : '';
 }
 
 /* ---------- tela cheia: só a lousa e uma barra fina de ferramentas ---------- */
@@ -625,7 +653,7 @@ function atualizarPag() {
 }
 function irParaLousa() {
   cena = 'lousa'; desligarCamera(); redesenharFundo();
-  $('#rlousa').hidden = true; $('#rposi').hidden = true; $('#rferr').hidden = false; $('#rfim').hidden = false; $('#rcamz').hidden = true;
+  $('#rlousa').hidden = true; $('#rposi').hidden = true; $('#rferr').hidden = false; $('#rfim').hidden = false; $('#rcamz').hidden = true; if ($('#rinfo')) $('#rinfo').hidden = true;
   $('#raviso').textContent = 'Cena 2: só a S Pen risca (o dedo não). Botão da caneta = borracha. Toque na questão para ampliar e riscar nela; um toque com o dedo volta. Dois dedos = zoom na lousa. Desenhe uma forma e segure a caneta parada no fim: ela vira círculo, reta, triângulo… No fim, 🎥 Encerramento volta para a câmera.';
 }
 function irParaEncerramento() {
