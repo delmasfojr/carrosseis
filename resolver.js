@@ -28,7 +28,8 @@ const FUNDOS = [['grade', '▦ Quadriculado'], ['pauta', '☰ Pautado'], ['ponto
 const CHAVE_ESPS = 'resolverEspTipos', CHAVE_TIPO = 'resolverCaneta', CHAVE_BORR = 'resolverBorracha', CHAVE_FUNDO = 'resolverFundo';
 /* efeitos do enunciado na chamada (saem no vídeo) e selo @ do encerramento */
 const EFEITOS = [['deslizar', '⬆️ Deslizar'], ['zoom', '💥 Zoom'], ['surgir', '🌫️ Surgir'], ['pulsar', '💓 Pulsar']];
-const CHAVE_EFQ = 'resolverEfeitoQ', CHAVE_SELO = 'resolverSelo', CHAVE_SELO_POS = 'resolverSeloPos';
+const EFEITOS_SELO = [['pular', '🦘 Pular'], ['deslizar', '➡️ Deslizar'], ['girar', '🌀 Girar'], ['brilho', '✨ Brilho'], ['digitar', '⌨️ Digitar']];
+const CHAVE_EFQ = 'resolverEfeitoQ', CHAVE_SELO = 'resolverSelo', CHAVE_SELO_POS = 'resolverSeloPos', CHAVE_EFSELO = 'resolverEfeitoSelo';
 const lerJSON = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === 'object' ? {...d, ...v} : d; } catch { return d; } };
 const coresAtalho = () => { try { const c = JSON.parse(localStorage.getItem(CHAVE_CORES)); if (Array.isArray(c) && c.length) return c.slice(0, 6); } catch {} return [...CORES_PADRAO]; };
 /* câmera da frente: pede o sensor inteiro (4:3) e em alta. Em 16:9 o celular já corta as laterais da selfie,
@@ -143,7 +144,7 @@ const CSS = `
 let espN = 22, autoForma = false, camZ = 0, seguraTimer = null;
 let ferr = 'caneta', espsTipos = {}, modoLaco = false, sel = null, gesto = null, clip = null, pend = null, bModo = 'traco', bTam = 30, fundoTipo = 'grade';
 let hist = {desf: [], ref: []}, ov, ox, ovSujo = false, teclas = null;
-let efQ = 'deslizar', qDe = 0, qAlvo = 1, qT0 = 0, seloOn = true, seloPos = {x: .5, y: .86}, seloT0 = 0, mascoteSelo = null;
+let efQ = 'deslizar', qDe = 0, qAlvo = 1, qT0 = 0, seloOn = true, seloPos = {x: .5, y: .86}, seloT0 = 0, mascoteSelo = null, efSelo = 'pular';
 let notas = [], camVid = null, ampliada = false, ultToque = 0, vz = 1, vx = 0, vy = 0, ui, cv, cx, fundo, fx, img, q, video, stream, rec, partes, cena, paginas, pag, atual, cor, esp, borracha, gravando, t0, laco, wake;
 const $ = s => ui.querySelector(s);
 
@@ -165,7 +166,7 @@ export async function abrir(dados) {
     <div class="rbar" id="rposi"><button data-pos="0">⬆️ Em cima</button><button data-pos="0.5">↕️ Meio</button><button data-pos="1">⬇️ Embaixo</button><button id="rqvis" class="on" title="a questão entra ou sai com o efeito escolhido (sai no vídeo)">🙈 Tirar questão</button><button id="refeito" title="efeito da questão (toque para trocar e ver)"></button></div>
     <div class="rbar acoes">
       <button id="rcamz" title="afastar a câmera da frente (aparece mais de você)">🔭 Câmera 1×</button>
-      <button id="rselo" hidden title="selo @DELMAOSIMPLIFICA no encerramento (arraste com o dedo para onde quiser)">🏷️ @ na tela</button>
+      <button id="rselo" hidden title="selo @DELMAOSIMPLIFICA no encerramento (arraste com o dedo para onde quiser)">🏷️ @ na tela</button><button id="refselo" hidden title="efeito do @ (toque para trocar e ver)"></button>
       <button id="rlousa" class="lar">✍️ Ir para a lousa</button>
       <button id="rfim" hidden>🎥 Encerramento</button>
       <button id="rgrava" class="grava">⏺ Gravar</button>
@@ -267,6 +268,11 @@ export async function abrir(dados) {
   // selo @ do encerramento: ligado ou não, e onde fica (guardados)
   seloOn = localStorage.getItem(CHAVE_SELO) !== '0';
   try { const s = JSON.parse(localStorage.getItem(CHAVE_SELO_POS)); if (s && Number.isFinite(s.x) && Number.isFinite(s.y)) seloPos = s; } catch {}
+  efSelo = EFEITOS_SELO.some(f => f[0] === localStorage.getItem(CHAVE_EFSELO)) ? localStorage.getItem(CHAVE_EFSELO) : 'pular';
+  $('#refselo').onclick = () => {
+    efSelo = EFEITOS_SELO[(EFEITOS_SELO.findIndex(f => f[0] === efSelo) + 1) % EFEITOS_SELO.length][0];
+    localStorage.setItem(CHAVE_EFSELO, efSelo); seloT0 = performance.now(); mostrarSelo();  // já mostra o efeito novo
+  };
   mostrarSelo(); document.fonts?.load('58px Anton').catch(() => {});
   $('#rselo').onclick = () => { seloOn = !seloOn; localStorage.setItem(CHAVE_SELO, seloOn ? '1' : '0'); seloT0 = performance.now(); mostrarSelo(); };
   moverCartao(posCartao);
@@ -406,13 +412,36 @@ function desenharSelo(c) {
   if (t <= 0) return;
   if (!mascoteSelo) { mascoteSelo = new Image(); mascoteSelo.src = 'mascote/joinha.webp'; }
   const {x, y, w, h} = geoSelo(c);
-  const k = t < .6 ? Math.max(0, mola(t / .6)) : 1, bob = t < .6 ? 0 : Math.sin((t - .6) * 2.4) * 6;
+  let k = 1, dx = 0, dy = 0, ang = -.025, alfa = 1, letras = 99, brilho = -1;
+  if (efSelo === 'pular') {        // "pula" na tela e fica balançando
+    k = t < .6 ? Math.max(0, mola(t / .6)) : 1; dy = t < .6 ? 0 : Math.sin((t - .6) * 2.4) * 6;
+  } else if (efSelo === 'deslizar') {  // entra pela lateral mais perto
+    const p = Math.min(1, t / .7), lado = x < W / 2 ? -1 : 1;
+    dx = (1 - saida(p)) * lado * (W / 2 + w); alfa = Math.min(1, p * 2);
+  } else if (efSelo === 'girar') {     // gira e cresce até parar no lugar
+    const p = Math.min(1, t / .8);
+    k = saida(p); ang = -.025 - (1 - saida(p)) * Math.PI * 2;
+  } else if (efSelo === 'brilho') {    // aparece e um brilho passa por ele de tempos em tempos
+    alfa = Math.min(1, t / .5); k = .9 + .1 * saida(Math.min(1, t / .5));
+    const ciclo = (t - .5) % 2.6; if (t > .5 && ciclo < .9) brilho = ciclo / .9;
+  } else if (efSelo === 'digitar') {   // o selo abre e o @ vai sendo "digitado"
+    k = t < .35 ? saida(t / .35) : 1; letras = Math.max(0, Math.floor((t - .4) * 16));
+  }
+  if (k <= .001 || alfa <= 0) return;
   c.save();
-  c.translate(x, y + bob); c.scale(k, k); c.rotate(-.025);
+  c.globalAlpha = alfa;
+  c.translate(x + dx, y + dy); c.scale(k, k); c.rotate(ang);
   c.shadowColor = '#0008'; c.shadowBlur = 24; c.shadowOffsetY = 8;
   c.fillStyle = NAVY; retArred(c, -w / 2, -h / 2, w, h, h / 2); c.fill();
   c.shadowColor = 'transparent';
   c.lineWidth = 7; c.strokeStyle = LAR; c.stroke();
+  if (brilho >= 0) {  // faixa de luz diagonal correndo da esquerda para a direita, só dentro do selo
+    c.save(); retArred(c, -w / 2, -h / 2, w, h, h / 2); c.clip();
+    const bx = -w / 2 - 200 + (w + 400) * brilho, gr = c.createLinearGradient(bx - 90, 0, bx + 90, 0);
+    gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, 'rgba(255,255,255,.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = gr; c.transform(1, 0, -.4, 1, 0, 0); c.fillRect(bx - 90 - 100, -h, 380, h * 2);
+    c.restore();
+  }
   // mascote "saindo" do selo, à esquerda
   if (mascoteSelo.complete && mascoteSelo.naturalWidth) {
     const mh = h * 1.45, mw = mh * mascoteSelo.naturalWidth / mascoteSelo.naturalHeight;
@@ -420,10 +449,18 @@ function desenharSelo(c) {
   }
   c.textBaseline = 'middle'; c.textAlign = 'left';
   c.font = '30px Anton, Impact, sans-serif'; c.fillStyle = LAR; c.fillText('SIGA PARA MAIS RESOLUÇÕES', -w / 2 + 190, -h / 2 + 38);
-  c.font = '58px Anton, Impact, sans-serif'; c.fillStyle = '#fff'; c.fillText('@DELMAOSIMPLIFICA', -w / 2 + 190, 18);
+  const arroba = '@DELMAOSIMPLIFICA', vis = arroba.slice(0, letras);
+  c.font = '58px Anton, Impact, sans-serif'; c.fillStyle = '#fff'; c.fillText(vis, -w / 2 + 190, 18);
+  // cursor piscando enquanto "digita" (e um pouquinho depois)
+  if (efSelo === 'digitar' && t < .4 + arroba.length / 16 + 1.5 && Math.floor(t * 3) % 2 === 0) {
+    c.fillStyle = LAR; c.fillRect(-w / 2 + 194 + c.measureText(vis).width, -10, 6, 56);
+  }
   c.restore();
 }
-function mostrarSelo() { const b = $('#rselo'); b.textContent = seloOn ? '🏷️ Tirar o @' : '🏷️ @ na tela'; b.classList.toggle('on', seloOn); }
+function mostrarSelo() {
+  const b = $('#rselo'); b.textContent = seloOn ? '🏷️ Tirar o @' : '🏷️ @ na tela'; b.classList.toggle('on', seloOn);
+  const e = $('#refselo'); e.textContent = '✨ ' + EFEITOS_SELO.find(f => f[0] === efSelo)[1]; e.hidden = $('#rselo').hidden || !seloOn;
+}
 
 /* ---------- desenho do quadro ---------- */
 function encaixe(iw, ih, w, h) { const k = Math.min(w / iw, h / ih, 2.2); return [iw * k, ih * k]; }
@@ -1123,13 +1160,13 @@ function atualizarPag() {
 }
 function irParaLousa() {
   cena = 'lousa'; desligarCamera(); redesenharFundo();
-  $('#rlousa').hidden = true; $('#rposi').hidden = true; $('#rselo').hidden = true; $('#rferr').hidden = false; $('#rfim').hidden = false; $('#rcamz').hidden = true; if ($('#rinfo')) $('#rinfo').hidden = true;
+  $('#rlousa').hidden = true; $('#rposi').hidden = true; $('#rselo').hidden = true; $('#refselo').hidden = true; $('#rferr').hidden = false; $('#rfim').hidden = false; $('#rcamz').hidden = true; if ($('#rinfo')) $('#rinfo').hidden = true;
   $('#raviso').textContent = 'Cena 2: só a S Pen risca (o dedo não). Botão da caneta = borracha. Toque na questão para ampliar e riscar nela; um toque com o dedo volta. Dois dedos = zoom na lousa. Desenhe uma forma e segure a caneta parada no fim: ela vira círculo, reta, triângulo… 🖊️ troca a caneta (tinteiro, lápis, marca-texto); 🧽 tocado de novo escolhe a borracha; ➰ seleciona para mover, girar e aumentar. No fim, 🎥 Encerramento volta para a câmera.';
 }
 function irParaEncerramento() {
   if (atual) return;
   ampliar(false); limparSel(); telaCheia(false); cena = 'fim';
-  $('#rferr').hidden = true; $('#rfim').hidden = true; $('#rcamz').hidden = false; $('#rselo').hidden = false;
+  $('#rferr').hidden = true; $('#rfim').hidden = true; $('#rcamz').hidden = false; $('#rselo').hidden = false; mostrarSelo();
   seloT0 = performance.now() + 700;  // o selo "pula" na tela logo depois que a câmera volta
   $('#rlousa').hidden = false; $('#rlousa').textContent = '✍️ Voltar à lousa';
   $('#raviso').textContent = 'Encerramento: só você na tela, sem a questão. O selo @ aparece sozinho: arraste-o com o dedo para onde quiser (🏷️ tira ou põe). Despeça-se e toque em ⏹ Parar.';
