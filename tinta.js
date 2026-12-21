@@ -27,8 +27,14 @@ function caminhoTinta(t) {
   // canetinha: largura = t.esp (igual ao ponto e às formas), sem afinar com a velocidade do mouse,
   // sem "rabicho" que aparecia de repente ao soltar, e o traço chega até a ponta (last) enquanto desenha.
   // smoothing/streamline mais altos = curva mais lisa (tira o serrilhado da mão), sem atrasar demais a ponta
-  const o = getStroke(pts, {size: t.esp, thinning: t.pr ? .38 : 0, smoothing: .68, streamline: .48,
-    simulatePressure: false, last: true, start: {taper: 0, cap: true}, end: {taper: 0, cap: true}});
+  // tinteiro (Resolver): afina e engrossa com a pressão (ou com a velocidade, no mouse), como a caneta-tinteiro da Samsung
+  // lápis (Resolver): fino, pouco afinado; a textura de grafite vem do preenchimento (padraoLapis)
+  const op = t.tipo === 'tinteiro'
+    ? {size: t.esp, thinning: .62, smoothing: .62, streamline: .45, simulatePressure: !t.pr}
+    : t.tipo === 'lapis'
+      ? {size: t.esp, thinning: t.pr ? .3 : 0, smoothing: .55, streamline: .4, simulatePressure: false}
+      : {size: t.esp, thinning: t.pr ? .38 : 0, smoothing: .68, streamline: .48, simulatePressure: false};
+  const o = getStroke(pts, {...op, last: true, start: {taper: 0, cap: true}, end: {taper: 0, cap: true}});
   const path = new Path2D();
   if (o.length < 3) return path;
   path.moveTo(o[0][0], o[0][1]);
@@ -38,6 +44,23 @@ function caminhoTinta(t) {
   }
   path.closePath();
   return path;
+}
+/* lápis: preenchimento com "grão" (pixels da cor com transparência aleatória), um por cor */
+const graos = new Map();
+function padraoLapis(cx, cor) {
+  const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(cor || '');
+  if (!m || typeof document === 'undefined') return cor;
+  let g = graos.get(cor);
+  if (!g) {
+    g = document.createElement('canvas'); g.width = g.height = 48;
+    const c = g.getContext('2d'), d = c.createImageData(48, 48), [r, gr, b] = [1, 2, 3].map(i => parseInt(m[i], 16));
+    for (let i = 0; i < d.data.length; i += 4) {
+      d.data[i] = r; d.data[i + 1] = gr; d.data[i + 2] = b;
+      d.data[i + 3] = Math.random() < .2 ? 40 : 130 + Math.random() * 125;
+    }
+    c.putImageData(d, 0, 0); graos.set(cor, g);
+  }
+  return cx.createPattern(g, 'repeat') || cor;
 }
 function cabecaSeta(cx, a, b, esp) {
   const ang = Math.atan2(b[1] - a[1], b[0] - a[0]), l = Math.max(18, esp * 4.5);
@@ -90,9 +113,10 @@ export function desenharTraco(cx, t) {
     t.pts.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1]));
     cx.stroke();
   } else {
-    const k = t.pts.length + '|' + t.esp;
+    const k = t.pts.length + '|' + t.esp + '|' + t.tipo;
     let c = t.id && cache.get(t.id);
     if (!c || c.k !== k) { c = {k, path: caminhoTinta(t)}; if (t.id) cache.set(t.id, c); }
+    if (t.tipo === 'lapis') { cx.fillStyle = padraoLapis(cx, t.cor); cx.globalAlpha = .9; }
     cx.fill(c.path);
   }
   cx.restore();

@@ -7,7 +7,7 @@
    esses riscos aparecem também na questão pequena e saem no vídeo.
    Uma gravação só (canvas 1080×1920 + microfone → MediaRecorder): sai um MP4 pronto para salvar/compartilhar.
    Dá para usar a lousa sem gravar (treino). O gabarito aparece só na tela, nunca no vídeo. */
-import {desenharTraco, novoId, espDe, reconhecer, virarForma, desfazerForma, MEXEU_DESFAZ, contorno} from './tinta.js';
+import {desenharTraco, novoId, espDe, espMarca, reconhecer, virarForma, desfazerForma, MEXEU_DESFAZ, pontosReais, mult, aplicar, IDENT} from './tinta.js';
 import {videoComVozLimpa} from './som-limpo.js';
 
 const W = 1080, H = 1920, NAVY = '#0F1B2D', LAR = '#FF7A00', CREME = '#FFF6E6';
@@ -21,6 +21,12 @@ const BANCO = [
   ['Frias', ['#1E9E4A', '#2EC4B6', '#06A3DA', '#1F6FEB', '#3A0CA3', '#7B2CBF']],
   ['Suaves', ['#94D82D', '#8FD3FE', '#FF8FAB', '#FFC6A5', '#C8B6FF', '#A0522D']]];
 const CHAVE_ESP = 'resolverEsp', CHAVE_CORES = 'resolverCores', CHAVE_AUTO = 'resolverAutoForma', CHAVE_CAMZ = 'resolverCamAbre';
+/* ferramentas no estilo das Notas da Samsung: tipos de caneta (cada um guarda a sua espessura), borracha de traço
+   ou de área (com tamanho), laço (mover, girar, aumentar, recolorir, copiar, apagar), desfazer/refazer e fundos */
+const CANETAS = [['caneta', '🖊️', 'Caneta'], ['tinteiro', '✒️', 'Tinteiro'], ['lapis', '✏️', 'Lápis'], ['marca', '🖍️', 'Marca-texto']];
+const FUNDOS = [['grade', '▦ Quadriculado'], ['pauta', '☰ Pautado'], ['pontos', '⠿ Pontilhado'], ['liso', '▢ Liso']];
+const CHAVE_ESPS = 'resolverEspTipos', CHAVE_TIPO = 'resolverCaneta', CHAVE_BORR = 'resolverBorracha', CHAVE_FUNDO = 'resolverFundo';
+const lerJSON = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === 'object' ? {...d, ...v} : d; } catch { return d; } };
 const coresAtalho = () => { try { const c = JSON.parse(localStorage.getItem(CHAVE_CORES)); if (Array.isArray(c) && c.length) return c.slice(0, 6); } catch {} return [...CORES_PADRAO]; };
 /* câmera da frente: pede o sensor inteiro (4:3) e em alta. Em 16:9 o celular já corta as laterais da selfie,
    e aí "afastar" só encolhia a mesma imagem. 0 = enche a tela; 1 = imagem inteira na largura (mostra mais de você). */
@@ -120,9 +126,20 @@ const CSS = `
 #resolver .fim .som-info{color:#fff;font-size:14px}
 #resolver .fim button:disabled{opacity:.5}
 #resolver .aviso{font-size:12px;opacity:.75;text-align:center;padding:0 10px 6px}
+#resolver .sobre{position:absolute;pointer-events:none}
+#resolver .selbar{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:#1b2433;padding:6px;border-radius:14px;box-shadow:0 6px 20px #000a;z-index:3;max-width:96%;flex-wrap:wrap;justify-content:center}
+#resolver .selbar span{font:700 12px 'Open Sans',sans-serif;opacity:.8;padding:0 4px;white-space:nowrap}
+#resolver .selbar button{padding:7px 10px;font-size:13px}
+#resolver .tipos .grade{grid-template-columns:repeat(2,1fr)}
+#resolver .tipos .canetab{width:100%;padding:12px;font-size:15px;text-align:left}
+#resolver .borr .seg2{display:flex;gap:6px;margin-bottom:12px}
+#resolver .borr .seg2 button{flex:1;font-size:12px;padding:9px 6px}
+#resolver #rtipo{font-size:18px;padding:6px 10px}
 `;
 
 let espN = 22, autoForma = false, camZ = 0, seguraTimer = null;
+let ferr = 'caneta', espsTipos = {}, modoLaco = false, sel = null, gesto = null, clip = null, pend = null, bModo = 'traco', bTam = 30, fundoTipo = 'grade';
+let hist = {desf: [], ref: []}, ov, ox, ovSujo = false, teclas = null;
 let notas = [], camVid = null, ampliada = false, ultToque = 0, vz = 1, vx = 0, vy = 0, ui, cv, cx, fundo, fx, img, q, video, stream, rec, partes, cena, paginas, pag, atual, cor, esp, borracha, gravando, t0, laco, wake;
 const $ = s => ui.querySelector(s);
 
@@ -138,8 +155,8 @@ export async function abrir(dados) {
     <div class="rbar topo"><button id="rx">✕</button><div class="rtit"></div><button id="rgab">👁 Gabarito</button></div>
     <div class="palco"><canvas width="${W}" height="${H}"></canvas><div class="rec" hidden>● REC 0:00</div></div>
     <div class="rbar" id="rferr" hidden>
-      <button id="rparar" class="grava" hidden>⏹ Parar</button><span id="rcores"></span><button id="rbanco" title="banco de cores">🎨</button>
-      <button id="resp" title="espessura da caneta"><i class="bol"></i><span></span></button><button id="rborr">🧽</button><button id="rdesf">↶</button><button id="rzoom" title="voltar ao tamanho normal">🔍 1×</button><button id="rant">◀</button><span id="rnum">1/1</span><button id="rprox">▶</button><button id="rpag">📄 Nova</button><button id="rq" class="on" title="mostrar ou esconder a questão em cima da lousa">🙈 Esconder questão</button><button id="ramp" title="questão em tela cheia, para riscar nela">🔎 Questão grande</button><button id="rauto" title="ligado: todo desenho grande vira forma ao soltar a caneta. Desligado: segure a caneta parada no fim do traço">📐 Formas: segurar</button><button id="rcheia" title="esconde as barras e aumenta a lousa">⛶ Tela cheia</button>
+      <button id="rparar" class="grava" hidden>⏹ Parar</button><button id="rtipo" title="tipo de caneta (toque de novo para trocar)">🖊️</button><span id="rcores"></span><button id="rbanco" title="banco de cores">🎨</button>
+      <button id="resp" title="espessura da caneta"><i class="bol"></i><span></span></button><button id="rborr" title="borracha (toque de novo: tipo e tamanho)">🧽</button><button id="rlaco" title="laço: selecionar para mover, girar, aumentar, trocar a cor, copiar ou apagar">➰</button><button id="rcolar" title="colar o que foi copiado" hidden>📌 Colar</button><button id="rdesf" title="desfazer">↶</button><button id="rrefaz" title="refazer">↷</button><button id="rfundo" title="fundo da lousa"></button><button id="rzoom" title="voltar ao tamanho normal">🔍 1×</button><button id="rant">◀</button><span id="rnum">1/1</span><button id="rprox">▶</button><button id="rpag">📄 Nova</button><button id="rq" class="on" title="mostrar ou esconder a questão em cima da lousa">🙈 Esconder questão</button><button id="ramp" title="questão em tela cheia, para riscar nela">🔎 Questão grande</button><button id="rauto" title="ligado: todo desenho grande vira forma ao soltar a caneta. Desligado: segure a caneta parada no fim do traço">📐 Formas: segurar</button><button id="rcheia" title="esconde as barras e aumenta a lousa">⛶ Tela cheia</button>
     </div>
     <div class="rbar" id="rposi"><button data-pos="0">⬆️ Em cima</button><button data-pos="0.5">↕️ Meio</button><button data-pos="1">⬇️ Embaixo</button></div>
     <div class="rbar acoes">
@@ -176,20 +193,59 @@ export async function abrir(dados) {
   $('#rparar').onclick = () => { telaCheia(false); parar(); };
   camZ = ZOOMS_CAM.includes(+localStorage.getItem(CHAVE_CAMZ)) ? +localStorage.getItem(CHAVE_CAMZ) : 0; mostrarCamZ();
   $('#rcamz').onclick = () => { camZ = ZOOMS_CAM[(ZOOMS_CAM.indexOf(camZ) + 1) % ZOOMS_CAM.length]; localStorage.setItem(CHAVE_CAMZ, camZ); aplicarZoomCam(); };
-  espN = Math.min(100, Math.max(1, +localStorage.getItem(CHAVE_ESP) || 22)); esp = espDe(espN); mostrarEsp();
+  // tipos de caneta: cada um guarda a sua espessura (a "caneta" continua usando a chave antiga)
+  espsTipos = lerJSON(CHAVE_ESPS, {caneta: Math.min(100, Math.max(1, +localStorage.getItem(CHAVE_ESP) || 22)), tinteiro: 22, lapis: 12, marca: 30});
+  ferr = CANETAS.some(c => c[0] === localStorage.getItem(CHAVE_TIPO)) ? localStorage.getItem(CHAVE_TIPO) : 'caneta';
+  espN = espsTipos[ferr]; esp = espDe(espN);
+  const bp = lerJSON(CHAVE_BORR, {modo: 'traco', tam: 30}); bModo = bp.modo === 'area' ? 'area' : 'traco'; bTam = Math.min(120, Math.max(10, +bp.tam || 30));
+  fundoTipo = FUNDOS.some(f => f[0] === localStorage.getItem(CHAVE_FUNDO)) ? localStorage.getItem(CHAVE_FUNDO) : 'grade';
+  modoLaco = false; sel = null; gesto = null; pend = null; hist = {desf: [], ref: []};
   $('#resp').onclick = abrirEspessura;
-  $('#rborr').onclick = () => { borracha = !borracha; $('#rborr').classList.toggle('on', borracha); marcarCor(); };
-  $('#rdesf').onclick = () => { (ampliada ? notas : paginas[pag]).pop(); redesenharFundo(); };
+  // como nas Notas da Samsung: 1º toque escolhe a ferramenta; tocar de novo nela abre as opções
+  $('#rtipo').onclick = () => (borracha || modoLaco) ? definirModo('tinta') : abrirTipos();
+  $('#rborr').onclick = () => borracha ? abrirBorracha() : definirModo('borracha');
+  $('#rlaco').onclick = () => definirModo(modoLaco ? 'tinta' : 'laco');
+  $('#rcolar').onclick = colar;
+  $('#rdesf').onclick = desfazer;
+  $('#rrefaz').onclick = refazer;
+  $('#rfundo').onclick = () => {
+    fundoTipo = FUNDOS[(FUNDOS.findIndex(f => f[0] === fundoTipo) + 1) % FUNDOS.length][0];
+    localStorage.setItem(CHAVE_FUNDO, fundoTipo); mostrarFundo(); redesenharFundo();
+  };
+  definirModo('tinta'); mostrarFundo(); botoesHist();
+  // atalhos no PC (para testar): Ctrl+Z desfaz, Ctrl+Y ou Ctrl+Shift+Z refaz
+  teclas = e => {
+    if (!ui || cena !== 'lousa' || !(e.ctrlKey || e.metaKey)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'z' && !e.shiftKey) { e.preventDefault(); desfazer(); }
+    else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); refazer(); }
+  };
+  document.addEventListener('keydown', teclas);
+  // camada da seleção por cima do quadro: alças e laço aparecem na tela, mas NÃO saem no vídeo
+  ov = document.createElement('canvas'); ov.width = W; ov.height = H; ov.className = 'sobre'; ox = ov.getContext('2d');
+  $('.palco').appendChild(ov);
+  const sb = document.createElement('div'); sb.className = 'selbar'; sb.hidden = true;
+  sb.innerHTML = '<span></span><button data-s="copiar">📋 Copiar</button><button data-s="dup">⧉ Duplicar</button><button data-s="apagar">🗑️ Apagar</button><button data-s="ok" class="lar">✔ Pronto</button>';
+  sb.querySelector('[data-s=copiar]').onclick = copiarSel;
+  sb.querySelector('[data-s=dup]').onclick = duplicarSel;
+  sb.querySelector('[data-s=apagar]').onclick = apagarSel;
+  sb.querySelector('[data-s=ok]').onclick = () => limparSel();
+  $('.palco').appendChild(sb);
   // páginas: ◀ ▶ andam entre as páginas; "Nova" cria uma página logo depois da atual
-  const irPag = n => { if (n < 0 || n >= paginas.length) return; pag = n; atual = null; redesenharFundo(); atualizarPag(); };
   $('#rant').onclick = () => irPag(pag - 1);
   $('#rprox').onclick = () => irPag(pag + 1);
-  $('#rpag').onclick = () => { if (!paginas[pag].length) return; paginas.splice(pag + 1, 0, []); irPag(pag + 1); };
+  $('#rpag').onclick = () => {
+    if (!paginas[pag].length) return;
+    paginas.splice(pag + 1, 0, []);
+    for (const e of [...hist.desf, ...hist.ref]) if (typeof e.alvo === 'number' && e.alvo > pag) e.alvo++;  // o histórico acompanha
+    irPag(pag + 1);
+  };
   atualizarPag();
   $('#rzoom').onclick = () => { vz = 1; vx = vy = 0; limitarVista(); redesenharFundo(); };
   // questão em cima da lousa: aparece ou some (sumindo, a lousa ocupa a tela toda; os traços ficam onde estão)
   $('#rq').onclick = () => {
     if (atual) return;
+    limparSel();
     Q_H = Q_H ? 0 : Q_CARD; ampliar(false);
     $('#rq').textContent = Q_H ? '🙈 Esconder questão' : '👁 Mostrar questão'; $('#rq').classList.toggle('on', !!Q_H);
     limitarVista(); redesenharFundo();
@@ -309,7 +365,7 @@ function riscosQuestao(c, x0, y0, iw, ih, comAtual) {
   c.save();
   c.beginPath(); c.rect(x0 - 20, y0 - 20, iw + 40, ih + 40); c.clip();
   c.translate(x0, y0); c.scale(iw / UQ, iw / UQ);
-  for (const t of notas) desenharTraco(c, t);
+  desenharLista(c, notas);
   if (comAtual && atual) desenharTraco(c, atual);
   c.restore();
 }
@@ -317,7 +373,9 @@ function ampliar(v) {
   ampliada = !!v && !!img.naturalWidth;
   ultToque = performance.now();
   const b = ui && $('#ramp'); if (b) { b.textContent = ampliada ? '↩ Voltar à lousa' : '🔎 Questão grande'; b.classList.toggle('on', ampliada); }
-  ui && ['#rant', '#rprox', '#rpag', '#rzoom', '#rq'].forEach(s => $(s).disabled = ampliada || (s === '#rant' && pag === 0) || (s === '#rprox' && pag === paginas.length - 1));
+  // o laço e o fundo são da lousa; na questão grande ficam desligados
+  if (ampliada) { limparSel(true); if (modoLaco) definirModo('tinta'); }
+  ui && ['#rant', '#rprox', '#rpag', '#rzoom', '#rq', '#rlaco', '#rfundo', '#rcolar'].forEach(s => $(s).disabled = ampliada || (s === '#rant' && pag === 0) || (s === '#rprox' && pag === paginas.length - 1));
   if (!ampliada) redesenharFundo();
 }
 /* ---------- zoom da lousa (dois dedos): vz = aumento, (vx, vy) = canto da parte da página que aparece.
@@ -333,6 +391,31 @@ function aplicarVista(c) {
   c.beginPath(); c.rect(0, Q_H, W, LH()); c.clip();
   c.translate(0, Q_H); c.scale(vz, vz); c.translate(-vx, -vy - Q_H);
 }
+function desenharPauta(c) {
+  if (fundoTipo === 'liso') return;
+  if (fundoTipo === 'pontos') {
+    c.fillStyle = '#B4C6DC';
+    for (let x = 40; x < W; x += 60) for (let y = 40; y < H; y += 60) { c.beginPath(); c.arc(x, y, 3.2, 0, 7); c.fill(); }
+    return;
+  }
+  c.lineWidth = 2; c.beginPath();
+  if (fundoTipo === 'pauta') {  // caderno: linhas azuis e a margem vermelha
+    c.strokeStyle = '#C9DDF5';
+    for (let y = 40; y < H; y += 60) { c.moveTo(0, y); c.lineTo(W, y); }
+    c.stroke();
+    c.strokeStyle = '#F2A7A7'; c.beginPath(); c.moveTo(110, 0); c.lineTo(110, H); c.stroke();
+    return;
+  }
+  c.strokeStyle = '#E6F1FF';
+  for (let x = 40; x < W; x += 60) { c.moveTo(x, 0); c.lineTo(x, H); }
+  for (let y = 40; y < H; y += 60) { c.moveTo(0, y); c.lineTo(W, y); }
+  c.stroke();
+}
+/* marca-texto vai por baixo da escrita (como nas Notas da Samsung): grifar não apaga o que já está escrito */
+function desenharLista(c, l) {
+  for (const t of l) if (t.tipo === 'marca') desenharTraco(c, t);
+  for (const t of l) if (t.tipo !== 'marca') desenharTraco(c, t);
+}
 /* cena 2: questão + lousa + traços já terminados (fica pronto num canvas de fundo; cada quadro só cola) */
 function redesenharFundo() {
   const c = fx;
@@ -343,15 +426,12 @@ function redesenharFundo() {
     c.strokeStyle = '#D9DDE3'; c.lineWidth = 2; c.stroke();
     desenharQuestao(c, 44, 44, W - 88, Q_H - 80);
   }
-  // lousa quadriculada (com o zoom)
+  // lousa (com o zoom): quadriculada, pautada, pontilhada ou lisa
   c.save(); aplicarVista(c);
   c.fillStyle = '#fff'; c.fillRect(0, Q_H, W, H - Q_H);
-  c.strokeStyle = '#E6F1FF'; c.lineWidth = 2;
-  c.beginPath();
-  for (let x = 40; x < W; x += 60) { c.moveTo(x, 0); c.lineTo(x, H); }
-  for (let y = 40; y < H; y += 60) { c.moveTo(0, y); c.lineTo(W, y); }
-  c.stroke();
-  for (const t of paginas[pag]) desenharTraco(c, t);
+  desenharPauta(c);
+  // os traços selecionados pelo laço saem do fundo: são desenhados a cada quadro, no lugar para onde estão indo
+  desenharLista(c, sel ? paginas[pag].filter(t => !sel.ids.has(t.id)) : paginas[pag]);
   c.restore();
   if (Q_H) { c.fillStyle = LAR; c.fillRect(0, Q_H - 6, W, 6); }
   if (paginas.length > 1) { c.font = '700 26px "Open Sans", sans-serif'; c.fillStyle = '#8892a0'; c.textAlign = 'right'; c.fillText(`página ${pag + 1}`, W - 24, H - 24); c.textAlign = 'left'; }
@@ -391,8 +471,14 @@ function quadro() {
     riscosQuestao(cx, x0, y0, iw, ih, true);
   } else {
     cx.drawImage(fundo, 0, 0);
-    if (atual) { cx.save(); aplicarVista(cx); desenharTraco(cx, atual); cx.restore(); }
+    if (atual || sel) {
+      cx.save(); aplicarVista(cx);
+      if (sel) desenharLista(cx, paginas[pag].filter(t => sel.ids.has(t.id)).map(emSel));
+      if (atual) desenharTraco(cx, atual);
+      cx.restore();
+    }
   }
+  desenharSobre();
   if (gravando) {
     const s = Math.floor((performance.now() - t0) / 1000);
     $('.rec').textContent = `● REC ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -405,18 +491,51 @@ function ponto(e) {
   const r = cv.getBoundingClientRect();
   return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height, e.pointerType === 'pen' ? (e.pressure || .5) : .5];
 }
+/* borracha: "traço" apaga o traço inteiro que ela encosta; "área" apaga só o pedaço por onde ela passa (o resto vira
+   traços separados). Tamanho bTam em pixels do quadro (com zoom, apaga mais fino na página). */
 function apagarEm(p) {
-  const raio = 30 / vz, antes = paginas[pag].length;
-  paginas[pag] = paginas[pag].filter(t => !toca(t, p, raio));
-  if (paginas[pag].length !== antes) redesenharFundo();
+  const n = apagarLista(paginas[pag], p, bTam / vz);
+  if (n !== paginas[pag]) { paginas[pag] = n; if (pend) pend.mudou = true; redesenharFundo(); }
 }
 function apagarNota(u) {
-  const raio = 30 * UQ / geoAmp().iw;
-  notas = notas.filter(t => !toca(t, u, raio));
+  const n = apagarLista(notas, u, bTam * UQ / geoAmp().iw);
+  if (n !== notas) { notas = n; if (pend) pend.mudou = true; }
+}
+function apagarLista(l, p, raio) {
+  let mudou = false;
+  const n = bModo === 'area'
+    ? l.flatMap(t => { if (!toca(t, p, raio)) return [t]; mudou = true; return cortarTraco(t, p, raio); })
+    : l.filter(t => toca(t, p, raio) ? (mudou = true, false) : true);
+  return mudou ? n : l;
+}
+const escalaDe = t => t.m ? Math.sqrt(Math.abs(t.m[0] * t.m[3] - t.m[1] * t.m[2])) : 1;
+/* pontos a cada ~6 px (os lados de uma forma são só as pontas; a borracha precisa de pontos no meio) */
+function densificar(pts, passo = 6) {
+  const r = [pts[0]];
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], n = Math.floor(Math.hypot(b[0] - a[0], b[1] - a[1]) / passo);
+    for (let k = 1; k < n; k++) r.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n, a[2] + (b[2] - a[2]) * k / n]);
+    r.push(b);
+  }
+  return r;
+}
+/* tira do traço os pontos dentro da borracha; cada pedaço que sobra vira um traço (já no lugar, sem matriz) */
+function cortarTraco(t, p, raio) {
+  const k = escalaDe(t), esp = t.esp * k, forma = t.tipo === 'forma';
+  const reais = forma ? pontosReais(t).map(q => [q[0], q[1], .5])
+    : t.pts.map(q => { const a = t.m ? aplicar(t.m, q) : q; return [a[0], a[1], q[2] ?? .5]; });
+  const pts = densificar(reais), lim = raio + esp / 2, pedacos = [];
+  let cur = [];
+  for (const q of pts) {
+    if (Math.hypot(q[0] - p[0], q[1] - p[1]) < lim) { if (cur.length > 1) pedacos.push(cur); cur = []; }
+    else cur.push(q);
+  }
+  if (cur.length > 1) pedacos.push(cur);
+  return pedacos.map(pts => ({id: novoId(), tipo: forma ? 'caneta' : t.tipo, cor: t.cor, esp, base: (t.base || t.esp) * k, pr: forma ? false : t.pr, pts}));
 }
 /* a borracha encosta no traço? (formas usam o contorno, e cada lado conta inteiro, não só as pontas) */
 function toca(t, p, raio) {
-  const c = contorno(t), lim = raio + t.esp / 2;
+  const c = pontosReais(t), lim = raio + t.esp * escalaDe(t) / 2;
   if (c.length === 1) return Math.hypot(c[0][0] - p[0], c[0][1] - p[1]) < lim;
   for (let i = 1; i < c.length; i++) {
     const a = c[i - 1], b = c[i], dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy;
@@ -435,7 +554,7 @@ function ligarCaneta() {
       return;
     }
     if (cena !== 'lousa') return;
-    $('.banco')?.remove(); $('.espessura')?.remove();
+    fecharJanelas();
     const p = ponto(e);
     if (e.pointerType === 'touch' && !ampliada && p[1] >= Q_H) { dedoDesce(e); return; }
     // questão grande: a caneta risca nela; o dedo (um toque) volta para a lousa
@@ -444,8 +563,8 @@ function ligarCaneta() {
       e.preventDefault(); cv.setPointerCapture(e.pointerId);
       const {x0, y0, iw} = geoAmp(), u = k => [(k[0] - x0) * UQ / iw, (k[1] - y0) * UQ / iw, k[2]];
       apagando = borracha || (e.buttons & 2) || (e.buttons & 32);
-      if (apagando) { apagarNota(u(p)); return; }
-      atual = {id: novoId(), tipo: 'caneta', cor, esp: esp * UQ / iw, base: esp * UQ / iw, pr: e.pointerType === 'pen', pts: [u(p)], amp: u, esc: UQ / iw};
+      if (apagando) { pend = {alvo: 'n', antes: foto('n'), mudou: false}; apagarNota(u(p)); return; }
+      atual = novoTraco(u(p), UQ / iw, e); atual.amp = u;
       armarForma(atual);
       return;
     }
@@ -458,9 +577,11 @@ function ligarCaneta() {
     // botão lateral da S Pen (barril = 2) ou ponta-borracha (32) apaga
     apagando = borracha || (e.buttons & 2) || (e.buttons & 32);
     canetaEm = performance.now(); dedos.clear(); pinca = null;
-    if (apagando) { apagarEm(paraPagina(p)); return; }
+    if (apagando) { limparSel(); pend = {alvo: pag, antes: foto(pag), mudou: false}; apagarEm(paraPagina(p)); return; }
+    if (modoLaco) { gesto = iniciarSel(paraPagina(p)); return; }
+    limparSel();
     // com zoom, o traço fica mais fino na página (na tela parece do mesmo tamanho): dá para escrever miúdo
-    atual = {id: novoId(), tipo: 'caneta', cor, esp: esp / vz, base: esp / vz, pr: e.pointerType === 'pen', pts: [paraPagina(p)], esc: 1 / vz};
+    atual = novoTraco(paraPagina(p), 1 / vz, e);
     armarForma(atual);
   });
   cv.addEventListener('pointermove', e => {
@@ -470,6 +591,10 @@ function ligarCaneta() {
     if (apagando && e.buttons) {
       if (ampliada) { const {x0, y0, iw} = geoAmp(); eventos(e).forEach(k => { const p = ponto(k); apagarNota([(p[0] - x0) * UQ / iw, (p[1] - y0) * UQ / iw]); }); }
       else eventos(e).forEach(k => apagarEm(paraPagina(ponto(k))));
+      return;
+    }
+    if (gesto && e.buttons) {
+      for (const k of eventos(e)) { const p = ponto(k); p[1] = Math.max(Q_H + 4, p[1]); arrastarSel(paraPagina(p)); }
       return;
     }
     if (!atual) return;
@@ -482,6 +607,8 @@ function ligarCaneta() {
   const soltar = e => {
     if (e && e.pointerType === 'touch') { dedos.delete(e.pointerId); if (dedos.size < 2) pinca = null; }
     apagando = false; arrasto = null;
+    if (pend) { if (pend.mudou) guardar(pend.alvo, pend.antes); pend = null; }
+    if (gesto) { soltarSel(); gesto = null; return; }
     if (!atual) return;
     clearTimeout(seguraTimer);
     // modo "📐 Formas: auto": desenho grande vira forma ao soltar (letras e números pequenos continuam traço)
@@ -492,8 +619,8 @@ function ligarCaneta() {
       if (f) virarForma(atual, f);
     }
     delete atual.antes; delete atual.esc;
-    if (atual.amp) { delete atual.amp; notas.push(atual); atual = null; return; }
-    paginas[pag].push(atual); atual = null; redesenharFundo();
+    if (atual.amp) { delete atual.amp; registrar('n'); notas.push(atual); atual = null; return; }
+    registrar(pag); paginas[pag].push(atual); atual = null; redesenharFundo();
   };
   cv.addEventListener('pointerup', soltar);
   cv.addEventListener('pointercancel', soltar);
@@ -528,6 +655,244 @@ function armarForma(t) {
   }, 550);
 }
 
+/* traço novo com a caneta escolhida. k = escala da página (1/zoom na lousa; régua UQ na questão grande) */
+function novoTraco(pt, k, e) {
+  const base = esp * k;
+  return {id: novoId(), tipo: ferr, cor, esp: ferr === 'marca' ? espMarca(esp) * k : base, base, pr: e.pointerType === 'pen', pts: [pt], esc: k};
+}
+
+/* ---------- desfazer / refazer: cada passo guarda como a página (ou os riscos da questão, 'n') estava antes ---------- */
+const listaDe = a => a === 'n' ? notas : paginas[a];
+const foto = a => listaDe(a).map(t => ({...t}));
+function definirLista(a, l) { if (a === 'n') notas = l; else paginas[a] = l; }
+function guardar(alvo, antes) {
+  hist.desf.push({alvo, antes});
+  if (hist.desf.length > 300) hist.desf.shift();
+  hist.ref = []; botoesHist();
+}
+const registrar = alvo => guardar(alvo, foto(alvo));
+function voltarPasso(de, para) {
+  if (atual || gesto) return;
+  const e = de.pop(); if (!e) return;
+  limparSel(true);
+  para.push({alvo: e.alvo, antes: foto(e.alvo)});
+  definirLista(e.alvo, e.antes);
+  // mostra onde o passo aconteceu (outra página ou a questão grande)
+  if (e.alvo === 'n') { if (!ampliada) ampliar(true); }
+  else { if (ampliada) ampliar(false); if (e.alvo !== pag) irPag(e.alvo); }
+  redesenharFundo(); botoesHist();
+}
+const desfazer = () => voltarPasso(hist.desf, hist.ref);
+const refazer = () => voltarPasso(hist.ref, hist.desf);
+function botoesHist() { if (!ui) return; $('#rdesf').disabled = !hist.desf.length; $('#rrefaz').disabled = !hist.ref.length; }
+function irPag(n) {
+  if (n < 0 || n >= paginas.length) return;
+  limparSel(true); pag = n; atual = null; redesenharFundo(); atualizarPag();
+}
+
+/* ---------- ferramentas: caneta (com tipo) · borracha · laço ---------- */
+function definirModo(m) {
+  borracha = m === 'borracha';
+  if (m !== 'laco') limparSel();
+  modoLaco = m === 'laco';
+  $('#rborr').classList.toggle('on', borracha);
+  $('#rlaco').classList.toggle('on', modoLaco);
+  $('#rtipo').classList.toggle('on', m === 'tinta');
+  $('#rtipo').textContent = CANETAS.find(c => c[0] === ferr)[1];
+  $('#rcolar').hidden = !clip || !clip.length;
+  marcarCor();
+}
+function fecharJanelas() { ui.querySelectorAll('.banco, .espessura').forEach(d => d.remove()); }
+function abrirTipos() {
+  const ja = $('.tipos'); fecharJanelas(); if (ja) return;
+  const d = document.createElement('div'); d.className = 'banco tipos';
+  d.innerHTML = '<h4>Tipo de caneta</h4><div class="grade">' +
+    CANETAS.map(([k, ic, n]) => `<button class="canetab${k === ferr ? ' on' : ''}" data-k="${k}">${ic} ${n}</button>`).join('') +
+    '</div><div class="linha"><span style="font-size:12px;opacity:.7">Cada caneta guarda a sua espessura.</span><button id="rtfecha">Fechar</button></div>';
+  d.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+    ferr = b.dataset.k; localStorage.setItem(CHAVE_TIPO, ferr);
+    espN = espsTipos[ferr]; esp = espDe(espN);
+    definirModo('tinta'); d.remove();
+  });
+  d.querySelector('#rtfecha').onclick = () => d.remove();
+  $('.palco').appendChild(d);
+}
+function abrirBorracha() {
+  const ja = $('.borr'); fecharJanelas(); if (ja) return;
+  const d = document.createElement('div'); d.className = 'espessura borr';
+  d.innerHTML = `<div class="topo"><span>Borracha</span></div>
+    <div class="seg2"><button data-bm="traco">Apaga o traço inteiro</button><button data-bm="area">Apaga só onde passa</button></div>
+    <div class="topo"><span>Tamanho</span><b></b></div>
+    <input type="range" min="10" max="120" step="1" value="${bTam}">
+    <div class="rapidas"><button id="rlimpa">🗑️ Limpar ${ampliada ? 'os riscos da questão' : 'a página'}</button><button id="rok" class="lar">OK</button></div>`;
+  const salvar = () => localStorage.setItem(CHAVE_BORR, JSON.stringify({modo: bModo, tam: bTam}));
+  const pinta = () => {
+    d.querySelectorAll('[data-bm]').forEach(b => b.classList.toggle('lar', b.dataset.bm === bModo));
+    d.querySelector('.topo b').textContent = bTam;
+  };
+  d.querySelectorAll('[data-bm]').forEach(b => b.onclick = () => { bModo = b.dataset.bm; salvar(); pinta(); });
+  const r = d.querySelector('input'); r.oninput = () => { bTam = +r.value; salvar(); pinta(); };
+  d.querySelector('#rlimpa').onclick = () => {
+    const a = ampliada ? 'n' : pag;
+    if (listaDe(a).length) { limparSel(true); registrar(a); definirLista(a, []); redesenharFundo(); }
+    d.remove();
+  };
+  d.querySelector('#rok').onclick = () => d.remove();
+  $('.palco').appendChild(d); pinta();
+}
+function mostrarFundo() { $('#rfundo').textContent = FUNDOS.find(f => f[0] === fundoTipo)[1]; }
+
+/* ---------- laço (como nas Notas da Samsung): contorna os traços → mover (arrastar por dentro), girar (⟳),
+   aumentar/diminuir (⤡), trocar a cor (toque numa cor), copiar/colar, duplicar e apagar.
+   A seleção mora em coordenadas da página. As alças e o tracejado ficam numa camada que NÃO entra no vídeo. ---------- */
+function dentro(p, poli) {
+  let d = false;
+  for (let i = 0, j = poli.length - 1; i < poli.length; j = i++) {
+    const [xi, yi] = poli[i], [xj, yj] = poli[j];
+    if ((yi > p[1]) !== (yj > p[1]) && p[0] < (xj - xi) * (p[1] - yi) / (yj - yi) + xi) d = !d;
+  }
+  return d;
+}
+function caixaDe(ids) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const t of paginas[pag]) if (ids.has(t.id)) {
+    const r = t.esp * escalaDe(t) / 2;
+    for (const p of pontosReais(t)) { x0 = Math.min(x0, p[0] - r); y0 = Math.min(y0, p[1] - r); x1 = Math.max(x1, p[0] + r); y1 = Math.max(y1, p[1] + r); }
+  }
+  return x0 === Infinity ? null : [x0 - 14, y0 - 14, x1 + 14, y1 + 14];
+}
+function selecionar(ids) {
+  const base = ids.size && caixaDe(ids);
+  sel = base ? {ids, base, acc: IDENT, m: IDENT} : null;
+  mostrarSelbar(); redesenharFundo();
+}
+function selecionarLaco(poli) {
+  if (poli.length < 3) return selecionar(new Set());
+  const ids = new Set();
+  for (const t of paginas[pag]) {
+    const p = pontosReais(t), passo = Math.max(1, Math.floor(p.length / 40));
+    let n = 0, k = 0;
+    for (let i = 0; i < p.length; i += passo) { n++; if (dentro(p[i], poli)) k++; }
+    if (n && k / n >= .5) ids.add(t.id);  // metade do traço dentro do laço já conta
+  }
+  selecionar(ids);
+}
+const emSel = t => sel && sel.m !== IDENT ? {...t, m: mult(sel.m, t.m || IDENT)} : t;
+function cantosSel() {
+  const [x0, y0, x1, y1] = sel.base, M = mult(sel.m, sel.acc);
+  return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(p => aplicar(M, p));
+}
+function alcasSel() {
+  const c = cantosSel(), topo = [(c[0][0] + c[1][0]) / 2, (c[0][1] + c[1][1]) / 2];
+  const lado = Math.hypot(c[1][0] - c[0][0], c[1][1] - c[0][1]) || 1;
+  const nx = (c[1][1] - c[0][1]) / lado, ny = (c[0][0] - c[1][0]) / lado;  // perpendicular, para "cima"
+  return {c, topo, girar: [topo[0] + nx * 80 / vz, topo[1] + ny * 80 / vz], escala: c[2], centro: [(c[0][0] + c[2][0]) / 2, (c[0][1] + c[2][1]) / 2]};
+}
+function iniciarSel(p) {
+  if (sel) {
+    const a = alcasSel(), perto = (q, r) => Math.hypot(p[0] - q[0], p[1] - q[1]) < r / vz;
+    if (perto(a.girar, 60)) return {arraste: 'girar', p0: p, centro: a.centro};
+    if (perto(a.escala, 55)) return {arraste: 'escala', p0: p, centro: a.centro};
+    if (dentro(p, a.c)) return {arraste: 'mover', p0: p};
+  }
+  limparSel();
+  return {laco: [p]};
+}
+function arrastarSel(p) {
+  const g = gesto;
+  if (g.laco) { const u = g.laco[g.laco.length - 1]; if (Math.hypot(p[0] - u[0], p[1] - u[1]) > 4 / vz) g.laco.push(p); return; }
+  if (!sel) return;
+  if (g.arraste === 'mover') { sel.m = [1, 0, 0, 1, p[0] - g.p0[0], p[1] - g.p0[1]]; return; }
+  const [cx0, cy0] = g.centro;
+  let ang = 0, k = 1;
+  if (g.arraste === 'girar') {
+    ang = Math.atan2(p[1] - cy0, p[0] - cx0) - Math.atan2(g.p0[1] - cy0, g.p0[0] - cx0);
+    const passo = Math.PI / 12, perto = Math.round(ang / passo) * passo;  // gruda em múltiplos de 15°
+    if (Math.abs(ang - perto) < .05) ang = perto;
+  } else {
+    k = Math.max(.15, Math.min(8, Math.hypot(p[0] - cx0, p[1] - cy0) / Math.max(10, Math.hypot(g.p0[0] - cx0, g.p0[1] - cy0))));
+  }
+  const a = k * Math.cos(ang), b = k * Math.sin(ang);
+  sel.m = [a, b, -b, a, cx0 - (a * cx0 - b * cy0), cy0 - (b * cx0 + a * cy0)];
+}
+function soltarSel() {
+  const g = gesto;
+  if (g.laco) return selecionarLaco(g.laco);
+  if (!sel || sel.m === IDENT) return;
+  registrar(pag);
+  const m = sel.m;
+  paginas[pag] = paginas[pag].map(t => sel.ids.has(t.id) ? {...t, m: mult(m, t.m || IDENT)} : t);
+  sel.acc = mult(m, sel.acc); sel.m = IDENT;
+}
+function limparSel(sem) {
+  if (!sel) return;
+  sel = null; mostrarSelbar();
+  if (!sem) redesenharFundo();
+}
+function mostrarSelbar() {
+  const b = ui && $('.selbar'); if (!b) return;
+  b.hidden = !sel;
+  if (sel) b.querySelector('span').textContent = sel.ids.size === 1 ? '1 traço · toque numa cor para pintar' : `${sel.ids.size} traços · toque numa cor para pintar`;
+}
+const copias = l => l.map(t => ({...t, id: novoId()}));
+function copiarSel() {
+  if (!sel) return;
+  clip = paginas[pag].filter(t => sel.ids.has(t.id)).map(t => ({...t}));
+  $('#rcolar').hidden = false;
+  const s = $('.selbar span'); s.textContent = '📋 Copiado! Use 📌 Colar (pode ser em outra página)';
+}
+function colarLista(l) {
+  registrar(pag);
+  paginas[pag].push(...l);
+  if (!modoLaco) definirModo('laco');
+  selecionar(new Set(l.map(t => t.id)));
+}
+function duplicarSel() {
+  if (!sel) return;
+  const d = 40 / vz, l = copias(paginas[pag].filter(t => sel.ids.has(t.id))).map(t => ({...t, m: mult([1, 0, 0, 1, d, d], t.m || IDENT)}));
+  colarLista(l);
+}
+function colar() {
+  if (!clip || !clip.length || ampliada) return;
+  // colando na mesma página, por cima do original, desloca um pouco para dar para ver
+  const ids = new Set(paginas[pag].map(t => t.id)), d = clip.some(t => ids.has(t.id)) ? 40 / vz : 0;
+  colarLista(copias(clip).map(t => d ? {...t, m: mult([1, 0, 0, 1, d, d], t.m || IDENT)} : t));
+}
+function apagarSel() {
+  if (!sel) return;
+  registrar(pag);
+  paginas[pag] = paginas[pag].filter(t => !sel.ids.has(t.id));
+  limparSel();
+}
+/* camada de cima (só na tela): tracejado do laço, caixa da seleção e alças */
+function desenharSobre() {
+  if (!ov) return;
+  if (ov.style.width !== cv.offsetWidth + 'px' || ov.style.left !== cv.offsetLeft + 'px' || ov.style.top !== cv.offsetTop + 'px') {
+    Object.assign(ov.style, {left: cv.offsetLeft + 'px', top: cv.offsetTop + 'px', width: cv.offsetWidth + 'px', height: cv.offsetHeight + 'px'});
+  }
+  const precisa = cena === 'lousa' && !ampliada && (sel || gesto?.laco);
+  if (!precisa) { if (ovSujo) { ox.clearRect(0, 0, W, H); ovSujo = false; } return; }
+  ox.clearRect(0, 0, W, H); ovSujo = true;
+  ox.save(); aplicarVista(ox);
+  const lw = 4 / vz;
+  ox.strokeStyle = '#1F6FEB'; ox.lineWidth = lw; ox.setLineDash([14 / vz, 10 / vz]);
+  if (gesto?.laco) {
+    ox.beginPath(); gesto.laco.forEach((p, i) => i ? ox.lineTo(p[0], p[1]) : ox.moveTo(p[0], p[1])); ox.stroke();
+  }
+  if (sel) {
+    const a = alcasSel(), r = 24 / vz;
+    ox.beginPath(); a.c.forEach((p, i) => i ? ox.lineTo(p[0], p[1]) : ox.moveTo(p[0], p[1])); ox.closePath(); ox.stroke();
+    ox.setLineDash([]);
+    ox.beginPath(); ox.moveTo(a.topo[0], a.topo[1]); ox.lineTo(a.girar[0], a.girar[1]); ox.stroke();
+    ox.fillStyle = '#fff';
+    ox.beginPath(); ox.arc(a.girar[0], a.girar[1], r, 0, 7); ox.fill(); ox.stroke();
+    ox.beginPath(); ox.rect(a.escala[0] - r, a.escala[1] - r, 2 * r, 2 * r); ox.fill(); ox.stroke();
+    ox.fillStyle = '#1F6FEB'; ox.font = `bold ${Math.round(30 / vz)}px sans-serif`; ox.textAlign = 'center'; ox.textBaseline = 'middle';
+    ox.fillText('⟳', a.girar[0], a.girar[1] + 1 / vz); ox.fillText('⤡', a.escala[0], a.escala[1] + 1 / vz);
+  }
+  ox.restore();
+}
+
 /* ---------- cores ---------- */
 function pintarCores() {
   $('#rcores').innerHTML = coresAtalho().map(c => `<button class="cor" data-cor="${c}" style="background:${c}" title="${c}"></button>`).join('');
@@ -539,7 +904,11 @@ function marcarCor() {
   ui.querySelectorAll('.cor').forEach(b => b.classList.toggle('on', !borracha && b.dataset.cor?.toLowerCase() === cor.toLowerCase()));
 }
 function escolherCor(c, doBanco) {
-  cor = c; borracha = false; $('#rborr').classList.remove('on');
+  cor = c;
+  if (sel) {  // com algo selecionado pelo laço, a cor pinta a seleção (e o laço continua ligado)
+    registrar(pag);
+    paginas[pag] = paginas[pag].map(t => sel.ids.has(t.id) ? {...t, cor: c} : t);
+  } else if (borracha || modoLaco) definirModo('tinta');
   if (doBanco) {  // cor nova entra no atalho (as 6 últimas)
     const l = coresAtalho().filter(x => x.toLowerCase() !== c.toLowerCase());
     if (l.length === coresAtalho().length) { l.unshift(c); localStorage.setItem(CHAVE_CORES, JSON.stringify(l.slice(0, 6))); pintarCores(); }
@@ -547,8 +916,7 @@ function escolherCor(c, doBanco) {
   marcarCor();
 }
 function abrirBanco() {
-  const ja = $('.banco'); if (ja) return ja.remove();
-  $('.espessura')?.remove();
+  const ja = $('.banco:not(.tipos)'); fecharJanelas(); if (ja) return;
   const d = document.createElement('div'); d.className = 'banco';
   d.innerHTML = BANCO.map(([n, cs]) => `<h4>${n}</h4><div class="grade">${cs.map(c => `<button class="cor" data-cor="${c}" style="background:${c}"></button>`).join('')}</div>`).join('') +
     `<div class="linha"><label>Outra cor: <input type="color" value="${cor}"></label><button id="rbfecha">Fechar</button></div>`;
@@ -564,20 +932,25 @@ function mostrarEsp() {
   b.querySelector('span').textContent = espN;
 }
 function abrirEspessura() {
-  const ja = $('.espessura'); if (ja) return ja.remove();
-  $('.banco')?.remove();
+  const ja = $('.espessura:not(.borr)'); fecharJanelas(); if (ja) return;
   const d = document.createElement('div'); d.className = 'espessura';
-  d.innerHTML = `<div class="topo"><span>Espessura da caneta</span><b></b></div><div class="previa"><i></i></div>
+  const [, ic, nome] = CANETAS.find(c => c[0] === ferr);
+  d.innerHTML = `<div class="topo"><span>Espessura: ${ic} ${nome}</span><b></b></div><div class="previa"><i></i></div>
     <input type="range" min="1" max="100" step="1" value="${espN}">
     <div class="rapidas">${[[6, 'Fininha'], [14, 'Fina'], [22, 'Média'], [34, 'Grossa'], [55, 'Pincel']].map(([n, t]) => `<button data-n="${n}">${t}</button>`).join('')}<button id="rok" class="lar">OK</button></div>`;
   const r = d.querySelector('input');
   const pinta = () => {
     // prévia no tamanho em que o traço aparece na tela (o canvas de 1080 px é mostrado menor)
-    const k = cv.getBoundingClientRect().width / W, px = Math.max(2, esp * k * (ampliada ? 1 : vz));
-    const i = d.querySelector('.previa i'); i.style.height = px + 'px'; i.style.background = cor;
+    const k = cv.getBoundingClientRect().width / W, px = Math.max(2, (ferr === 'marca' ? espMarca(esp) : esp) * k * (ampliada ? 1 : vz));
+    const i = d.querySelector('.previa i'); i.style.height = px + 'px'; i.style.background = cor; i.style.opacity = ferr === 'marca' ? .35 : 1;
     d.querySelector('.topo b').textContent = espN; r.style.setProperty('--c', cor);
   };
-  const muda = n => { espN = Math.min(100, Math.max(1, Math.round(n))); esp = espDe(espN); r.value = espN; localStorage.setItem(CHAVE_ESP, espN); mostrarEsp(); pinta(); };
+  const muda = n => {
+    espN = Math.min(100, Math.max(1, Math.round(n))); esp = espDe(espN); r.value = espN;
+    espsTipos[ferr] = espN; localStorage.setItem(CHAVE_ESPS, JSON.stringify(espsTipos));
+    if (ferr === 'caneta') localStorage.setItem(CHAVE_ESP, espN);
+    mostrarEsp(); pinta();
+  };
   r.oninput = () => muda(+r.value);
   d.querySelectorAll('[data-n]').forEach(b => b.onclick = () => muda(+b.dataset.n));
   d.querySelector('#rok').onclick = () => d.remove();
@@ -654,11 +1027,11 @@ function atualizarPag() {
 function irParaLousa() {
   cena = 'lousa'; desligarCamera(); redesenharFundo();
   $('#rlousa').hidden = true; $('#rposi').hidden = true; $('#rferr').hidden = false; $('#rfim').hidden = false; $('#rcamz').hidden = true; if ($('#rinfo')) $('#rinfo').hidden = true;
-  $('#raviso').textContent = 'Cena 2: só a S Pen risca (o dedo não). Botão da caneta = borracha. Toque na questão para ampliar e riscar nela; um toque com o dedo volta. Dois dedos = zoom na lousa. Desenhe uma forma e segure a caneta parada no fim: ela vira círculo, reta, triângulo… No fim, 🎥 Encerramento volta para a câmera.';
+  $('#raviso').textContent = 'Cena 2: só a S Pen risca (o dedo não). Botão da caneta = borracha. Toque na questão para ampliar e riscar nela; um toque com o dedo volta. Dois dedos = zoom na lousa. Desenhe uma forma e segure a caneta parada no fim: ela vira círculo, reta, triângulo… 🖊️ troca a caneta (tinteiro, lápis, marca-texto); 🧽 tocado de novo escolhe a borracha; ➰ seleciona para mover, girar e aumentar. No fim, 🎥 Encerramento volta para a câmera.';
 }
 function irParaEncerramento() {
   if (atual) return;
-  ampliar(false); telaCheia(false); cena = 'fim';
+  ampliar(false); limparSel(); telaCheia(false); cena = 'fim';
   $('#rferr').hidden = true; $('#rfim').hidden = true; $('#rcamz').hidden = false;
   $('#rlousa').hidden = false; $('#rlousa').textContent = '✍️ Voltar à lousa';
   $('#raviso').textContent = 'Encerramento: só você na tela, sem a questão. Despeça-se e toque em ⏹ Parar.';
@@ -742,6 +1115,8 @@ function fechar() {
   try { wake?.release(); } catch {}
   cancelAnimationFrame(laco); clearTimeout(seguraTimer);
   document.removeEventListener('fullscreenchange', saiuDaTelaCheia);
+  if (teclas) document.removeEventListener('keydown', teclas);
+  teclas = null; sel = null; gesto = null; ov = ox = null;
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   if (stream) stream.getTracks().forEach(t => t.stop());
   camVid?.getTracks().forEach(t => t.stop()); camVid = null;
