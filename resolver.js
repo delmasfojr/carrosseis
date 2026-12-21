@@ -166,7 +166,7 @@ export async function abrir(dados) {
       <button id="rparar" class="grava" hidden>⏹ Parar</button><button id="rtipo" title="tipo de caneta (toque de novo para trocar)">🖊️</button><span id="rcores"></span><button id="rbanco" title="banco de cores">🎨</button>
       <button id="resp" title="espessura da caneta"><i class="bol"></i><span></span></button><button id="rborr" title="borracha (toque de novo: tipo e tamanho)">🧽</button><button id="rlaco" title="laço: selecionar para mover, girar, aumentar, trocar a cor, copiar ou apagar">➰</button><button id="rcolar" title="colar o que foi copiado" hidden>📌 Colar</button><button id="rdesf" title="desfazer">↶</button><button id="rrefaz" title="refazer">↷</button><button id="rfundo" title="fundo da lousa"></button><button id="rzoom" title="voltar ao tamanho normal">🔍 1×</button><button id="rant">◀</button><span id="rnum">1/1</span><button id="rprox">▶</button><button id="rpag">📄 Nova</button><button id="rq" class="on" title="mostrar ou esconder a questão em cima da lousa">🙈 Esconder questão</button><button id="ramp" title="questão em tela cheia, para riscar nela">🔎 Questão grande</button><button id="rauto" title="ligado: todo desenho grande vira forma ao soltar a caneta. Desligado: segure a caneta parada no fim do traço">📐 Formas: segurar</button><button id="rcheia" title="esconde as barras e aumenta a lousa">⛶ Tela cheia</button>
     </div>
-    <div class="rbar" id="rposi"><button data-pos="0">⬆️ Em cima</button><button data-pos="0.5">↕️ Meio</button><button data-pos="1">⬇️ Embaixo</button><button id="rqvis" class="on" title="a questão entra ou sai com o efeito escolhido (sai no vídeo)">🙈 Tirar questão</button><button id="refeito" title="efeito da questão (toque para trocar e ver)"></button></div>
+    <div class="rbar" id="rposi"><button data-pos="0">⬆️ Em cima</button><button data-pos="0.5">↕️ Meio</button><button data-pos="1">⬇️ Embaixo</button><button id="rtmenos" title="diminuir o cartão da questão (ou faça pinça com dois dedos)">➖</button><button id="rtam" title="voltar ao tamanho normal">100%</button><button id="rtmais" title="aumentar o cartão da questão (ou faça pinça com dois dedos)">➕</button><button id="rqvis" class="on" title="a questão entra ou sai com o efeito escolhido (sai no vídeo)">🙈 Tirar questão</button><button id="refeito" title="efeito da questão (toque para trocar e ver)"></button></div>
     <div class="rbar acoes">
       <button id="rcamz" title="afastar a câmera da frente (aparece mais de você)">🔭 Câmera 1×</button>
       <button id="rselo" hidden title="selo @DELMAOSIMPLIFICA no encerramento (arraste com o dedo para onde quiser)">🏷️ @ na tela</button><button id="refselo" hidden title="efeito do @ (toque para trocar e ver)"></button>
@@ -260,6 +260,11 @@ export async function abrir(dados) {
     limitarVista(); redesenharFundo();
   };
   ui.querySelectorAll('[data-pos]').forEach(b => b.onclick = () => moverCartao(+b.dataset.pos));
+  // tamanho do cartão: ➖/➕ de 10 em 10%; o número volta para 100%. A posição (em cima/meio/embaixo) se mantém.
+  $('#rtmenos').onclick = () => tamanhoCartao(tamCartao - .1);
+  $('#rtmais').onclick = () => tamanhoCartao(tamCartao + .1);
+  $('#rtam').onclick = () => tamanhoCartao(1);
+  tamanhoCartao(tamCartao);
   // efeito do enunciado na chamada: entra ao abrir, sai/volta no botão, e entra de novo ao começar a gravar
   efQ = EFEITOS.some(f => f[0] === localStorage.getItem(CHAVE_EFQ)) ? localStorage.getItem(CHAVE_EFQ) : 'deslizar';
   mostrarEfeito(); animarQuestao(true, 0, 400);
@@ -354,10 +359,19 @@ function aparar(im) {
 
 /* posição do cartão da questão na cena do rosto: 0 = colado em cima, 1 = colado embaixo (fica guardada) */
 let posCartao = Math.min(1, Math.max(0, +(localStorage.getItem('resolverPos') ?? 1)));
+/* tamanho do cartão: 1 = o normal; vai de 50% a 180% (também fica guardado) */
+const TAM_MIN = .5, TAM_MAX = 1.8;
+let tamCartao = Math.min(TAM_MAX, Math.max(TAM_MIN, +(localStorage.getItem('resolverTam') ?? 1) || 1));
 function cartao() {
-  const [iw, ih] = encaixe(img.naturalWidth || 1, img.naturalHeight || 1, W - 120, 620);
+  // maior que o normal: a largura pode ir até quase a borda, e a altura nunca passa da tela (título em cima, folga embaixo)
+  const [iw, ih] = encaixe(img.naturalWidth || 1, img.naturalHeight || 1, Math.min(W - 60, (W - 120) * tamCartao), Math.min(H - 320, 620 * tamCartao));
   const yMin = 140, yMax = H - ih - 80;              // etiqueta fica 100 px acima da imagem
   return {iw, ih, yMin, yMax, y: yMin + (yMax - yMin) * posCartao};
+}
+function tamanhoCartao(v) {
+  tamCartao = Math.round(Math.min(TAM_MAX, Math.max(TAM_MIN, v)) * 100) / 100; localStorage.setItem('resolverTam', tamCartao);
+  const b = ui && $('#rtam'); if (b) { b.textContent = Math.round(tamCartao * 100) + '%'; b.classList.toggle('on', tamCartao !== 1); }
+  if (ui) { $('#rtmenos').disabled = tamCartao <= TAM_MIN; $('#rtmais').disabled = tamCartao >= TAM_MAX; }
 }
 function moverCartao(v) {
   posCartao = Math.min(1, Math.max(0, v)); localStorage.setItem('resolverPos', posCartao.toFixed(3));
@@ -396,7 +410,7 @@ function cartaoComEfeito(c) {
     c.globalAlpha = Math.min(1, p * 1.4);
     c.translate(mx, my); c.scale(k * pulso, k * pulso); c.translate(-mx, -my);
   }
-  if (!ehCard) { c.fillStyle = '#fff'; retArred(c, 40, y - 30, W - 80, ih + 60, 26); c.fill(); }
+  if (!ehCard) { const pw = Math.min(W - 20, Math.max(iw + 40, (W - 80) * Math.min(1, tamCartao))); c.fillStyle = '#fff'; retArred(c, (W - pw) / 2, y - 30, pw, ih + 60, 26); c.fill(); }
   c.drawImage(img, (W - iw) / 2, y, iw, ih);
   etiqueta(c, q.titulo || 'Bora resolver?', 60, y - 100);
   c.restore();
@@ -670,9 +684,18 @@ function toca(t, p, raio) {
 function ligarCaneta() {
   let apagando = false;
   let arrasto = null;  // {dy}: arrastando o cartão da questão na cena do rosto
+  const dedosQ = new Map(); let pincaQ = null;  // pinça com dois dedos na chamada: aumenta/diminui o cartão
+  const fimDedoQ = e => { dedosQ.delete(e.pointerId); if (dedosQ.size < 2) pincaQ = null; };
+  cv.addEventListener('pointerup', fimDedoQ); cv.addEventListener('pointercancel', fimDedoQ);
   cv.addEventListener('pointerdown', e => {
     if (cena === 'chamada' && img.naturalWidth) {
       const p = ponto(e), c = cartao();
+      dedosQ.set(e.pointerId, p);
+      if (dedosQ.size === 2 && progQ() > .5) {
+        const [a, b] = [...dedosQ.values()];
+        arrasto = null; pincaQ = {d: Math.max(30, Math.hypot(a[0] - b[0], a[1] - b[1])), tam: tamCartao};
+        e.preventDefault(); cv.setPointerCapture(e.pointerId); return;
+      }
       if (progQ() > .5 && p[1] > c.y - 110 && p[1] < c.y + c.ih + 40) { e.preventDefault(); cv.setPointerCapture(e.pointerId); arrasto = {dy: p[1] - c.y}; }
       return;
     }
@@ -718,6 +741,11 @@ function ligarCaneta() {
   });
   cv.addEventListener('pointermove', e => {
     if (arrasto?.selo) { const p = ponto(e); seloPos = {x: (p[0] - arrasto.selo[0]) / W, y: (p[1] - arrasto.selo[1]) / H}; return; }
+    if (pincaQ && dedosQ.has(e.pointerId)) {
+      dedosQ.set(e.pointerId, ponto(e));
+      const [a, b] = [...dedosQ.values()];
+      tamanhoCartao(pincaQ.tam * Math.hypot(a[0] - b[0], a[1] - b[1]) / pincaQ.d); return;
+    }
     if (arrasto) { const c = cartao(); moverCartao((ponto(e)[1] - arrasto.dy - c.yMin) / Math.max(1, c.yMax - c.yMin)); return; }
     if (e.pointerType === 'touch') { dedoMove(e); return; }
     if (atual || apagando) canetaEm = performance.now();
