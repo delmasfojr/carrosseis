@@ -720,7 +720,9 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
   };
   const tipoEM = f => f === 'em' || f === 'fund';   // bancos de questões novas, em card 9:16
   /* imagem da questão: o CARD 9:16 (montar_cards.py) quando existe; senão o recorte da folha A4 */
-  const imgQ = (f, q) => `${BASE}${q.card ? 'cards' : BANCOS[f].pasta}/${q.id}.jpg`;
+  /* ?v=: quando os cards de um banco são refeitos, suba o número para o celular não mostrar a imagem velha guardada */
+  const VERSAO_IMG = {conc: 2};
+  const imgQ = (f, q) => `${BASE}${q.card ? 'cards' : BANCOS[f].pasta}/${q.id}.jpg` + (!q.card && VERSAO_IMG[f] ? `?v=${VERSAO_IMG[f]}` : '');
   const ESTR = n => '★'.repeat(n) + '☆'.repeat(3 - n);
   const bancoQ = {};
   let fazendoQuestao = false, qMostrar = 20;
