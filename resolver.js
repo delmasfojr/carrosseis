@@ -20,7 +20,7 @@ const BANCO = [
   ['Quentes', ['#FF7A00', '#FFB000', '#FFD60A', '#D62828', '#E63973', '#B5179E']],
   ['Frias', ['#1E9E4A', '#2EC4B6', '#06A3DA', '#1F6FEB', '#3A0CA3', '#7B2CBF']],
   ['Suaves', ['#94D82D', '#8FD3FE', '#FF8FAB', '#FFC6A5', '#C8B6FF', '#A0522D']]];
-const CHAVE_ESP = 'resolverEsp', CHAVE_CORES = 'resolverCores', CHAVE_AUTO = 'resolverAutoForma', CHAVE_CAMZ = 'resolverCamAbre';
+const CHAVE_ESP = 'resolverEsp', CHAVE_CORES = 'resolverCores', CHAVE_AUTO = 'resolverAutoForma';
 /* ferramentas no estilo das Notas da Samsung: tipos de caneta (cada um guarda a sua espessura), borracha de traço
    ou de área (com tamanho), laço (mover, girar, aumentar, recolorir, copiar, apagar), desfazer/refazer e fundos */
 const CANETAS = [['caneta', '🖊️', 'Caneta'], ['tinteiro', '✒️', 'Tinteiro'], ['lapis', '✏️', 'Lápis'], ['marca', '🖍️', 'Marca-texto']];
@@ -33,11 +33,10 @@ const CHAVE_EFQ = 'resolverEfeitoQ', CHAVE_SELO = 'resolverSelo', CHAVE_SELO_POS
 const lerJSON = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === 'object' ? {...d, ...v} : d; } catch { return d; } };
 const coresAtalho = () => { try { const c = JSON.parse(localStorage.getItem(CHAVE_CORES)); if (Array.isArray(c) && c.length) return c.slice(0, 6); } catch {} return [...CORES_PADRAO]; };
 /* câmera da frente: pede o sensor inteiro (4:3) e em alta. Em 16:9 o celular já corta as laterais da selfie,
-   e aí "afastar" só encolhia a mesma imagem. 0 = enche a tela; 1 = imagem inteira na largura (mostra mais de você). */
-// zoom: true = pede ao Chrome o zoom da própria câmera (sem isso ele nem aparece em getCapabilities).
+   A imagem enche a tela (corta só o que sobra). */
 // Tenta 4:3 obrigatório; se a câmera recusar, aceita o que vier.
-const CAM_4X3 = {facingMode: 'user', width: {ideal: 1920}, height: {ideal: 1440}, aspectRatio: {exact: 4 / 3}, frameRate: {ideal: 30}, zoom: true};
-const CAM_LIVRE = {facingMode: 'user', width: {ideal: 1920}, height: {ideal: 1440}, frameRate: {ideal: 30}, zoom: true};
+const CAM_4X3 = {facingMode: 'user', width: {ideal: 1920}, height: {ideal: 1440}, aspectRatio: {exact: 4 / 3}, frameRate: {ideal: 30}};
+const CAM_LIVRE = {facingMode: 'user', width: {ideal: 1920}, height: {ideal: 1440}, frameRate: {ideal: 30}};
 async function pedirCamera(comMic) {
   let erro;
   for (const v of [CAM_4X3, CAM_LIVRE, {facingMode: 'user'}]) {
@@ -46,8 +45,6 @@ async function pedirCamera(comMic) {
   }
   throw erro;
 }
-let zCam = null;  // zoom da própria câmera: {tr, min, max, base} (base = como ela abre)
-const ZOOMS_CAM = [0, .5, 1], NOMES_CAM = ['normal', 'aberta', 'máxima'];
 const TIPOS = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a', 'video/mp4',
   'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
 const tipo = () => TIPOS.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
@@ -141,7 +138,7 @@ const CSS = `
 #resolver #rtipo{font-size:18px;padding:6px 10px}
 `;
 
-let espN = 22, autoForma = false, camZ = 0, seguraTimer = null;
+let espN = 22, autoForma = false, seguraTimer = null;
 let ferr = 'caneta', espsTipos = {}, modoLaco = false, sel = null, gesto = null, clip = null, pend = null, bModo = 'traco', bTam = 30, fundoTipo = 'grade';
 let hist = {desf: [], ref: []}, ov, ox, ovSujo = false, teclas = null;
 let efQ = 'deslizar', qDe = 0, qAlvo = 1, qT0 = 0, seloOn = true, seloPos = {x: .5, y: .86}, seloT0 = 0, mascoteSelo = null, efSelo = 'pular';
@@ -168,7 +165,6 @@ export async function abrir(dados) {
     </div>
     <div class="rbar" id="rposi"><button data-pos="0">⬆️ Em cima</button><button data-pos="0.5">↕️ Meio</button><button data-pos="1">⬇️ Embaixo</button><button id="rtmenos" title="diminuir o cartão da questão (ou faça pinça com dois dedos)">➖</button><button id="rtam" title="voltar ao tamanho normal">100%</button><button id="rtmais" title="aumentar o cartão da questão (ou faça pinça com dois dedos)">➕</button><button id="rqvis" class="on" title="a questão entra ou sai com o efeito escolhido (sai no vídeo)">🙈 Tirar questão</button><button id="refeito" title="efeito da questão (toque para trocar e ver)"></button></div>
     <div class="rbar acoes">
-      <button id="rcamz" title="afastar a câmera da frente (aparece mais de você)">🔭 Câmera 1×</button>
       <button id="rselo" hidden title="selo @DELMAOSIMPLIFICA no encerramento (arraste com o dedo para onde quiser)">🏷️ @ na tela</button><button id="refselo" hidden title="efeito do @ (toque para trocar e ver)"></button>
       <button id="rlousa" class="lar">✍️ Ir para a lousa</button>
       <button id="rfim" hidden>🎥 Encerramento</button>
@@ -200,8 +196,6 @@ export async function abrir(dados) {
   $('#rauto').onclick = () => { autoForma = !autoForma; localStorage.setItem(CHAVE_AUTO, autoForma ? '1' : '0'); mostrarAuto(); };
   $('#rcheia').onclick = () => telaCheia(!ui.classList.contains('cheia'));
   $('#rparar').onclick = () => { telaCheia(false); parar(); };
-  camZ = ZOOMS_CAM.includes(+localStorage.getItem(CHAVE_CAMZ)) ? +localStorage.getItem(CHAVE_CAMZ) : 0; mostrarCamZ();
-  $('#rcamz').onclick = () => { camZ = ZOOMS_CAM[(ZOOMS_CAM.indexOf(camZ) + 1) % ZOOMS_CAM.length]; localStorage.setItem(CHAVE_CAMZ, camZ); aplicarZoomCam(); };
   // tipos de caneta: cada um guarda a sua espessura (a "caneta" continua usando a chave antiga)
   espsTipos = lerJSON(CHAVE_ESPS, {caneta: Math.min(100, Math.max(1, +localStorage.getItem(CHAVE_ESP) || 22)), tinteiro: 22, lapis: 12, marca: 30});
   ferr = CANETAS.some(c => c[0] === localStorage.getItem(CHAVE_TIPO)) ? localStorage.getItem(CHAVE_TIPO) : 'caneta';
@@ -299,10 +293,8 @@ async function ligarCamera() {
     if (ui) $('#raviso').textContent = 'Não consegui abrir a câmera' + (stream ? '' : ' nem o microfone') + ': ' + e.message;
   }
   if (!ui) { stream?.getTracks().forEach(t => t.stop()); stream = null; return; }  // fechou antes de a câmera abrir
-  if (stream) stream.getVideoTracks().forEach(prepararZoom);
   if (stream && stream.getVideoTracks().length && cena === 'chamada') {
     video.srcObject = stream; await video.play().catch(() => {});
-    mostrarCamZ();  // agora se sabe o tamanho real: avisa se a câmera não abre mais
   }
 }
 function desligarCamera() {
@@ -316,23 +308,7 @@ async function religarCamera() {
     camVid = await pedirCamera(false);
   } catch (e) { if (ui) $('#raviso').textContent = 'Não consegui abrir a câmera: ' + e.message; return; }
   if (!ui || cena !== 'fim') { camVid.getTracks().forEach(t => t.stop()); camVid = null; return; }
-  camVid.getVideoTracks().forEach(prepararZoom);
   video.srcObject = camVid; await video.play().catch(() => {});
-}
-/* zoom da própria câmera (ex.: selfie larga da Samsung): "normal" = como ela abre; "máxima" = o mínimo que ela deixa */
-function prepararZoom(tr) {
-  zCam = null;
-  try {
-    const z = tr.getCapabilities?.().zoom, base = tr.getSettings?.().zoom;
-    if (z && z.min != null) zCam = {tr, min: z.min, max: z.max, base: base ?? Math.max(1, z.min)};
-  } catch {}
-  aplicarZoomCam();
-  video.addEventListener('loadedmetadata', mostrarCamZ, {once: true});
-}
-function aplicarZoomCam() {
-  if (!zCam || zCam.tr.readyState !== 'live' || zCam.min >= zCam.base - .01) return mostrarCamZ();
-  const z = +(zCam.base + (zCam.min - zCam.base) * camZ).toFixed(2);
-  zCam.tr.applyConstraints({advanced: [{zoom: z}]}).catch(() => {}).finally(() => setTimeout(mostrarCamZ, 300));
 }
 
 /* tira a margem branca do recorte (muitas questões têm alternativas curtas e sobra branco à direita):
@@ -582,7 +558,7 @@ function quadro() {
   if (cena === 'chamada' || cena === 'fim') {
     cx.fillStyle = NAVY; cx.fillRect(0, 0, W, H);
     if (video.videoWidth) {  // câmera cobrindo a tela toda, espelhada (como selfie)
-      // camZ abre o ângulo: vai de "enche a tela" até "imagem inteira na largura". A câmera fica colada em cima,
+      // a câmera enche a tela. Se a imagem for mais baixa que a tela, fica colada em cima,
       // e a sobra embaixo é uma faixa navy lisa com o @ (é onde o cartão da questão fica na chamada)
       const {k} = escalaCam(), vw = video.videoWidth * k, vh = video.videoHeight * k;
       const y = vh < H - 1 ? 0 : (H - vh) / 2;
@@ -1123,25 +1099,8 @@ function abrirEspessura() {
 function mostrarAuto() { const b = $('#rauto'); b.textContent = autoForma ? '📐 Formas: auto' : '📐 Formas: segurar'; b.classList.toggle('on', autoForma); }
 function escalaCam() {
   const vw = video.videoWidth || 1, vh = video.videoHeight || 1;
-  const kc = Math.max(W / vw, H / vh), kl = Math.min(kc, W / vw);  // kl: largura inteira (sem cortar as laterais)
-  return {k: kc + (kl - kc) * camZ, kc, kl};
+  return {k: Math.max(W / vw, H / vh)};  // enche a tela
 }
-function mostrarCamZ() {
-  if (!ui) return;
-  const {kc, kl} = escalaCam(), semImagem = video.videoWidth && kl >= kc - .001;
-  const semZoom = !zCam || zCam.min >= zCam.base - .01, sem = semImagem && semZoom;
-  $('#rcamz').textContent = '🔭 Câmera ' + NOMES_CAM[ZOOMS_CAM.indexOf(camZ)] + (sem && camZ ? ' (no limite)' : '');
-  $('#rcamz').classList.toggle('on', camZ !== 0);
-  // diagnóstico: se o zoom não abrir no celular, uma foto desta linha diz o porquê
-  let info = $('#rinfo');
-  if (!info) { info = document.createElement('div'); info.id = 'rinfo'; info.className = 'aviso'; $('#raviso').after(info); }
-  const st = zCam?.tr.getSettings?.() || {};
-  info.hidden = cena === 'lousa';
-  info.textContent = video.videoWidth ? `Câmera: ${video.videoWidth}×${video.videoHeight}` +
-    (zCam ? ` · zoom da câmera ${zCam.min}–${zCam.max}, abriu em ${zCam.base}, agora ${st.zoom ?? '?'}` : ' · a câmera não oferece zoom') +
-    (semImagem ? ' · imagem sem sobra nas laterais' : ' · imagem com sobra nas laterais') : '';
-}
-
 /* ---------- tela cheia: só a lousa e uma barra fina de ferramentas ---------- */
 function telaCheia(v) {
   if (!ui) return;
@@ -1190,13 +1149,13 @@ function atualizarPag() {
 }
 function irParaLousa() {
   cena = 'lousa'; desligarCamera(); redesenharFundo();
-  $('#rlousa').hidden = true; $('#rposi').hidden = true; $('#rselo').hidden = true; $('#refselo').hidden = true; $('#rferr').hidden = false; $('#rfim').hidden = false; $('#rcamz').hidden = true; if ($('#rinfo')) $('#rinfo').hidden = true;
+  $('#rlousa').hidden = true; $('#rposi').hidden = true; $('#rselo').hidden = true; $('#refselo').hidden = true; $('#rferr').hidden = false; $('#rfim').hidden = false;
   $('#raviso').textContent = 'Cena 2: só a S Pen risca (o dedo não). Botão da caneta = borracha. Toque na questão para ampliar e riscar nela; um toque com o dedo volta. Dois dedos = zoom na lousa. Desenhe uma forma e segure a caneta parada no fim: ela vira círculo, reta, triângulo… 🖊️ troca a caneta (tinteiro, lápis, marca-texto); 🧽 tocado de novo escolhe a borracha; ➰ seleciona para mover, girar e aumentar. No fim, 🎥 Encerramento volta para a câmera.';
 }
 function irParaEncerramento() {
   if (atual) return;
   ampliar(false); limparSel(); telaCheia(false); cena = 'fim';
-  $('#rferr').hidden = true; $('#rfim').hidden = true; $('#rcamz').hidden = false; $('#rselo').hidden = false; mostrarSelo();
+  $('#rferr').hidden = true; $('#rfim').hidden = true; $('#rselo').hidden = false; mostrarSelo();
   seloT0 = performance.now() + 700;  // o selo "pula" na tela logo depois que a câmera volta
   $('#rlousa').hidden = false; $('#rlousa').textContent = '✍️ Voltar à lousa';
   $('#raviso').textContent = 'Encerramento: só você na tela, sem a questão. O selo @ aparece sozinho: arraste-o com o dedo para onde quiser (🏷️ tira ou põe). Despeça-se e toque em ⏹ Parar.';
