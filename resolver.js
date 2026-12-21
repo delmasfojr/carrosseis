@@ -126,7 +126,7 @@ const CSS = `
 #resolver .fim .som-info{color:#fff;font-size:14px}
 #resolver .fim button:disabled{opacity:.5}
 #resolver .aviso{font-size:12px;opacity:.75;text-align:center;padding:0 10px 6px}
-#resolver .sobre{position:absolute;pointer-events:none}
+#resolver canvas.sobre{position:absolute;pointer-events:none;background:none;border-radius:0;max-width:none;max-height:none;aspect-ratio:auto}
 #resolver .selbar{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:#1b2433;padding:6px;border-radius:14px;box-shadow:0 6px 20px #000a;z-index:3;max-width:96%;flex-wrap:wrap;justify-content:center}
 #resolver .selbar span{font:700 12px 'Open Sans',sans-serif;opacity:.8;padding:0 4px;white-space:nowrap}
 #resolver .selbar button{padding:7px 10px;font-size:13px}
@@ -222,7 +222,7 @@ export async function abrir(dados) {
   };
   document.addEventListener('keydown', teclas);
   // camada da seleção por cima do quadro: alças e laço aparecem na tela, mas NÃO saem no vídeo
-  ov = document.createElement('canvas'); ov.width = W; ov.height = H; ov.className = 'sobre'; ox = ov.getContext('2d');
+  ov = document.createElement('canvas'); ov.width = W; ov.height = H; ov.className = 'sobre'; ov.style.width = ov.style.height = '0px'; ox = ov.getContext('2d');
   $('.palco').appendChild(ov);
   const sb = document.createElement('div'); sb.className = 'selbar'; sb.hidden = true;
   sb.innerHTML = '<span></span><button data-s="copiar">📋 Copiar</button><button data-s="dup">⧉ Duplicar</button><button data-s="apagar">🗑️ Apagar</button><button data-s="ok" class="lar">✔ Pronto</button>';
