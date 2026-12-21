@@ -146,12 +146,15 @@ let ferr = 'caneta', espsTipos = {}, modoLaco = false, sel = null, gesto = null,
 let hist = {desf: [], ref: []}, ov, ox, ovSujo = false, teclas = null;
 let efQ = 'deslizar', qDe = 0, qAlvo = 1, qT0 = 0, seloOn = true, seloPos = {x: .5, y: .86}, seloT0 = 0, mascoteSelo = null, efSelo = 'pular';
 let notas = [], camVid = null, ampliada = false, ultToque = 0, vz = 1, vx = 0, vy = 0, ui, cv, cx, fundo, fx, img, q, video, stream, rec, partes, cena, paginas, pag, atual, cor, esp, borracha, gravando, t0, laco, wake;
+let ehCard = false;  // a questão é um card pronto (com moldura própria): sem a placa branca por trás
 const $ = s => ui.querySelector(s);
 
 /** abre a tela. dados = {id, img (url do recorte), titulo, gabarito (texto), aoFim()} */
 export async function abrir(dados) {
   if (ui) return;
   q = dados;
+  // card pronto (concursos, questões novas): já tem moldura própria, então vai sem a placa branca por trás
+  ehCard = /\/(concq|cards)\//.test(dados.img || '');
   if (!document.getElementById('resolver-css')) {
     const st = document.createElement('style'); st.id = 'resolver-css'; st.textContent = CSS; document.head.appendChild(st);
   }
@@ -393,7 +396,7 @@ function cartaoComEfeito(c) {
     c.globalAlpha = Math.min(1, p * 1.4);
     c.translate(mx, my); c.scale(k * pulso, k * pulso); c.translate(-mx, -my);
   }
-  c.fillStyle = '#fff'; retArred(c, 40, y - 30, W - 80, ih + 60, 26); c.fill();
+  if (!ehCard) { c.fillStyle = '#fff'; retArred(c, 40, y - 30, W - 80, ih + 60, 26); c.fill(); }
   c.drawImage(img, (W - iw) / 2, y, iw, ih);
   etiqueta(c, q.titulo || 'Bora resolver?', 60, y - 100);
   c.restore();
@@ -547,8 +550,7 @@ function redesenharFundo() {
   c.fillStyle = CREME; c.fillRect(0, 0, W, H);
   // cartão da questão (se não estiver escondida)
   if (Q_H) {
-    c.fillStyle = '#fff'; retArred(c, 24, 24, W - 48, Q_H - 40, 22); c.fill();
-    c.strokeStyle = '#D9DDE3'; c.lineWidth = 2; c.stroke();
+    if (!ehCard) { c.fillStyle = '#fff'; retArred(c, 24, 24, W - 48, Q_H - 40, 22); c.fill(); c.strokeStyle = '#D9DDE3'; c.lineWidth = 2; c.stroke(); }
     desenharQuestao(c, 44, 44, W - 88, Q_H - 80);
   }
   // lousa (com o zoom): quadriculada, pautada, pontilhada ou lisa
@@ -587,7 +589,7 @@ function quadro() {
   } else if (ampliada) {  // questão em tela cheia (toque na questão): para ler com calma e riscar nela
     cx.fillStyle = CREME; cx.fillRect(0, 0, W, H);
     const {x0, y0, iw, ih} = geoAmp();
-    cx.fillStyle = '#fff'; retArred(cx, 20, y0 - 30, W - 40, ih + 60, 24); cx.fill();
+    if (!ehCard) { cx.fillStyle = '#fff'; retArred(cx, 20, y0 - 30, W - 40, ih + 60, 24); cx.fill(); }
     cx.drawImage(img, x0, y0, iw, ih);
     riscosQuestao(cx, x0, y0, iw, ih, true);
   } else {
