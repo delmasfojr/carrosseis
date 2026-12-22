@@ -754,7 +754,7 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
     if (!bancoQ[f]) $('#vlista').innerHTML = '<p class="dica">Abrindo o banco de questões…</p>';
     let qs;
     try { qs = await carregarQuestoes(f); } catch (e) { $('#vlista').innerHTML = `<p class="dica">${esc(e.message)}</p>`; return; }
-    const selA = $('#qassunto'), selN = $('#qano'), chk = $('#qesconder');
+    const selA = $('#qassunto'), selN = $('#qano'), chk = $('#qesconder'), chkF = $('#qescfeitas');
     const grupo = q => f === 'conc' ? q.tema : f === 'enem' ? q.aula : tipoEM(f) ? (q.assunto || q.tema) : (q.ordem || q.lista),
       sub = q => f === 'conc' ? q.banca : f === 'enem' ? String(q.ano) : f === 'basicas' || tipoEM(f) ? ESTR(q.estrelas || 1) : q.nivel;
     if (selA.dataset.fonte !== f) {
@@ -771,29 +771,35 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
       selA.value = localStorage.getItem('qassunto-' + f) || ''; selN.value = localStorage.getItem('qano-' + f) || '';
       if (selA.selectedIndex < 0) selA.value = ''; if (selN.selectedIndex < 0) selN.value = '';
       chk.checked = localStorage.getItem('qesconder') !== '0';
+      chkF.checked = localStorage.getItem('qescfeitas') === '1';
     }
-    selA.onchange = selN.onchange = chk.onchange = () => {
-      localStorage.setItem('qassunto-' + f, selA.value); localStorage.setItem('qano-' + f, selN.value); localStorage.setItem('qesconder', chk.checked ? '1' : '0');
+    selA.onchange = selN.onchange = chk.onchange = chkF.onchange = () => {
+      localStorage.setItem('qassunto-' + f, selA.value); localStorage.setItem('qano-' + f, selN.value); localStorage.setItem('qesconder', chk.checked ? '1' : '0'); localStorage.setItem('qescfeitas', chkF.checked ? '1' : '0');
       mostrarQuestoes();
     };
-    const feitas = new Set(ler('questoesFeitas', [])), resol = window.Resolver ? window.Resolver.resolvidas() : new Set();
+    // feitas = já viraram vídeo (automático); feitasEu = o professor tocou em ✅ Feito (marcação dele, à mão)
+    const feitas = new Set(ler('questoesFeitas', [])), feitasEu = new Set(ler('questoesFeitasEu', [])), resol = window.Resolver ? window.Resolver.resolvidas() : new Set();
     let doFiltro = qs.filter(q => (!selA.value || grupo(q) === selA.value) && (!selN.value || sub(q) === selN.value));
     if (f === 'enem') doFiltro = doFiltro.sort((a, b) => b.ano - a.ano || a.q - b.q);
-    const lista_ = doFiltro.filter(q => !(chk.checked && feitas.has(q.id)));
-    const nFeitas = doFiltro.length - lista_.length;
-    if (!lista_.length) { $('#vlista').innerHTML = `<p class="dica">Nenhuma questão aqui${nFeitas ? ` (as ${nFeitas} deste filtro já viraram vídeo)` : ''}. Troque o filtro.</p>`; return; }
+    const lista_ = doFiltro.filter(q => !(chk.checked && feitas.has(q.id)) && !(chkF.checked && feitasEu.has(q.id)));
+    const nFeitas = doFiltro.filter(q => chk.checked && feitas.has(q.id)).length,
+      nEu = doFiltro.filter(q => chkF.checked && feitasEu.has(q.id) && !(chk.checked && feitas.has(q.id))).length,
+      escondidas = [nFeitas ? `${nFeitas} já viraram vídeo` : '', nEu ? `${nEu} você já fez` : ''].filter(Boolean).join(' · '),
+      nFeitasEu = doFiltro.filter(q => feitasEu.has(q.id)).length;
+    if (!lista_.length) { $('#vlista').innerHTML = `<p class="dica">Nenhuma questão aqui${escondidas ? ` (escondidas: ${escondidas})` : ''}. Troque o filtro.</p>`; return; }
     const titulo = q => f === 'conc' ? `${q.banca} ${q.ano} · ${q.prova} · Questão ${q.n}` : f === 'enem' ? `ENEM ${q.ano} · Questão ${q.q}` : f === 'em' ? `Ensino médio · ${q.id}` : f === 'fund' || ehFB(q) ? `Matemática básica · ${q.id}` : `${q.lista.replace(/^A/, 'Aula ')} · Questão ${q.q}`;
     const linhas = q => f === 'conc' ? `<small>${esc(q.assunto)}${q.cobra ? ' · ' + esc(q.cobra) : ''} · ${ESTR(q.estrelas)}</small><small>${q.conferir ? 'Gabarito da banca (a conferir)' : 'Gabarito oficial'}: ${esc(q.gab)}</small>`
       : f === 'enem' ? `<small>${esc(q.assunto)} · ${esc(q.cobra)}</small><small>Gabarito: ${esc(q.gab)}${q.extraoficial ? ' (extraoficial)' : ''}</small>`
       : f === 'em' ? `<small>${esc(q.tema)} · Aula ${esc(q.aula)} · ${ESTR(q.estrelas)}</small><small>Gabarito: ${esc(q.gab)}</small>`
       : f === 'fund' || ehFB(q) ? `<small>${esc(q.assunto || q.tema)} · ${ESTR(q.estrelas)}</small><small>Gabarito: ${esc(q.gab)}</small>`
       : `<small>${esc(q.assunto || q.tema)} · ${ESTR(q.estrelas || 1)}</small>`;
-    $('#vlista').innerHTML = `<p class="dica">${lista_.length} questões${nFeitas ? ` · ${nFeitas} já viraram vídeo (escondidas)` : ''}.</p>` +
-      lista_.slice(0, qMostrar).map(q => `<div class="qcard ${feitas.has(q.id) ? 'usado' : ''}">
+    $('#vlista').innerHTML = `<p class="dica">${lista_.length} questões${nFeitasEu ? ` · ✅ ${nFeitasEu} de ${doFiltro.length} feitas por você` : ''}${escondidas ? ` · escondidas: ${escondidas}` : ''}.</p>` +
+      lista_.slice(0, qMostrar).map(q => `<div class="qcard ${feitas.has(q.id) ? 'usado' : ''} ${feitasEu.has(q.id) ? 'feita' : ''}">
         <div class="qimg"><img src="${imgQ(f, q)}" loading="lazy" alt="${esc(titulo(q))}"></div>
         <b>${esc(titulo(q))}${feitas.has(q.id) ? ' · já virou vídeo ✓' : ''}${resol.has(q.id) ? ' · resolvida com a caneta ✍️' : ''}</b>${linhas(q)}
         <button class="principal" data-q="${q.id}">🎬 Fazer vídeo</button>
-        <button class="sec qcaneta" data-caneta="${q.id}">✍️ Resolver com a caneta</button></div>`).join('') +
+        <button class="sec qcaneta" data-caneta="${q.id}">✍️ Resolver com a caneta</button>
+        <button class="sec qfeito ${feitasEu.has(q.id) ? 'on' : ''}" data-feito="${q.id}">${feitasEu.has(q.id) ? '✅ Feita (toque para desmarcar)' : '☐ Marcar como feita'}</button></div>`).join('') +
       (lista_.length > qMostrar ? '<button id="qmais" class="sec" style="width:100%;margin-top:12px">Mostrar mais</button>' : '');
     $('#vlista').querySelectorAll('.qimg').forEach(d => {
       const im = d.querySelector('img'), medir = () => d.classList.toggle('curta', im.offsetHeight <= d.clientHeight + 2);
@@ -801,6 +807,15 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
       d.onclick = () => { if (!d.classList.contains('curta')) d.classList.toggle('aberta'); };
     });
     $('#vlista').querySelectorAll('[data-q]').forEach(b => b.onclick = () => videoDaQuestao(f, b.dataset.q, b));
+    $('#vlista').querySelectorAll('[data-feito]').forEach(b => b.onclick = () => {
+      const id = b.dataset.feito, s = new Set(ler('questoesFeitasEu', []));
+      if (s.has(id)) s.delete(id); else s.add(id);
+      gravar('questoesFeitasEu', [...s]);
+      if (chkF.checked && s.has(id)) return mostrarQuestoes();   // está escondendo as feitas: some da lista
+      const on = s.has(id), card = b.closest('.qcard');
+      card.classList.toggle('feita', on); b.classList.toggle('on', on);
+      b.textContent = on ? '✅ Feita (toque para desmarcar)' : '☐ Marcar como feita';
+    });
     $('#vlista').querySelectorAll('[data-caneta]').forEach(b => b.onclick = () => {
       const q = qs.find(x => x.id === b.dataset.caneta);
       if (!window.Resolver) return alert('A lousa ainda está carregando. Tente de novo em 1 segundo.');

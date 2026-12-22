@@ -92,6 +92,8 @@ select{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--cinza);b
 .mcard details{margin-top:6px}
 .qcard{background:#fff;border-radius:12px;padding:10px;margin-top:10px}
 .qcard.usado{opacity:.6}
+.qcard.feita{outline:3px solid #2E9E5B;outline-offset:-3px}
+.qcard .qfeito{width:100%;margin-top:8px}.qcard .qfeito.on{background:#2E9E5B;color:#fff;border-color:#2E9E5B}
 .qcard .qimg{max-height:230px;overflow:hidden;border-radius:8px;border:1px solid #D9DDE3;position:relative;cursor:zoom-in}
 .qcard .qimg.aberta{max-height:none;cursor:zoom-out}
 .qcard .qimg.curta{cursor:default}.qcard .qimg.curta::after{display:none}
@@ -349,6 +351,7 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
     <label for="qassunto" id="qrotA">Assunto</label><select id="qassunto"></select>
     <label for="qano" id="qrotN">Ano</label><select id="qano"></select>
     <label class="check"><input id="qesconder" type="checkbox" checked> <span>Esconder as que já viraram vídeo</span></label>
+    <label class="check"><input id="qescfeitas" type="checkbox"> <span>Esconder as que eu já fiz ✅</span></label>
     <p class="dica" id="qexpl"></p></div>
     <div id="vbusca">
     <label for="periodo">Publicados nos últimos</label>
