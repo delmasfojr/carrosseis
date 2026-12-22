@@ -18,6 +18,18 @@ const Gravador = (() => {
   const seg = s => `${Number(s).toFixed(1).replace('.', ',')} s`;
   let item, salvar, salvarBruto, aoFim, blocos, i = 0, sel = 0, stream = null, facing = 'user', rec = null, gravando = false, revendo = false;
   let trava = null, t0 = 0, relogio = null, vibrou = false, ui = null, actx = null, tocando = null, ocupado = false;
+  // o trabalho pesado de cada take (limpar a voz, preparar a legenda) ESPERA a gravação acabar:
+  // no tablet ele disputava o processador com a câmera e o vídeo saía travando
+  let segurar = false, soltarFundo = null, fundoLivre = null;
+  async function semGravar() { while (segurar) await (fundoLivre ||= new Promise(r => soltarFundo = r)); }
+  function segurarFundo(sim) {
+    segurar = sim;
+    if (!sim && soltarFundo) { const f = soltarFundo; soltarFundo = fundoLivre = null; f(); }
+  }
+  // câmera leve (1440×1080 em vez de 1920×1440, bitrate menor): ligada sozinha em tablet Android
+  // (o Chrome do tablet não põe "Mobile" no navegador); dá para trocar no botão ⚡ da tela de gravar
+  const LEVE_PADRAO = /Android/i.test(navigator.userAgent) && !/Mobile/i.test(navigator.userAgent);
+  const camLeve = () => { try { const v = localStorage.getItem('gravCamLeve'); return v == null ? LEVE_PADRAO : v === '1'; } catch { return LEVE_PADRAO; } };
   const g = id => ui.querySelector('#' + id);
   const takes = () => item.takes || (item.takes = []);
   const PADRAO = {seco: false, legenda: true, legendaVoz: true, mascote: true, voz: true, filtro: 'nenhum', zoomCorte: true, volMusica: 0.15, ruido: false, limpeza: 'normal', soVoz: false, ritmo: 'normal'};
@@ -178,7 +190,7 @@ const Gravador = (() => {
           </div>
           <div id="gzoomw" hidden>🔍 <input id="gzoom" type="range"> <span id="gzoomv"></span></div>
           <div id="gtl"></div>
-          <div class="glinha" style="margin-top:6px;flex-wrap:wrap;gap:6px"><button id="gmodo"></button><button id="gruido" style="font-size:12px;padding:6px 10px"></button><button id="gritmo" style="font-size:12px;padding:6px 10px"></button></div>
+          <div class="glinha" style="margin-top:6px;flex-wrap:wrap;gap:6px"><button id="gmodo"></button><button id="gruido" style="font-size:12px;padding:6px 10px"></button><button id="gritmo" style="font-size:12px;padding:6px 10px"></button><button id="gleve" style="font-size:12px;padding:6px 10px"></button></div>
           <div id="ginfo"></div>
         </div>
       </div>
@@ -198,6 +210,10 @@ const Gravador = (() => {
     g('gfechar').onclick = fechar;
     g('gruido').onclick = async () => {
       opcoes().ruido = !opcoes().ruido; salvar(item).catch(() => {});
+      const lado = facing; pararCamera(); await ligarCamera(lado).catch(erroCamera);
+    };
+    g('gleve').onclick = async () => {  // troca a resolução da câmera (fica guardado neste aparelho)
+      try { localStorage.setItem('gravCamLeve', camLeve() ? '0' : '1'); } catch {}
       const lado = facing; pararCamera(); await ligarCamera(lado).catch(erroCamera);
     };
     g('gritmo').onclick = () => {  // devagar → normal → rápida → devagar
@@ -293,6 +309,11 @@ const Gravador = (() => {
     g('gritmo').textContent = (RITMOS[opcoes().ritmo] || RITMOS.normal).nome;
     g('gritmo').title = 'Velocidade em que as palavras do teleprompter vão ficando laranja';
     g('gritmo').disabled = gravando;
+    g('gleve').textContent = camLeve() ? '⚡ Câmera leve: LIGADA' : '🎞 Câmera: qualidade máxima';
+    g('gleve').title = camLeve() ? 'Grava em 1440×1080: não trava em tablet e celular mais simples. Toque para a qualidade máxima'
+      : 'Grava em 1920×1440. Se o vídeo travar, toque para ligar a câmera leve';
+    g('gleve').hidden = soVoz() || !LEVE_PADRAO;  // o botão só aparece no tablet: o celular fica como sempre foi
+    g('gleve').disabled = gravando || abrindo;
     g('gmodo').textContent = soVoz() ? '🎙 Só a voz (sem câmera)' : '🎥 Com câmera';
     g('gmodo').title = 'Tocar para trocar entre gravar com câmera e gravar só a voz';
     g('gmodo').classList.toggle('on', soVoz());
@@ -348,7 +369,7 @@ const Gravador = (() => {
     const audio = cfgAudio();
     const tentativas = [
       // resizeMode 'none' = formato nativo da câmera, sem recorte (o recorte era o "zoom" exagerado)
-      {facingMode: lado, resizeMode: {ideal: 'none'}, width: {ideal: 1920}, height: {ideal: 1440}, frameRate: {ideal: 30}},
+      {facingMode: lado, resizeMode: {ideal: 'none'}, width: {ideal: camLeve() ? 1440 : 1920}, height: {ideal: camLeve() ? 1080 : 1440}, frameRate: {ideal: 30}},
       {facingMode: lado},  // celular que recusa as opções acima
     ];
     let erro;
@@ -429,13 +450,13 @@ const Gravador = (() => {
     contador('');
     const voz = !stream.getVideoTracks().length;  // modo só voz
     const mt = voz ? tipoAudio() : tipo(), partes = [], a = alvo(blocos[i]);
-    rec = new MediaRecorder(stream, {...(mt ? {mimeType: mt} : {}), ...(voz ? {} : {videoBitsPerSecond: 6e6}), audioBitsPerSecond: 192000});
+    rec = new MediaRecorder(stream, {...(mt ? {mimeType: mt} : {}), ...(voz ? {} : {videoBitsPerSecond: camLeve() ? 4.5e6 : 6e6}), audioBitsPerSecond: 192000});
     rec.ondataavailable = e => { if (e.data.size) partes.push(e.data); };
     rec.onstop = async () => {
       clearInterval(relogio);
       const blob = new Blob(partes, {type: (rec.mimeType || mt || (voz ? 'audio/webm' : 'video/webm')).split(';')[0]});
       const c = {blob, dur: (Date.now() - t0) / 1000, facing, ...(voz ? {soVoz: true} : {})};
-      gravando = false;
+      gravando = false; segurarFundo(false);
       if (blob.size < 2000) {  // a câmera não entregou imagem: não guarda um take vazio
         atualizarGravar();
         return alert(voz ? 'Esse take não gravou (o microfone não mandou som). Saia e entre de novo, e grave este bloco outra vez.'
@@ -457,7 +478,10 @@ const Gravador = (() => {
       }
       else atualizarGravar();
     };
-    rec.start(1000); t0 = Date.now(); gravando = true; vibrou = false;
+    // câmera leve (tablet): segura o trabalho pesado durante a gravação e atualiza a tela 10 vezes por segundo;
+    // celular (qualidade máxima) continua como sempre foi
+    const leve = !voz && camLeve();
+    rec.start(1000); t0 = Date.now(); gravando = true; vibrou = false; if (leve) segurarFundo(true);
     relogio = setInterval(() => {
       const s = (Date.now() - t0) / 1000;
       g('gtempo').textContent = `${seg(s)} / ${a} s`;
@@ -465,7 +489,7 @@ const Gravador = (() => {
       g('ganel').style.strokeDashoffset = 245 * (1 - Math.min(1, s / a));
       colorirFala(s);
       if (s >= a && !vibrou) { vibrou = true; if (navigator.vibrate) navigator.vibrate(60); }
-    }, 50);
+    }, leve ? 100 : 50);
     atualizarGravar();
   }
   function parar() { if (rec && rec.state !== 'inactive') rec.stop(); }
@@ -626,7 +650,10 @@ Números, porcentagens e contas: escreva como aparecem numa legenda de vídeo de
 Se não houver fala, devolva a lista vazia.`;
   async function transcrever(k) {
     const c = takes()[k];
-    const dados = base64(await wav16k(c.blob));
+    await semGravar();
+    const audio16 = await wav16k(c.blob);
+    await semGravar();
+    const dados = base64(audio16);
     const corpo = JSON.stringify({
       contents: [{parts: [{inlineData: {mimeType: 'audio/wav', data: dados}},
         {text: PROMPT_T + `\n\nTexto que a pessoa pretendia ler (só como referência para a grafia de termos e números; ` +
@@ -1709,7 +1736,11 @@ Se não houver fala, devolva a lista vazia.`;
     if (!m) limpos.set(c.blob, m = {});
     if (!m[modo]) {
       m[modo] = (async () => {
-        const som = await limparSom(await mono48(c.blob), modo);
+        await semGravar();
+        const bruto = await mono48(c.blob);
+        await semGravar();
+        const som = await limparSom(bruto, modo);
+        await semGravar();
         return c.soVoz ? wav(som, 48000) : trocarSom(c.blob, som);
       })();
       m[modo].catch(e => { console.warn('limpeza da voz:', e); delete m[modo]; });
