@@ -1,6 +1,180 @@
 {
- "atualizado": "2026-12-20T15:12:49.920Z",
+ "atualizado": "2026-12-22T16:42:30.838Z",
  "roteiros": [
+  {
+   "id": "2026-12-22-1",
+   "criado": "2026-12-22T16:42:30.837Z",
+   "modelo": "gemini-3.6-flash",
+   "angulo": "DESAFIO RELÂMPAGO",
+   "recurso": "Verdade ou mentira",
+   "conteudo": {
+    "tema": "App · Verdade ou mentira",
+    "nota_viral": 9,
+    "por_que": "Desafia o aluno com uma pegadinha clássica de matemática e apresenta o modo Verdade ou mentira de forma natural.",
+    "ganchos": [
+     "Raiz quadrada de 16 é mais ou menos 4. Verdade ou mentira?",
+     "Você acerta essa pegadinha de matemática em 3 segundos?",
+     "Para de cair nesse erro bobo na hora da conta."
+    ],
+    "texto_capa": "VERDADE OU MENTIRA?",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Pausa o vídeo aí e pensa um segundo. Muita gente responde rápido que é verdade, mas tá errado, macho véi!",
+      "quadro": "√16 = ±4 ?",
+      "texto_tela": "VERDADE OU MENTIRA?"
+     },
+     {
+      "tempo": "11–20 s",
+      "cena": "tela",
+      "fala": "O símbolo da raiz quadrada representa o valor principal, que é positivo. Então a raiz de 16 é só o 4 positivo e pronto.",
+      "quadro": "√16 = 4",
+      "texto_tela": "É MENTIRA!"
+     },
+     {
+      "tempo": "20–29 s",
+      "cena": "tela",
+      "fala": "O mais ou menos só aparece quando você resolve uma equação, tipo x ao quadrado igual a 16. Aí sim dá dois valores.",
+      "quadro": "x² = 16 ➔ x = ±4",
+      "texto_tela": "SÓ NA EQUAÇÃO!"
+     },
+     {
+      "tempo": "29–37 s",
+      "cena": "tela",
+      "fala": "No meu app tem o modo Verdade ou mentira pra você treinar várias pegadinhas dessas direto no seu celular.",
+      "quadro": "VERDADE OU MENTIRA",
+      "texto_tela": "TREINE NO APP"
+     },
+     {
+      "tempo": "37–45 s",
+      "cena": "tela",
+      "fala": "E você, tinha acertado essa? Comenta aí quanto achou que dava. O link do app tá na bio. E segue o Delmão Simplifica pra não perder a próxima!",
+      "quadro": "@DELMAOSIMPLIFICA",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Você respondeu verdade ou mentira antes de ver a resposta? Me conta aqui!",
+    "duracao": "45 s",
+    "legenda": "Pegadinha clássica da raiz quadrada em 10 segundos.\n\nMuito aluno confunde a raiz quadrada com a equação do segundo grau. Entenda a diferença de uma vez por todas!\n\nInscreva-se no canal e comente se você acertou essa.\n\nLink do app na bio\n\n#shorts #matematica #estudos #dicasdeestudo #app"
+   }
+  },
+  {
+   "id": "2026-12-22-2",
+   "criado": "2026-12-22T16:42:30.837Z",
+   "modelo": "gemini-3.6-flash",
+   "angulo": "CIÊNCIA DO ESTUDO",
+   "recurso": "Plano ENEM (43 ilhas e nivelamento)",
+   "conteudo": {
+    "tema": "App · Plano ENEM e ilhas",
+    "nota_viral": 9,
+    "por_que": "Explica a importância da sequência certa nos estudos e apresenta o Plano ENEM com nivelamento e ilhas.",
+    "ganchos": [
+     "O motivo de você esquecer o que estudou semana passada.",
+     "Estudar tudo misturado estraga sua memória em matemática.",
+     "Como organizar seus estudos de matemática do jeito certo."
+    ],
+    "texto_capa": "COMO NÃO ESQUECER",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Em poucos dias a gente esquece boa parte do conteúdo se não construir uma base sólida na ordem certinha.",
+      "quadro": "CURVA DO ESQUECIMENTO",
+      "texto_tela": "MEMÓRIA E ORDEM"
+     },
+     {
+      "tempo": "11–20 s",
+      "cena": "tela",
+      "fala": "Não adianta tentar fazer geometria se a fração e a equação ainda tão balançando, major. Tem que ir passo a passo.",
+      "quadro": "FRAÇÃO ➔ EQUAÇÃO",
+      "texto_tela": "PASSO A PASSO"
+     },
+     {
+      "tempo": "20–29 s",
+      "cena": "tela",
+      "fala": "Por isso, no meu app eu montei o Plano ENEM em um arquipélago de 43 ilhas, organizando os assuntos na sequência ideal.",
+      "quadro": "PLANO ENEM: 43 ILHAS",
+      "texto_tela": "43 ILHAS DE ESTUDO"
+     },
+     {
+      "tempo": "29–37 s",
+      "cena": "tela",
+      "fala": "Você faz um teste de nivelamento no começo e vai avançando bolinha por bolinha, aprendendo sem pular etapas.",
+      "quadro": "TESTE DE NIVELAMENTO",
+      "texto_tela": "AVANÇO PROGRESSIVO"
+     },
+     {
+      "tempo": "37–45 s",
+      "cena": "tela",
+      "fala": "Qual assunto de matemática você mais esquece? Comenta aí. O link do app tá na bio. E segue o Delmão Simplifica pra mais dicas de estudo!",
+      "quadro": "@DELMAOSIMPLIFICA",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Qual assunto você sente que precisa voltar pra base? Comenta aí!",
+    "duracao": "45 s",
+    "legenda": "Como organizar o estudo de matemática para o ENEM.\n\nAprenda na ordem certa com o teste de nivelamento e as 43 ilhas do Plano ENEM.\n\nInscreva-se no canal e comente qual seu maior desafio na matéria.\n\nLink do app na bio\n\n#shorts #enem #matematica #estudos #revisao"
+   }
+  },
+  {
+   "id": "2026-12-22-3",
+   "criado": "2026-12-22T16:42:30.838Z",
+   "modelo": "gemini-3.6-flash",
+   "angulo": "TOUR RÁPIDO",
+   "recurso": "Flashcards com revisão espaçada e Revisão do dia",
+   "conteudo": {
+    "tema": "App · Flashcards e revisão",
+    "nota_viral": 8,
+    "por_que": "Mostra como a revisão espaçada evita o branco na hora da prova e faz um tour pelos flashcards do app.",
+    "ganchos": [
+     "O segredo pra guardar fórmulas na cabeça pra sempre.",
+     "Nunca mais dê branco na hora de resolver matemática.",
+     "Olha o que acontece quando você revisa no dia certo."
+    ],
+    "texto_capa": "CHEGA DE BRANCO!",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Dar branco na hora da conta acontece, pai véi, porque a gente não revisa no tempo certo pra fixar na memória.",
+      "quadro": "MEMÓRIA DE LONGO PRAZO",
+      "texto_tela": "CHEGA DE BRANCO"
+     },
+     {
+      "tempo": "11–20 s",
+      "cena": "tela",
+      "fala": "Dá uma olhada no app: os flashcards aparecem pra você no dia exato da revisão. Tem cartão de um, três, sete e quinze dias.",
+      "quadro": "REVISÃO ESPAÇADA",
+      "texto_tela": "DIAS CERTOS"
+     },
+     {
+      "tempo": "20–29 s",
+      "cena": "tela",
+      "fala": "Você abre a aba Revisão do dia, lê a pergunta, pensa na resposta e vira o cartão no celular pra conferir se acertou.",
+      "quadro": "REVISÃO DO DIA",
+      "texto_tela": "CONFIRA A RESPOSTA"
+     },
+     {
+      "tempo": "29–37 s",
+      "cena": "tela",
+      "fala": "O próprio aplicativo organiza tudo sozinho e não deixa você esquecer nenhuma fórmula ou regra importante da matéria.",
+      "quadro": "ORGANIZAÇÃO AUTOMÁTICA",
+      "texto_tela": "REVISÃO AUTOMÁTICA"
+     },
+     {
+      "tempo": "37–45 s",
+      "cena": "tela",
+      "fala": "Como você faz pra revisar a matéria hoje? Comenta aí. O link do app tá na bio. E segue o Delmão Simplifica, que amanhã tem mais!",
+      "quadro": "@DELMAOSIMPLIFICA",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Você costuma usar flashcards nos seus estudos? Me conta aqui!",
+    "duracao": "45 s",
+    "legenda": "Como memorizar fórmulas de matemática sem decorar.\n\nUse os flashcards com revisão espaçada no dia certo e nunca mais esqueça o conteúdo.\n\nInscreva-se no canal e comente como você revisa a matéria.\n\nLink do app na bio\n\n#shorts #matematica #estudos #flashcards #revisao"
+   }
+  },
   {
    "id": "2026-12-20-1",
    "criado": "2026-12-20T15:12:49.919Z",
@@ -1565,180 +1739,6 @@
     "comentario_fixado": "Você já sabia essa diferença do parêntese na potência? Conta pra mim nos comentários!",
     "duracao": "45 s",
     "legenda": "Chega de perder ponto por bobeira! No meu app, todo erro vira aprendizado com o Caderno de erros automático.\n\nQuer parar de cair em pegadinha? Link do app na bio!\n\n#matematica #estudos #dicasdeestudo #app #revisao"
-   }
-  },
-  {
-   "id": "2026-12-10-1",
-   "criado": "2026-12-11T02:32:27.356Z",
-   "modelo": "gemini-3.5-flash",
-   "angulo": "DOR DO ALUNO",
-   "recurso": "Meu progresso, sequência de dias e conquistas",
-   "conteudo": {
-    "tema": "App · Meu Progresso e Medalhas",
-    "nota_viral": 9,
-    "por_que": "Resolve a dor de desanimar por não ver evolução nos estudos e apresenta a motivação por conquistas do app.",
-    "ganchos": [
-     "Sabe por que você desanima de estudar matemática?",
-     "O segredo para não desistir da matemática no meio do caminho.",
-     "Você estuda, estuda e acha que não tá saindo do lugar?"
-    ],
-    "texto_capa": "NÃO DESISTA DA MATEMÁTICA",
-    "blocos": [
-     {
-      "tempo": "3–12 s",
-      "cena": "tela",
-      "fala": "A gente estuda horas, erra um exercício e acha que não aprendeu nada. Só que a matemática melhora com pequenos passos todo dia.",
-      "quadro": "35² = ?",
-      "texto_tela": "PASSO A PASSO DA EVOLUÇÃO"
-     },
-     {
-      "tempo": "12–22 s",
-      "cena": "tela",
-      "fala": "Quer ver? Quanto é 35 ao quadrado? Pega o 3, multiplica pelo sucessor 4, dá 12. Junta com 25 no final: 1225. Viu como você aprendeu rápido?",
-      "quadro": "35 × 35 = 1225",
-      "texto_tela": "35² = 1225"
-     },
-     {
-      "tempo": "22–32 s",
-      "cena": "tela",
-      "fala": "Ó, major, no meu app você acompanha tudo na aba Meu Progresso. Lá tem sua sequência de dias seguidos, troféus e os pontos que faltam melhorar.",
-      "quadro": "MEU PROGRESSO",
-      "texto_tela": "MEDALHAS E SEQUÊNCIA"
-     },
-     {
-      "tempo": "32–39 s",
-      "cena": "tela",
-      "fala": "Ver a sua evolução marcada em foguinhos e conquistas não deixa você desanimar nunca mais.",
-      "quadro": "TROFÉUS E CONQUISTAS",
-      "texto_tela": "MANTER A ROTINA"
-     },
-     {
-      "tempo": "39–45 s",
-      "cena": "tela",
-      "fala": "Comenta aí se você já conhecia esse truque do 35! O link do app tá na bio pra você entrar. E segue o Delmão Simplifica, que amanhã tem mais.",
-      "quadro": "LINK NA BIO",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Quanto deu o seu teste hoje? Comenta aqui e me diz se você já conhecia o truque do 35²!",
-    "duracao": "45 s",
-    "legenda": "Aprender matemática é questão de constância! 🎯\nNo app do Delmão você acompanha sua evolução diária com conquistas e medalhas pra não perder o ritmo.\nLink do app na bio!\n\n#shorts #matematica #estudos #dicasdeestudo #app"
-   }
-  },
-  {
-   "id": "2026-12-10-2",
-   "criado": "2026-12-11T02:32:27.357Z",
-   "modelo": "gemini-3.5-flash",
-   "angulo": "DESAFIO RELÂMPAGO",
-   "recurso": "Quiz relâmpago",
-   "conteudo": {
-    "tema": "App · Desafio Relâmpago",
-    "nota_viral": 9,
-    "por_que": "Usa um desafio matemático contra-intuitivo e rápido para engajar e direcionar para o Quiz Relâmpago do app.",
-    "ganchos": [
-     "Quanto dá quatro dividido por meio?",
-     "Você resolve essa conta em menos de três segundos?",
-     "O teste rápido de matemática que quase todo mundo erra."
-    ],
-    "texto_capa": "QUANTO DÁ 4 DIVIDIDO POR ½?",
-    "blocos": [
-     {
-      "tempo": "3–11 s",
-      "cena": "tela",
-      "fala": "Pausa o vídeo e pensa rápido: quanto é 4 dividido por meio? Muita gente responde 2 sem pensar. Mas tá errado!",
-      "quadro": "4 ÷ ½ = ?",
-      "texto_tela": "4 DIVIDIDO POR ½"
-     },
-     {
-      "tempo": "11–21 s",
-      "cena": "tela",
-      "fala": "Repara só: dividir por meio é a mesma coisa que multiplicar por 2! Quantas metades cabem em 4 inteiros? Cabem 8. Então 4 dividido por meio dá 8.",
-      "quadro": "4 ÷ ½ = 4 × 2 = 8",
-      "texto_tela": "RESPOSTA = 8"
-     },
-     {
-      "tempo": "21–31 s",
-      "cena": "tela",
-      "fala": "Pai véi, esse tipo de raciocínio rápido salva você na hora da ansiedade. Por isso eu criei o Quiz Relâmpago no meu app.",
-      "quadro": "QUIZ RELÂMPAGO",
-      "texto_tela": "RACIOCÍNIO RÁPIDO"
-     },
-     {
-      "tempo": "31–39 s",
-      "cena": "tela",
-      "fala": "São várias perguntas diretas contra o relógio pra treinar sua mente a não cair em pegadinha.",
-      "quadro": "CONTRA O RELÓGIO",
-      "texto_tela": "TREINE A VELOCIDADE"
-     },
-     {
-      "tempo": "39–45 s",
-      "cena": "tela",
-      "fala": "Você acertou essa de primeira? Comenta aí! O link do app tá na bio pra você treinar no quiz. E segue o Delmão Simplifica aí!",
-      "quadro": "LINK NA BIO",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Você pensou que dava 2 ou acertou o 8 de primeira? Seja sincero nos comentários!",
-    "duracao": "45 s",
-    "legenda": "Cuidado com a pegadinha da divisão por fração! 🧠\nNo Quiz Relâmpago do app você treina seu raciocínio contra o tempo pra não travar nas contas.\nLink do app na bio!\n\n#shorts #matematica #raciociniologico #desafio #app"
-   }
-  },
-  {
-   "id": "2026-12-10-3",
-   "criado": "2026-12-11T02:32:27.357Z",
-   "modelo": "gemini-3.5-flash",
-   "angulo": "CIÊNCIA DO ESTUDO",
-   "recurso": "Trilha de estudo com lições, vidas e CONFERIR",
-   "conteudo": {
-    "tema": "App · Trilha de Estudo",
-    "nota_viral": 9,
-    "por_que": "Explica o conceito pedagógico de aprender por pequenas etapas diárias e apresenta a trilha interativa do aplicativo.",
-    "ganchos": [
-     "Seu cérebro odeia estudar matemática por duas horas seguidas.",
-     "O jeito errado de tentar aprender matemática do zero.",
-     "Por que lições curtas fazem você aprender muito mais rápido?"
-    ],
-    "texto_capa": "O JEITO CERTO DE ESTUDAR",
-    "blocos": [
-     {
-      "tempo": "3–12 s",
-      "cena": "tela",
-      "fala": "Tentar engolir um assunto inteiro de uma vez só cansa e não fixa. O cérebro aprende muito melhor em lições curtas e focadas.",
-      "quadro": "12/18",
-      "texto_tela": "LIÇÕES CURTAS E FOCADAS"
-     },
-     {
-      "tempo": "12–22 s",
-      "cena": "tela",
-      "fala": "Olha essa simplificação: 12 sobre 18. Em vez de sofrer, divide em cima e embaixo por 6. Deu 2 terços, acabou! Simples assim.",
-      "quadro": "(12÷6) / (18÷6) = 2/3",
-      "texto_tela": "12/18 = 2/3"
-     },
-     {
-      "tempo": "22–31 s",
-      "cena": "tela",
-      "fala": "Ficou arretado, né? No meu app a matéria é toda organizada em uma trilha de bolinhas, aula por aula.",
-      "quadro": "TRILHA DE ESTUDOS",
-      "texto_tela": "PASSO A PASSO NA TRILHA"
-     },
-     {
-      "tempo": "31–39 s",
-      "cena": "tela",
-      "fala": "Você faz lições curtas de 12 perguntas, tem 5 vidas pra jogar e aperta o botão CONFERIR pra ver a explicação na hora.",
-      "quadro": "LIÇÕES DE 12 QUESTÕES",
-      "texto_tela": "APRENDA JOGANDO"
-     },
-     {
-      "tempo": "39–45 s",
-      "cena": "tela",
-      "fala": "Quer testar essa trilha hoje? Comenta aí o que achou! O link do app tá na bio. E segue o Delmão Simplifica pra não perder nada!",
-      "quadro": "LINK NA BIO",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Quantas lições de matemática você consegue fazer por dia? Me conta aqui nos comentários!",
-    "duracao": "45 s",
-    "legenda": "Estudar matemática não precisa ser chato nem cansativo! 💡\nAprenda no seu ritmo com a trilha de lições curtas no app do Delmão.\nLink do app na bio!\n\n#shorts #matematica #estudos #dicas #revisao"
    }
   }
  ]
