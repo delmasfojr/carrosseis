@@ -109,12 +109,26 @@ const CSS = `
 #resolver .banco .linha{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
 #resolver .banco input[type=color]{width:54px;height:38px;border:0;padding:0;background:none}
 #resolver.cheia .topo,#resolver.cheia #rposi,#resolver.cheia .acoes,#resolver.cheia .aviso{display:none!important}
-#resolver.cheia #rferr{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:4px 6px;gap:5px}
-#resolver.cheia #rferr button{padding:6px 9px;font-size:12px;flex:none}
-#resolver.cheia #rferr .cor{width:28px;height:28px}
-#resolver:not(.cheia) #rparar{display:none!important}
-#resolver.cheia #rcheia{order:-2}
-#resolver.cheia #rparar{order:-3}
+/* barra da lousa em 3 grupos fixos (escrever · cores · lousa): quebram por grupo, nunca botão por botão */
+#resolver #rferr{gap:6px 14px;padding:6px 8px}
+#resolver .rgrp{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+#resolver #rg-escrever button{min-width:46px;min-height:44px;font-size:18px;padding:6px 10px}
+#resolver #rg-escrever #resp{font-size:14px}
+#resolver #rg-escrever #rcolar{font-size:14px}
+#resolver #rg-lousa button{min-height:42px;padding:6px 11px}
+#resolver #rcheia{font-size:18px;min-width:46px}
+#resolver.cheia #rferr{padding:4px 6px 6px;gap:5px 12px}
+#resolver.cheia #rcheia{font-size:14px}
+#resolver:not(.cheia) #rg-parar{display:none!important}
+#resolver #rg-parar:has(#rparar[hidden]){display:none}
+#resolver .rmais{position:absolute;right:10px;bottom:10px;background:#1b2433;border-radius:16px;padding:12px 14px;box-shadow:0 8px 30px #000a;z-index:4;width:min(94%,320px);display:grid;gap:8px}
+#resolver .rmais h4{margin:0 0 2px;font:700 12px 'Open Sans',sans-serif;opacity:.7;text-transform:uppercase}
+#resolver .rmais>button{text-align:left;padding:12px;font-size:15px}
+#resolver .rmais .linha{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:4px}
+#resolver .rmais .linha span{font-size:12px;opacity:.7}
+#resolver #rmaisb.on{background:${LAR}}
+@media (max-width:420px){#resolver .rgrp{gap:5px}#resolver .cor{width:32px;height:32px}#resolver #rg-lousa button{padding:6px 8px}#resolver #rant,#resolver #rprox{min-width:34px;padding:6px 4px}#resolver #rnum{min-width:28px}#resolver #rmaisb .rot{display:none}#resolver #rmaisb{min-width:44px;font-size:18px}}
+@media (max-width:380px){#resolver #rg-lousa{gap:3px}#resolver #rg-lousa button{padding:6px 6px}#resolver #rmaisb,#resolver #rcheia{min-width:40px}#resolver.cheia #rferr{padding:4px 4px 6px}}
 #resolver .palco{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
 #resolver canvas{max-width:100%;max-height:100%;aspect-ratio:9/16;touch-action:none;background:${CREME};border-radius:6px}
 #resolver .rec{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:#D62828;padding:3px 10px;border-radius:20px;font:700 13px sans-serif;pointer-events:none}
@@ -158,10 +172,17 @@ export async function abrir(dados) {
   ui = document.createElement('div'); ui.id = 'resolver';
   ui.innerHTML = `
     <div class="rbar topo"><button id="rx">✕</button><div class="rtit"></div><button id="rgab">👁 Gabarito</button></div>
-    <div class="palco"><canvas width="${W}" height="${H}"></canvas><div class="rec" hidden>● REC 0:00</div></div>
+    <div class="palco"><canvas width="${W}" height="${H}"></canvas><div class="rec" hidden>● REC 0:00</div>
+      <div class="rmais" id="rmais" hidden><h4>Mais opções da lousa</h4>
+        <button id="rq" class="on" title="mostrar ou esconder a questão em cima da lousa">🙈 Esconder questão</button>
+        <button id="rfundo" title="fundo da lousa"></button>
+        <button id="rauto" title="ligado: todo desenho grande vira forma ao soltar a caneta. Desligado: segure a caneta parada no fim do traço">📐 Formas: segurar</button>
+        <div class="linha"><span>Dica: dois dedos dão zoom na lousa.</span><button id="rmfecha">Fechar</button></div></div></div>
     <div class="rbar" id="rferr" hidden>
-      <button id="rparar" class="grava" hidden>⏹ Parar</button><button id="rtipo" title="tipo de caneta (toque de novo para trocar)">🖊️</button><span id="rcores"></span><button id="rbanco" title="banco de cores">🎨</button>
-      <button id="resp" title="espessura da caneta"><i class="bol"></i><span></span></button><button id="rborr" title="borracha (toque de novo: tipo e tamanho)">🧽</button><button id="rlaco" title="laço: selecionar para mover, girar, aumentar, trocar a cor, copiar ou apagar">➰</button><button id="rcolar" title="colar o que foi copiado" hidden>📌 Colar</button><button id="rdesf" title="desfazer">↶</button><button id="rrefaz" title="refazer">↷</button><button id="rfundo" title="fundo da lousa"></button><button id="rzoom" title="voltar ao tamanho normal">🔍 1×</button><button id="rant">◀</button><span id="rnum">1/1</span><button id="rprox">▶</button><button id="rpag">📄 Nova</button><button id="rq" class="on" title="mostrar ou esconder a questão em cima da lousa">🙈 Esconder questão</button><button id="ramp" title="questão em tela cheia, para riscar nela">🔎 Questão grande</button><button id="rauto" title="ligado: todo desenho grande vira forma ao soltar a caneta. Desligado: segure a caneta parada no fim do traço">📐 Formas: segurar</button><button id="rcheia" title="esconde as barras e aumenta a lousa">⛶ Tela cheia</button>
+      <div class="rgrp" id="rg-parar"><button id="rparar" class="grava" hidden>⏹ Parar</button></div>
+      <div class="rgrp" id="rg-escrever"><button id="rtipo" title="tipo de caneta (toque de novo para trocar)">🖊️</button><button id="rborr" title="borracha (toque de novo: tipo e tamanho)">🧽</button><button id="rlaco" title="laço: selecionar para mover, girar, aumentar, trocar a cor, copiar ou apagar">➰</button><button id="resp" title="espessura da caneta"><i class="bol"></i><span></span></button><button id="rcolar" title="colar o que foi copiado" hidden>📌 Colar</button><button id="rdesf" title="desfazer">↶</button><button id="rrefaz" title="refazer">↷</button></div>
+      <div class="rgrp" id="rg-cores"><span id="rcores"></span><button id="rbanco" title="banco de cores">🎨</button></div>
+      <div class="rgrp" id="rg-lousa"><button id="rant">◀</button><span id="rnum">1/1</span><button id="rprox">▶</button><button id="rpag" title="nova página">📄＋</button><button id="ramp" title="questão em tela cheia, para riscar nela">🔎 Questão</button><button id="rzoom" title="voltar ao tamanho normal" hidden>🔍 1×</button><button id="rmaisb" title="mais opções da lousa">⋯<span class="rot"> Mais</span></button><button id="rcheia" title="esconde as barras e aumenta a lousa">⛶</button></div>
     </div>
     <div class="rbar" id="rposi"><button data-pos="0">⬆️ Em cima</button><button data-pos="0.5">↕️ Meio</button><button data-pos="1">⬇️ Embaixo</button><button id="rtmenos" title="diminuir o cartão da questão (ou faça pinça com dois dedos)">➖</button><button id="rtam" title="voltar ao tamanho normal">100%</button><button id="rtmais" title="aumentar o cartão da questão (ou faça pinça com dois dedos)">➕</button><button id="rqvis" class="on" title="a questão entra ou sai com o efeito escolhido (sai no vídeo)">🙈 Tirar questão</button><button id="refeito" title="efeito da questão (toque para trocar e ver)"></button></div>
     <div class="rbar acoes">
@@ -209,6 +230,8 @@ export async function abrir(dados) {
   $('#rborr').onclick = () => borracha ? abrirBorracha() : definirModo('borracha');
   $('#rlaco').onclick = () => definirModo(modoLaco ? 'tinta' : 'laco');
   $('#rcolar').onclick = colar;
+  $('#rmaisb').onclick = () => { const ab = $('#rmais').hidden; fecharJanelas(); if (ab) { $('#rmais').hidden = false; $('#rmaisb').classList.add('on'); } };
+  $('#rmfecha').onclick = fecharMais;
   $('#rdesf').onclick = desfazer;
   $('#rrefaz').onclick = refazer;
   $('#rfundo').onclick = () => {
@@ -490,7 +513,7 @@ function riscosQuestao(c, x0, y0, iw, ih, comAtual) {
 function ampliar(v) {
   ampliada = !!v && !!img.naturalWidth;
   ultToque = performance.now();
-  const b = ui && $('#ramp'); if (b) { b.textContent = ampliada ? '↩ Voltar à lousa' : '🔎 Questão grande'; b.classList.toggle('on', ampliada); }
+  const b = ui && $('#ramp'); if (b) { b.textContent = ampliada ? '↩ Voltar à lousa' : '🔎 Questão'; b.classList.toggle('on', ampliada); }
   // o laço e o fundo são da lousa; na questão grande ficam desligados
   if (ampliada) { limparSel(true); if (modoLaco) definirModo('tinta'); }
   ui && ['#rant', '#rprox', '#rpag', '#rzoom', '#rq', '#rlaco', '#rfundo', '#rcolar'].forEach(s => $(s).disabled = ampliada || (s === '#rant' && pag === 0) || (s === '#rprox' && pag === paginas.length - 1));
@@ -502,7 +525,7 @@ const LH = () => H - Q_H;
 function limitarVista() {
   vz = Math.min(4, Math.max(1, vz));
   vx = Math.min(W - W / vz, Math.max(0, vx)); vy = Math.min(LH() - LH() / vz, Math.max(0, vy));
-  const b = ui && $('#rzoom'); if (b) b.textContent = '🔍 ' + (Math.round(vz * 10) / 10).toString().replace('.', ',') + '×';
+  const b = ui && $('#rzoom'); if (b) { b.textContent = '🔍 ' + (Math.round(vz * 10) / 10).toString().replace('.', ',') + '× ↺'; b.hidden = vz < 1.01; }
 }
 function paraPagina(p) { return [p[0] / vz + vx, (p[1] - Q_H) / vz + vy + Q_H, p[2]]; }
 function aplicarVista(c) {
@@ -842,7 +865,8 @@ function definirModo(m) {
   $('#rcolar').hidden = !clip || !clip.length;
   marcarCor();
 }
-function fecharJanelas() { ui.querySelectorAll('.banco, .espessura').forEach(d => d.remove()); }
+function fecharJanelas() { ui.querySelectorAll('.banco, .espessura').forEach(d => d.remove()); fecharMais(); }
+function fecharMais() { const m = ui && $('#rmais'); if (m) { m.hidden = true; $('#rmaisb').classList.remove('on'); } }
 function abrirTipos() {
   const ja = $('.tipos'); fecharJanelas(); if (ja) return;
   const d = document.createElement('div'); d.className = 'banco tipos';
@@ -1105,7 +1129,8 @@ function escalaCam() {
 function telaCheia(v) {
   if (!ui) return;
   ui.classList.toggle('cheia', !!v);
-  $('#rcheia').textContent = v ? '↙ Sair' : '⛶ Tela cheia';
+  $('#rcheia').textContent = v ? 'Sair' : '⛶';
+  $('#rcheia').title = v ? 'sair da tela cheia' : 'tela cheia: esconde o resto e aumenta a lousa';
   try {
     if (v && !document.fullscreenElement) ui.requestFullscreen?.({navigationUI: 'hide'})?.catch(() => {});
     if (!v && document.fullscreenElement) document.exitFullscreen().catch(() => {});
