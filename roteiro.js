@@ -712,7 +712,7 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
     basicas: {arq: 'basicas.json', pasta: 'basicas', rotA: 'Assunto', rotN: 'Dificuldade',
       expl: 'Matemática básica, do fundamental II às bancas de concurso, separada por ASSUNTO (cada questão aparece num assunto só): as das NOSSAS listas (Bloco 01 e Matemática Básica) e as questões novas em card. A dificuldade vai de ★ (pra quem está aprendendo) a ★★★. O vídeo segue o NOSSO gabarito comentado: a IA não resolve, só transforma em roteiro.'},
     em: {arq: 'em.json', pasta: 'cards', rotA: 'Assunto', rotN: 'Dificuldade',
-      expl: 'Questões NOVAS de ensino médio, feitas para o formato 9:16: enunciado curto, situação do dia a dia, alternativas em fichas. A dificuldade vai de ★ (pra quem está chegando) a ★★★ (pra quem gosta de desafio).'},
+      expl: 'Questões de ensino médio em card 9:16: as NOSSAS (novas, enunciado curto, situação do dia a dia, alternativas em fichas) e as REAIS de vestibular (FUVEST, por enquanto, transcritas da prova, com a figura original quando há; gabarito oficial). Em <b>Quais questões</b> escolha só as nossas, só as de vestibular ou uma banca. A dificuldade vai de ★ (pra quem está chegando) a ★★★ (pra quem gosta de desafio).'},
     conc: {arq: 'concq.json', pasta: 'concq', rotA: 'Assunto', rotN: 'Banca',
       expl: 'Questões REAIS das provas de concurso que temos (FGV, Vunesp, Cebraspe e Cesgranrio, 2023–2026), separadas por ASSUNTO, cada uma no card 9:16 com o recorte original da prova. O gabarito vem do PDF da banca: nas da Vunesp, Cebraspe e Cesgranrio ele foi conferido; nas da FGV, confira (às vezes o caderno publicado não é o do gabarito). Toque em <b>🎬 Fazer vídeo</b>: a IA resolve (tem de bater com o gabarito oficial), escreve o roteiro e desenha a figura.'},
     vest: {arq: 'vest.json', pasta: 'cards', rotA: 'Assunto', rotN: 'Banca',
@@ -728,7 +728,10 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
   const ESTR = n => '★'.repeat(n) + '☆'.repeat(3 - n);
   const bancoQ = {};
   let fazendoQuestao = false, qMostrar = 20;
-  const fonteQ = () => ({enem: 'enem', em: 'em', conc: 'conc', vest: 'vest'})[localStorage.getItem('qfonte')] || 'basicas';
+  const fonteQ = () => ({enem: 'enem', em: 'em', conc: 'conc', vest: 'em'})[localStorage.getItem('qfonte')] || 'basicas';
+  /* as questões de vestibular (vest.json) moram dentro da aba Ensino médio: cada uma leva vest: 1 e é tratada como 'vest' */
+  const fonteDe = (f, q) => q && q.vest ? 'vest' : f;
+  const origemQ = q => q.vest ? 'vest:' + q.banca : 'novas';
   const ehFB = q => String(q.id).startsWith('FB');   // questão nova de matemática básica (em card), dentro da aba Básicas
   async function carregarQuestoes(f) {
     if (!bancoQ[f]) {
@@ -741,6 +744,10 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
         const novas = await fetch(BASE + 'fund.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : []).catch(() => []);
         bancoQ[f] = bancoQ[f].filter(q => !String(q.tex || '').includes('\\item') && !q.repetida).concat(novas.filter(q => !q.repetida))
           .sort((a, b) => (a.ordem || '').localeCompare(b.ordem || '') || a.estrelas - b.estrelas);
+      }
+      if (f === 'em' && !bancoQ[f].some(q => q.vest)) {   // (o some evita somar 2 vezes se a aba abrir duas vezes seguidas)
+        const vest = await fetch(BASE + 'vest.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : []).catch(() => []);
+        if (!bancoQ[f].some(q => q.vest)) bancoQ[f] = bancoQ[f].concat(vest.map(q => ({...q, vest: 1})));
       }
     }
     return bancoQ[f];
@@ -756,14 +763,29 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
     if (!bancoQ[f]) $('#vlista').innerHTML = '<p class="dica">Abrindo o banco de questões…</p>';
     let qs;
     try { qs = await carregarQuestoes(f); } catch (e) { $('#vlista').innerHTML = `<p class="dica">${esc(e.message)}</p>`; return; }
-    const selA = $('#qassunto'), selN = $('#qano'), chk = $('#qesconder'), chkF = $('#qescfeitas');
-    const grupo = q => f === 'vest' ? q.assunto : f === 'conc' ? q.tema : f === 'enem' ? q.aula : tipoEM(f) ? (q.assunto || q.tema) : (q.ordem || q.lista),
+    const selA = $('#qassunto'), selN = $('#qano'), chk = $('#qesconder'), chkF = $('#qescfeitas'), selO = $('#qorigem');
+    // 🎯 Ensino médio: filtro "Quais questões" (as nossas × as de vestibular, ou uma banca)
+    $('#qorigemcx').hidden = f !== 'em';
+    if (f === 'em') {
+      if (selO.dataset.fonte !== f) {
+        selO.dataset.fonte = f;
+        const nV = qs.filter(q => q.vest).length, bancas = [...new Set(qs.filter(q => q.vest).map(q => q.banca))].sort();
+        selO.innerHTML = `<option value="">Todas (${qs.length})</option><option value="novas">🎯 Só as nossas (${qs.length - nV})</option>` +
+          `<option value="vest">🎓 Só de vestibular (${nV})</option>` +
+          (bancas.length > 1 ? bancas.map(b => `<option value="vest:${esc(b)}">🎓 ${esc(b)} (${qs.filter(q => q.vest && q.banca === b).length})</option>`).join('') : '');
+        selO.value = localStorage.getItem('qorigem') || ''; if (selO.selectedIndex < 0) selO.value = '';
+      }
+      const o = selO.value;
+      if (o) qs = qs.filter(q => o === 'novas' ? !q.vest : o === 'vest' ? q.vest : origemQ(q) === o);
+    }
+    const grupo = q => f === 'vest' ? q.assunto : f === 'conc' ? q.tema : f === 'enem' ? q.aula : tipoEM(f) ? (q.assunto || q.tema).toLowerCase() : (q.ordem || q.lista),
       sub = q => f === 'conc' || f === 'vest' ? q.banca : f === 'enem' ? String(q.ano) : f === 'basicas' || tipoEM(f) ? ESTR(q.estrelas || 1) : q.nivel;
-    if (selA.dataset.fonte !== f) {
-      selA.dataset.fonte = f;
+    const chaveF = f + '|' + (f === 'em' ? selO.value : '');   // trocar "Quais questões" refaz a lista de assuntos e níveis
+    if (selA.dataset.fonte !== chaveF) {
+      selA.dataset.fonte = chaveF;
       const por = new Map();
       qs.forEach(q => { const g = grupo(q); if (!por.has(g)) por.set(g, {nome: f === 'enem' || f === 'conc' || f === 'vest' ? q.assunto : tipoEM(f) || q.assunto ? (q.assunto || q.tema) : `${g.replace(/^A/, 'Aula ')} · ${q.tema}`, n: 0, aula: q.aula}); por.get(g).n++; });
-      const ordem = f === 'conc' || f === 'vest' ? [...por] : f === 'enem' ? [...por].sort((a, b) => a[0].localeCompare(b[0])) : tipoEM(f) ? [...por].sort((a, b) => a[1].aula.localeCompare(b[1].aula)) : [...por].sort((a, b) => a[0].localeCompare(b[0]));
+      const ordem = f === 'conc' || f === 'vest' ? [...por] : f === 'enem' ? [...por].sort((a, b) => a[0].localeCompare(b[0])) : tipoEM(f) ? [...por].sort((a, b) => (a[1].aula || '99').localeCompare(b[1].aula || '99') || a[1].nome.localeCompare(b[1].nome)) : [...por].sort((a, b) => a[0].localeCompare(b[0]));
       selA.innerHTML = `<option value="">Todos os assuntos</option>` + ordem.map(([k, x]) => `<option value="${k}">${esc(x.nome)} (${x.n})</option>`).join('');
       const subs = [...new Set(qs.map(sub))];
       if (f === 'enem') subs.sort((a, b) => b - a);
@@ -775,6 +797,7 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
       chk.checked = localStorage.getItem('qesconder') !== '0';
       chkF.checked = localStorage.getItem('qescfeitas') === '1';
     }
+    selO.onchange = () => { localStorage.setItem('qorigem', selO.value); mostrarQuestoes(); };
     selA.onchange = selN.onchange = chk.onchange = chkF.onchange = () => {
       localStorage.setItem('qassunto-' + f, selA.value); localStorage.setItem('qano-' + f, selN.value); localStorage.setItem('qesconder', chk.checked ? '1' : '0'); localStorage.setItem('qescfeitas', chkF.checked ? '1' : '0');
       mostrarQuestoes();
@@ -789,8 +812,8 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
       escondidas = [nFeitas ? `${nFeitas} já viraram vídeo` : '', nEu ? `${nEu} você já fez` : ''].filter(Boolean).join(' · '),
       nFeitasEu = doFiltro.filter(q => feitasEu.has(q.id)).length;
     if (!lista_.length) { $('#vlista').innerHTML = `<p class="dica">Nenhuma questão aqui${escondidas ? ` (escondidas: ${escondidas})` : ''}. Troque o filtro.</p>`; return; }
-    const titulo = q => f === 'vest' ? `${q.banca} ${q.ano} · Questão ${q.n}${q.adaptada ? ' (adaptada)' : ''}` : f === 'conc' ? `${q.banca} ${q.ano} · ${q.prova} · Questão ${q.n}` : f === 'enem' ? `ENEM ${q.ano} · Questão ${q.q}` : f === 'em' ? `Ensino médio · ${q.id}` : f === 'fund' || ehFB(q) ? `Matemática básica · ${q.id}` : `${q.lista.replace(/^A/, 'Aula ')} · Questão ${q.q}`;
-    const linhas = q => f === 'vest' ? `<small>${esc(q.assunto)} · ${ESTR(q.estrelas)}</small><small>Gabarito oficial: ${esc(q.gab)}${q.adaptada ? ' · texto resumido para o card' : ''}</small>` : f === 'conc' ? `<small>${esc(q.assunto)}${q.cobra ? ' · ' + esc(q.cobra) : ''} · ${ESTR(q.estrelas)}</small><small>${q.conferir ? 'Gabarito da banca (a conferir)' : 'Gabarito oficial'}: ${esc(q.gab)}</small>`
+    const titulo = q => fonteDe(f, q) === 'vest' ? `${q.banca} ${q.ano} · Questão ${q.n}${q.adaptada ? ' (adaptada)' : ''}` : f === 'conc' ? `${q.banca} ${q.ano} · ${q.prova} · Questão ${q.n}` : f === 'enem' ? `ENEM ${q.ano} · Questão ${q.q}` : f === 'em' ? `Ensino médio · ${q.id}` : f === 'fund' || ehFB(q) ? `Matemática básica · ${q.id}` : `${q.lista.replace(/^A/, 'Aula ')} · Questão ${q.q}`;
+    const linhas = q => fonteDe(f, q) === 'vest' ? `<small>${esc(q.assunto)} · ${ESTR(q.estrelas)}</small><small>Gabarito oficial: ${esc(q.gab)}${q.adaptada ? ' · texto resumido para o card' : ''}</small>` : f === 'conc' ? `<small>${esc(q.assunto)}${q.cobra ? ' · ' + esc(q.cobra) : ''} · ${ESTR(q.estrelas)}</small><small>${q.conferir ? 'Gabarito da banca (a conferir)' : 'Gabarito oficial'}: ${esc(q.gab)}</small>`
       : f === 'enem' ? `<small>${esc(q.assunto)} · ${esc(q.cobra)}</small><small>Gabarito: ${esc(q.gab)}${q.extraoficial ? ' (extraoficial)' : ''}</small>`
       : f === 'em' ? `<small>${esc(q.tema)} · Aula ${esc(q.aula)} · ${ESTR(q.estrelas)}</small><small>Gabarito: ${esc(q.gab)}</small>`
       : f === 'fund' || ehFB(q) ? `<small>${esc(q.assunto || q.tema)} · ${ESTR(q.estrelas)}</small><small>Gabarito: ${esc(q.gab)}</small>`
@@ -822,7 +845,7 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
       const q = qs.find(x => x.id === b.dataset.caneta);
       if (!window.Resolver) return alert('A lousa ainda está carregando. Tente de novo em 1 segundo.');
       window.Resolver.abrir({id: q.id, img: imgQ(f, q), titulo: titulo(q),
-        gabarito: f === 'vest' ? window.Resolver.latexLegivel(q.res) : f === 'conc' ? `Letra ${q.gab} (${q.conferir ? 'gabarito da banca, a conferir' : 'gabarito oficial'})` : f === 'enem' ? `Letra ${q.gab}${q.extraoficial ? ' (extraoficial)' : ''}` : window.Resolver.latexLegivel(q.res),
+        gabarito: fonteDe(f, q) === 'vest' ? window.Resolver.latexLegivel(q.res) : f === 'conc' ? `Letra ${q.gab} (${q.conferir ? 'gabarito da banca, a conferir' : 'gabarito oficial'})` : f === 'enem' ? `Letra ${q.gab}${q.extraoficial ? ' (extraoficial)' : ''}` : window.Resolver.latexLegivel(q.res),
         aoFim: () => mostrarQuestoes()});
     });
     if ($('#qmais')) $('#qmais').onclick = () => mostrarQuestoes(true);
@@ -831,6 +854,7 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
     if (fazendoQuestao) return;
     const q = (bancoQ[f] || []).find(x => x.id === id);
     if (!q) return;
+    f = fonteDe(f, q);   // questão de vestibular dentro da aba Ensino médio
     if (!chave()) { tela('config'); return alert('Primeiro cole a sua chave do Gemini.'); }
     fazendoQuestao = true;
     const antes = botao.textContent; botao.disabled = true; botao.textContent = '⏳ Montando o roteiro… (1 a 2 min)';
