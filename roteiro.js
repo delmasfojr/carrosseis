@@ -255,9 +255,9 @@ ${res ? `4. NÃO RESOLVA SOZINHO. A resolução CERTA, conferida pelo professor,
       aviso('📄 Lendo o arquivo…');
       const {questao, roteiros, partes} = await pedirPdf(arquivo, numero, pagina, obs, res, extra.gab || '');
       const conteudo = roteiros[0];
-      const bq = extra.enem || extra.basica || extra.concurso || extra.em;
+      const bq = extra.enem || extra.basica || extra.concurso || extra.em || extra.vest;
       const item = {id: `${Date.now()}-0`, criado: new Date().toISOString(), link: '',
-        assunto: extra.enem ? `ENEM ${extra.enem.ano} · Questão ${numero} · ${extra.enem.assunto}` : extra.concurso ? `${extra.concurso.banca} ${extra.concurso.ano} · Questão ${numero} · ${extra.concurso.assunto}` : extra.basica ? `${extra.basica.lista.replace(/^A/, 'Aula ')} · Questão ${numero} · ${extra.basica.tema}` : extra.em ? `${extra.em.id.startsWith('FB') ? 'Matemática básica' : 'Ensino médio'} · ${extra.em.id} · ${extra.em.tema}` : `Questão ${numero} de ${arquivo.name}`,
+        assunto: extra.vest ? `${extra.vest.banca} ${extra.vest.ano} · Questão ${numero} · ${extra.vest.assunto}` : extra.enem ? `ENEM ${extra.enem.ano} · Questão ${numero} · ${extra.enem.assunto}` : extra.concurso ? `${extra.concurso.banca} ${extra.concurso.ano} · Questão ${numero} · ${extra.concurso.assunto}` : extra.basica ? `${extra.basica.lista.replace(/^A/, 'Aula ')} · Questão ${numero} · ${extra.basica.tema}` : extra.em ? `${extra.em.id.startsWith('FB') ? 'Matemática básica' : 'Ensino médio'} · ${extra.em.id} · ${extra.em.tema}` : `Questão ${numero} de ${arquivo.name}`,
         ...(bq ? {questaoBanco: bq.id} : {}),
         conteudo, gancho: 0, visual: true, edicao: {soVoz: true}, questao,
         enunciado: [questao.enunciado, questao.alternativas, questao.figura_descricao ? 'FIGURA: ' + questao.figura_descricao : ''].filter(Boolean).join('\n')};
@@ -715,6 +715,8 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
       expl: 'Questões NOVAS de ensino médio, feitas para o formato 9:16: enunciado curto, situação do dia a dia, alternativas em fichas. A dificuldade vai de ★ (pra quem está chegando) a ★★★ (pra quem gosta de desafio).'},
     conc: {arq: 'concq.json', pasta: 'concq', rotA: 'Assunto', rotN: 'Banca',
       expl: 'Questões REAIS das provas de concurso que temos (FGV, Vunesp, Cebraspe e Cesgranrio, 2023–2026), separadas por ASSUNTO, cada uma no card 9:16 com o recorte original da prova. O gabarito vem do PDF da banca: nas da Vunesp, Cebraspe e Cesgranrio ele foi conferido; nas da FGV, confira (às vezes o caderno publicado não é o do gabarito). Toque em <b>🎬 Fazer vídeo</b>: a IA resolve (tem de bater com o gabarito oficial), escreve o roteiro e desenha a figura.'},
+    vest: {arq: 'vest.json', pasta: 'cards', rotA: 'Assunto', rotN: 'Banca',
+      expl: 'Questões REAIS de vestibular (FUVEST, por enquanto), transcritas da prova para o card 9:16, com a figura original quando há. Separadas por ASSUNTO; filtre pela banca. O gabarito é o oficial da banca (conferido resolvendo a questão). Toque em <b>🎬 Fazer vídeo</b>: o vídeo segue a nossa resolução comentada.'},
     fund: {arq: 'fund.json', pasta: 'cards', rotA: 'Assunto', rotN: 'Dificuldade',
       expl: 'Questões NOVAS de matemática básica, no estilo das provas de ensino fundamental II e das bancas de concurso (nível médio): inteiros, frações, decimais, potências, raízes, medidas, áreas, sequências e os problemas clássicos. Quase todas ★ e ★★, em card 9:16.'},
   };
@@ -726,7 +728,7 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
   const ESTR = n => '★'.repeat(n) + '☆'.repeat(3 - n);
   const bancoQ = {};
   let fazendoQuestao = false, qMostrar = 20;
-  const fonteQ = () => ({enem: 'enem', em: 'em', conc: 'conc'})[localStorage.getItem('qfonte')] || 'basicas';
+  const fonteQ = () => ({enem: 'enem', em: 'em', conc: 'conc', vest: 'vest'})[localStorage.getItem('qfonte')] || 'basicas';
   const ehFB = q => String(q.id).startsWith('FB');   // questão nova de matemática básica (em card), dentro da aba Básicas
   async function carregarQuestoes(f) {
     if (!bancoQ[f]) {
@@ -755,19 +757,19 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
     let qs;
     try { qs = await carregarQuestoes(f); } catch (e) { $('#vlista').innerHTML = `<p class="dica">${esc(e.message)}</p>`; return; }
     const selA = $('#qassunto'), selN = $('#qano'), chk = $('#qesconder'), chkF = $('#qescfeitas');
-    const grupo = q => f === 'conc' ? q.tema : f === 'enem' ? q.aula : tipoEM(f) ? (q.assunto || q.tema) : (q.ordem || q.lista),
-      sub = q => f === 'conc' ? q.banca : f === 'enem' ? String(q.ano) : f === 'basicas' || tipoEM(f) ? ESTR(q.estrelas || 1) : q.nivel;
+    const grupo = q => f === 'vest' ? q.assunto : f === 'conc' ? q.tema : f === 'enem' ? q.aula : tipoEM(f) ? (q.assunto || q.tema) : (q.ordem || q.lista),
+      sub = q => f === 'conc' || f === 'vest' ? q.banca : f === 'enem' ? String(q.ano) : f === 'basicas' || tipoEM(f) ? ESTR(q.estrelas || 1) : q.nivel;
     if (selA.dataset.fonte !== f) {
       selA.dataset.fonte = f;
       const por = new Map();
-      qs.forEach(q => { const g = grupo(q); if (!por.has(g)) por.set(g, {nome: f === 'enem' || f === 'conc' ? q.assunto : tipoEM(f) || q.assunto ? (q.assunto || q.tema) : `${g.replace(/^A/, 'Aula ')} · ${q.tema}`, n: 0, aula: q.aula}); por.get(g).n++; });
-      const ordem = f === 'conc' ? [...por] : f === 'enem' ? [...por].sort((a, b) => a[0].localeCompare(b[0])) : tipoEM(f) ? [...por].sort((a, b) => a[1].aula.localeCompare(b[1].aula)) : [...por].sort((a, b) => a[0].localeCompare(b[0]));
+      qs.forEach(q => { const g = grupo(q); if (!por.has(g)) por.set(g, {nome: f === 'enem' || f === 'conc' || f === 'vest' ? q.assunto : tipoEM(f) || q.assunto ? (q.assunto || q.tema) : `${g.replace(/^A/, 'Aula ')} · ${q.tema}`, n: 0, aula: q.aula}); por.get(g).n++; });
+      const ordem = f === 'conc' || f === 'vest' ? [...por] : f === 'enem' ? [...por].sort((a, b) => a[0].localeCompare(b[0])) : tipoEM(f) ? [...por].sort((a, b) => a[1].aula.localeCompare(b[1].aula)) : [...por].sort((a, b) => a[0].localeCompare(b[0]));
       selA.innerHTML = `<option value="">Todos os assuntos</option>` + ordem.map(([k, x]) => `<option value="${k}">${esc(x.nome)} (${x.n})</option>`).join('');
       const subs = [...new Set(qs.map(sub))];
       if (f === 'enem') subs.sort((a, b) => b - a);
-      if (f === 'conc') subs.sort();
+      if (f === 'conc' || f === 'vest') subs.sort();
       if (tipoEM(f) || f === 'basicas') subs.sort().reverse();
-      selN.innerHTML = `<option value="">${f === 'enem' ? 'Todos os anos' : f === 'conc' ? 'Todas as bancas' : 'Todos os níveis'}</option>` + subs.map(a => `<option>${esc(a)}</option>`).join('');
+      selN.innerHTML = `<option value="">${f === 'enem' ? 'Todos os anos' : f === 'conc' || f === 'vest' ? 'Todas as bancas' : 'Todos os níveis'}</option>` + subs.map(a => `<option>${esc(a)}</option>`).join('');
       selA.value = localStorage.getItem('qassunto-' + f) || ''; selN.value = localStorage.getItem('qano-' + f) || '';
       if (selA.selectedIndex < 0) selA.value = ''; if (selN.selectedIndex < 0) selN.value = '';
       chk.checked = localStorage.getItem('qesconder') !== '0';
@@ -787,8 +789,8 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
       escondidas = [nFeitas ? `${nFeitas} já viraram vídeo` : '', nEu ? `${nEu} você já fez` : ''].filter(Boolean).join(' · '),
       nFeitasEu = doFiltro.filter(q => feitasEu.has(q.id)).length;
     if (!lista_.length) { $('#vlista').innerHTML = `<p class="dica">Nenhuma questão aqui${escondidas ? ` (escondidas: ${escondidas})` : ''}. Troque o filtro.</p>`; return; }
-    const titulo = q => f === 'conc' ? `${q.banca} ${q.ano} · ${q.prova} · Questão ${q.n}` : f === 'enem' ? `ENEM ${q.ano} · Questão ${q.q}` : f === 'em' ? `Ensino médio · ${q.id}` : f === 'fund' || ehFB(q) ? `Matemática básica · ${q.id}` : `${q.lista.replace(/^A/, 'Aula ')} · Questão ${q.q}`;
-    const linhas = q => f === 'conc' ? `<small>${esc(q.assunto)}${q.cobra ? ' · ' + esc(q.cobra) : ''} · ${ESTR(q.estrelas)}</small><small>${q.conferir ? 'Gabarito da banca (a conferir)' : 'Gabarito oficial'}: ${esc(q.gab)}</small>`
+    const titulo = q => f === 'vest' ? `${q.banca} ${q.ano} · Questão ${q.n}` : f === 'conc' ? `${q.banca} ${q.ano} · ${q.prova} · Questão ${q.n}` : f === 'enem' ? `ENEM ${q.ano} · Questão ${q.q}` : f === 'em' ? `Ensino médio · ${q.id}` : f === 'fund' || ehFB(q) ? `Matemática básica · ${q.id}` : `${q.lista.replace(/^A/, 'Aula ')} · Questão ${q.q}`;
+    const linhas = q => f === 'vest' ? `<small>${esc(q.assunto)} · ${ESTR(q.estrelas)}</small><small>Gabarito oficial: ${esc(q.gab)}</small>` : f === 'conc' ? `<small>${esc(q.assunto)}${q.cobra ? ' · ' + esc(q.cobra) : ''} · ${ESTR(q.estrelas)}</small><small>${q.conferir ? 'Gabarito da banca (a conferir)' : 'Gabarito oficial'}: ${esc(q.gab)}</small>`
       : f === 'enem' ? `<small>${esc(q.assunto)} · ${esc(q.cobra)}</small><small>Gabarito: ${esc(q.gab)}${q.extraoficial ? ' (extraoficial)' : ''}</small>`
       : f === 'em' ? `<small>${esc(q.tema)} · Aula ${esc(q.aula)} · ${ESTR(q.estrelas)}</small><small>Gabarito: ${esc(q.gab)}</small>`
       : f === 'fund' || ehFB(q) ? `<small>${esc(q.assunto || q.tema)} · ${ESTR(q.estrelas)}</small><small>Gabarito: ${esc(q.gab)}</small>`
@@ -820,7 +822,7 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
       const q = qs.find(x => x.id === b.dataset.caneta);
       if (!window.Resolver) return alert('A lousa ainda está carregando. Tente de novo em 1 segundo.');
       window.Resolver.abrir({id: q.id, img: imgQ(f, q), titulo: titulo(q),
-        gabarito: f === 'conc' ? `Letra ${q.gab} (${q.conferir ? 'gabarito da banca, a conferir' : 'gabarito oficial'})` : f === 'enem' ? `Letra ${q.gab}${q.extraoficial ? ' (extraoficial)' : ''}` : window.Resolver.latexLegivel(q.res),
+        gabarito: f === 'vest' ? window.Resolver.latexLegivel(q.res) : f === 'conc' ? `Letra ${q.gab} (${q.conferir ? 'gabarito da banca, a conferir' : 'gabarito oficial'})` : f === 'enem' ? `Letra ${q.gab}${q.extraoficial ? ' (extraoficial)' : ''}` : window.Resolver.latexLegivel(q.res),
         aoFim: () => mostrarQuestoes()});
     });
     if ($('#qmais')) $('#qmais').onclick = () => mostrarQuestoes(true);
@@ -852,6 +854,15 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
           + 'frases curtas e claras (até 22 palavras por bloco), em português falado, sem emojis e sem símbolos (escreva "vezes", "dividido por", "por cento", "igual a"). '
           + 'Os números e as contas também aparecem na tela (quadro). O gancho: uma pergunta curta que desafia.', '',
           {gab: q.gab, concurso: {id: q.id, banca: q.banca, ano: q.ano, n: q.n, gab: q.gab, assunto: q.assunto, cobra: q.cobra, texto: q.texto}});
+      } else if (f === 'vest') {
+        const arq = new File([blob], `${q.banca} ${q.ano} - Questão ${q.n}.jpg`, {type: 'image/jpeg'});
+        await gerarPdf(arq, q.n, '', `É a questão ${q.n} da prova REAL de vestibular ${q.banca} ${q.ano} (prova_citada = "${q.banca} ${q.ano}"). ` +
+          `Assunto: ${q.assunto}. Dificuldade: ${q.estrelas} de 3 estrelas. Gabarito oficial: letra ${q.gab}. A imagem é o card com a questão inteira, com as alternativas. ` +
+          `O enunciado em LaTeX (para ler sem erro; se faltar figura, vale a imagem): """${q.tex}"""\n` +
+          'Fale para quem vai prestar vestibular e rola o Reels: gancho que desafia ("essa caiu na FUVEST"), resolução clara, passo a passo, mostrando o porquê.' + '\nO VÍDEO É NARRADO por uma voz sintética (robô), SEM legenda, com música baixinha. Escreva cada fala para ser OUVIDA: '
+          + 'frases curtas e claras (até 22 palavras por bloco), em português falado, sem emojis e sem símbolos (escreva "vezes", "dividido por", "por cento", "igual a"). '
+          + 'Os números e as contas também aparecem na tela (quadro). O gancho: uma pergunta curta que desafia.',
+          q.res, {vest: q, gab: q.gab});
       } else if (tipoEM(f) || ehFB(q)) {
         const fund = f !== 'em';
         const arq = new File([blob], `${fund ? 'Matemática básica' : 'Ensino médio'} ${q.id}.jpg`, {type: 'image/jpeg'});
