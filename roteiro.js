@@ -789,8 +789,8 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
       escondidas = [nFeitas ? `${nFeitas} já viraram vídeo` : '', nEu ? `${nEu} você já fez` : ''].filter(Boolean).join(' · '),
       nFeitasEu = doFiltro.filter(q => feitasEu.has(q.id)).length;
     if (!lista_.length) { $('#vlista').innerHTML = `<p class="dica">Nenhuma questão aqui${escondidas ? ` (escondidas: ${escondidas})` : ''}. Troque o filtro.</p>`; return; }
-    const titulo = q => f === 'vest' ? `${q.banca} ${q.ano} · Questão ${q.n}` : f === 'conc' ? `${q.banca} ${q.ano} · ${q.prova} · Questão ${q.n}` : f === 'enem' ? `ENEM ${q.ano} · Questão ${q.q}` : f === 'em' ? `Ensino médio · ${q.id}` : f === 'fund' || ehFB(q) ? `Matemática básica · ${q.id}` : `${q.lista.replace(/^A/, 'Aula ')} · Questão ${q.q}`;
-    const linhas = q => f === 'vest' ? `<small>${esc(q.assunto)} · ${ESTR(q.estrelas)}</small><small>Gabarito oficial: ${esc(q.gab)}</small>` : f === 'conc' ? `<small>${esc(q.assunto)}${q.cobra ? ' · ' + esc(q.cobra) : ''} · ${ESTR(q.estrelas)}</small><small>${q.conferir ? 'Gabarito da banca (a conferir)' : 'Gabarito oficial'}: ${esc(q.gab)}</small>`
+    const titulo = q => f === 'vest' ? `${q.banca} ${q.ano} · Questão ${q.n}${q.adaptada ? ' (adaptada)' : ''}` : f === 'conc' ? `${q.banca} ${q.ano} · ${q.prova} · Questão ${q.n}` : f === 'enem' ? `ENEM ${q.ano} · Questão ${q.q}` : f === 'em' ? `Ensino médio · ${q.id}` : f === 'fund' || ehFB(q) ? `Matemática básica · ${q.id}` : `${q.lista.replace(/^A/, 'Aula ')} · Questão ${q.q}`;
+    const linhas = q => f === 'vest' ? `<small>${esc(q.assunto)} · ${ESTR(q.estrelas)}</small><small>Gabarito oficial: ${esc(q.gab)}${q.adaptada ? ' · texto resumido para o card' : ''}</small>` : f === 'conc' ? `<small>${esc(q.assunto)}${q.cobra ? ' · ' + esc(q.cobra) : ''} · ${ESTR(q.estrelas)}</small><small>${q.conferir ? 'Gabarito da banca (a conferir)' : 'Gabarito oficial'}: ${esc(q.gab)}</small>`
       : f === 'enem' ? `<small>${esc(q.assunto)} · ${esc(q.cobra)}</small><small>Gabarito: ${esc(q.gab)}${q.extraoficial ? ' (extraoficial)' : ''}</small>`
       : f === 'em' ? `<small>${esc(q.tema)} · Aula ${esc(q.aula)} · ${ESTR(q.estrelas)}</small><small>Gabarito: ${esc(q.gab)}</small>`
       : f === 'fund' || ehFB(q) ? `<small>${esc(q.assunto || q.tema)} · ${ESTR(q.estrelas)}</small><small>Gabarito: ${esc(q.gab)}</small>`
@@ -856,7 +856,7 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
           {gab: q.gab, concurso: {id: q.id, banca: q.banca, ano: q.ano, n: q.n, gab: q.gab, assunto: q.assunto, cobra: q.cobra, texto: q.texto}});
       } else if (f === 'vest') {
         const arq = new File([blob], `${q.banca} ${q.ano} - Questão ${q.n}.jpg`, {type: 'image/jpeg'});
-        await gerarPdf(arq, q.n, '', `É a questão ${q.n} da prova REAL de vestibular ${q.banca} ${q.ano} (prova_citada = "${q.banca} ${q.ano}"). ` +
+        await gerarPdf(arq, q.n, '', `É a questão ${q.n} da prova REAL de vestibular ${q.banca} ${q.ano} (prova_citada = "${q.banca} ${q.ano}")${q.adaptada ? ', com o texto RESUMIDO para o card (os dados e o gabarito são os da prova; diga "adaptada da ' + q.banca + '")' : ''}. ` +
           `Assunto: ${q.assunto}. Dificuldade: ${q.estrelas} de 3 estrelas. Gabarito oficial: letra ${q.gab}. A imagem é o card com a questão inteira, com as alternativas. ` +
           `O enunciado em LaTeX (para ler sem erro; se faltar figura, vale a imagem): """${q.tex}"""\n` +
           'Fale para quem vai prestar vestibular e rola o Reels: gancho que desafia ("essa caiu na FUVEST"), resolução clara, passo a passo, mostrando o porquê.' + '\nO VÍDEO É NARRADO por uma voz sintética (robô), SEM legenda, com música baixinha. Escreva cada fala para ser OUVIDA: '
