@@ -1,8 +1,9 @@
 {
-  "atualizado": "2026-12-19",
+  "atualizado": "2026-12-25",
   "macetes": [
     {
       "id": "mac01-porcentagem-10",
+      "nivel": "basica",
       "assunto": "Porcentagem",
       "titulo": "Porcentagem de cabeça: comece pelos 10%",
       "gancho": "Calcular 35% de 240 sem calculadora em 5 segundos? Bora!",
@@ -25,6 +26,7 @@
     },
     {
       "id": "mac02-porcentagem-1-5-50",
+      "nivel": "basica",
       "assunto": "Porcentagem",
       "titulo": "As porcentagens que já vêm prontas: 50%, 25%, 20%, 12,5%",
       "gancho": "Tem porcentagem que você nem precisa calcular: é só dividir.",
@@ -48,6 +50,7 @@
     },
     {
       "id": "mac03-porcentagem-troca",
+      "nivel": "basica",
       "assunto": "Porcentagem",
       "titulo": "O truque da troca: 8% de 50 = 50% de 8",
       "gancho": "8% de 50 parece difícil. Mas e se eu te disser que é igual a 50% de 8?",
@@ -69,6 +72,7 @@
     },
     {
       "id": "mac04-fator-multiplicativo",
+      "nivel": "basica",
       "assunto": "Porcentagem",
       "titulo": "Aumento e desconto numa conta só: o fator",
       "gancho": "Dois descontos de 10% dão 20% de desconto? Não! E eu te mostro por quê.",
@@ -92,6 +96,7 @@
     },
     {
       "id": "mac05-quanto-por-cento",
+      "nivel": "basica",
       "assunto": "Porcentagem",
       "titulo": "Quanto por cento é? Faça a fração virar /100",
       "gancho": "Acertou 18 de 60 questões. Quantos por cento é isso? Sem regra de três!",
@@ -114,6 +119,7 @@
     },
     {
       "id": "mac06-vezes-11",
+      "nivel": "basica",
       "assunto": "Multiplicação",
       "titulo": "Multiplicar por 11: abre e soma no meio",
       "gancho": "63 vezes 11 de cabeça? Abre o número no meio e pronto.",
@@ -135,6 +141,7 @@
     },
     {
       "id": "mac07-vezes-5",
+      "nivel": "basica",
       "assunto": "Multiplicação",
       "titulo": "Vezes 5 é metade de vezes 10",
       "gancho": "Multiplicar por 5 é a coisa mais fácil do mundo. Olha o atalho.",
@@ -157,6 +164,7 @@
     },
     {
       "id": "mac08-vezes-9",
+      "nivel": "basica",
       "assunto": "Multiplicação",
       "titulo": "Vezes 9 e vezes 99: multiplica por 10 e tira um",
       "gancho": "9 vezes 47? Esquece a tabuada: faz 470 menos 47.",
@@ -178,6 +186,7 @@
     },
     {
       "id": "mac09-perto-de-100",
+      "nivel": "basica",
       "assunto": "Multiplicação",
       "titulo": "Números perto de 100: 97 × 96 em segundos",
       "gancho": "97 vezes 96 de cabeça. Parece mágica, mas é só ver quanto falta pra 100.",
@@ -200,6 +209,7 @@
     },
     {
       "id": "mac10-terminado-em-5",
+      "nivel": "basica",
       "assunto": "Potenciação",
       "titulo": "Quadrado de número terminado em 5",
       "gancho": "35 ao quadrado? 1225. E eu fiz de cabeça. Te ensino.",
@@ -221,6 +231,7 @@
     },
     {
       "id": "mac11-divisibilidade-3-9",
+      "nivel": "basica",
       "assunto": "Divisibilidade",
       "titulo": "Divide por 3? Divide por 9? Soma os algarismos",
       "gancho": "2871 divide por 9? Descobre em 3 segundos sem fazer a conta.",
@@ -242,6 +253,7 @@
     },
     {
       "id": "mac12-comparar-fracoes",
+      "nivel": "basica",
       "assunto": "Frações",
       "titulo": "Qual fração é maior? Multiplica em cruz",
       "gancho": "3/5 ou 4/7: qual é maior? Sem tirar MMC!",
@@ -262,6 +274,7 @@
     },
     {
       "id": "mac13-dividir-por-decimal",
+      "nivel": "basica",
       "assunto": "Números decimais",
       "titulo": "Dividir por 0,5 é dobrar",
       "gancho": "7 dividido por 0,5 dá 3,5? Errado! Dá 14.",
@@ -283,6 +296,7 @@
     },
     {
       "id": "mac14-soma-de-gauss",
+      "nivel": "basica",
       "assunto": "Sequências",
       "titulo": "Somar de 1 a 100 em segundos (o truque do Gauss)",
       "gancho": "Somar todos os números de 1 a 100? Um menino de 9 anos fez em segundos.",
@@ -303,6 +317,7 @@
     },
     {
       "id": "mac15-regra-de-tres-unidade",
+      "nivel": "basica",
       "assunto": "Razão e proporção",
       "titulo": "Regra de três sem regra de três: ache quanto vale 1",
       "gancho": "3 kg custam R$ 12. Quanto custam 7 kg? Sem montar regra de três.",
@@ -320,6 +335,466 @@
         ["Agora é só multiplicar: 7 vezes 4, 28 reais."],
         ["Às vezes nem precisa achar o 1.", "5 canetas custam 8 reais. 15 canetas é o triplo: 24 reais."],
         ["Só cuidado: isso vale quando as duas coisas crescem juntas.", "Salva e segue que amanhã tem mais macete!"]
+      ]
+    },
+    {
+      "id": "mac16-soma-e-produto",
+      "nivel": "medio",
+      "assunto": "Equação do 2º grau",
+      "titulo": "Equação do 2º grau sem Bhaskara: soma e produto",
+      "gancho": "Dá pra achar as raízes dessa equação sem Bhaskara, só de olhar.",
+      "macete": ["Confira se o número na frente do x² é 1.", "Soma das raízes: o número do x com o sinal trocado. Produto: o número sozinho.", "Ache dois números com essa soma e esse produto, começando pelo produto."],
+      "exemplos": [
+        {"conta": "x² − 7x + 10 = 0", "passos": "soma 7, produto 10 → 2 e 5"},
+        {"conta": "x² − 9x + 20 = 0", "passos": "soma 9, produto 20 → 4 e 5"},
+        {"conta": "x² − 2x − 15 = 0", "passos": "soma 2, produto −15 → 5 e −3"}
+      ],
+      "porque": "Se as raízes são r e s, a equação é (x − r)(x − s) = x² − (r + s)x + rs.",
+      "cuidado": "O sinal da soma é trocado: em x² − 7x + 10, a soma é +7, não −7.",
+      "blocos": [
+        ["Dá pra achar as raízes dessa equação sem Bhaskara, só de olhar."],
+        ["x ao quadrado menos 7x mais 10, igual a zero.", "Quero dois números de soma 7 e produto 10."],
+        ["Começa pelo produto. 1 e 10? A soma é 11, não serve.", "2 e 5? Soma 7. Achei as raízes!"],
+        ["Onde o povo erra: na equação tá menos 7, mas a soma é mais 7. O sinal troca!"],
+        ["E só usa assim quando não tem número na frente do x ao quadrado."],
+        ["Tenta essa: x ao quadrado menos 9x mais 20.", "Comenta aí as duas raízes e segue o Delmão Simplifica."]
+      ]
+    },
+    {
+      "id": "mac17-vertice-meio-das-raizes",
+      "nivel": "medio",
+      "assunto": "Função quadrática",
+      "titulo": "Vértice da parábola: é o meio das raízes",
+      "gancho": "O ponto mais alto da parábola fica bem no meio das raízes.",
+      "macete": ["Ache as duas raízes.", "Some e divida por 2: esse é o x do vértice.", "Quer o valor máximo ou mínimo? Troque esse x na função."],
+      "exemplos": [
+        {"conta": "L(x) = −(x − 2)(x − 10)", "passos": "raízes 2 e 10 → x = 6 → L(6) = −(4)(−4) = 16"},
+        {"conta": "Raízes −1 e 5", "passos": "(−1 + 5) ÷ 2 = 2"},
+        {"conta": "y = x² − 8x", "passos": "raízes 0 e 8 → x = 4 → y = 16 − 32 = −16"}
+      ],
+      "porque": "A parábola é simétrica: o eixo passa pelo vértice e fica à mesma distância das duas raízes.",
+      "cuidado": "A média dá o x do vértice. O valor máximo ou mínimo é o y. E, se não houver raiz real, use x = −b/(2a).",
+      "blocos": [
+        ["Quer o lucro máximo sem decorar fórmula de vértice? Olha pras raízes."],
+        ["O lucro é uma parábola virada pra baixo.", "E ele zera quando eu vendo a 2 reais e a 10 reais."],
+        ["A parábola é igualzinha dos dois lados, né?", "Então o ponto mais alto fica no meio do caminho."],
+        ["2 mais 10, 12. Metade, 6.", "O lucro é máximo vendendo a 6 reais."],
+        ["Só que 6 é o preço. Se pedirem o lucro, coloca o 6 na função."],
+        ["E com raízes menos 1 e 5, onde fica o vértice?", "Comenta aí e segue o Delmão Simplifica."]
+      ]
+    },
+    {
+      "id": "mac18-seno-cosseno-na-mao",
+      "nivel": "medio",
+      "assunto": "Trigonometria",
+      "titulo": "Seno e cosseno na palma da mão",
+      "gancho": "A tabela de seno e cosseno tá na sua mão esquerda. Literalmente.",
+      "macete": ["Mão esquerda aberta, palma virada para você. Do mindinho ao polegar: 0°, 30°, 45°, 60°, 90°.", "Dobre o dedo do ângulo. Dedos do lado do mindinho: seno. Do lado do polegar: cosseno.", "O valor é a raiz dessa quantidade, dividida por 2."],
+      "exemplos": [
+        {"conta": "sen 30°", "passos": "1 dedo do lado do mindinho → √1/2 = 1/2"},
+        {"conta": "cos 30°", "passos": "3 dedos do lado do polegar → √3/2"},
+        {"conta": "sen 60°", "passos": "3 dedos do lado do mindinho → √3/2"}
+      ],
+      "porque": "Os senos de 0°, 30°, 45°, 60° e 90° são √0/2, √1/2, √2/2, √3/2 e √4/2, e o cosseno é a mesma fila ao contrário.",
+      "cuidado": "O dedo dobrado não entra na conta. E tem de ser a mão esquerda com a palma virada para você.",
+      "blocos": [
+        ["A tabela de seno e cosseno tá na sua mão esquerda. Olha só."],
+        ["Palma virada pra você.", "Mindinho é 0, depois 30, 45, 60, e o polegar é 90 graus."],
+        ["Quer 30 graus? Dobra o segundo dedo.", "Do lado do mindinho sobrou 1 dedo. Esse é o seno: raiz de 1 sobre 2, que é meio."],
+        ["Do lado do polegar sobraram 3. Esse é o cosseno: raiz de 3 sobre 2."],
+        ["O dedo dobrado não conta, viu?"],
+        ["Faz com 60 graus e comenta quanto deu o seno.", "E segue o Delmão Simplifica, que a gente vai junto."]
+      ]
+    },
+    {
+      "id": "mac19-diagonais",
+      "nivel": "medio",
+      "assunto": "Geometria plana",
+      "titulo": "Diagonais de um polígono sem desenhar nada",
+      "gancho": "Quantas diagonais tem um polígono de 10 lados? Nem tenta desenhar.",
+      "macete": ["Tire 3 do número de lados.", "Multiplique pelo número de lados.", "Divida por 2."],
+      "exemplos": [
+        {"conta": "10 lados", "passos": "10 − 3 = 7 → 10 × 7 = 70 → 70 ÷ 2 = 35"},
+        {"conta": "Hexágono", "passos": "6 − 3 = 3 → 6 × 3 = 18 → 18 ÷ 2 = 9"},
+        {"conta": "Octógono", "passos": "8 − 3 = 5 → 8 × 5 = 40 → 40 ÷ 2 = 20"}
+      ],
+      "porque": "De cada vértice não sai diagonal para ele mesmo nem para os 2 vizinhos: sobram n − 3. Cada diagonal foi contada nas duas pontas, por isso se divide por 2.",
+      "cuidado": "Não esqueça de dividir por 2 no final: sem isso, cada diagonal é contada duas vezes.",
+      "blocos": [
+        ["Quantas diagonais tem um polígono de 10 lados? Nem tenta desenhar."],
+        ["Fica parado num vértice só.", "Pra ele mesmo não dá pra ligar. E pros dois vizinhos é lado, não é diagonal."],
+        ["Então de 10 eu tiro 3. Sobram 7 diagonais saindo dali."],
+        ["São 10 vértices, cada um com 7. Dá 70.", "Só que aí eu contei cada diagonal duas vezes, uma em cada ponta."],
+        ["Divide por 2: 35 diagonais.", "Quem esquece essa parte marca 70 e vai embora feliz."],
+        ["E o hexágono, quantas tem?", "Comenta aí e segue o Delmão Simplifica, que amanhã tem mais."]
+      ]
+    },
+    {
+      "id": "mac20-345-disfarcado",
+      "nivel": "medio",
+      "assunto": "Geometria plana",
+      "titulo": "O triângulo 3, 4, 5 disfarçado",
+      "gancho": "Tem um triângulo que vive se disfarçando na prova. Aprende a reconhecer.",
+      "macete": ["Num triângulo retângulo, divida os dois lados conhecidos pelo mesmo número.", "Os catetos viraram 3 e 4? A hipotenusa é 5.", "Multiplique de volta pelo mesmo número."],
+      "exemplos": [
+        {"conta": "Catetos 9 e 12", "passos": "é 3 × (3 e 4) → hipotenusa 3 × 5 = 15"},
+        {"conta": "Catetos 30 e 40", "passos": "é 10 × (3 e 4) → hipotenusa 50"},
+        {"conta": "Cateto 15, hipotenusa 25", "passos": "é 5 × (3 e 5) → outro cateto 5 × 4 = 20"}
+      ],
+      "porque": "3² + 4² = 5² e, multiplicando os três lados pelo mesmo número k, a igualdade continua: (3k)² + (4k)² = (5k)².",
+      "cuidado": "O 5 é sempre a hipotenusa. Se os catetos forem 3 e 5, a hipotenusa não é 4: é √34.",
+      "blocos": [
+        ["Tem um triângulo que vive se disfarçando na prova. Repara."],
+        ["Triângulo retângulo, catetos 9 e 12. Quanto mede a hipotenusa?", "Peraí, não eleva nada ao quadrado ainda."],
+        ["9 é 3 vezes 3. 12 é 3 vezes 4.", "É o triângulo 3, 4, 5, só que aumentado 3 vezes."],
+        ["Então a hipotenusa é 3 vezes 5, que dá 15. Acabou."],
+        ["Só cuidado com uma coisa: o 5 é sempre a hipotenusa.", "Se os catetos forem 3 e 5, aí não tem atalho, vai no Pitágoras."],
+        ["Agora você: catetos 30 e 40.", "Comenta a hipotenusa e segue o Delmão Simplifica."]
+      ]
+    },
+    {
+      "id": "mac21-dobrou-o-lado",
+      "nivel": "medio",
+      "assunto": "Semelhança",
+      "titulo": "Dobrou o tamanho, a área não dobra",
+      "gancho": "Uma pizza de 40 centímetros é igual a duas de 20? Não chega nem perto.",
+      "macete": ["Veja por quanto o comprimento foi multiplicado.", "Área: eleve esse número ao quadrado.", "Volume: eleve ao cubo."],
+      "exemplos": [
+        {"conta": "Pizza de 20 cm para 40 cm", "passos": "comprimento × 2 → área × 2² = × 4"},
+        {"conta": "Lado do quadrado triplicou", "passos": "área × 3² = × 9"},
+        {"conta": "Aresta do cubo dobrou", "passos": "volume × 2³ = × 8"}
+      ],
+      "porque": "A área multiplica duas medidas, e as duas crescem; o volume multiplica três. Por isso k² e k³.",
+      "cuidado": "Só vale quando todas as medidas crescem na mesma proporção. Se dobrar só a base do retângulo, a área apenas dobra.",
+      "blocos": [
+        ["Uma pizza de 40 centímetros é igual a duas de 20? Não chega nem perto."],
+        ["O diâmetro dobrou, só que a pizza cresceu na largura e no comprimento."],
+        ["Então a área dobra duas vezes: 2 vezes 2, 4.", "Uma pizza de 40 vale quatro de 20!"],
+        ["Serve pra qualquer figura que aumenta por igual.", "Triplicou o lado do quadrado? A área fica 9 vezes maior."],
+        ["No volume são três dobras: 2 vezes 2 vezes 2, 8."],
+        ["Marca aquele amigo que sempre pede duas pequenas.", "E segue o Delmão Simplifica, que tem mais macete desse."]
+      ]
+    },
+    {
+      "id": "mac22-pelo-menos-um",
+      "nivel": "medio",
+      "assunto": "Probabilidade",
+      "titulo": "“Pelo menos um”: calcule o contrário",
+      "gancho": "Apareceu “pelo menos um” na probabilidade? Calcula o contrário.",
+      "macete": ["Troque a pergunta: qual a chance de não acontecer nenhuma vez?", "Calcule essa chance.", "Faça 1 menos o resultado."],
+      "exemplos": [
+        {"conta": "3 moedas, pelo menos uma cara", "passos": "nenhuma cara = 1/2 × 1/2 × 1/2 = 1/8 → 1 − 1/8 = 7/8"},
+        {"conta": "2 dados, pelo menos um 6", "passos": "nenhum 6 = 5/6 × 5/6 = 25/36 → 1 − 25/36 = 11/36"},
+        {"conta": "4 moedas, pelo menos uma cara", "passos": "nenhuma = 1/16 → 1 − 1/16 = 15/16"}
+      ],
+      "porque": "Ou acontece pelo menos uma vez, ou não acontece nenhuma: as duas chances somam 1.",
+      "cuidado": "O contrário de “pelo menos um” é “nenhum”, e não “só um”.",
+      "blocos": [
+        ["Apareceu “pelo menos um” na probabilidade? Calcula o contrário."],
+        ["Jogo 3 moedas. Qual a chance de sair pelo menos uma cara?", "Pode sair uma, duas ou três. Já deu preguiça, né?"],
+        ["Então vira a pergunta: qual a chance de não sair nenhuma?", "Aí é coroa, coroa e coroa. Meio vezes meio vezes meio, 1 oitavo."],
+        ["O resto todo tem pelo menos uma cara.", "1 menos 1 oitavo, 7 oitavos."],
+        ["E não cai nessa: o contrário de pelo menos um é nenhum. Não é só um."],
+        ["Tenta com 4 moedas e comenta quanto deu.", "Segue o Delmão Simplifica."]
+      ]
+    },
+    {
+      "id": "mac23-anagramas-letras-repetidas",
+      "nivel": "medio",
+      "assunto": "Análise combinatória",
+      "titulo": "Anagrama com letra repetida: divide pelas repetições",
+      "gancho": "Quantos anagramas tem a palavra BANANA? Se você disse 720, caiu.",
+      "macete": ["Conte as letras e faça o fatorial.", "Veja quais letras se repetem e quantas vezes.", "Divida pelo fatorial de cada repetição."],
+      "exemplos": [
+        {"conta": "BANANA", "passos": "6 letras, 3 A e 2 N → 720 ÷ (6 × 2) = 60"},
+        {"conta": "CASA", "passos": "4 letras, 2 A → 24 ÷ 2 = 12"},
+        {"conta": "ARARA", "passos": "5 letras, 3 A e 2 R → 120 ÷ (6 × 2) = 10"}
+      ],
+      "porque": "Trocar duas letras iguais de lugar não cria palavra nova; o fatorial da repetição é quantas vezes cada anagrama foi contado.",
+      "cuidado": "Letras diferentes repetidas: multiplique os fatoriais, não some. Em BANANA é 3! × 2! = 12.",
+      "blocos": [
+        ["Quantos anagramas tem a palavra BANANA? Se você disse 720, caiu."],
+        ["São 6 letras, e 6 fatorial dá 720 mesmo.", "Só que tem letra repetida aí."],
+        ["Se eu troco um A por outro A, a palavra continua igual.", "Então contei repetido."],
+        ["Aí eu divido. São 3 letras A: divide por 3 fatorial, que é 6.", "São 2 letras N: divide por 2 fatorial, que é 2."],
+        ["6 vezes 2, 12. E 720 dividido por 12 dá 60.", "De 720 pra 60, major!"],
+        ["Agora faz com a palavra CASA.", "Comenta quanto deu e segue o Delmão Simplifica."]
+      ]
+    },
+    {
+      "id": "mac24-soma-dos-impares",
+      "nivel": "medio",
+      "assunto": "Sequências",
+      "titulo": "Soma dos ímpares é sempre um quadrado",
+      "gancho": "Soma 1, 3, 5, 7, 9. Eu já sei quanto dá sem somar.",
+      "macete": ["Confira se são os ímpares seguidos, começando do 1.", "Conte quantos números são.", "Eleve essa quantidade ao quadrado."],
+      "exemplos": [
+        {"conta": "1 + 3 + 5 + 7 + 9", "passos": "5 números → 5² = 25"},
+        {"conta": "1 + 3 + 5 + … + 19", "passos": "10 números → 10² = 100"},
+        {"conta": "1 + 3 + 5 + … + 99", "passos": "(99 + 1) ÷ 2 = 50 números → 50² = 2500"}
+      ],
+      "porque": "Cada ímpar é um “L” que aumenta o quadrado: 1, depois 3 em volta (2 × 2), depois 5 em volta (3 × 3)… Na conta, n² + (2n + 1) = (n + 1)².",
+      "cuidado": "Só vale começando do 1 e sem pular nenhum ímpar. E o que vai ao quadrado é a quantidade de números, não o último.",
+      "blocos": [
+        ["1 mais 3 mais 5 mais 7 mais 9. Eu já sei quanto dá sem somar."],
+        ["São 5 números. 5 ao quadrado, 25.", "Pode conferir aí."],
+        ["Agora olha por que funciona, que é bonito demais.", "Começa com um quadradinho. Coloca 3 em volta e ele vira um quadrado de 2 por 2."],
+        ["Coloca mais 5 em volta: 3 por 3.", "Cada ímpar que chega aumenta o quadrado."],
+        ["Então os 10 primeiros ímpares somam 100.", "Só não vale pular nenhum, e tem que começar do 1."],
+        ["E os 20 primeiros, quanto dá a soma?", "Comenta aí e segue o Delmão Simplifica."]
+      ]
+    },
+    {
+      "id": "mac25-raiz-aproximada",
+      "nivel": "medio",
+      "assunto": "Radiciação",
+      "titulo": "Raiz que não é exata: chegue perto de cabeça",
+      "gancho": "Raiz de 50 sem calculadora, com erro de menos de um centésimo.",
+      "macete": ["Ache o quadrado perfeito mais perto e tire a raiz dele.", "Veja quanto sobra (ou falta) até o seu número.", "Divida essa diferença pelo dobro da raiz e some (ou tire)."],
+      "exemplos": [
+        {"conta": "√50", "passos": "49 → 7; sobra 1 → 1 ÷ 14 ≈ 0,07 → 7,07"},
+        {"conta": "√104", "passos": "100 → 10; sobra 4 → 4 ÷ 20 = 0,2 → 10,2"},
+        {"conta": "√30", "passos": "25 → 5; sobram 5 → 5 ÷ 10 = 0,5 → 5,5"}
+      ],
+      "porque": "(a + e)² = a² + 2ae + e². Com e pequeno, e² quase não pesa; então o que sobra é quase 2ae, e e ≈ sobra ÷ (2a).",
+      "cuidado": "É aproximação, não valor exato: quanto mais perto do quadrado perfeito, melhor. √30 é 5,48, e o macete dá 5,5.",
+      "blocos": [
+        ["Raiz de 50 sem calculadora? Dá pra chegar muito perto."],
+        ["Qual o quadrado perfeito mais perto de 50?", "É 49, e a raiz dele é 7. Então a resposta é 7 e um pouquinho."],
+        ["Quanto é esse pouquinho?", "De 49 pra 50 sobra 1. Divide pelo dobro do 7, que é 14."],
+        ["1 dividido por 14 dá mais ou menos 0,07.", "Então raiz de 50 é perto de 7,07."],
+        ["Na calculadora dá 7,071. Olha o tamanho do erro!", "Só lembra que é aproximação, tá?"],
+        ["Tenta a raiz de 104.", "Comenta quanto deu e segue o Delmão Simplifica."]
+      ]
+    },
+    {
+      "id": "mac26-kmh-para-ms",
+      "nivel": "medio",
+      "assunto": "Unidades de medida",
+      "titulo": "De km/h para m/s: tudo sai do 36",
+      "gancho": "Decora só uma: 36 quilômetros por hora são 10 metros por segundo.",
+      "macete": ["Guarde: 36 km/h = 10 m/s.", "Veja quantas vezes o 36 cabe na velocidade (18 é metade).", "Faça o mesmo com o 10. Se não couber certinho, divida por 3,6."],
+      "exemplos": [
+        {"conta": "72 km/h", "passos": "2 × 36 → 2 × 10 = 20 m/s"},
+        {"conta": "108 km/h", "passos": "3 × 36 → 3 × 10 = 30 m/s"},
+        {"conta": "90 km/h", "passos": "72 + 18 → 20 + 5 = 25 m/s"}
+      ],
+      "porque": "1 km/h são 1000 m em 3600 s, então para passar a m/s se divide por 3,6: 36 ÷ 3,6 = 10.",
+      "cuidado": "De km/h para m/s o número diminui (÷ 3,6). De m/s para km/h ele aumenta (× 3,6).",
+      "blocos": [
+        ["Pra passar de quilômetro por hora pra metro por segundo, decora só uma."],
+        ["36 quilômetros por hora são 10 metros por segundo.", "O resto você monta."],
+        ["72 é o dobro de 36. Então são 20 metros por segundo.", "108 é o triplo: 30."],
+        ["E 90? É 72 mais 18.", "18 é a metade de 36, então vale 5. 20 mais 5, 25."],
+        ["Se o número for feio, divide por 3,6.", "E em metro por segundo o número fica menor. Se aumentou, inverteu."],
+        ["Quanto é 54 quilômetros por hora?", "Comenta aí e segue o Delmão Simplifica."]
+      ]
+    },
+    {
+      "id": "mac27-porcentagem-de-porcentagem",
+      "nivel": "concurso",
+      "assunto": "Porcentagem",
+      "titulo": "Porcentagem de porcentagem: multiplica",
+      "gancho": "30% de 45%: a banca põe 75% nas alternativas pra ver se você cai.",
+      "macete": ["Multiplique os dois números.", "Ande a vírgula duas casas para a esquerda.", "O resultado é a porcentagem do total."],
+      "exemplos": [
+        {"conta": "30% de 45%", "passos": "30 × 45 = 1350 → 13,5%"},
+        {"conta": "20% de 60%", "passos": "20 × 60 = 1200 → 12%"},
+        {"conta": "50% de 30%", "passos": "50 × 30 = 1500 → 15%"}
+      ],
+      "porque": "a% de b% = (a/100) × (b/100) = (a × b/100)/100, ou seja, (a × b ÷ 100)%.",
+      "cuidado": "A palavra “de” manda multiplicar, não somar. E o resultado é sempre menor que as duas quando as duas são menores que 100%.",
+      "blocos": [
+        ["30% de 45% é quanto? Quem somou e disse 75 caiu."],
+        ["Imagina um concurso em que 45% dos inscritos são mulheres.", "E 30% dessas mulheres são professoras."],
+        ["Eu quero saber quanto isso dá do total de inscritos.", "É um pedaço de um pedaço, então tem que ficar menor, né?"],
+        ["Multiplica: 30 vezes 45, 1350.", "Anda a vírgula duas casas: 13,5%."],
+        ["Não precisa de total nem de regra de três.", "Viu “por cento de tantos por cento”, multiplicou."],
+        ["Agora você: 20% de 60%.", "Comenta aí e segue o Delmão Simplifica, que amanhã tem outro."]
+      ]
+    },
+    {
+      "id": "mac28-mmc-ou-mdc",
+      "nivel": "concurso",
+      "assunto": "MMC e MDC",
+      "titulo": "É de MMC ou de MDC? Olhe o que a questão quer",
+      "gancho": "Você sabe calcular MMC e MDC. O problema é saber qual usar.",
+      "macete": ["Vai se repetir e a questão quer o próximo encontro? MMC.", "Vai cortar ou separar em partes iguais, as maiores possíveis? MDC.", "Confira: o MMC nunca é menor que os números; o MDC nunca é maior."],
+      "exemplos": [
+        {"conta": "Ônibus a cada 12 e 18 min: quando saem juntos de novo?", "passos": "encontro → MMC(12, 18) = 36 min"},
+        {"conta": "Fitas de 12 m e 18 m em pedaços iguais, os maiores possíveis", "passos": "cortar → MDC(12, 18) = 6 m"},
+        {"conta": "Luzes que piscam a cada 10 s e 15 s", "passos": "encontro → MMC(10, 15) = 30 s"}
+      ],
+      "porque": "O encontro acontece num múltiplo comum dos tempos (o primeiro é o mínimo); o pedaço tem de dividir todas as medidas (o maior é o máximo divisor).",
+      "cuidado": "Não vá pela palavra “maior” ou “menor” do enunciado: pense se a resposta tem de ser maior ou menor que os números dados.",
+      "blocos": [
+        ["MMC ou MDC? Calcular você sabe. O problema é escolher, né?"],
+        ["Um ônibus sai a cada 12 minutos e outro a cada 18.", "Quando saem juntos de novo? É encontro: MMC, 36 minutos."],
+        ["Agora são fitas de 12 e de 18 metros.", "Quero cortar em pedaços iguais, os maiores possíveis."],
+        ["O pedaço tem que caber nas duas fitas. MDC: 6 metros."],
+        ["A resposta vai ser maior que os números? MMC. Menor? MDC."],
+        ["Luzes que piscam a cada 10 e a cada 15 segundos: quando piscam juntas?", "Comenta aí e segue o Delmão Simplifica."]
+      ]
+    },
+    {
+      "id": "mac29-media-trocando-elemento",
+      "nivel": "concurso",
+      "assunto": "Média",
+      "titulo": "Trocou um número? Ache a nova média sem somar tudo",
+      "gancho": "A média era 7, trocaram uma nota. Não soma tudo de novo, não.",
+      "macete": ["Veja quanto o número novo é maior (ou menor) que o antigo.", "Divida essa diferença pela quantidade de números.", "Some na média antiga (ou tire, se diminuiu)."],
+      "exemplos": [
+        {"conta": "5 notas, média 7; sai 4, entra 9", "passos": "+5 ÷ 5 = +1 → média 8"},
+        {"conta": "10 números, média 20; sai 15, entra 35", "passos": "+20 ÷ 10 = +2 → média 22"},
+        {"conta": "4 números, média 10; sai 12, entra 4", "passos": "−8 ÷ 4 = −2 → média 8"}
+      ],
+      "porque": "A soma muda exatamente a diferença entre os números; na média, essa diferença é repartida pela quantidade.",
+      "cuidado": "Só vale quando troca um pelo outro e a quantidade continua a mesma. Se só entrou ou só saiu alguém, a quantidade muda.",
+      "blocos": [
+        ["A média de 5 notas era 7, e o professor corrigiu uma delas.", "Não soma tudo de novo, não."],
+        ["A nota que era 4 virou 9. Aumentou 5 pontos."],
+        ["Esses 5 pontos vão ser repartidos entre as 5 notas.", "5 dividido por 5, 1."],
+        ["Então a média sobe 1: era 7, ficou 8. Pronto."],
+        ["Repara que eu nem sei quais são as outras notas.", "E nem preciso, porque a quantidade não mudou."],
+        ["Se são 10 números com média 20, sai o 15 e entra o 35, qual é a nova média?", "Comenta aí e segue o Delmão Simplifica."]
+      ]
+    },
+    {
+      "id": "mac30-regra-de-tres-composta",
+      "nivel": "concurso",
+      "assunto": "Razão e proporção",
+      "titulo": "Regra de três composta sem setinha",
+      "gancho": "Regra de três composta sem tabela e sem setinha pra cima e pra baixo.",
+      "macete": ["Ache quanto um faz em um dia (ou em uma hora): divida a produção por pessoas × tempo.", "Monte a situação nova com esse valor.", "Quer a produção? Multiplique. Quer o tempo ou as pessoas? Divida."],
+      "exemplos": [
+        {"conta": "4 pedreiros, 5 dias, 60 m². E 6 pedreiros em 10 dias?", "passos": "60 ÷ (4 × 5) = 3 → 3 × 6 × 10 = 180 m²"},
+        {"conta": "3 máquinas, 2 h, 120 peças. E 5 máquinas em 4 h?", "passos": "120 ÷ (3 × 2) = 20 → 20 × 5 × 4 = 400 peças"},
+        {"conta": "2 digitadores, 4 h, 80 páginas. E 3 digitadores para 150 páginas?", "passos": "80 ÷ (2 × 4) = 10 → 150 ÷ (3 × 10) = 5 h"}
+      ],
+      "porque": "Se todos trabalham no mesmo ritmo, produção = pessoas × tempo × ritmo; o ritmo de cada um não muda de uma situação para a outra.",
+      "cuidado": "Vale quando todos têm o mesmo ritmo. Se mudarem as horas por dia, elas também entram na divisão.",
+      "blocos": [
+        ["Regra de três composta sem tabela e sem setinha. Bora?"],
+        ["4 pedreiros fazem 60 metros quadrados em 5 dias.", "Quanto fazem 6 pedreiros em 10 dias?"],
+        ["Primeiro descobre quanto um pedreiro faz em um dia.", "4 vezes 5, 20. E 60 dividido por 20 dá 3 metros quadrados."],
+        ["Agora ficou fácil: são 6 pedreiros, 10 dias, cada um fazendo 3.", "6 vezes 10 vezes 3, 180 metros quadrados."],
+        ["Só tem que ser todo mundo no mesmo ritmo."],
+        ["3 máquinas fazem 120 peças em 2 horas. E 5 máquinas em 4 horas?", "Comenta aí e segue o Delmão Simplifica."]
+      ]
+    },
+    {
+      "id": "mac31-negacao-se-entao",
+      "nivel": "concurso",
+      "assunto": "Raciocínio lógico",
+      "titulo": "Negação do “se… então” não tem “se”",
+      "gancho": "A negação de “se chove, então levo guarda-chuva” não começa com “se”.",
+      "macete": ["Corte o “se” e o “então”.", "Mantenha a primeira parte igual.", "Ponha “e” e negue a segunda."],
+      "exemplos": [
+        {"conta": "Se chove, então levo guarda-chuva", "passos": "Chove e não levo guarda-chuva"},
+        {"conta": "Se estudo, então passo", "passos": "Estudo e não passo"},
+        {"conta": "Se Ana viaja, então Beto fica", "passos": "Ana viaja e Beto não fica"}
+      ],
+      "porque": "“Se p, então q” só é falsa quando p é verdadeira e q é falsa. Negar é dizer exatamente isso: p e não q.",
+      "cuidado": "“Se não chove, não levo guarda-chuva” não é a negação: é a alternativa que a banca põe para pegar você.",
+      "blocos": [
+        ["Como se nega “se chove, então levo guarda-chuva”?", "Dica: a resposta não tem “se”."],
+        ["Pensa numa promessa: “se eu ganhar o prêmio, te dou uma moto”.", "Quando é que eu menti pra você?"],
+        ["Só se eu ganhei o prêmio e não te dei a moto.", "Pronto, essa é a negação."],
+        ["Mantém a primeira, coloca o “e”, nega a segunda.", "Então fica: chove e não levo guarda-chuva."],
+        ["A banca vai colocar “se não chove, não levo”.", "Tem “se”? Tá fora."],
+        ["Nega essa: “se estudo, então passo”.", "Comenta aí e segue o Delmão Simplifica, que tem mais."]
+      ]
+    },
+    {
+      "id": "mac32-equivalencia-se-entao",
+      "nivel": "concurso",
+      "assunto": "Raciocínio lógico",
+      "titulo": "Frase equivalente ao “se… então”: volta negando",
+      "gancho": "“Se estudo, então passo.” Qual frase diz a mesma coisa?",
+      "macete": ["Jeito 1: inverta a ordem e negue as duas, mantendo o “se… então”.", "Jeito 2: negue a primeira, ponha “ou” e mantenha a segunda.", "Procure uma dessas duas nas alternativas."],
+      "exemplos": [
+        {"conta": "Se estudo, então passo (jeito 1)", "passos": "Se não passo, então não estudo"},
+        {"conta": "Se estudo, então passo (jeito 2)", "passos": "Não estudo ou passo"},
+        {"conta": "Se é gato, então mia (jeito 1)", "passos": "Se não mia, então não é gato"}
+      ],
+      "porque": "As três frases são falsas num caso só: estudo e não passo. Mesma tabela-verdade, frases equivalentes.",
+      "cuidado": "Só inverter (“se passo, então estudo”) ou só negar (“se não estudo, não passo”) não é equivalente.",
+      "blocos": [
+        ["“Se estudo, então passo.” Qual frase diz exatamente a mesma coisa?"],
+        ["Muita gente marca “se não estudo, não passo”. Tá errado!", "A frase não disse nada sobre quem não estuda."],
+        ["O certo é voltar negando.", "Começa pelo fim: se não passo, então não estudo."],
+        ["Faz sentido, né? Se quem estuda passa, quem não passou não estudou."],
+        ["E tem outra saída: nega a primeira, coloca “ou”, mantém a segunda.", "Não estudo ou passo. A banca adora essa."],
+        ["Faz a volta dessa: “se é gato, então mia”.", "Comenta aí e segue o Delmão Simplifica."]
+      ]
+    },
+    {
+      "id": "mac33-ultimo-algarismo",
+      "nivel": "concurso",
+      "assunto": "Potenciação",
+      "titulo": "Último algarismo de uma potência gigante",
+      "gancho": "Qual é o último algarismo de 2 elevado a 50? Sai em 10 segundos.",
+      "macete": ["Escreva as primeiras potências e veja quando o final começa a se repetir.", "Divida o expoente pelo tamanho do ciclo e olhe o resto.", "O resto diz a posição no ciclo. Resto 0 é o último da fila."],
+      "exemplos": [
+        {"conta": "2⁵⁰", "passos": "ciclo 2, 4, 8, 6 → 50 ÷ 4 deixa resto 2 → 4"},
+        {"conta": "3²³", "passos": "ciclo 3, 9, 7, 1 → 23 ÷ 4 deixa resto 3 → 7"},
+        {"conta": "7¹⁰⁰", "passos": "ciclo 7, 9, 3, 1 → 100 ÷ 4 deixa resto 0 → 1"}
+      ],
+      "porque": "O último algarismo de um produto só depende dos últimos algarismos dos fatores; quando um final se repete, a fila toda se repete.",
+      "cuidado": "Resto 0 não é o primeiro do ciclo: é o último.",
+      "blocos": [
+        ["Qual é o último algarismo de 2 elevado a 50? Não precisa fazer a conta."],
+        ["Olha os finais: 2, 4, 8, 16. Aí vem 32, que termina em 2 de novo.", "Então o final fica rodando: 2, 4, 8, 6."],
+        ["São 4 na fila. Divide o 50 por 4 e olha o resto.", "Dá 12 e sobram 2."],
+        ["Resto 2, segundo da fila. O último algarismo é 4."],
+        ["E se o resto for zero? Aí é o último da fila, não o primeiro."],
+        ["Tenta com 3 elevado a 23.", "Comenta o final e segue o Delmão Simplifica."]
+      ]
+    },
+    {
+      "id": "mac34-soma-e-diferenca",
+      "nivel": "concurso",
+      "assunto": "Sistemas",
+      "titulo": "Soma e diferença: ache os dois números sem sistema",
+      "gancho": "A soma é 50 e a diferença é 12. Acha os dois sem montar sistema.",
+      "macete": ["Some os dois valores dados e divida por 2: esse é o maior.", "Tire a diferença: esse é o menor.", "Confira somando os dois."],
+      "exemplos": [
+        {"conta": "Soma 50, diferença 12", "passos": "(50 + 12) ÷ 2 = 31 → 31 − 12 = 19"},
+        {"conta": "Soma 80, diferença 20", "passos": "(80 + 20) ÷ 2 = 50 → 50 − 20 = 30"},
+        {"conta": "Soma 37, diferença 5", "passos": "(37 + 5) ÷ 2 = 21 → 21 − 5 = 16"}
+      ],
+      "porque": "Se x + y = S e x − y = D, somando as duas o y some: 2x = S + D.",
+      "cuidado": "“Um tem 12 a mais que o outro” é diferença 12. “Um é o dobro do outro” não é diferença: aí o caminho é outro.",
+      "blocos": [
+        ["Duas pessoas têm 50 reais juntas. Uma tem 12 a mais que a outra.", "Quanto tem cada uma?"],
+        ["Quem divide 50 por 2 e soma 12 erra, viu?", "Aí dá 37 e 25, que passa de 50."],
+        ["Faz assim: 50 mais 12, 62. Metade, 31.", "Essa é a que tem mais."],
+        ["31 menos 12, 19. Essa é a que tem menos.", "E 31 mais 19 dá 50. Fechou."],
+        ["É como dar 12 reais pra quem tem menos: as duas ficam iguais."],
+        ["Soma 80 e diferença 20: quais são os números?", "Comenta aí e segue o Delmão Simplifica."]
+      ]
+    },
+    {
+      "id": "mac35-contar-de-um-ate-outro",
+      "nivel": "concurso",
+      "assunto": "Contagem",
+      "titulo": "De 37 até 85 são quantos números? Não é 48",
+      "gancho": "Da página 37 até a 85, quantas páginas você leu? Não foram 48.",
+      "macete": ["Último menos primeiro.", "Some 1, porque o primeiro também conta.", "Se pula de tanto em tanto, divida pelo pulo antes de somar 1."],
+      "exemplos": [
+        {"conta": "De 37 até 85", "passos": "85 − 37 = 48 → 48 + 1 = 49"},
+        {"conta": "Múltiplos de 5 de 100 até 200", "passos": "(200 − 100) ÷ 5 = 20 → 20 + 1 = 21"},
+        {"conta": "Postes a cada 10 m em 100 m, com poste nas duas pontas", "passos": "100 ÷ 10 = 10 → 10 + 1 = 11"}
+      ],
+      "porque": "A subtração conta os passos entre os números; a quantidade de números é sempre um a mais que a de passos.",
+      "cuidado": "Só some 1 se os dois extremos entram. Em volta de uma praça (caminho fechado), o número de postes é igual ao de espaços: não some.",
+      "blocos": [
+        ["Você leu da página 37 até a 85. Quantas páginas foram? Não foram 48."],
+        ["Testa com um caso pequeno: da 3 até a 5.", "É a 3, a 4 e a 5. São três páginas, só que 5 menos 3 dá 2."],
+        ["A subtração come a primeira página.", "Por isso você soma 1 no final."],
+        ["85 menos 37, 48. Mais 1, 49 páginas."],
+        ["Com poste numa rua reta é igual: 100 metros, um a cada 10, com poste nas duas pontas, são 11."],
+        ["E de 12 até 40, são quantos números?", "Comenta aí e segue o Delmão Simplifica, que tem mais."]
       ]
     }
   ]

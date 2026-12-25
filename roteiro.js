@@ -655,10 +655,9 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
   const PROVA = /enem|vestibular|concurso|quest[ãa]o|JEE|SAT|lista de exerc|resolvid[ao]s? passo/i;
   const FORA = new Set(['10', '20', '17', '2', '15', '19', '23', '24']);  // categorias do YouTube que não são aula: música, jogos, esportes, carros, animais, viagem, humor, entretenimento
   const MATEMATICA = /matem|math|n[úu]mero|number|teorema|theorem|conjectur|hip[óo]tese|hypothesis|equa[çc]|equation|geometr|[áa]lgebra|algebra|primo|prime|infinit|paradox|probabil|fractal|fibonacci|\bpi\b|riemann|euler|gauss|ramanujan|fermat|galois|g[öo]del|cantor|noether|topolog|cripto|crypto|l[óo]gica|logic|prova|proof|collatz|goldbach|\bzero\b|c[áa]lculo|calculus|teoria|theory|fields|p vs|p versus/i;
-  const modoV = () => { const m = localStorage.getItem('vmodo'); return m === 'curioso' || m === 'questoes' ? m : 'virais'; };
+  const modoV = () => { const m = localStorage.getItem('vmodo'); return ['curioso', 'questoes', 'macetes'].includes(m) ? m : 'virais'; };
   const guardaV = () => modoV() === 'curioso' ? 'curiosos' : 'virais';
-  const subC = () => localStorage.getItem('csub') === 'macetes' ? 'macetes' : 'youtube';
-  const emMacetes = () => modoV() === 'curioso' && subC() === 'macetes';
+  const emMacetes = () => modoV() === 'macetes';
   const vistos = () => new Set(ler('vistos', []));
   function aplicarModoV() {
     const c = modoV() === 'curioso';
@@ -671,12 +670,11 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
     const qz = modoV() === 'questoes';
     $('#vsoquestoes').hidden = !qz; $('#vbusca').hidden = qz;
     if (qz) { $('#vsovirais').hidden = $('#vsocurioso').hidden = true; $('#vexpl').textContent = 'Vídeo resolvendo uma questão, sem você aparecer: a questão da prova na tela, a resolução se desenhando e a sua voz.'; }
-    $('#csub').hidden = !c;
-    document.querySelectorAll('#csub button').forEach(b => b.classList.toggle('on', b.dataset.cs === subC()));
+    $('#vsomacetes').hidden = !emMacetes();
     if ($('#vduracaow')) $('#vduracaow').hidden = emMacetes();  // macete já vem com o roteiro pronto
     if (emMacetes()) {
-      $('#vsocurioso').hidden = $('#vbusca').hidden = true;
-      $('#vexpl').innerHTML = 'Aulinhas curtas de <b>macetes de matemática básica</b>, com o roteiro de fala pronto. Toque em <b>🎙️ Gravar</b> e leia no teleprompter.';
+      $('#vsovirais').hidden = $('#vbusca').hidden = true;
+      $('#vexpl').innerHTML = 'Aulinhas curtas de <b>macetes de matemática</b>, com o roteiro de fala pronto. Toque em <b>🎙️ Gravar</b> e leia no teleprompter.';
     }
   }
   function pedidosCuriosos() {  // o que procurar: assunto do professor, ou 3 temas + novidades
@@ -1004,9 +1002,10 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
     } catch (e) { alert('Deu erro: ' + e.message); }
     finally { fazendoQuestao = false; botao.disabled = false; botao.textContent = antes; }
   }
-  /* ---------------------------------------------------------------- ⚡ Macetes (aulinhas de matemática básica)
-     macetes.json: cada aulinha tem o macete, exemplos e os blocos de fala (um bloco = uma cena no teleprompter). */
+  /* ---------------------------------------------------------------- ⚡ Macetes (aulinhas curtas, com filtro de nível e assunto)
+     macetes.json: cada aulinha tem nivel (basica, medio ou concurso), o macete, exemplos e os blocos de fala (um bloco = uma cena no teleprompter). */
   let macetes = null;
+  const NIVEL_M = {basica: '✏️ Básica', medio: '🎯 Médio/ENEM', concurso: '🏛️ Concurso'};
   function macParaGravar(m) {
     const frases = [], cenas = [];
     for (const b of m.blocos) { cenas.push(frases.length); frases.push(...b); }
@@ -1024,10 +1023,22 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
     }
     if (!emMacetes()) return;
     const feitos = new Set(ler('macetesGravados', []));
-    const ordem = [...macetes.filter(m => !feitos.has(m.id)), ...macetes.filter(m => feitos.has(m.id))];
-    $('#vlista').innerHTML = `<p class="dica">${macetes.length} aulinhas · ${feitos.size} já gravadas (vão para o fim da lista).</p>` +
+    const nivel = NIVEL_M[localStorage.getItem('mnivel')] ? localStorage.getItem('mnivel') : '';
+    const doNivel = macetes.filter(m => !nivel || m.nivel === nivel);
+    const assuntos = [...new Set(doNivel.map(m => m.assunto))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    // o assunto guardado pode não existir neste nível: aí volta para "Todos"
+    const assunto = assuntos.includes(localStorage.getItem('massunto')) ? localStorage.getItem('massunto') : '';
+    const esconder = localStorage.getItem('mesconder') === '1';
+    document.querySelectorAll('#mnivel button').forEach(b => b.classList.toggle('on', b.dataset.mn === nivel));
+    $('#massunto').innerHTML = `<option value="">Todos os assuntos (${doNivel.length})</option>` +
+      assuntos.map(a => `<option value="${esc(a)}"${a === assunto ? ' selected' : ''}>${esc(a)} (${doNivel.filter(m => m.assunto === a).length})</option>`).join('');
+    $('#mesconder').checked = esconder;
+    const filtrados = doNivel.filter(m => !assunto || m.assunto === assunto), nFeitos = filtrados.filter(m => feitos.has(m.id)).length;
+    const ordem = [...filtrados.filter(m => !feitos.has(m.id)), ...(esconder ? [] : filtrados.filter(m => feitos.has(m.id)))];
+    $('#vlista').innerHTML = `<p class="dica">${filtrados.length} macete${filtrados.length === 1 ? '' : 's'} · ${nFeitos} já gravado${nFeitos === 1 ? '' : 's'} (${esconder ? 'escondidos' : 'vão para o fim da lista'}).</p>` +
+      (ordem.length ? '' : '<p class="dica">Você já gravou todos deste filtro! Troque o nível ou o assunto.</p>') +
       ordem.map(m => `<div class="mcard ${feitos.has(m.id) ? 'usado' : ''}">
-        <span class="mass">${esc(m.assunto)}</span>${feitos.has(m.id) ? ' <small>· já gravado ✓</small>' : ''}
+        <span class="mass">${esc(m.assunto)}</span> <span class="mass">${NIVEL_M[m.nivel] || ''}</span>${feitos.has(m.id) ? ' <small>· já gravado ✓</small>' : ''}
         <h4>${esc(m.titulo)}</h4>
         <p class="mgancho">“${esc(m.gancho)}”</p>
         <div class="mbox"><b>⚡ O macete</b><ol>${m.macete.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
@@ -1093,10 +1104,9 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
       if ($('#buscar').disabled) return;
       localStorage.setItem('vmodo', b.dataset.vm); aplicarModoV(); abrirVirais();
     });
-    document.querySelectorAll('#csub button').forEach(b => b.onclick = () => {
-      if ($('#buscar').disabled) return;
-      localStorage.setItem('csub', b.dataset.cs); aplicarModoV(); abrirVirais();
-    });
+    document.querySelectorAll('#mnivel button').forEach(b => b.onclick = () => { localStorage.setItem('mnivel', b.dataset.mn); localStorage.removeItem('massunto'); mostrarMacetes(); });
+    $('#massunto').onchange = () => { localStorage.setItem('massunto', $('#massunto').value); mostrarMacetes(); };
+    $('#mesconder').onchange = () => { localStorage.setItem('mesconder', $('#mesconder').checked ? '1' : ''); mostrarMacetes(); };
     if (emMacetes()) mostrarMacetes();
     else if (modoV() !== 'questoes') mostrarVirais();
     $('#rvoltar').onclick = () => tela('roteiros');

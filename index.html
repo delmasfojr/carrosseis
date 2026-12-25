@@ -83,6 +83,8 @@ details.mais .check{margin-top:4px}
 .rodape .perigo{padding:8px 0}
 select{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--cinza);border-radius:12px;background:#fff;color:var(--navy)}
 #termos{min-height:150px}
+#vmodo{flex-wrap:wrap}
+#vmodo button{flex:1 1 40%}
 .mcard{background:#fff;border:2px solid var(--cinza);border-radius:14px;padding:12px 14px;margin:12px 0}
 .mcard.usado{opacity:.6}
 .mcard .mass{display:inline-block;background:#E6F1FF;color:var(--navy);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700}
@@ -344,14 +346,17 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
 
   <section class="tela" id="virais" hidden>
     <h2>Ideias <span>de vídeo</span></h2>
-    <div class="seg" id="vmodo"><button data-vm="virais">🔥 Viralizando</button><button data-vm="curioso">🧠 Curiosidades</button><button data-vm="questoes">📝 Questões</button></div>
-    <div class="seg" id="csub" hidden><button data-cs="youtube">🔎 Do YouTube</button><button data-cs="macetes">⚡ Macetes</button></div>
+    <div class="seg" id="vmodo"><button data-vm="virais">🔥 Viralizando</button><button data-vm="curioso">🧠 Curiosidades</button><button data-vm="macetes">⚡ Macetes</button><button data-vm="questoes">📝 Questões</button></div>
     <p id="vexpl" style="margin:-4px 0 0;color:#556"></p>
     <div id="vsovirais"><label for="termos">O que buscar no YouTube (um termo por linha)</label>
     <textarea id="termos" spellcheck="false"></textarea></div>
     <div id="vsocurioso" hidden><label for="vtema">Um assunto seu (opcional)</label>
     <input id="vtema" type="text" placeholder="ex.: hipótese de Riemann" autocomplete="off">
     <label class="check"><input id="vingles" type="checkbox" checked> <span>Incluir vídeos em inglês (o roteiro sai em português)</span></label></div>
+    <div id="vsomacetes" hidden>
+    <div class="seg" id="mnivel" style="margin-top:12px"><button data-mn="">Todos</button><button data-mn="basica">✏️ Básica</button><button data-mn="medio">🎯 Médio/ENEM</button><button data-mn="concurso">🏛️ Concurso</button></div>
+    <label for="massunto">Assunto</label><select id="massunto"></select>
+    <label class="check"><input id="mesconder" type="checkbox"> <span>Esconder os que eu já gravei ✓</span></label></div>
     <div id="vsoquestoes" hidden>
     <div class="seg" id="qfonte" style="margin-top:12px"><button data-qf="em">🎯 Ensino médio</button><button data-qf="basicas">✏️ Básicas</button><button data-qf="enem">📘 ENEM</button><button data-qf="conc">🏛️ Concursos</button></div>
     <div id="qorigemcx" hidden><label for="qorigem">Quais questões</label><select id="qorigem"></select></div>
