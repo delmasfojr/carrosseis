@@ -1,6 +1,180 @@
 {
- "atualizado": "2026-12-24T16:23:23.899Z",
+ "atualizado": "2026-12-25T16:30:54.496Z",
  "roteiros": [
+  {
+   "id": "2026-12-25-1",
+   "criado": "2026-12-25T16:30:54.495Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "TOUR RÁPIDO",
+   "recurso": "Banco de questões com resolução comentada",
+   "conteudo": {
+    "tema": "App · Banco de questões",
+    "nota_viral": 9,
+    "por_que": "Mostra a resolução comentada passo a passo na prática ao resolver um problema do cotidiano no aplicativo.",
+    "ganchos": [
+     "Você trava na hora de resolver questão de matemática?",
+     "Olha o que acontece quando você erra uma conta no meu app.",
+     "Para de olhar o gabarito sem entender a resolução."
+    ],
+    "texto_capa": "PASSO A PASSO NA TELA",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Abre o app e se liga nessa questão: quatro canetas custam doze reais, quanto custam dez canetas?",
+      "quadro": "4 CANETAS = R$ 12",
+      "texto_tela": "QUESTÃO NA TELA"
+     },
+     {
+      "tempo": "11–19 s",
+      "cena": "tela",
+      "fala": "Você escolhe a opção trinta reais e clica em conferir. Aparece o confete e a pontuação na hora!",
+      "quadro": "10 CANETAS = R$ 30",
+      "texto_tela": "BOTÃO CONFERIR"
+     },
+     {
+      "tempo": "19–28 s",
+      "cena": "tela",
+      "fala": "Mas e se você errar? O app não te deixa no vácuo não, major. Ele abre a resolução comentada explicadinha.",
+      "quadro": "BANCO DE QUESTÕES",
+      "texto_tela": "EXPLICAÇÃO PASSO A PASSO"
+     },
+     {
+      "tempo": "28–36 s",
+      "cena": "tela",
+      "fala": "Primeiro descobre o valor de uma caneta, doze por quatro dá três. Depois multiplica três por dez e pronto!",
+      "quadro": "12 ÷ 4 = 3 | 3 × 10 = 30",
+      "texto_tela": "CONTA RESOLVIDA"
+     },
+     {
+      "tempo": "36–45 s",
+      "cena": "tela",
+      "fala": "Você prefere resolver na folha ou no celular? Comenta aí. O link do app está na bio. E segue o Delmão Simplifica!",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Você costuma travar em qual assunto de matemática? Me conta aqui!",
+    "duracao": "45 s",
+    "legenda": "Como resolver regra de três simples no celular\n\nAprenda a resolver questões de matemática com resolução explicada passo a passo no app. 🎯\n\nInscreva-se no canal para não perder nenhuma dica de matemática!\n\nLink do app na bio\n\n#shorts #matematica #estudos #dicasdeestudo #app"
+   }
+  },
+  {
+   "id": "2026-12-25-2",
+   "criado": "2026-12-25T16:30:54.495Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "MITO x VERDADE",
+   "recurso": "Meu progresso, sequência de dias e conquistas",
+   "conteudo": {
+    "tema": "App · Mito das horas de estudo",
+    "nota_viral": 9,
+    "por_que": "Derruba o mito de estudar muitas horas seguidas mostrando a força da constância com conquistas e sequência.",
+    "ganchos": [
+     "Mito ou verdade: estudar cinco horas num dia é a melhor opção?",
+     "Você ainda acha que estudar matemática é passar o dia sentado?",
+     "Estudar dez horas no domingo não vai te fazer aprender."
+    ],
+    "texto_capa": "MITO DAS HORAS",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Mito gigante! Passar cinco horas no domingo tentando aprender matemática só vai te cansar e te fazer esquecer tudo na segunda.",
+      "quadro": "5 HORAS NO DOMINGO?",
+      "texto_tela": "MITO DE ESTUDAR MUITO"
+     },
+     {
+      "tempo": "11–19 s",
+      "cena": "tela",
+      "fala": "O segredo de verdade é a constância. Quinze minutos todo santo dia valem dez vezes mais que uma maratona no fim de semana.",
+      "quadro": "15 MINUTOS POR DIA",
+      "texto_tela": "O PODER DA CONSTÂNCIA"
+     },
+     {
+      "tempo": "19–28 s",
+      "cena": "tela",
+      "fala": "No meu app você acompanha sua sequência de dias com o foguinho, ganha moedas, desbloqueia medalhas e vê seu progresso real.",
+      "quadro": "MEU PROGRESSO",
+      "texto_tela": "CONQUISTAS E MEDALHAS"
+     },
+     {
+      "tempo": "28–36 s",
+      "cena": "tela",
+      "fala": "Você vê exatamente o tempo que estudou e o que precisa melhorar sem perder o ritmo. Macho véi, estudar todo dia vira um jogo!",
+      "quadro": "SEQUÊNCIA DE DIAS",
+      "texto_tela": "MATEMÁTICA VIRANDO JOGO"
+     },
+     {
+      "tempo": "36–45 s",
+      "cena": "tela",
+      "fala": "Quantos dias seguidos você consegue estudar? Comenta aí. O link do app está na bio. E segue o Delmão Simplifica!",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Quantos minutos por dia você consegue reservar para estudar matemática?",
+    "duracao": "45 s",
+    "legenda": "Como criar uma rotina de estudos de matemática\n\nEntenda por que estudar um pouco todos os dias rende muito mais do que acumular horas de estudo. 🔥\n\nInscreva-se no canal para mais dicas diárias de matemática!\n\nLink do app na bio\n\n#shorts #matematica #rotinadeestudos #estudos #revisao"
+   }
+  },
+  {
+   "id": "2026-12-25-3",
+   "criado": "2026-12-25T16:30:54.496Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "PEGADINHA",
+   "recurso": "Quiz relâmpago",
+   "conteudo": {
+    "tema": "App · Pegadinha da porcentagem",
+    "nota_viral": 9,
+    "por_que": "Apresenta um erro clássico de porcentagem sob pressão do tempo e mostra como o Quiz relâmpago ajuda no treino.",
+    "ganchos": [
+     "90% das pessoas erram essa pegadinha de porcentagem.",
+     "Caiu no Quiz relâmpago do app e quase todo mundo errou.",
+     "Você sabe responder essa conta antes do tempo acabar?"
+    ],
+    "texto_capa": "PEGADINHA DE DESCONTO",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Um produto custa cem reais. Ganhou dez por cento de desconto e depois subiu dez por cento. Ficou cem de novo?",
+      "quadro": "100 -10% +10% = 100?",
+      "texto_tela": "VOLTOU PRO MESMO VALOR?"
+     },
+     {
+      "tempo": "11–19 s",
+      "cena": "tela",
+      "fala": "Peraí! Muita gente responde que sim sem pensar! Mas no Quiz relâmpago contra o relógio, essa pressa te derruba.",
+      "quadro": "QUIZ RELÂMPAGO",
+      "texto_tela": "CUIDADO COM A PRESSA"
+     },
+     {
+      "tempo": "19–28 s",
+      "cena": "tela",
+      "fala": "Cem menos dez por cento vai pra noventa reais. Aí dez por cento de noventa é nove! Subindo nove, fica noventa e nove!",
+      "quadro": "100 - 10 = 90 | 90 + 9 = 99",
+      "texto_tela": "RESPOSTA: R$ 99"
+     },
+     {
+      "tempo": "28–36 s",
+      "cena": "tela",
+      "fala": "O Quiz relâmpago do app é perfeito pra treinar sua agilidade e te deixar esperto nessas pegadinhas do dia a dia.",
+      "quadro": "CONTRA O RELÓGIO",
+      "texto_tela": "TREINE SUA AGILIDADE"
+     },
+     {
+      "tempo": "36–45 s",
+      "cena": "tela",
+      "fala": "Você ia responder cem de primeira? Fala a verdade nos comentários! O link do app está na bio. E segue o Delmão Simplifica!",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Você acertou o valor final de 99 reais antes de eu mostrar o resultado?",
+    "duracao": "45 s",
+    "legenda": "Pegadinha de porcentagem de desconto e aumento\n\nAprenda a resolver contas de porcentagem sem cair em armadilhas de matemática. ⚡\n\nInscreva-se no canal para dominar a matemática de forma rápida!\n\nLink do app na bio\n\n#shorts #matematica #porcentagem #quiz #raciociniologico"
+   }
+  },
   {
    "id": "2026-12-24-1",
    "criado": "2026-12-24T16:23:23.898Z",
@@ -1565,180 +1739,6 @@
     "comentario_fixado": "Quanto é 15% de 60 de cabeça? Deixa a sua resposta nos comentários!",
     "duracao": "45 s",
     "legenda": "Porcentagem rápida e questões comentadas na prática\n\nAprenda a resolver porcentagem mentalmente e treine com questões explicadas passo a passo. 📲📐\n\nInscreva-se no canal para dominar a matemática de forma simples.\nLink do app na bio\n\n#shorts #matematica #porcentagem #estudando #app"
-   }
-  },
-  {
-   "id": "2026-12-13-1",
-   "criado": "2026-12-14T00:46:11.430Z",
-   "modelo": "gemini-3.5-flash",
-   "angulo": "CIÊNCIA DO ESTUDO",
-   "recurso": "Caderno de erros",
-   "conteudo": {
-    "tema": "App · Caderno de erros",
-    "nota_viral": 9,
-    "por_que": "Usa a ciência da memória e um erro comum de sinal para mostrar o valor prático do Caderno de Erros do aplicativo.",
-    "ganchos": [
-     "Errou essa conta hoje? Amanhã você vai errar de novo.",
-     "O seu cérebro só aprende de verdade quando você corrige o erro.",
-     "Quer parar de cair na mesma pegadinha de matemática?"
-    ],
-    "texto_capa": "PARE DE ERRAR ISSO",
-    "blocos": [
-     {
-      "tempo": "3–10 s",
-      "cena": "tela",
-      "fala": "Repara só nessa pegadinha: menos três elevado ao quadrado sem parênteses. Muita gente acha que dá nove positivo, mas o resultado certo é menos nove.",
-      "quadro": "-3² = -9",
-      "texto_tela": "CUIDADO COM O SINAL"
-     },
-     {
-      "tempo": "10–18 s",
-      "cena": "tela",
-      "fala": "A ciência da memória mostra que se você só olhar a resposta certa e passar pra frente, o seu cérebro esquece e erra a mesma coisa na semana que vem.",
-      "quadro": "MEMÓRIA E ERROS",
-      "texto_tela": "COMO O CÉREBRO APRENDE"
-     },
-     {
-      "tempo": "18–27 s",
-      "cena": "tela",
-      "fala": "Por isso que no meu app toda questão que você erra vai direto pro Caderno de Erros. Ela só sai de lá quando você acerta duas vezes seguidas.",
-      "quadro": "CADERNO DE ERROS",
-      "texto_tela": "CADERNO DE ERROS"
-     },
-     {
-      "tempo": "27–36 s",
-      "cena": "tela",
-      "fala": "Ó, major, assim você transforma cada falha num aprendizado real e nunca mais perde ponto bobeando numa regra simples de sinal.",
-      "quadro": "FIXAÇÃO REAL",
-      "texto_tela": "APRENDA COM OS ERROS"
-     },
-     {
-      "tempo": "36–45 s",
-      "cena": "tela",
-      "fala": "Você costuma errar esse tipo de sinal? Comenta aí! O link do app está na bio pra você testar. E segue o Delmão Simplifica, que amanhã tem mais.",
-      "quadro": "LINK NA BIO",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Qual regrinha de sinal mais te faz errar questão boba? Me conta nos comentários!",
-    "duracao": "45 s",
-    "legenda": "Como parar de errar sinal na matemática de uma vez por todas\nO segredo pra fixar a matéria é praticar os seus próprios erros até aprender. 🧠💡\nInscreva-se no canal para não perder nenhuma dica e comente o que achou!\nLink do app na bio\n#shorts #matematica #estudos #dicasdeestudo #app #revisao"
-   }
-  },
-  {
-   "id": "2026-12-13-2",
-   "criado": "2026-12-14T00:46:11.431Z",
-   "modelo": "gemini-3.5-flash",
-   "angulo": "TOUR RÁPIDO",
-   "recurso": "Verdade ou mentira",
-   "conteudo": {
-    "tema": "App · Verdade ou mentira",
-    "nota_viral": 8,
-    "por_que": "Mostra o funcionamento dinâmico do modo Verdade ou Mentira resolvendo um mito clássico sobre raiz quadrada.",
-    "ganchos": [
-     "Testa sua velocidade de raciocínio no meu app agora.",
-     "Você consegue acertar essa afirmação em três segundos?",
-     "Vem ver como funciona o modo Verdade ou Mentira do app."
-    ],
-    "texto_capa": "VERDADE OU MENTIRA?",
-    "blocos": [
-     {
-      "tempo": "3–10 s",
-      "cena": "tela",
-      "fala": "Olha só na tela do celular: aparece uma frase rápida de matemática e você precisa marcar se é Verdade ou Mentira antes que o tempo acabe.",
-      "quadro": "VERDADE OU MENTIRA",
-      "texto_tela": "MODO RÁPIDO DO APP"
-     },
-     {
-      "tempo": "10–18 s",
-      "cena": "tela",
-      "fala": "Se o app perguntar se a raiz quadrada de 64 é igual a mais ou menos 8, o que você marca? Muita gente se afoba e diz que é verdade!",
-      "quadro": "√64 = ±8 ?",
-      "texto_tela": "SERÁ QUE É VERDADE?"
-     },
-     {
-      "tempo": "18–27 s",
-      "cena": "tela",
-      "fala": "Só que é mentira! O símbolo de raiz representa apenas o valor principal positivo, que é 8. Acertou? Ganha pontos e vê a explicação na hora.",
-      "quadro": "√64 = 8 (MENTIRA!)",
-      "texto_tela": "EXPLICAÇÃO NA HORA"
-     },
-     {
-      "tempo": "27–36 s",
-      "cena": "tela",
-      "fala": "Você treina a velocidade de raciocínio, ganha estrelas, acumula foguinho na sequência e revisa a matéria inteira jogando no celular.",
-      "quadro": "REVISÃO DIVERTIDA",
-      "texto_tela": "TREINE SEU RACIOCÍNIO"
-     },
-     {
-      "tempo": "36–45 s",
-      "cena": "tela",
-      "fala": "Você sabia dessa regra da raiz? Comenta aí! O link do app está na bio pra você jogar agora. E segue o Delmão Simplifica pra mais dicas todo dia.",
-      "quadro": "LINK NA BIO",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Você acertaria essa da raiz quadrada de primeira? Responde aqui!",
-    "duracao": "45 s",
-    "legenda": "Raiz quadrada de 64 é mais ou menos 8? Verdade ou mentira?\nTreine seu raciocínio rápido e elimine as pegadinhas com quizzes diários. 📲⚡\nInscreva-se no canal para acompanhar a rotina e comente sua resposta!\nLink do app na bio\n#shorts #matematica #quiz #estudos #aprendaprovas #revisao"
-   }
-  },
-  {
-   "id": "2026-12-13-3",
-   "criado": "2026-12-14T00:46:11.431Z",
-   "modelo": "gemini-3.5-flash",
-   "angulo": "MITO x VERDADE",
-   "recurso": "Plano ENEM (43 ilhas e nivelamento)",
-   "conteudo": {
-    "tema": "App · Plano ENEM",
-    "nota_viral": 9,
-    "por_que": "Derruba o mito de estudar conteúdos do ENEM fora de ordem e apresenta o recurso do Plano ENEM com 43 ilhas.",
-    "ganchos": [
-     "Achar que precisa decorar cem fórmulas pro ENEM é um erro clássico.",
-     "Sair estudando assuntos do ENEM sem ordem nenhuma vai te travar.",
-     "Você não precisa de dez horas seguidas pra dominar a matemática do ENEM."
-    ],
-    "texto_capa": "ERRO GRAVE NO ENEM",
-    "blocos": [
-     {
-      "tempo": "3–10 s",
-      "cena": "tela",
-      "fala": "Muita gente acha que pra ir bem em matemática no ENEM precisa sair decorando fórmula solta todo dia sem seguir uma ordem lógica.",
-      "quadro": "MITO DAS FÓRMULAS",
-      "texto_tela": "ERRO COMUM NO ENEM"
-     },
-     {
-      "tempo": "10–18 s",
-      "cena": "tela",
-      "fala": "Mas a matemática é como uma escada. Se você tentar aprender probabilidade sem dominar frações e porcentagem antes, você vai se enrolar na certa.",
-      "quadro": "BASE → AVANÇADO",
-      "texto_tela": "A BASE VEM PRIMEIRA"
-     },
-     {
-      "tempo": "18–27 s",
-      "cena": "tela",
-      "fala": "No meu app eu criei o Plano ENEM: um arquipélago de 43 ilhas com os conteúdos na ordem exata pra você avançar sem pular etapas.",
-      "quadro": "43 ILHAS ENEM",
-      "texto_tela": "PLANO ENEM: 43 ILHAS"
-     },
-     {
-      "tempo": "27–36 s",
-      "cena": "tela",
-      "fala": "Você faz um teste de nivelamento no começo, descobre seu ponto de partida e vai liberando os temas do básico até o topo da prova.",
-      "quadro": "NIVELAMENTO INICIAL",
-      "texto_tela": "ESTUDE NA ORDEM CERTA"
-     },
-     {
-      "tempo": "36–45 s",
-      "cena": "tela",
-      "fala": "Qual assunto de matemática do ENEM você acha mais difícil? Comenta aí! O link do app está na bio pra você começar. E segue o Delmão Simplifica pra virar 100%.",
-      "quadro": "LINK NA BIO",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Qual assunto do ENEM é o seu maior pesadelo hoje? Deixa nos comentários!",
-    "duracao": "45 s",
-    "legenda": "Como organizar seus estudos de matemática para o ENEM\nEstudar na ordem certa é a chave pra construir uma base sólida e gabaritar a prova. 🗺️🎯\nInscreva-se no canal para mais orientações de estudo e comente sua maior dúvida!\nLink do app na bio\n#shorts #enem #matematica #enem2024 #estudos #revisao"
    }
   }
  ]
