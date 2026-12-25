@@ -78,6 +78,7 @@ details.mais .check{margin-top:4px}
 .seg button{flex:1;background:none;color:#667;padding:10px 6px;border-radius:10px}
 .seg button.on{background:var(--navy);color:#fff}
 .seg small{font-weight:400;opacity:.8}
+.durs{display:grid;grid-template-columns:repeat(3,1fr)}
 .rodape{margin-top:26px;padding-top:12px;border-top:2px solid var(--cinza);display:flex;flex-wrap:wrap;gap:4px 18px}
 .rodape .perigo{padding:8px 0}
 select{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--cinza);border-radius:12px;background:#fff;color:var(--navy)}
@@ -287,8 +288,10 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
         Ela lê texto e <b>imagens</b> do arquivo. PDF grande demais? Diga a página.</p>
     </div>
     <div id="duracaow" hidden>
-      <label>Duração do Reels</label>
-      <div class="seg" id="duracao" style="flex-wrap:wrap"><button data-dur="30">30 s</button><button data-dur="45">45 s</button><button data-dur="60">1 min</button><button data-dur="90">1min30</button><button data-dur="120">2 min</button><button data-dur="180">3 min</button></div>
+      <label>Formato do vídeo <small>(roteiro do YouTube ou de assunto)</small></label>
+      <div class="seg" style="margin-bottom:8px"><button data-fmt="pe">📱 Em pé (Reels/Shorts)</button><button data-fmt="deitado">🖥️ Deitado (YouTube)</button></div>
+      <label>Duração do vídeo</label>
+      <div class="seg durs" id="duracao"><button data-dur="30">30 s</button><button data-dur="45">45 s</button><button data-dur="60">1 min</button><button data-dur="90">1min30</button><button data-dur="120">2 min</button><button data-dur="180">3 min</button><button data-dur="300">5 min</button><button data-dur="480">8 min</button><button data-dur="600">10 min</button></div>
     </div>
     <div id="modosw">
     <label>2. O que gerar</label>
@@ -364,6 +367,13 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
     <button id="buscar" class="principal">🔥 Buscar virais</button>
     <label class="check"><input id="vnovos" type="checkbox" checked> <span>Esconder os vídeos que já apareceram para mim</span></label>
     <p class="dica">Cada termo gasta 1% da cota grátis do dia (dá ~90 termos por dia). Toque em <b>Roteiro</b> num vídeo para gerar o roteiro na hora.</p></div>
+    <div id="vduracaow">
+      <label>Formato do vídeo</label>
+      <div class="seg" style="margin-bottom:8px"><button data-fmt="pe">📱 Em pé (Reels/Shorts)</button><button data-fmt="deitado">🖥️ Deitado (YouTube)</button></div>
+      <label>Tamanho do roteiro</label>
+      <div class="seg durs" style="margin-bottom:4px"><button data-dur="30">30 s</button><button data-dur="45">45 s</button><button data-dur="60">1 min</button><button data-dur="90">1min30</button><button data-dur="120">2 min</button><button data-dur="180">3 min</button><button data-dur="300">5 min</button><button data-dur="480">8 min</button><button data-dur="600">10 min</button></div>
+      <p class="dica">Vale para o próximo roteiro que você gerar. De 5 min para cima sai <b>um roteiro só</b>, mais completo. Acima de 3 min o YouTube não conta como Shorts.</p>
+    </div>
     <div id="vlista"></div>
   </section>
 
@@ -502,6 +512,10 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
     <button id="rvoltar" class="sec">← Voltar</button>
     <h2 id="rtitulo" style="margin-top:14px"></h2>
     <button id="rgravar" class="principal" style="margin-top:0">🎥 Gravar o vídeo</button>
+    <div class="seg" id="rformato" style="margin:12px 0 0"><button data-rf="pe">📱 Em pé</button><button data-rf="deitado">🖥️ Deitado (YouTube)</button></div>
+    <button id="rcamlousa" class="principal" style="width:100%;margin-top:10px;background:#0F1B2D">🎥✍️ Gravar com câmera e lousa</button>
+    <p class="dica" style="margin:4px 0 0">Você aparece, escreve com a caneta e lê o roteiro na tela (ele não sai no vídeo). No fim, manda para o Drive e o Claude edita.</p>
+    <div id="rbruto"></div>
     <button id="rminhavoz" class="principal" style="width:100%;margin-top:10px;background:#0F1B2D" hidden>🎙️ Gravar com a MINHA voz (no lugar da robô)</button>
     <button id="rrobo" class="sec" style="width:100%;margin-top:10px" hidden>🤖 Narrar com voz robô (+ musiquinha)</button>
     <button id="rsemvoz" class="sec" style="width:100%;margin-top:10px" hidden>🎵 Só musiquinha (texto na tela, sem voz)</button>

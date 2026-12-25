@@ -338,6 +338,16 @@ async function iniciar() {
   const marcarDur = () => { const d = String(localStorage.getItem('duracao') || 45); document.querySelectorAll('[data-dur]').forEach(b => b.classList.toggle('on', b.dataset.dur === d)); };
   document.querySelectorAll('[data-dur]').forEach(b => b.onclick = () => { try { localStorage.setItem('duracao', b.dataset.dur); } catch {} marcarDur(); });
   marcarDur();
+  // formato do vídeo: em pé (Reels/Shorts) ou deitado (YouTube). Deitado pede vídeo maior: sobe para 5 min se estiver curto
+  const marcarFmt = () => { const f = localStorage.getItem('formatoVideo') === 'deitado' ? 'deitado' : 'pe'; document.querySelectorAll('[data-fmt]').forEach(b => b.classList.toggle('on', b.dataset.fmt === f)); };
+  document.querySelectorAll('[data-fmt]').forEach(b => b.onclick = () => {
+    try {
+      localStorage.setItem('formatoVideo', b.dataset.fmt);
+      if (b.dataset.fmt === 'deitado' && Number(localStorage.getItem('duracao') || 45) < 180) localStorage.setItem('duracao', 300);
+    } catch {}
+    marcarFmt(); marcarDur();
+  });
+  marcarFmt();
   $('#gerar').onclick = async () => {
     if (fonte === 'pdf') {
       const arq = $('#pdfarq').files[0], num = $('#pdfnum').value.trim(), pag = parseInt($('#pdfpag').value, 10) || 0;

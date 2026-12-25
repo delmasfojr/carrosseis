@@ -6,11 +6,15 @@
    Na lousa, tocar na questão a amplia, e a S Pen risca em cima dela (sublinhar dados, circular a alternativa);
    esses riscos aparecem também na questão pequena e saem no vídeo.
    Uma gravação só (canvas 1080×1920 + microfone → MediaRecorder): sai um MP4 pronto para salvar/compartilhar.
+   🙂 Eu na lousa: a câmera continua numa bolinha enquanto ele escreve (arrasta com o dedo; um toque muda o tamanho).
+   Com dados.roteiro (aba Roteiros): sem questão obrigatória, a fala de cada bloco aparece acima do quadro (não sai no vídeo).
+   📤 Drive: manda a gravação crua + o texto para a pasta "Delmão - Vídeos para editar" (o PC puxa com puxar_gravacoes.py).
    Dá para usar a lousa sem gravar (treino). O gabarito aparece só na tela, nunca no vídeo. */
 import {desenharTraco, novoId, espDe, espMarca, reconhecer, virarForma, desfazerForma, MEXEU_DESFAZ, pontosReais, mult, aplicar, IDENT} from './tinta.js';
 import {videoComVozLimpa} from './som-limpo.js';
 
-const W = 1080, H = 1920, NAVY = '#0F1B2D', LAR = '#FF7A00', CREME = '#FFF6E6';
+let W = 1080, H = 1920;  // em pé; deitado (YouTube) = 1920×1080, definido ao abrir
+const NAVY = '#0F1B2D', LAR = '#FF7A00', CREME = '#FFF6E6';
 let Q_H = 600;                         // altura da faixa da questão na cena 2 (0 = questão escondida: lousa na tela toda)
 let Q_CARD = 600;                      // altura da faixa quando a questão aparece: acompanha o card (até ~40% da tela)
 /* cores: as 6 do atalho (as últimas escolhidas, guardadas) + o banco 🎨 com todas */
@@ -37,9 +41,10 @@ const coresAtalho = () => { try { const c = JSON.parse(localStorage.getItem(CHAV
 // Tenta 4:3 obrigatório; se a câmera recusar, aceita o que vier.
 const CAM_4X3 = {facingMode: 'user', width: {ideal: 1920}, height: {ideal: 1440}, aspectRatio: {exact: 4 / 3}, frameRate: {ideal: 30}};
 const CAM_LIVRE = {facingMode: 'user', width: {ideal: 1920}, height: {ideal: 1440}, frameRate: {ideal: 30}};
+const CAM_DEITADA = {facingMode: 'user', width: {ideal: 1920}, height: {ideal: 1080}, frameRate: {ideal: 30}};
 async function pedirCamera(comMic) {
   let erro;
-  for (const v of [CAM_4X3, CAM_LIVRE, {facingMode: 'user'}]) {
+  for (const v of [...(deit ? [CAM_DEITADA] : [CAM_4X3]), CAM_LIVRE, {facingMode: 'user'}]) {
     try { return await navigator.mediaDevices.getUserMedia({video: v, ...(comMic ? {audio: MIC} : {})}); }
     catch (e) { erro = e; if (e.name === 'NotAllowedError') break; }
   }
@@ -49,6 +54,7 @@ const TIPOS = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,
   'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
 const tipo = () => TIPOS.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
 const CHAVE_FEITAS = 'questoesResolvidas';
+const CHAVE_BOLHA = 'resolverBolha', CHAVE_BOLHA_POS = 'resolverBolhaPos', PASTA_DRIVE = 'Delmão - Vídeos para editar';
 /* microfone cru: com eco/ruído/ganho automático ligados o Android grava em "modo ligação" (voz abafada, robótica,
    sobe e desce). A limpeza boa vem depois, em som-limpo.js (a mesma do gravador). */
 const CHAVE_SOM = 'resolverSom';
@@ -150,6 +156,33 @@ const CSS = `
 #resolver .borr .seg2{display:flex;gap:6px;margin-bottom:12px}
 #resolver .borr .seg2 button{flex:1;font-size:12px;padding:9px 6px}
 #resolver #rtipo{font-size:18px;padding:6px 10px}
+#resolver .rtele{flex:none;display:flex;gap:6px;align-items:stretch;padding:0 8px 6px}
+#resolver .rtele .fala{flex:1;min-width:0;max-height:24vh;overflow:auto;background:#1b2433;border-radius:12px;padding:8px 12px;font-size:18px;line-height:1.35}
+#resolver .rtele .fala small{display:block;font-size:12px;opacity:.75;margin-bottom:2px}
+#resolver .rtele .fala small b{color:#FFB000}
+#resolver .rtele button{min-width:44px;padding:6px}
+/* deitado: quadro 16:9 à esquerda (com a fala em cima) e os botões numa coluna à direita */
+#resolver.deit canvas:not(.sobre){aspect-ratio:16/9}
+#resolver .rprinc,#resolver .rlado{display:flex;flex-direction:column;min-height:0;min-width:0}
+#resolver .rprinc{flex:1}
+#resolver .rlado{flex:none}
+#resolver .gira{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:${LAR};padding:8px 14px;border-radius:20px;font:700 14px 'Open Sans',sans-serif;white-space:nowrap;pointer-events:none;display:none}
+@media (orientation:portrait) and (pointer:coarse){#resolver .gira{display:block}}
+@media (orientation:landscape){
+#resolver.deit{flex-direction:row}
+#resolver.deit .rlado{width:232px;overflow-y:auto}
+#resolver.deit .rtele{padding:6px}
+#resolver.deit .rtele .fala{max-height:26vh;font-size:16px;padding:6px 10px}
+#resolver.deit .rlado .rbar{padding:4px 6px;gap:5px}
+#resolver.deit .rlado #rferr{padding:4px 6px;gap:5px}
+#resolver.deit .rlado .rgrp{gap:4px}
+#resolver.deit .rlado #rg-escrever button,#resolver.deit .rlado #rg-lousa button{min-width:38px;min-height:36px;padding:4px 6px;font-size:14px}
+#resolver.deit .rlado .cor{width:26px;height:26px}
+#resolver.deit .rlado .acoes button{padding:8px 9px;font-size:13px;min-width:0}
+#resolver.deit .rlado #rmaisb .rot{display:none}
+#resolver.deit .fim{z-index:5;overflow:auto;justify-content:safe center;gap:6px;padding:8px}
+#resolver.deit .fim video{max-height:42%;flex-shrink:0}
+}
 `;
 
 let espN = 22, autoForma = false, seguraTimer = null;
@@ -157,6 +190,7 @@ let ferr = 'caneta', espsTipos = {}, modoLaco = false, sel = null, gesto = null,
 let hist = {desf: [], ref: []}, ov, ox, ovSujo = false, teclas = null;
 let efQ = 'deslizar', qDe = 0, qAlvo = 1, qT0 = 0, seloOn = true, seloPos = {x: .5, y: .86}, seloT0 = 0, mascoteSelo = null, efSelo = 'pular';
 let notas = [], camVid = null, ampliada = false, ultToque = 0, vz = 1, vx = 0, vy = 0, ui, cv, cx, fundo, fx, img, q, video, stream, rec, partes, cena, paginas, pag, atual, cor, esp, borracha, gravando, t0, laco, wake;
+let deit = false, rot = null, rotI = 0, bolha = false, bolhaPos = {x: .84, y: .16, r: 150}, ligando = false, pausado = false, tPausa = 0;
 let ehCard = false;  // a questão é um card pronto (com moldura própria): sem a placa branca por trás
 const $ = s => ui.querySelector(s);
 
@@ -164,6 +198,10 @@ const $ = s => ui.querySelector(s);
 export async function abrir(dados) {
   if (ui) return;
   q = dados;
+  deit = !!dados.deitado; [W, H] = deit ? [1920, 1080] : [1080, 1920];
+  rot = dados.roteiro || null; rotI = 0; pausado = false;
+  const bv = localStorage.getItem(CHAVE_BOLHA + (rot ? 'Roteiro' : '')); bolha = rot ? bv !== '0' : bv === '1';
+  bolhaPos = lerJSON(CHAVE_BOLHA_POS + (deit ? 'Deitado' : ''), deit ? {x: .9, y: .2, r: 150} : {x: .84, y: .16, r: 150});
   // card pronto (concursos, questões novas): já tem moldura própria, então vai sem a placa branca por trás
   ehCard = /\/(concq|cards)\//.test(dados.img || '');
   if (!document.getElementById('resolver-css')) {
@@ -172,6 +210,7 @@ export async function abrir(dados) {
   ui = document.createElement('div'); ui.id = 'resolver';
   ui.innerHTML = `
     <div class="rbar topo"><button id="rx">✕</button><div class="rtit"></div><button id="rgab">👁 Gabarito</button></div>
+    <div class="rtele" id="rtele" hidden><button id="rtant">◀</button><div class="fala"><small></small><span></span></div><button id="rtprox" class="lar">▶</button></div>
     <div class="palco"><canvas width="${W}" height="${H}"></canvas><div class="rec" hidden>● REC 0:00</div>
       <div class="rmais" id="rmais" hidden><h4>Mais opções da lousa</h4>
         <button id="rq" class="on" title="mostrar ou esconder a questão em cima da lousa">🙈 Esconder questão</button>
@@ -179,7 +218,7 @@ export async function abrir(dados) {
         <button id="rauto" title="ligado: todo desenho grande vira forma ao soltar a caneta. Desligado: segure a caneta parada no fim do traço">📐 Formas: segurar</button>
         <div class="linha"><span>Dica: dois dedos dão zoom na lousa.</span><button id="rmfecha">Fechar</button></div></div></div>
     <div class="rbar" id="rferr" hidden>
-      <div class="rgrp" id="rg-parar"><button id="rparar" class="grava" hidden>⏹ Parar</button></div>
+      <div class="rgrp" id="rg-parar"><button id="rpausa2" hidden>⏸</button><button id="rparar" class="grava" hidden>⏹ Parar</button></div>
       <div class="rgrp" id="rg-escrever"><button id="rtipo" title="tipo de caneta (toque de novo para trocar)">🖊️</button><button id="rborr" title="borracha (toque de novo: tipo e tamanho)">🧽</button><button id="rlaco" title="laço: selecionar para mover, girar, aumentar, trocar a cor, copiar ou apagar">➰</button><button id="resp" title="espessura da caneta"><i class="bol"></i><span></span></button><button id="rcolar" title="colar o que foi copiado" hidden>📌 Colar</button><button id="rdesf" title="desfazer">↶</button><button id="rrefaz" title="refazer">↷</button></div>
       <div class="rgrp" id="rg-cores"><span id="rcores"></span><button id="rbanco" title="banco de cores">🎨</button></div>
       <div class="rgrp" id="rg-lousa"><button id="rant">◀</button><span id="rnum">1/1</span><button id="rprox">▶</button><button id="rpag" title="nova página">📄＋</button><button id="ramp" title="questão em tela cheia, para riscar nela">🔎 Questão</button><button id="rzoom" title="voltar ao tamanho normal" hidden>🔍 1×</button><button id="rmaisb" title="mais opções da lousa">⋯<span class="rot"> Mais</span></button><button id="rcheia" title="esconde as barras e aumenta a lousa">⛶</button></div>
@@ -188,11 +227,21 @@ export async function abrir(dados) {
     <div class="rbar acoes">
       <button id="rselo" hidden title="selo @DELMAOSIMPLIFICA no encerramento (arraste com o dedo para onde quiser)">🏷️ @ na tela</button><button id="refselo" hidden title="efeito do @ (toque para trocar e ver)"></button>
       <button id="rlousa" class="lar">✍️ Ir para a lousa</button>
+      <button id="rbolha" hidden title="a sua câmera numa bolinha em cima da lousa (arraste com o dedo; um toque muda o tamanho)"></button>
       <button id="rfim" hidden>🎥 Encerramento</button>
+      <button id="rpausa" hidden>⏸ Pausar</button>
       <button id="rgrava" class="grava">⏺ Gravar</button>
     </div>
     <div class="aviso" id="raviso">Cena 1: faça a chamada olhando para a câmera. Arraste a questão com o dedo para onde quiser. Depois toque em “Ir para a lousa”.</div>`;
   document.body.appendChild(ui);
+  if (deit) {
+    ui.classList.add('deit');
+    const pr = document.createElement('div'), la = document.createElement('div'); pr.className = 'rprinc'; la.className = 'rlado';
+    pr.append($('.rtele'), $('.palco')); la.append($('.topo'), $('.acoes'), $('#rposi'), $('#rferr'), $('.aviso')); ui.append(pr, la);  // Parar e Pausar sempre à vista
+    const g = document.createElement('div'); g.className = 'gira'; g.textContent = '🔄 Deite o celular para gravar'; $('.palco').appendChild(g);
+    // tela cheia + trava deitada (Android); se o aparelho não deixar, é só virar o celular
+    try { ui.requestFullscreen?.({navigationUI: 'hide'})?.then(() => screen.orientation?.lock?.('landscape')).catch(() => {}); } catch {}
+  }
   $('.rtit').textContent = q.titulo || '';
   cv = ui.querySelector('canvas'); cx = cv.getContext('2d');
   fundo = document.createElement('canvas'); fundo.width = W; fundo.height = H; fx = fundo.getContext('2d');
@@ -200,13 +249,23 @@ export async function abrir(dados) {
   video = document.createElement('video'); video.muted = true; video.playsInline = true;
 
   img = new Image(); img.crossOrigin = 'anonymous';
-  await new Promise(ok => { img.onload = ok; img.onerror = ok; img.src = dados.img; });
+  if (dados.img) await new Promise(ok => { img.onload = ok; img.onerror = ok; img.src = dados.img; });
   img = aparar(img);
   // faixa da questão do tamanho do recorte (questão curta = mais lousa), entre 300 e 640 px
   Q_CARD = Q_H = img.naturalWidth ? Math.round(Math.min(760, Math.max(300, encaixe(img.naturalWidth, img.naturalHeight, W - 88, 680)[1] + 80))) : 300;
 
+  if (deit) Q_CARD = Q_H = Math.min(Q_CARD, 400);  // tela baixa: a questão ocupa menos (o toque amplia)
+  if (rot && !img.naturalWidth) Q_H = 0;  // roteiro sem questão: a lousa ocupa a tela toda
+
   $('#rx').onclick = fechar;
   $('#rgab').onclick = mostrarGabarito;
+  if (rot) prepararRoteiro();
+  $('#rbolha').onclick = () => {
+    bolha = !bolha; localStorage.setItem(CHAVE_BOLHA + (rot ? 'Roteiro' : ''), bolha ? '1' : '0'); mostrarBolha();
+    if (bolha) religarCamera(); else if (cena === 'lousa') desligarCamera();
+  };
+  mostrarBolha();
+  $('#rpausa').onclick = $('#rpausa2').onclick = pausar;
   $('#rlousa').onclick = irParaLousa;
   $('#rfim').onclick = irParaEncerramento;
   $('#ramp').onclick = () => ampliar(!ampliada);
@@ -294,12 +353,13 @@ export async function abrir(dados) {
   seloOn = localStorage.getItem(CHAVE_SELO) !== '0';
   try { const s = JSON.parse(localStorage.getItem(CHAVE_SELO_POS)); if (s && Number.isFinite(s.x) && Number.isFinite(s.y)) seloPos = s; } catch {}
   efSelo = EFEITOS_SELO.some(f => f[0] === localStorage.getItem(CHAVE_EFSELO)) ? localStorage.getItem(CHAVE_EFSELO) : 'pular';
+  if (rot) seloOn = false;  // no roteiro a câmera volta várias vezes: o @ só entra se ele pedir
   $('#refselo').onclick = () => {
     efSelo = EFEITOS_SELO[(EFEITOS_SELO.findIndex(f => f[0] === efSelo) + 1) % EFEITOS_SELO.length][0];
     localStorage.setItem(CHAVE_EFSELO, efSelo); seloT0 = performance.now(); mostrarSelo();  // já mostra o efeito novo
   };
   mostrarSelo(); document.fonts?.load('58px Anton').catch(() => {});
-  $('#rselo').onclick = () => { seloOn = !seloOn; localStorage.setItem(CHAVE_SELO, seloOn ? '1' : '0'); seloT0 = performance.now(); mostrarSelo(); };
+  $('#rselo').onclick = () => { seloOn = !seloOn; if (!rot) localStorage.setItem(CHAVE_SELO, seloOn ? '1' : '0'); seloT0 = performance.now(); mostrarSelo(); };
   moverCartao(posCartao);
   ligarCaneta();
   document.addEventListener('fullscreenchange', saiuDaTelaCheia);
@@ -316,7 +376,7 @@ async function ligarCamera() {
     if (ui) $('#raviso').textContent = 'Não consegui abrir a câmera' + (stream ? '' : ' nem o microfone') + ': ' + e.message;
   }
   if (!ui) { stream?.getTracks().forEach(t => t.stop()); stream = null; return; }  // fechou antes de a câmera abrir
-  if (stream && stream.getVideoTracks().length && cena === 'chamada') {
+  if (stream && stream.getVideoTracks().length && (cena !== 'lousa' || bolha)) {
     video.srcObject = stream; await video.play().catch(() => {});
   }
 }
@@ -326,12 +386,54 @@ function desligarCamera() {
   video.srcObject = null;
 }
 /* encerramento: pede só o vídeo de novo (o microfone que está gravando continua o mesmo) */
+const temCam = () => !!video?.srcObject && video.srcObject.getVideoTracks().some(t => t.readyState === 'live');
 async function religarCamera() {
+  if (temCam() || ligando) return;
+  ligando = true;
   try {
     camVid = await pedirCamera(false);
   } catch (e) { if (ui) $('#raviso').textContent = 'Não consegui abrir a câmera: ' + e.message; return; }
-  if (!ui || cena !== 'fim') { camVid.getTracks().forEach(t => t.stop()); camVid = null; return; }
+  finally { ligando = false; }
+  if (!ui || (cena === 'lousa' && !bolha)) { camVid.getTracks().forEach(t => t.stop()); camVid = null; return; }
   video.srcObject = camVid; await video.play().catch(() => {});
+}
+
+/* ---------- 🙂 bolinha: a câmera em cima da lousa ---------- */
+function geoBolha() {
+  const r = bolhaPos.r;
+  return {r, x: Math.min(W - r - 20, Math.max(r + 20, bolhaPos.x * W)), y: Math.min(H - r - 20, Math.max(r + 20, bolhaPos.y * H))};
+}
+function desenharBolha(c) {
+  if (!bolha || !video.videoWidth || !temCam()) return;
+  const {x, y, r} = geoBolha(), vw = video.videoWidth, vh = video.videoHeight, l = Math.min(vw, vh);
+  c.save();
+  c.translate(x, y); c.beginPath(); c.arc(0, 0, r, 0, 7); c.save(); c.clip(); c.scale(-1, 1);  // espelhada, como a tela cheia
+  c.drawImage(video, (vw - l) / 2, (vh - l) * .35, l, l, -r, -r, 2 * r, 2 * r);
+  c.restore(); c.lineWidth = 8; c.strokeStyle = LAR; c.stroke();
+  c.restore();
+}
+function mostrarBolha() { const b = $('#rbolha'); b.textContent = bolha ? '🙂 Tirar minha câmera' : '🙂 Eu na lousa'; b.classList.toggle('on', bolha); }
+
+/* ---------- roteiro na tela (fora do canvas: não sai no vídeo) ---------- */
+const NOME_CENA = {camera: '🎥 olhando para a câmera', quadro: '✍️ na lousa', tela: '✍️ na lousa'};
+function prepararRoteiro() {
+  $('#rtele').hidden = false;
+  $('#rgab').textContent = '📜 Roteiro'; $('#rgab').classList.add('on');
+  $('#rgab').onclick = () => { const t = $('#rtele'); t.hidden = !t.hidden; $('#rgab').classList.toggle('on', !t.hidden); };
+  $('#rtant').onclick = () => mostrarFala(rotI - 1);
+  $('#rtprox').onclick = () => mostrarFala(rotI + 1);
+  $('#rfim').textContent = '🎥 Só eu na tela';
+  if (!img.naturalWidth) { $('#rposi').hidden = true; $('#ramp').hidden = true; $('#rq').hidden = true; }
+  $('#raviso').textContent = 'Fale olhando para a câmera. ▶ passa para a próxima fala. Troque entre câmera e lousa quando quiser, sem parar de gravar. Errou? Pause ou repita a frase inteira: o corte sai na edição.';
+  mostrarFala(0);
+}
+function mostrarFala(n) {
+  rotI = Math.min(rot.blocos.length - 1, Math.max(0, n));
+  const b = rot.blocos[rotI], s = $('#rtele small');
+  s.textContent = `${rotI + 1}/${rot.blocos.length} · ${NOME_CENA[b.cena] || ''}`;
+  if (b.quadro) { const e = document.createElement('b'); e.textContent = ' · escreva: ' + b.quadro; s.appendChild(e); }
+  $('#rtele .fala span').textContent = b.fala || ''; $('#rtele .fala').scrollTop = 0;
+  $('#rtant').disabled = rotI === 0; $('#rtprox').disabled = rotI === rot.blocos.length - 1;
 }
 
 /* tira a margem branca do recorte (muitas questões têm alternativas curtas e sobra branco à direita):
@@ -614,10 +716,11 @@ function quadro() {
       cx.restore();
     }
   }
+  if (cena === 'lousa') desenharBolha(cx);
   desenharSobre();
   if (gravando) {
-    const s = Math.floor((performance.now() - t0) / 1000);
-    $('.rec').textContent = `● REC ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    const s = Math.floor(((pausado ? tPausa : performance.now()) - t0) / 1000);
+    $('.rec').textContent = `${pausado ? '⏸ PAUSADO' : '● REC'} ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   }
 }
 
@@ -710,6 +813,11 @@ function ligarCaneta() {
     if (cena !== 'lousa') return;
     fecharJanelas();
     const p = ponto(e);
+    // dedo na bolinha da câmera: arrasta; um toque muda o tamanho (a palma, junto da caneta, não conta)
+    if (e.pointerType === 'touch' && bolha && temCam() && !atual && (e.width || 0) <= 45 && performance.now() - canetaEm >= 600) {
+      const g = geoBolha();
+      if (Math.hypot(p[0] - g.x, p[1] - g.y) < g.r) { e.preventDefault(); cv.setPointerCapture(e.pointerId); arrasto = {bolha: [p[0] - g.x, p[1] - g.y], p0: p, mexeu: false}; return; }
+    }
     if (e.pointerType === 'touch' && !ampliada && p[1] >= Q_H) { dedoDesce(e); return; }
     // questão grande: a caneta risca nela; o dedo (um toque) volta para a lousa
     if (ampliada) {
@@ -740,6 +848,12 @@ function ligarCaneta() {
   });
   cv.addEventListener('pointermove', e => {
     if (arrasto?.selo) { const p = ponto(e); seloPos = {x: (p[0] - arrasto.selo[0]) / W, y: (p[1] - arrasto.selo[1]) / H}; return; }
+    if (arrasto?.bolha) {
+      const p = ponto(e);
+      if (Math.hypot(p[0] - arrasto.p0[0], p[1] - arrasto.p0[1]) > 15) arrasto.mexeu = true;
+      if (arrasto.mexeu) Object.assign(bolhaPos, {x: (p[0] - arrasto.bolha[0]) / W, y: (p[1] - arrasto.bolha[1]) / H});
+      return;
+    }
     if (pincaQ && dedosQ.has(e.pointerId)) {
       dedosQ.set(e.pointerId, ponto(e));
       const [a, b] = [...dedosQ.values()];
@@ -768,6 +882,10 @@ function ligarCaneta() {
     if (e && e.pointerType === 'touch') { dedos.delete(e.pointerId); if (dedos.size < 2) pinca = null; }
     if (arrasto?.selo) {  // guarda já "encaixado" na tela (o desenho limita às bordas)
       const g = geoSelo(cx); seloPos = {x: g.x / W, y: g.y / H}; localStorage.setItem(CHAVE_SELO_POS, JSON.stringify(seloPos));
+    }
+    if (arrasto?.bolha) {
+      if (!arrasto.mexeu) bolhaPos.r = bolhaPos.r >= 300 ? 150 : bolhaPos.r + 75;
+      const g = geoBolha(); bolhaPos = {x: g.x / W, y: g.y / H, r: g.r}; localStorage.setItem(CHAVE_BOLHA_POS + (deit ? 'Deitado' : ''), JSON.stringify(bolhaPos));
     }
     apagando = false; arrasto = null;
     if (pend) { if (pend.mudou) guardar(pend.alvo, pend.antes); pend = null; }
@@ -1133,7 +1251,7 @@ function telaCheia(v) {
   $('#rcheia').title = v ? 'sair da tela cheia' : 'tela cheia: esconde o resto e aumenta a lousa';
   try {
     if (v && !document.fullscreenElement) ui.requestFullscreen?.({navigationUI: 'hide'})?.catch(() => {});
-    if (!v && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    if (!v && !deit && document.fullscreenElement) document.exitFullscreen().catch(() => {});
   } catch {}
 }
 function saiuDaTelaCheia() { if (ui && !document.fullscreenElement && ui.classList.contains('cheia')) telaCheia(false); }
@@ -1173,18 +1291,43 @@ function atualizarPag() {
   $('#rant').disabled = pag === 0; $('#rprox').disabled = pag === paginas.length - 1;
 }
 function irParaLousa() {
-  cena = 'lousa'; desligarCamera(); redesenharFundo();
+  cena = 'lousa'; if (bolha) religarCamera(); else desligarCamera();
+  redesenharFundo(); $('#rbolha').hidden = false;
   $('#rlousa').hidden = true; $('#rposi').hidden = true; $('#rselo').hidden = true; $('#refselo').hidden = true; $('#rferr').hidden = false; $('#rfim').hidden = false;
   $('#raviso').textContent = 'Cena 2: só a S Pen risca (o dedo não). Botão da caneta = borracha. Toque na questão para ampliar e riscar nela; um toque com o dedo volta. Dois dedos = zoom na lousa. Desenhe uma forma e segure a caneta parada no fim: ela vira círculo, reta, triângulo… 🖊️ troca a caneta (tinteiro, lápis, marca-texto); 🧽 tocado de novo escolhe a borracha; ➰ seleciona para mover, girar e aumentar. No fim, 🎥 Encerramento volta para a câmera.';
+  if (rot) $('#raviso').textContent = 'Só a S Pen risca. Dedo: arrasta a sua câmera (um toque muda o tamanho) e dois dedos dão zoom na lousa. “Só eu na tela” volta para a câmera; a gravação continua.';
 }
 function irParaEncerramento() {
   if (atual) return;
-  ampliar(false); limparSel(); telaCheia(false); cena = 'fim';
+  ampliar(false); limparSel(); telaCheia(false); cena = 'fim'; $('#rbolha').hidden = true;
   $('#rferr').hidden = true; $('#rfim').hidden = true; $('#rselo').hidden = false; mostrarSelo();
   seloT0 = performance.now() + 700;  // o selo "pula" na tela logo depois que a câmera volta
   $('#rlousa').hidden = false; $('#rlousa').textContent = '✍️ Voltar à lousa';
   $('#raviso').textContent = 'Encerramento: só você na tela, sem a questão. O selo @ aparece sozinho: arraste-o com o dedo para onde quiser (🏷️ tira ou põe). Despeça-se e toque em ⏹ Parar.';
+  if (rot) $('#raviso').textContent = 'Só você na tela. Toque em “Voltar à lousa” para escrever de novo. 🏷️ põe o @ na tela.';
   religarCamera();
+}
+/* pausa: o trecho parado não entra no vídeo */
+function pausar() {
+  if (!rec || !gravando) return;
+  if (pausado) { rec.resume(); t0 += performance.now() - tPausa; } else { rec.pause(); tPausa = performance.now(); }
+  pausado = !pausado; mostrarPausa();
+}
+function mostrarPausa() {
+  $('#rpausa').hidden = $('#rpausa2').hidden = !gravando;
+  $('#rpausa').textContent = pausado ? '▶ Continuar' : '⏸ Pausar'; $('#rpausa2').textContent = pausado ? '▶' : '⏸';
+}
+/* manda a gravação crua (e o texto) pelo compartilhar do celular; o Claude edita a partir da pasta do Drive */
+async function mandarDrive(blob, nome, texto) {
+  const video = new File([blob], nome, {type: blob.type}), files = [video];
+  if (texto) files.push(new File([texto], nome.replace(/\.\w+$/, '') + ' - ROTEIRO.txt', {type: 'text/plain'}));
+  const pode = f => !!(navigator.canShare && navigator.canShare({files: f}));
+  const vai = pode(files) ? files : pode([video]) ? [video] : null;
+  if (!vai) { alert(`Este navegador não compartilha vídeo. Salve o arquivo e coloque na pasta "${PASTA_DRIVE}" do Drive.`); return false; }
+  try { await navigator.share({files: vai}); }
+  catch (e) { if (e.name !== 'AbortError') alert('Não deu para compartilhar: ' + e.message + '\nSalve o vídeo e suba pelo app do Drive.'); return false; }
+  alert(`Se escolheu o Drive, confira se foi para a pasta "${PASTA_DRIVE}". Quando terminar de subir, avise o Claude: "gravei, edita".`);
+  return true;
 }
 async function gravar() {
   if (!stream || !stream.getAudioTracks().length) {
@@ -1197,7 +1340,7 @@ async function gravar() {
   rec = new MediaRecorder(saida, {...(mt ? {mimeType: mt} : {}), videoBitsPerSecond: 6e6, audioBitsPerSecond: 128000});
   rec.ondataavailable = e => { if (e.data.size) partes.push(e.data); };
   rec.start(1000);
-  gravando = true; t0 = performance.now();
+  gravando = true; pausado = false; t0 = performance.now(); mostrarPausa();
   // gravando a chamada: o vídeo começa só com você, e a questão entra com o efeito meio segundo depois
   if (cena === 'chamada' && img.naturalWidth && qAlvo) animarQuestao(true, 0, 600);
   if (cena === 'fim' && seloOn) seloT0 = performance.now() + 500;
@@ -1208,26 +1351,29 @@ async function parar() {
   if (!rec) return;
   const fim = new Promise(ok => { rec.onstop = ok; });
   rec.stop(); await fim;
-  gravando = false; $('.rec').hidden = true; $('#rgrava').textContent = '⏺ Gravar'; $('#rparar').hidden = true;
+  gravando = pausado = false; mostrarPausa(); $('.rec').hidden = true; $('#rgrava').textContent = '⏺ Gravar'; $('#rparar').hidden = true;
   try { await wake?.release(); } catch {} wake = null;
   const ext = (rec.mimeType || '').includes('mp4') ? 'mp4' : 'webm';
   const cru = new Blob(partes, {type: (rec.mimeType || 'video/webm').split(';')[0]});
   rec = null;
-  marcarResolvida(q.id);
-  const nome = `${(q.titulo || 'Questão').replace(/[\\/:*?"<>|·]+/g, '-').replace(/\s+/g, ' ').trim()} - resolução.${ext}`;
+  if (!rot) marcarResolvida(q.id);
+  const base = `${(q.titulo || 'Questão').replace(/[\\/:*?"<>|·]+/g, '-').replace(/\s+/g, ' ').trim()}`;
+  const nome = `${base} - ${rot ? 'GRAVAÇÃO' : 'resolução'}.${ext}`;
+  if (q.aoGravar) q.aoGravar(cru, nome);
   const fim_ = document.createElement('div'); fim_.className = 'fim';
-  $('.palco').appendChild(fim_);
+  (deit ? ui : $('.palco')).appendChild(fim_);  // deitado: o quadro é baixo, a tela final usa a tela toda
   /* som: o professor escolhe ouvindo (fica guardado para a próxima). Cada versão é feita uma vez só. */
   const versoes = {original: Promise.resolve(cru)};
   const fazer = m => versoes[m] ||= videoComVozLimpa(cru, m);
   let modo = SONS.some(s => s[0] === localStorage.getItem(CHAVE_SOM)) ? localStorage.getItem(CHAVE_SOM) : 'medio';
+  if (rot) modo = 'original';  // vai para a edição: a voz é limpa no PC (e vídeo longo demoraria no celular)
   let blob = cru, url = '';
   async function mostrar(m) {
     fim_.querySelectorAll('[data-som]').forEach(b => { b.disabled = true; b.classList.toggle('lar', b.dataset.som === m); });
     const v = fim_.querySelector('video'), info = fim_.querySelector('.som-info');
     if (info) info.textContent = '🎙️ Preparando o som…';
     if (!v) fim_.innerHTML = '<b>🎙️ Preparando o som…</b><p>Uns segundos por minuto de vídeo.</p>';
-    try { blob = await fazer(m); modo = m; localStorage.setItem(CHAVE_SOM, m); }
+    try { blob = await fazer(m); modo = m; if (!rot) localStorage.setItem(CHAVE_SOM, m); }
     catch (e) { console.warn('limpeza da voz:', e); delete versoes[m]; if (m !== 'original') return mostrar('original'); }
     if (!ui) return;
     if (url) URL.revokeObjectURL(url);
@@ -1239,9 +1385,11 @@ async function parar() {
     fim_.innerHTML = `<b>Vídeo pronto (${Math.round(blob.size / 1e6 * 10) / 10} MB)</b><video src="${url}" controls playsinline></video>
       <div class="som-info">Som: ${nomeSom}. Ouça e troque se quiser:</div>
       <div class="linha">${SONS.map(([m, n]) => `<button data-som="${m}" class="${m === modo ? 'lar' : ''}">${n}</button>`).join('')}</div>
-      <div class="linha"><button id="rcomp" class="lar">📲 Compartilhar</button><a id="rbaixar" download="${nome}" href="${url}"><button>⬇️ Salvar</button></a></div>
+      <div class="linha"><button id="rdrive" class="lar">📤 Mandar para o Claude editar (Drive)</button></div>
+      <div class="linha"><button id="rcomp">📲 Compartilhar</button><a id="rbaixar" download="${nome}" href="${url}"><button>⬇️ Salvar</button></a></div>
       <div class="linha"><button id="rcont">✍️ Continuar na lousa</button><button id="rsair">Fechar</button></div>`;
     fim_.querySelectorAll('[data-som]').forEach(b => b.onclick = () => b.dataset.som !== modo && mostrar(b.dataset.som));
+    fim_.querySelector('#rdrive').onclick = () => mandarDrive(cru, `${base} - GRAVAÇÃO.${ext}`, rot ? rot.texto : `${q.titulo || 'Questão'}\n\nGABARITO:\n${q.gabarito || 'sem gabarito'}`);
     fim_.querySelector('#rcomp').onclick = async () => {
       const arq = new File([blob], nome, {type: blob.type});
       if (navigator.canShare && navigator.canShare({files: [arq]})) { try { await navigator.share({files: [arq], title: nome}); } catch {} }
@@ -1269,6 +1417,7 @@ function fechar() {
   document.removeEventListener('fullscreenchange', saiuDaTelaCheia);
   if (teclas) document.removeEventListener('keydown', teclas);
   teclas = null; sel = null; gesto = null; ov = ox = null;
+  try { if (deit) screen.orientation?.unlock?.(); } catch {}
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   if (stream) stream.getTracks().forEach(t => t.stop());
   camVid?.getTracks().forEach(t => t.stop()); camVid = null;
@@ -1277,4 +1426,4 @@ function fechar() {
   if (q && q.aoFim) q.aoFim();
 }
 
-window.Resolver = {abrir, resolvidas, latexLegivel};
+window.Resolver = {abrir, mandarDrive, resolvidas, latexLegivel};

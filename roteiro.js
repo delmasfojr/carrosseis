@@ -37,7 +37,7 @@ desenhos e emojis que surgem quando a palavra é falada. O professor grava SÓ A
   avançando a conta passo a passo de um bloco para o outro; no bloco que pede para pausar, a conta com "?".
 - texto_tela: título curto em todos os blocos.`;
   // todo roteiro termina chamando para seguir a página (se o Gemini esquecer, o app acrescenta um bloco)
-  const SEGUIR = /(^|[^\p{L}])(segue|siga|seguir|sigam)(?![\p{L}])/iu;  // não pega 'consegue'
+  const SEGUIR = /(^|[^\p{L}])(segue|siga|seguir|sigam|inscrev\p{L}*)(?![\p{L}])/iu;  // não pega 'consegue'
   const FALAS_SEGUIR = ['Segue o Delmão Simplifica aí, que tem mais macete desse.', 'Me segue aí, que amanhã tem outro.',
     'Gostou? Segue o Delmão Simplifica, que a gente vai junto.', 'Bora junto, segue o Delmão Simplifica.'];
   // o professor fala "você" inteiro, nunca "cê"
@@ -57,9 +57,40 @@ desenhos e emojis que surgem quando a palavra é falada. O professor grava SÓ A
   const soVisual = () => !!(document.querySelector('#visual') && document.querySelector('#visual').checked);
 
   /* ---------------------------------------------------------------- duração escolhida pelo professor */
-  const DURACOES = {30: '30 s', 45: '45 s', 60: '1 min', 90: '1min30', 120: '2 min', 180: '3 min'};
+  const DURACOES = {30: '30 s', 45: '45 s', 60: '1 min', 90: '1min30', 120: '2 min', 180: '3 min', 300: '5 min', 480: '8 min', 600: '10 min'};
   const duracaoEscolhida = () => { const n = Number(localStorage.getItem('duracao')); return DURACOES[n] ? n : 45; };
+  const deitado = () => localStorage.getItem('formatoVideo') === 'deitado';
+  const regraDeitado = () => !deitado() ? '' : `
+
+VÍDEO DEITADO PARA O YOUTUBE (vale ACIMA de tudo o que fala em Reels, Shorts, Instagram e "seguir")
+O professor se filma com o celular DEITADO (16:9), conversando com quem assiste, e escreve numa lousa na tela.
+- Abertura (gancho + 1º bloco, até 20 s): 1) uma cena que a pessoa já viveu com esse assunto ("Sabe quando você faz a conta toda e erra no final?");
+  2) tira a culpa dela, sem dizer que é fácil; 3) promete o que ela vai conseguir fazer no fim. O assunto aparece já na 1ª ou 2ª frase.
+- Fale com UMA pessoa só ("você"), nunca "pessoal" nem "galera". Não invente história pessoal do professor nem aluno que não existiu.
+- O último bloco fecha o que a abertura prometeu, pede um comentário e chama para se INSCREVER no canal Delmão Simplifica (não é "seguir").
+  texto_tela desse bloco: "INSCREVA-SE NO CANAL".
+- cena: "camera" quando ele conversa, "quadro" quando escreve; nunca "tela".
+- texto_capa: texto da miniatura do YouTube (2 a 4 palavras fortes).
+- legenda: descrição de vídeo do YouTube. 1ª linha = título com o termo que a pessoa busca no começo (até 70 caracteres); depois 2 a 3 frases
+  sobre o que ela aprende, a chamada para se inscrever e 3 hashtags. Não use #shorts.`;
+  // 5 min ou mais: um roteiro só, em partes, para gravar com câmera e lousa
+  function regraLonga(seg) {
+    const rot = DURACOES[seg], nb = Math.round(seg / 20);
+    return `
+
+VÍDEO LONGO ESCOLHIDO PELO PROFESSOR: ${rot} (vale ACIMA das regras de duração, do número de roteiros, do número de blocos e do limite da fala)
+- Escreva UM roteiro só (lista "roteiros" com 1 item), completo, sobre a ideia mais forte.
+- Fala total: cerca de ${Math.round(seg * 2.3)} palavras. blocos: cerca de ${nb} (sem contar o gancho), cada um com 15 a 25 s de fala (até 420 caracteres).
+- Estrutura: gancho; o que a pessoa vai conseguir fazer no fim (1 frase, sem "neste vídeo"); a ideia explicada com calma e o porquê;
+  2 a 4 exemplos NOVOS, do fácil ao difícil, resolvidos passo a passo; o erro mais comum; um "agora é com você" com pausa e a resolução;
+  resumo curto; chamada para comentar e para seguir.
+- Comece cada parte com uma virada que renova a curiosidade. O tempo a mais é para explicar e resolver, nunca para repetir ou enrolar.
+- cena: alterne "camera" (conversa, viradas, final) e "quadro" (contas). Em todo bloco "quadro", o campo quadro traz a conta que ele escreve (até 60 caracteres).
+- tempo de cada bloco coerente com essa duração, em minutos e segundos (ex.: "1:20–1:40"); duracao: "${rot}".
+- legenda: não use #shorts.`;
+  }
   function regraDuracao(seg = duracaoEscolhida()) {
+    if (seg >= 300) return regraLonga(seg);
     const rot = DURACOES[seg] || `${seg} s`, nb = Math.max(4, Math.round((seg - 3) / 8));
     return `
 
@@ -313,7 +344,7 @@ ${res ? `4. NÃO RESOLVA SOZINHO. A resolução CERTA, conferida pelo professor,
 
   async function pedir(link, inicio, fim) {
     const video = {fileData: {fileUri: link}};
-    let prompt = PROMPT_R + (soVisual() ? SO_VISUAL : '') + regraDuracao();
+    let prompt = PROMPT_R + (soVisual() && !deitado() ? SO_VISUAL : '') + regraDuracao() + regraDeitado();
     if (inicio != null) {
       video.videoMetadata = {startOffset: `${inicio}s`, endOffset: `${fim}s`};
       prompt += `\n\nATENÇÃO: você recebeu só um TRECHO de um vídeo longo (de ${mmss(inicio)} até ${mmss(fim)}). Use apenas este trecho.`;
@@ -328,7 +359,7 @@ ${res ? `4. NÃO RESOLVA SOZINHO. A resolução CERTA, conferida pelo professor,
 
   // sem vídeo: o Gemini cria os roteiros a partir de um assunto que o professor escreveu (sempre só com visual)
   async function pedirAssunto(assunto) {
-    const prompt = PROMPT_R + SO_VISUAL + `
+    const prompt = PROMPT_R + (deitado() ? '' : SO_VISUAL) + `
 
 NÃO HÁ VÍDEO DO YOUTUBE NESTE PEDIDO (vale acima de tudo o que fala em "vídeo enviado")
 Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
@@ -336,7 +367,7 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
 - Se ele deu uma ideia, um exemplo ou um macete, use-o; se deu só o tema, escolha você os macetes,
   pegadinhas e curiosidades que mais prendem a atenção nesse tema.
 - Faça 3 roteiros com ângulos DIFERENTES (ex.: um macete, uma pegadinha, um desafio).
-- prova_citada: "" e não cite prova nenhuma, a não ser que o assunto acima cite.` + regraDuracao();
+- prova_citada: "" e não cite prova nenhuma, a não ser que o assunto acima cite.` + regraDuracao() + regraDeitado();
     const corpo = JSON.stringify({
       contents: [{parts: [{text: prompt}]}],
       generationConfig: {responseMimeType: 'application/json', responseSchema: ESQUEMA, temperature: 0.9},
@@ -348,12 +379,13 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
     $('#gerar').disabled = true;
     try {
       aviso('Escrevendo os roteiros…');
-      const roteiros = await pedirAssunto(assunto);
+      const deit = deitado(), roteiros = await pedirAssunto(assunto);
       const agora = Date.now();
       for (const [k, conteudo] of roteiros.entries())
-        await salvarR({id: `${agora}-${k}`, criado: new Date().toISOString(), link: '', assunto, conteudo, gancho: 0, visual: true, edicao: {soVoz: true}});
+        await salvarR({id: `${agora}-${k}`, criado: new Date().toISOString(), link: '', assunto, conteudo, gancho: 0, ...(deit ? {deitado: true} : {visual: true, edicao: {soVoz: true}})});
       aviso('');
-      alert(`Pronto! ${roteiros.length} roteiro(s) só com visual. Abra um e toque em 🎙 Gravar a voz.`);
+      alert(deit ? `Pronto! ${roteiros.length} roteiro(s) para gravar deitado. Abra um e toque em 🎥✍️ Gravar com câmera e lousa.`
+        : `Pronto! ${roteiros.length} roteiro(s) só com visual. Abra um e toque em 🎙 Gravar a voz.`);
       tela('roteiros');
     } catch (e) {
       aviso('');
@@ -364,14 +396,15 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
   async function gerar(link, inicio = 0, longo = false) {
     if (!chave()) { tela('config'); return alert('Primeiro cole a sua chave do Gemini.'); }
     $('#gerar').disabled = true;
+    const deit = deitado();
     try {
       let roteiros;
       try { roteiros = await pedir(link, longo ? inicio : null, longo ? inicio + BLOCO : null); }
       catch (e) { if (!e.trecho) throw e; roteiros = await pedir(link, null, null); }
-      const agora = Date.now(), visual = soVisual();
+      const agora = Date.now(), visual = soVisual() && !deit;
       for (const [k, conteudo] of roteiros.entries())
         await salvarR({id: `${agora}-${k}`, criado: new Date().toISOString(), link, conteudo, gancho: 0,
-          ...(visual ? {visual: true, edicao: {soVoz: true}} : {})});
+          ...(deit ? {deitado: true} : {}), ...(visual ? {visual: true, edicao: {soVoz: true}} : {})});
       marcarUsado(link);
       aviso('');
       alert(`Pronto! ${roteiros.length} roteiro(s) novo(s).`);
@@ -392,7 +425,7 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
     document.querySelectorAll('.nroteiros').forEach(e => e.textContent = itens.length ? `(${itens.length})` : '');
     $('#ritens').innerHTML = itens.map(i => `<button class="rcartao ${i.gravado ? 'postado' : ''}" data-id="${i.id}">
       <span class="nota">${fogo(i.conteudo.nota_viral)} ${i.conteudo.nota_viral}/10</span>
-      <b>${i.robo ? '🤖 ' : ''}${i.visual ? '🎨 ' : ''}${esc(i.conteudo.tema)}</b>
+      <b>${i.robo ? '🤖 ' : ''}${i.visual ? '🎨 ' : ''}${i.deitado ? '🖥️ ' : ''}${esc(i.conteudo.tema)}</b>
       <small>${esc(i.conteudo.ganchos[i.gancho] || '')}</small>
       <small>${esc(i.conteudo.duracao)} · ${new Date(i.criado).toLocaleDateString('pt-BR')}${i.gravado ? ' · gravado ✓' : ''}</small></button>`).join('');
     $('#ritens').querySelectorAll('.rcartao').forEach(b => b.onclick = () => abrir(b.dataset.id));
@@ -483,12 +516,50 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
       };
       $('#rbaixvid').onclick = () => { const a = document.createElement('a'); a.href = urlVideo; a.download = arquivo().name; a.click(); };
     } else $('#rvideofinal').innerHTML = '';
+    // deitado: o gravador em blocos e as montagens automáticas são só 9:16; fica a câmera com lousa em 16:9
+    document.querySelectorAll('[data-rf]').forEach(b => {
+      b.classList.toggle('on', (b.dataset.rf === 'deitado') === !!atual.deitado);
+      b.onclick = async () => { atual.deitado = b.dataset.rf === 'deitado'; await salvarR(atual); abrir(atual.id); };
+    });
+    $('#rgravar').hidden = !!atual.deitado;
+    if (atual.deitado) $('#rsemvoz').hidden = $('#rrobo').hidden = $('#rminhavoz').hidden = $('#rdenovo').hidden = true;
+    mostrarBruto();
   }
-  let urlVideo = null;
+  let urlVideo = null, urlBruto = null;
+
+  /* ---------------------------------------------------------------- 🎥✍️ câmera + lousa, com o roteiro na tela */
+  function gravarNaLousa() {
+    if (!window.Resolver) return alert('A lousa ainda está carregando. Tente de novo em 1 segundo.');
+    if (atual.bruto && !confirm('Este roteiro já tem uma gravação guardada. Se você gravar de novo, a nova fica no lugar dela. Continuar?')) return;
+    const item = atual, c = item.conteudo, im = item.imagens && (item.imagens.questao || item.imagens.real);
+    const url = im ? URL.createObjectURL(im) : '';
+    let salvando = Promise.resolve();
+    window.Resolver.abrir({id: item.id, titulo: c.tema, img: url,
+      deitado: !!item.deitado, roteiro: {texto: textoRoteiro(), blocos: [{cena: 'camera', fala: c.ganchos[item.gancho] || c.ganchos[0], quadro: ''}, ...c.blocos]},
+      aoGravar: (blob, nome) => {  // guarda no celular: se o envio falhar, a gravação não se perde
+        item.bruto = {blob, nome, quando: new Date().toISOString()};
+        salvando = salvarR(item).catch(e => alert('Não consegui guardar a gravação neste celular (' + e.message + '). Mande para o Drive ou salve antes de fechar.'));
+      },
+      aoFim: () => { if (url) URL.revokeObjectURL(url); salvando.then(() => abrir(item.id)); }});
+  }
+  function mostrarBruto() {
+    const d = $('#rbruto'); if (!d) return;
+    if (urlBruto) { URL.revokeObjectURL(urlBruto); urlBruto = null; }
+    const b = atual.bruto; d.innerHTML = '';
+    if (!b) return;
+    urlBruto = URL.createObjectURL(b.blob);
+    d.innerHTML = `<div class="bloco"><b>🎥 Sua gravação</b> <small>${new Date(b.quando).toLocaleString('pt-BR')} · ${Math.round(b.blob.size / 1e6)} MB, guardada neste celular</small>
+      <video controls playsinline src="${urlBruto}" style="width:100%;max-height:360px;margin:8px 0;background:#000;border-radius:8px"></video>
+      <button id="rbdrive" class="principal" style="width:100%;margin:0">📤 Mandar para o Claude editar (Drive)</button>
+      <div class="acoes"><button id="rbbaixar" class="sec">Baixar</button><button id="rbapagar" class="sec perigo">Apagar gravação</button></div></div>`;
+    $('#rbdrive').onclick = () => window.Resolver.mandarDrive(b.blob, b.nome, textoRoteiro());
+    $('#rbbaixar').onclick = () => { const a = document.createElement('a'); a.href = urlBruto; a.download = b.nome; a.click(); };
+    $('#rbapagar').onclick = async () => { if (!confirm('Apagar esta gravação do celular? (não dá para desfazer)')) return; delete atual.bruto; await salvarR(atual); mostrarBruto(); };
+  }
 
   function textoRoteiro() {
     const c = atual.conteudo;
-    return [`${c.tema} (${c.duracao})`, `CAPA: ${c.texto_capa}`, '', `0–3 s [CÂMERA] ${c.ganchos[atual.gancho]}`,
+    return [`${c.tema} (${c.duracao})`, `FORMATO: ${atual.deitado ? 'deitado, 16:9 (YouTube)' : 'em pé, 9:16'}`, `CAPA: ${c.texto_capa}`, '', `0–3 s [CÂMERA] ${c.ganchos[atual.gancho]}`,
       ...c.blocos.map(b => `${b.tempo} [${(CENA[b.cena] || b.cena).replace(/^\S+ /, '')}] ${b.fala}` +
         (b.quadro ? `\n   quadro: ${b.quadro}` : '') + (b.texto_tela ? `\n   tela: ${b.texto_tela}` : '')),
       '', `COMENTÁRIO FIXADO: ${c.comentario_fixado}`, '', 'LEGENDA:', $('#rlegenda').value].join('\n');
@@ -602,6 +673,7 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
     if (qz) { $('#vsovirais').hidden = $('#vsocurioso').hidden = true; $('#vexpl').textContent = 'Vídeo resolvendo uma questão, sem você aparecer: a questão da prova na tela, a resolução se desenhando e a sua voz.'; }
     $('#csub').hidden = !c;
     document.querySelectorAll('#csub button').forEach(b => b.classList.toggle('on', b.dataset.cs === subC()));
+    if ($('#vduracaow')) $('#vduracaow').hidden = emMacetes();  // macete já vem com o roteiro pronto
     if (emMacetes()) {
       $('#vsocurioso').hidden = $('#vbusca').hidden = true;
       $('#vexpl').innerHTML = 'Aulinhas curtas de <b>macetes de matemática básica</b>, com o roteiro de fala pronto. Toque em <b>🎙️ Gravar</b> e leia no teleprompter.';
@@ -1029,6 +1101,7 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
     else if (modoV() !== 'questoes') mostrarVirais();
     $('#rvoltar').onclick = () => tela('roteiros');
     $('#rtp').onclick = abrirTP;
+    if ($('#rcamlousa')) $('#rcamlousa').onclick = gravarNaLousa;
     if ($('#rsovoz')) $('#rsovoz').onclick = () => { const x = Gravar.deRoteiro(atual); if (!x) return alert('Este roteiro não tem falas para gravar.'); tela('gravar'); Gravar.abrir(x); };
     $('#rgravar').onclick = () => Gravador.abrir(atual, salvarR, () => abrir(atual.id));
     $('#rcopiar').onclick = async () => alert(await copiar(textoRoteiro()) ? 'Roteiro copiado!' : 'Não consegui copiar.');
