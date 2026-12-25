@@ -9,9 +9,11 @@
    🙂 Eu na lousa: a câmera continua numa bolinha enquanto ele escreve (arrasta com o dedo; um toque muda o tamanho).
    Com dados.roteiro (aba Roteiros): sem questão obrigatória, a fala de cada bloco aparece acima do quadro (não sai no vídeo).
    📤 Drive: manda a gravação crua + o texto para a pasta "Delmão - Vídeos para editar" (o PC puxa com puxar_gravacoes.py).
+   🖊️ Tablet: mesa.html vira mesa digitalizadora (mesa-celular.js); a gravação continua toda no celular.
    Dá para usar a lousa sem gravar (treino). O gabarito aparece só na tela, nunca no vídeo. */
 import {desenharTraco, novoId, espDe, espMarca, reconhecer, virarForma, desfazerForma, MEXEU_DESFAZ, pontosReais, mult, aplicar, IDENT} from './tinta.js';
 import {videoComVozLimpa} from './som-limpo.js';
+import * as Mesa from './mesa-celular.js';
 
 let W = 1080, H = 1920;  // em pé; deitado (YouTube) = 1920×1080, definido ao abrir
 const NAVY = '#0F1B2D', LAR = '#FF7A00', CREME = '#FFF6E6';
@@ -54,7 +56,7 @@ const TIPOS = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,
   'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
 const tipo = () => TIPOS.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
 const CHAVE_FEITAS = 'questoesResolvidas';
-const CHAVE_BOLHA = 'resolverBolha', CHAVE_BOLHA_POS = 'resolverBolhaPos', PASTA_DRIVE = 'Delmão - Vídeos para editar';
+const CHAVE_MESA = 'resolverMesa', CHAVE_BOLHA = 'resolverBolha', CHAVE_BOLHA_POS = 'resolverBolhaPos', PASTA_DRIVE = 'Delmão - Vídeos para editar';
 /* microfone cru: com eco/ruído/ganho automático ligados o Android grava em "modo ligação" (voz abafada, robótica,
    sobe e desce). A limpeza boa vem depois, em som-limpo.js (a mesma do gravador). */
 const CHAVE_SOM = 'resolverSom';
@@ -161,6 +163,11 @@ const CSS = `
 #resolver .rtele .fala small{display:block;font-size:12px;opacity:.75;margin-bottom:2px}
 #resolver .rtele .fala small b{color:#FFB000}
 #resolver .rtele button{min-width:44px;padding:6px}
+#resolver .pareia{position:absolute;inset:0;z-index:6;background:#0b1422f5;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:8px;padding:14px;text-align:center;overflow:auto}
+#resolver .pareia p{margin:0;max-width:420px;font-size:14px}
+#resolver .pareia .qr{background:#fff;color:#000;border-radius:12px;width:min(52vmin,230px);flex:none}
+#resolver .pareia .qr svg{display:block;width:100%;height:auto}
+#resolver .pareia .cod{font:700 30px monospace;letter-spacing:6px;color:#FFB000}
 /* deitado: quadro 16:9 à esquerda (com a fala em cima) e os botões numa coluna à direita */
 #resolver.deit canvas:not(.sobre){aspect-ratio:16/9}
 #resolver .rprinc,#resolver .rlado{display:flex;flex-direction:column;min-height:0;min-width:0}
@@ -190,6 +197,7 @@ let ferr = 'caneta', espsTipos = {}, modoLaco = false, sel = null, gesto = null,
 let hist = {desf: [], ref: []}, ov, ox, ovSujo = false, teclas = null;
 let efQ = 'deslizar', qDe = 0, qAlvo = 1, qT0 = 0, seloOn = true, seloPos = {x: .5, y: .86}, seloT0 = 0, mascoteSelo = null, efSelo = 'pular';
 let notas = [], camVid = null, ampliada = false, ultToque = 0, vz = 1, vx = 0, vy = 0, ui, cv, cx, fundo, fx, img, q, video, stream, rec, partes, cena, paginas, pag, atual, cor, esp, borracha, gravando, t0, laco, wake;
+let mesaOn = false, mesaSujo = true, mesaVisto = 0, mesaUlt = 0, mesaEst = 0, mesaCv = null, mesaFeita = false;
 let deit = false, rot = null, rotI = 0, bolha = false, bolhaPos = {x: .84, y: .16, r: 150}, ligando = false, pausado = false, tPausa = 0;
 let ehCard = false;  // a questão é um card pronto (com moldura própria): sem a placa branca por trás
 const $ = s => ui.querySelector(s);
@@ -229,6 +237,7 @@ export async function abrir(dados) {
       <button id="rlousa" class="lar">✍️ Ir para a lousa</button>
       <button id="rbolha" hidden title="a sua câmera numa bolinha em cima da lousa (arraste com o dedo; um toque muda o tamanho)"></button>
       <button id="rfim" hidden>🎥 Encerramento</button>
+      <button id="rmesa" title="usar o tablet como mesa digitalizadora: ele escreve, o celular grava">🖊️ Tablet</button>
       <button id="rpausa" hidden>⏸ Pausar</button>
       <button id="rgrava" class="grava">⏺ Gravar</button>
     </div>
@@ -266,6 +275,8 @@ export async function abrir(dados) {
   };
   mostrarBolha();
   $('#rpausa').onclick = $('#rpausa2').onclick = pausar;
+  mesaOn = false; mesaSujo = true; $('#rmesa').onclick = janelaMesa;
+  if (localStorage.getItem(CHAVE_MESA) === '1') ligarMesa();  // já usou o tablet antes: ele volta sozinho
   $('#rlousa').onclick = irParaLousa;
   $('#rfim').onclick = irParaEncerramento;
   $('#ramp').onclick = () => ampliar(!ampliada);
@@ -413,6 +424,92 @@ function desenharBolha(c) {
   c.restore();
 }
 function mostrarBolha() { const b = $('#rbolha'); b.textContent = bolha ? '🙂 Tirar minha câmera' : '🙂 Eu na lousa'; b.classList.toggle('on', bolha); }
+
+/* ---------- 🖊️ tablet como mesa: ele manda a caneta e os botões; aqui viram os mesmos eventos da S Pen ---------- */
+const mesaApi = {
+  situacao(t, ok) {
+    if (!ui) return;
+    $('#rmesa').textContent = ok ? '🖊️ Tablet ✓' : '🖊️ Tablet'; $('#rmesa').classList.toggle('on', ok);
+    const s = $('.pareia .sit'); if (s) s.textContent = t;
+    if (ok) localStorage.setItem(CHAVE_MESA, '1');
+  },
+  chegou() { mesaVisto = 0; mesaSujo = true; mesaUlt = 0; mesaEst = 0; soltarRemotos(); const j = ui && $('.pareia'); if (j) setTimeout(() => j.remove(), 900); },
+  saiu() { soltarRemotos(); },
+  caneta(d) {
+    if (!ui || $('.fim')) return;
+    const id = 1000 + d.id, tipo = {d: 'pointerdown', m: 'pointermove', u: 'pointerup'}[d.k];
+    if (d.k === 'd') remotos.set(id, d.dedo); else if (!remotos.has(id)) return;
+    if (d.k === 'u') remotos.delete(id);
+    for (const p of d.pts) dispararRemoto(tipo, id, d.dedo, d.b, p);
+    if (d.k === 'u' && !d.dedo) mesaVisto = d.n;
+  },
+  comando(c, v) {
+    if (!ui) return;
+    if ($('.fim')) { if (c === 'continuar') $('#rcont')?.click(); return; }
+    if (atual || gesto) return;
+    const lousa = cena === 'lousa';
+    if (c === 'gravar') $('#rgrava').click();
+    else if (c === 'pausar') pausar();
+    else if (c === 'cena') { if (v === 'lousa' && !lousa) irParaLousa(); else if (v === 'camera' && lousa) irParaEncerramento(); }
+    else if (c === 'fala') { if (rot) mostrarFala(rotI + (v < 0 ? -1 : 1)); }
+    else if (!lousa) return;
+    else if (c === 'ferr') { if (CANETAS.some(x => x[0] === v)) usarCaneta(v); }
+    else if (c === 'cor') { if (/^#[0-9a-f]{6}$/i.test(v)) escolherCor(v); }
+    else if (c === 'esp') usarEsp(+v || 22);
+    else if (c === 'borracha') definirModo(borracha ? 'tinta' : 'borracha');
+    else if (c === 'laco') { if (!ampliada) definirModo(modoLaco ? 'tinta' : 'laco'); }
+    else if (c === 'desfazer') desfazer();
+    else if (c === 'refazer') refazer();
+    else if (c === 'duplicar') duplicarSel();
+    else if (c === 'apagarSel') apagarSel();
+    else if (c === 'soltarSel') limparSel();
+    else if (c === 'ampliar') ampliar(!ampliada);
+    else if (c === 'bolha') $('#rbolha').click();
+    else if (ampliada) return;
+    else if (c === 'pag') irPag(pag + (v < 0 ? -1 : 1));
+    else if (c === 'nova') $('#rpag').click();
+    else if (c === 'zoom1') $('#rzoom').click();
+    mesaSujo = true;
+  },
+};
+const remotos = new Map();  // ponteiros do tablet que estão encostados
+function dispararRemoto(tipo, id, dedo, b, p) {
+  const e = new PointerEvent(tipo, {pointerId: id, pointerType: dedo ? 'touch' : 'pen', buttons: tipo === 'pointerup' ? 0 : b || 1, width: 10, cancelable: true});
+  e.remoto = p; cv.dispatchEvent(e);
+}
+/* a conexão caiu no meio do traço: termina o que estava encostado */
+function soltarRemotos() { for (const [id, dedo] of remotos) if (ui) dispararRemoto('pointerup', id, dedo, 0, [0, 0, .5]); remotos.clear(); }
+function ligarMesa() { mesaOn = true; Mesa.ligar(mesaApi); }
+function janelaMesa() {
+  const ja = $('.pareia'); if (ja) return ja.remove();
+  const d = document.createElement('div'); d.className = 'pareia';
+  d.innerHTML = `<b>🖊️ Tablet como mesa digitalizadora</b><p>Aponte a câmera do tablet para o código. Os dois no mesmo Wi-Fi. O vídeo é gravado aqui no celular.</p>
+    <div class="qr"></div><p>Ou abra o app no tablet, ⚙️ › <b>Usar como mesa</b>, e digite:</p><div class="cod"></div><p class="sit"></p><button>Fechar</button>`;
+  d.querySelector('.cod').textContent = Mesa.codigo(); d.querySelector('button').onclick = () => d.remove();
+  ui.appendChild(d); ligarMesa();
+  Mesa.desenharQR(d.querySelector('.qr')).catch(() => { d.querySelector('.qr').textContent = 'Use o código abaixo.'; });
+}
+function estadoMesa() {
+  const b = rot && rot.blocos[rotI];
+  return {W, H, QH: Q_H, cena, ampliada, gravando, pausado, tempo: gravando ? Math.floor(((pausado ? tPausa : performance.now()) - t0) / 1000) : 0,
+    modo: borracha ? 'borracha' : modoLaco ? 'laco' : 'tinta', ferr, cor, espN, esp: ferr === 'marca' ? espMarca(esp) : esp, base: esp, cores: coresAtalho(),
+    pag: pag + 1, npag: paginas.length, desf: !!hist.desf.length, refaz: !!hist.ref.length, sel: !!sel, zoom: vz, bolha, questao: !!img.naturalWidth,
+    formado: !!atual?.formado, fim: !!$('.fim'), fala: b ? {i: rotI + 1, n: rot.blocos.length, cena: NOME_CENA[b.cena] || '', quadro: b.quadro || '', txt: b.fala || ''} : null};
+}
+/* imagem da lousa para o tablet: só quando algo mudou, nunca no meio de um traço (lá o traço já aparece na hora) */
+function atualizarMesa() {
+  if (!Mesa.ligada()) return;
+  const t = performance.now();
+  if (t - mesaEst > 100) { mesaEst = t; Mesa.estado(estadoMesa()); }
+  if (t - mesaUlt < 120 || mesaFeita || !Mesa.podeImagem() || (atual && !atual.formado)) return;
+  if (!mesaSujo && !sel && !gesto && (cena === 'lousa' || t - mesaUlt < 1000)) return;
+  mesaSujo = false; mesaUlt = t; mesaFeita = true;
+  if (!mesaCv) mesaCv = document.createElement('canvas');
+  if (mesaCv.width !== W || mesaCv.height !== H) { mesaCv.width = W; mesaCv.height = H; }
+  const c = mesaCv.getContext('2d'), visto = mesaVisto;
+  c.drawImage(cv, 0, 0); if (ovSujo) c.drawImage(ov, 0, 0);
+  mesaCv.toBlob(async b => { try { if (b) Mesa.imagem(await b.arrayBuffer(), visto); } finally { mesaFeita = false; } }, 'image/jpeg', .82);
+}
 
 /* ---------- roteiro na tela (fora do canvas: não sai no vídeo) ---------- */
 const NOME_CENA = {camera: '🎥 olhando para a câmera', quadro: '✍️ na lousa', tela: '✍️ na lousa'};
@@ -614,7 +711,7 @@ function riscosQuestao(c, x0, y0, iw, ih, comAtual) {
 }
 function ampliar(v) {
   ampliada = !!v && !!img.naturalWidth;
-  ultToque = performance.now();
+  ultToque = performance.now(); mesaSujo = true;
   const b = ui && $('#ramp'); if (b) { b.textContent = ampliada ? '↩ Voltar à lousa' : '🔎 Questão'; b.classList.toggle('on', ampliada); }
   // o laço e o fundo são da lousa; na questão grande ficam desligados
   if (ampliada) { limparSel(true); if (modoLaco) definirModo('tinta'); }
@@ -661,7 +758,7 @@ function desenharLista(c, l) {
 }
 /* cena 2: questão + lousa + traços já terminados (fica pronto num canvas de fundo; cada quadro só cola) */
 function redesenharFundo() {
-  const c = fx;
+  const c = fx; mesaSujo = true;
   c.fillStyle = CREME; c.fillRect(0, 0, W, H);
   // cartão da questão (se não estiver escondida)
   if (Q_H) {
@@ -718,6 +815,7 @@ function quadro() {
   }
   if (cena === 'lousa') desenharBolha(cx);
   desenharSobre();
+  if (mesaOn) atualizarMesa();
   if (gravando) {
     const s = Math.floor(((pausado ? tPausa : performance.now()) - t0) / 1000);
     $('.rec').textContent = `${pausado ? '⏸ PAUSADO' : '● REC'} ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -726,7 +824,9 @@ function quadro() {
 
 const eventos = e => { const l = e.getCoalescedEvents ? e.getCoalescedEvents() : []; return l.length ? l : [e]; };
 /* ---------- caneta: só pen (ou mouse, para testar no PC); dedo e palma não riscam ---------- */
+const capturar = e => { if (!e.remoto) cv.setPointerCapture(e.pointerId); };
 function ponto(e) {
+  if (e.remoto) return e.remoto;  // veio do tablet (mesa.html): já está nas medidas do quadro
   const r = cv.getBoundingClientRect();
   return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height, e.pointerType === 'pen' ? (e.pressure || .5) : .5];
 }
@@ -796,9 +896,9 @@ function ligarCaneta() {
       if (dedosQ.size === 2 && progQ() > .5) {
         const [a, b] = [...dedosQ.values()];
         arrasto = null; pincaQ = {d: Math.max(30, Math.hypot(a[0] - b[0], a[1] - b[1])), tam: tamCartao};
-        e.preventDefault(); cv.setPointerCapture(e.pointerId); return;
+        e.preventDefault(); capturar(e); return;
       }
-      if (progQ() > .5 && p[1] > c.y - 110 && p[1] < c.y + c.ih + 40) { e.preventDefault(); cv.setPointerCapture(e.pointerId); arrasto = {dy: p[1] - c.y}; }
+      if (progQ() > .5 && p[1] > c.y - 110 && p[1] < c.y + c.ih + 40) { e.preventDefault(); capturar(e); arrasto = {dy: p[1] - c.y}; }
       return;
     }
     // encerramento: o selo @ vai para onde o dedo (ou a caneta) arrastar
@@ -806,7 +906,7 @@ function ligarCaneta() {
       if (!seloOn) return;
       const p = ponto(e), g = geoSelo(cx);
       if (Math.abs(p[0] - g.x) < g.w / 2 + 30 && Math.abs(p[1] - g.y) < g.h / 2 + 40) {
-        e.preventDefault(); cv.setPointerCapture(e.pointerId); arrasto = {selo: [p[0] - g.x, p[1] - g.y]};
+        e.preventDefault(); capturar(e); arrasto = {selo: [p[0] - g.x, p[1] - g.y]};
       }
       return;
     }
@@ -816,13 +916,13 @@ function ligarCaneta() {
     // dedo na bolinha da câmera: arrasta; um toque muda o tamanho (a palma, junto da caneta, não conta)
     if (e.pointerType === 'touch' && bolha && temCam() && !atual && (e.width || 0) <= 45 && performance.now() - canetaEm >= 600) {
       const g = geoBolha();
-      if (Math.hypot(p[0] - g.x, p[1] - g.y) < g.r) { e.preventDefault(); cv.setPointerCapture(e.pointerId); arrasto = {bolha: [p[0] - g.x, p[1] - g.y], p0: p, mexeu: false}; return; }
+      if (Math.hypot(p[0] - g.x, p[1] - g.y) < g.r) { e.preventDefault(); capturar(e); arrasto = {bolha: [p[0] - g.x, p[1] - g.y], p0: p, mexeu: false}; return; }
     }
     if (e.pointerType === 'touch' && !ampliada && p[1] >= Q_H) { dedoDesce(e); return; }
     // questão grande: a caneta risca nela; o dedo (um toque) volta para a lousa
     if (ampliada) {
       if (e.pointerType === 'touch') { if (performance.now() - ultToque > 400 && (e.width || 0) <= 45) ampliar(false); return; }
-      e.preventDefault(); cv.setPointerCapture(e.pointerId);
+      e.preventDefault(); capturar(e);
       const {x0, y0, iw} = geoAmp(), u = k => [(k[0] - x0) * UQ / iw, (k[1] - y0) * UQ / iw, k[2]];
       apagando = borracha || (e.buttons & 2) || (e.buttons & 32);
       if (apagando) { pend = {alvo: 'n', antes: foto('n'), mudou: false}; apagarNota(u(p)); return; }
@@ -835,7 +935,7 @@ function ligarCaneta() {
       if (performance.now() - ultToque < 400) return;  // um toque só (alguns aparelhos mandam dois eventos)
       ampliar(true); return; }
     if (e.pointerType === 'touch') return;
-    e.preventDefault(); cv.setPointerCapture(e.pointerId);
+    e.preventDefault(); capturar(e);
     // botão lateral da S Pen (barril = 2) ou ponta-borracha (32) apaga
     apagando = borracha || (e.buttons & 2) || (e.buttons & 32);
     canetaEm = performance.now(); dedos.clear(); pinca = null;
@@ -879,6 +979,7 @@ function ligarCaneta() {
     }
   });
   const soltar = e => {
+    mesaSujo = true;
     if (e && e.pointerType === 'touch') { dedos.delete(e.pointerId); if (dedos.size < 2) pinca = null; }
     if (arrasto?.selo) {  // guarda já "encaixado" na tela (o desenho limita às bordas)
       const g = geoSelo(cx); seloPos = {x: g.x / W, y: g.y / H}; localStorage.setItem(CHAVE_SELO_POS, JSON.stringify(seloPos));
@@ -932,7 +1033,7 @@ function armarForma(t) {
   seguraTimer = setTimeout(() => {
     if (atual !== t || t.pts.length < 4) return;
     const f = reconhecer(t.pts);
-    if (f) { virarForma(t, f); if (navigator.vibrate) navigator.vibrate(15); }
+    if (f) { virarForma(t, f); mesaSujo = true; if (navigator.vibrate) navigator.vibrate(15); }
   }, 550);
 }
 
@@ -985,6 +1086,11 @@ function definirModo(m) {
 }
 function fecharJanelas() { ui.querySelectorAll('.banco, .espessura').forEach(d => d.remove()); fecharMais(); }
 function fecharMais() { const m = ui && $('#rmais'); if (m) { m.hidden = true; $('#rmaisb').classList.remove('on'); } }
+function usarCaneta(k) {
+  ferr = k; localStorage.setItem(CHAVE_TIPO, ferr);
+  espN = espsTipos[ferr]; esp = espDe(espN);
+  definirModo('tinta');
+}
 function abrirTipos() {
   const ja = $('.tipos'); fecharJanelas(); if (ja) return;
   const d = document.createElement('div'); d.className = 'banco tipos';
@@ -992,9 +1098,7 @@ function abrirTipos() {
     CANETAS.map(([k, ic, n]) => `<button class="canetab${k === ferr ? ' on' : ''}" data-k="${k}">${ic} ${n}</button>`).join('') +
     '</div><div class="linha"><span style="font-size:12px;opacity:.7">Cada caneta guarda a sua espessura.</span><button id="rtfecha">Fechar</button></div>';
   d.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
-    ferr = b.dataset.k; localStorage.setItem(CHAVE_TIPO, ferr);
-    espN = espsTipos[ferr]; esp = espDe(espN);
-    definirModo('tinta'); d.remove();
+    usarCaneta(b.dataset.k); d.remove();
   });
   d.querySelector('#rtfecha').onclick = () => d.remove();
   $('.palco').appendChild(d);
@@ -1213,6 +1317,12 @@ function mostrarEsp() {
   const bol = b.querySelector('.bol'); bol.style.width = bol.style.height = d + 'px'; bol.style.background = borracha ? '#fff' : cor;
   b.querySelector('span').textContent = espN;
 }
+function usarEsp(n) {
+  espN = Math.min(100, Math.max(1, Math.round(n))); esp = espDe(espN);
+  espsTipos[ferr] = espN; localStorage.setItem(CHAVE_ESPS, JSON.stringify(espsTipos));
+  if (ferr === 'caneta') localStorage.setItem(CHAVE_ESP, espN);
+  mostrarEsp();
+}
 function abrirEspessura() {
   const ja = $('.espessura:not(.borr)'); fecharJanelas(); if (ja) return;
   const d = document.createElement('div'); d.className = 'espessura';
@@ -1227,12 +1337,7 @@ function abrirEspessura() {
     const i = d.querySelector('.previa i'); i.style.height = px + 'px'; i.style.background = cor; i.style.opacity = ferr === 'marca' ? .35 : 1;
     d.querySelector('.topo b').textContent = espN; r.style.setProperty('--c', cor);
   };
-  const muda = n => {
-    espN = Math.min(100, Math.max(1, Math.round(n))); esp = espDe(espN); r.value = espN;
-    espsTipos[ferr] = espN; localStorage.setItem(CHAVE_ESPS, JSON.stringify(espsTipos));
-    if (ferr === 'caneta') localStorage.setItem(CHAVE_ESP, espN);
-    mostrarEsp(); pinta();
-  };
+  const muda = n => { usarEsp(n); r.value = espN; pinta(); };
   r.oninput = () => muda(+r.value);
   d.querySelectorAll('[data-n]').forEach(b => b.onclick = () => muda(+b.dataset.n));
   d.querySelector('#rok').onclick = () => d.remove();
@@ -1419,6 +1524,7 @@ function fechar() {
   teclas = null; sel = null; gesto = null; ov = ox = null;
   try { if (deit) screen.orientation?.unlock?.(); } catch {}
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  if (mesaOn) { mesaOn = false; remotos.clear(); Mesa.soltar(); }
   if (stream) stream.getTracks().forEach(t => t.stop());
   camVid?.getTracks().forEach(t => t.stop()); camVid = null;
   stream = null; rec = null; gravando = false;

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0F1B2D">
+<title>Mesa do Delmão</title>
+<link rel="icon" href="icone-192.png">
+<style>
+@font-face{font-family:'Anton';src:url('fontes/Anton-Regular.ttf')}
+@font-face{font-family:'Open Sans';font-weight:300 900;src:url('fontes/OpenSans.ttf')}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:#0B1422;color:#fff;font:16px/1.4 'Open Sans',system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;min-width:48px;min-height:46px;padding:8px 12px;background:#24385A;color:#fff;touch-action:manipulation}
+button.on{outline:3px solid #FF7A00}button.lar{background:#FF7A00}button.rec{background:#D62828}button:disabled{opacity:.35}
+[hidden]{display:none!important}
+#entrar{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+#entrar h1{font:34px 'Anton',Impact,sans-serif;margin:0}#entrar h1 span{color:#FF7A00}
+#entrar p{max-width:480px;margin:0;opacity:.9}
+#entrar input{font:700 28px 'Open Sans',sans-serif;letter-spacing:6px;text-align:center;width:240px;padding:10px;border-radius:12px;border:0}
+#mesa{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+#princ{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+#fala{display:flex;gap:6px;padding:6px 8px}
+#fala div{flex:1;min-width:0;max-height:20vh;overflow:auto;background:#1b2433;border-radius:12px;padding:6px 12px;font-size:18px}
+#fala small{display:block;font-size:12px;color:#FFB000;font-weight:700}
+#palco{flex:1;min-height:0;position:relative;touch-action:none}
+#palco canvas{position:absolute;touch-action:none;border-radius:6px}
+#base{background:#FFF6E6}#eco{background:none}
+#aviso{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#FF7A00;border-radius:14px;padding:10px 16px;font-weight:700;text-align:center;width:max-content;max-width:90%;pointer-events:none;z-index:2}
+#barra{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;padding:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.g{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.cor{width:42px;min-width:42px;height:42px;min-height:42px;padding:0;border-radius:50%;border:3px solid #fff}
+#esp{width:130px;accent-color:#FF7A00;height:40px}
+#tempo{font:20px 'Anton',Impact,sans-serif;min-width:74px;text-align:center}
+@media (orientation:landscape){#mesa{flex-direction:row}#barra{width:250px;flex:none;flex-direction:column;flex-wrap:nowrap;overflow-y:auto;gap:10px;justify-content:safe center}}
+</style>
+</head>
+<body>
+<section id="entrar">
+  <h1>MESA <span>DO DELMÃO</span></h1>
+  <p>No celular, abra a lousa, toque em <b>🖊️ Tablet</b> e digite aqui o código que aparece lá.</p>
+  <input id="cod" maxlength="6" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Código">
+  <button id="conectar" class="lar">Conectar</button>
+  <p id="sit"></p>
+</section>
+<section id="mesa" hidden>
+  <div id="princ">
+    <div id="fala" hidden><button data-c="fala" data-v="-1">◀</button><div><small></small><span></span></div><button class="lar" data-c="fala" data-v="1">▶</button></div>
+    <div id="palco"><canvas id="base"></canvas><canvas id="eco"></canvas><div id="aviso" hidden></div></div>
+  </div>
+  <div id="barra">
+    <div class="g"><button id="gravar" class="rec" data-c="gravar">⏺ Gravar</button><button id="pausar" data-c="pausar" hidden>⏸</button><span id="tempo"></span></div>
+    <div class="g"><button id="cena"></button><button id="bolha" data-c="bolha" title="minha câmera em cima da lousa">🙂</button><button id="questao" data-c="ampliar">🔎 Questão</button></div>
+    <div class="g"><button data-tipo="caneta" title="Caneta">🖊️</button><button data-tipo="tinteiro" title="Tinteiro">✒️</button><button data-tipo="lapis" title="Lápis">✏️</button><button data-tipo="marca" title="Marca-texto">🖍️</button></div>
+    <div class="g"><button id="borracha" data-c="borracha" title="Borracha">🧽</button><button id="laco" data-c="laco" title="Selecionar">➰</button><button id="desf" data-c="desfazer">↶</button><button id="refaz" data-c="refazer">↷</button></div>
+    <div class="g" id="selo" hidden><button data-c="duplicar">⧉ Duplicar</button><button data-c="apagarSel">🗑️ Apagar</button><button data-c="soltarSel" class="lar">✔</button></div>
+    <div class="g" id="cores"></div>
+    <div class="g"><input id="esp" type="range" min="1" max="100" aria-label="Espessura"><b id="espn"></b></div>
+    <div class="g"><button id="pant" data-c="pag" data-v="-1">◀</button><span id="pg"></span><button id="pprox" data-c="pag" data-v="1">▶</button><button data-c="nova" title="Página nova">📄＋</button><button id="zoom" data-c="zoom1" hidden>🔍 1×</button></div>
+    <div class="g"><button id="dedo">☝️ Dedo</button><button id="cheia">⛶</button><button id="sair">Sair</button></div>
+  </div>
+</section>
+<script src="vendor/peerjs.min.js"></script>
+<script type="module" src="mesa.js"></script>
+</body>
+</html>
