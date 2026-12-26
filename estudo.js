@@ -24,7 +24,7 @@ const Estudo = (() => {
   const LIVRO_TRILHA = {mb: 'Lacerda, Praticando a Aritmética (capítulo do tema)', concursos: 'Manual Completo de RLM ou o FME do tema',
     enem: 'refaça as questões erradas olhando a resolução comentada'};
   let dados = null, st = null, lu = null, TODAS = new Map();
-  let rasc = null, livroSel = null;  // rasc = ajustes mudados e ainda não salvos; livroSel = livro aberto no 📍
+  let rasc = null, livroSel = null, aba = 'hoje';  // rasc = ajustes mudados e ainda não salvos; livroSel = livro aberto no 📍
   // 🧭 degraus do plano (dom..sáb, em minutos): começa no "sem tempo" e sobe quando bater a meta 2 semanas seguidas
   const PRESETS = {
     sem: {nome: '😮‍💨 Sem tempo', min: [0, 0, 0, 0, 0, 0, 0], minLivros: [0, 0, 30, 0, 30, 0, 0], minQuestoes: [0, 30, 30, 30, 30, 30, 30]},
@@ -73,7 +73,7 @@ const Estudo = (() => {
       if (t.teo) partes(t.teo[1] - t.teo[0] + 1, 10).forEach(([i, f], j, arr) => { const a = t.teo[0] + i - 1, z = t.teo[0] + f - 1, de = P > a && P <= z ? P : a;
         out.push({...b, id: `${c.id}#t${k + 1}.${j + 1}`, tipo: 'livro', livro: c.livro,
         pag: [a, z], np: z - de + 1, min: Math.max(3, t.tp / arr.length * st.porPagina * (z - de + 1) / (z - a + 1)),
-        txt: `Teoria: ${t.t} (${pgs([de, z])})`,
+        txt: `Teoria: ${t.t} (${pgs([de, z])})`, curto: `Ler ${pgs([de, z])}`, sub: t.t, onde: de,
         det: !t.ex ? 'Só leitura: este trecho não tem exercícios.' : j < arr.length - 1 ? 'Teoria e exercícios resolvidos. Continua na próxima tarefa.'
           : `Pare quando chegar ao exercício ${t.ex[0]}: os exercícios são a próxima tarefa.`}); });
       if (t.ex) partes(t.ex[1] - t.ex[0] + 1, 14).forEach(([i, f], j) => {
@@ -83,7 +83,7 @@ const Estudo = (() => {
         const ns = escolhidos(n1, n2, fr), pe = [onde(n1), onde(n2)];
         const quais = n1 === n2 ? `Exercício ${n1}` : fr === 3 || ns.length === 1 ? `Exercício${ns.length > 1 ? 's' : ''} ${ns.join(', ')}` : `Exercícios ${n1}–${n2}${FRAC[fr]}`;
         out.push({...b, id: `${c.id}#x${k + 1}.${j + 1}`, tipo: 'lista', livro: c.livro, nums: [ini, n2], pex: [onde(ini), onde(n2)], nq: ns.length, min: ns.length * st.porQuestao * (t.peso || 1),
-          txt: `${quais} · ${t.t}`, det: `Estão na${pe[0] === pe[1] ? '' : 's'} ${pgs(pe)} do livro. ${resp} Anote os que errou.`}); });
+          txt: `${quais} · ${t.t}`, curto: quais, sub: `${t.t} · ${pgs(pe)}`, onde: pe[0], det: `${resp} Anote os que errou.`}); });
     });
     if (c.vest) for (let i = 1, k = 1; i <= c.vest; i += 20, k++) {
       const f = Math.min(c.vest, i + 19);
@@ -215,11 +215,12 @@ const Estudo = (() => {
 
   /* ---------------------------------------------------------------- telas */
   const ICONE = {livro: '📚', slides: '🖥️', lista: '✏️', voz: '🎤', rev: '🔁', questoes: '🎯'};
-  function cartao(t, podeMarcar) {
+  // agora = a próxima tarefa a fazer: em destaque e com a explicação; as outras ficam em uma linha
+  function cartao(t, agora) {
     const f = !!st.feito[t.id];
-    return `<div class="etarefa${f ? ' ok' : ''}" data-id="${esc(t.id)}">
-      <label class="echeck">${podeMarcar ? `<input type="checkbox" ${f ? 'checked' : ''}>` : ''}
-        <span><small>${esc(t.nome)} · ${hm(t.min)}</small><b>${ICONE[t.tipo]} ${esc(t.txt)}</b><em>${esc(t.det)}</em></span></label>
+    return `<div class="etarefa${f ? ' ok' : ''}${agora ? ' agora' : ''}" data-id="${esc(t.id)}">
+      <label class="echeck"><input type="checkbox" ${f ? 'checked' : ''}>
+        <span>${agora ? '<small class="eag">AGORA</small>' : ''}<b>${ICONE[t.tipo]} ${esc(t.curto || t.txt)}</b><small>${esc(t.sub || t.nome)}</small>${agora ? `<em>${esc(t.det)}</em>` : ''}</span><i class="emin">${hm(t.min)}</i></label>
       ${(t.tipo === 'lista' || t.tipo === 'questoes') && f ? `<input class="eerros" type="text" inputmode="numeric" placeholder="Errou alguma? Anote os números (ex.: 3, 7, 12)" value="${esc(st.erros[t.id] || '')}">` : ''}
     </div>`;
   }
@@ -242,13 +243,20 @@ const Estudo = (() => {
     return `<p><b>${nome} · ${pct}% feito</b></p><div class="ebarra"><i style="width:${pct}%"></i></div>
       <p>Faltam ${hm(total - feito)} (${hm(semana)} por semana). Termina por volta de <b>${data(ag[ag.length - 1].d)}</b>.</p>`;
   }
-  function blocoDia(titulo, x, podeMarcar) {
+  // um quadro por trilha: cabeçalho com o relógio, a tarefa de agora, as 2 seguintes e o resto recolhido
+  function quadro(tr, x, ag) {
     if (!x) return '';
-    const te = x.lista.filter(t => t.np), ex = x.lista.filter(t => t.nq), som = (l, k) => l.reduce((s, t) => s + t[k], 0);
-    const np = som(te, 'np'), nq = som(ex, 'nq');  // livros: quantas páginas de teoria e quantos exercícios, com o tempo de cada um
-    const conta2 = [np ? `📚 <b>${np} página${np > 1 ? 's' : ''}</b> de teoria (${hm(som(te, 'min'))})` : '', nq ? `✏️ <b>${nq} exercício${nq > 1 ? 's' : ''}</b> do livro (${hm(som(ex, 'min'))})` : ''].filter(Boolean).join(' + ');
-    return `<h4 class="etrilhatit">${titulo} <span>${hm(x.usado)}</span></h4>` + (conta2 ? `<p class="econta">${conta2}</p>` : '') + (x.lista.length ? x.lista.map(t => cartao(t, podeMarcar)).join('')
-      : `<p class="dica">${x.cap ? 'Tudo feito! 🎉' : 'Sem horário hoje para esta trilha.'}</p>`);
+    const te = x.lista.filter(t => t.np), ex = x.lista.filter(t => t.nq), som = (l, k) => l.reduce((s, t) => s + t[k], 0), np = som(te, 'np'), nq = som(ex, 'nq');
+    const oque = [np ? `${np} página${np > 1 ? 's' : ''} de teoria (${hm(som(te, 'min'))})` : '', nq ? `${nq} exercício${nq > 1 ? 's' : ''} (${hm(som(ex, 'min'))})` : ''].filter(Boolean).join(' + ');
+    const pend = x.lista.filter(t => !st.feito[t.id]), feitas = x.lista.filter(t => st.feito[t.id]), resto = pend.slice(3);
+    const prox = feitas.length && !pend.length && ag[1] ? ag.slice(1).flatMap(d => d.lista).find(t => !t.id.startsWith('rev:')) : null;
+    const atual = tr === 'L' && ag.flatMap(d => d.lista).find(t => t.livro && !st.feito[t.id]);
+    return `<section class="etr"><div class="ecab" data-t="${tr}" data-oque="${esc(oque)}"></div><em class="ebarra" data-tb="${tr}"><i></i></em>
+      ${tr === 'L' ? `<details class="epos"><summary>📍 ${atual ? `<b>${esc(atual.livro)}, página ${atual.onde}</b> · <u>mudar</u>` : '<u>Dizer em que página do livro estou</u>'}</summary><div id="eonde"></div></details><p id="epmsg" role="status"></p>` : ''}
+      ${feitas.map(t => cartao(t)).join('')}${pend.slice(0, 3).map((t, k) => cartao(t, k === 0)).join('')}
+      ${resto.length ? `<details class="mais"><summary>Mais ${resto.length} tarefa${resto.length > 1 ? 's' : ''} para hoje</summary>${resto.map(t => cartao(t)).join('')}</details>` : ''}
+      ${!pend.length ? `<p class="dica">${feitas.length ? 'Meta de hoje cumprida! 🎉' : x.cap ? 'Tudo feito! 🎉' : 'Hoje é folga nesta trilha.'}</p>` : ''}
+      ${prox ? `<button class="sec" data-adiantar="${esc(prox.id)}">⏩ Quero adiantar: ${esc(prox.curto || prox.txt)}</button>` : ''}</section>`;
   }
 
   /* ---------------------------------------------------------------- ⏱️ relógio de estudo
@@ -268,18 +276,19 @@ const Estudo = (() => {
     const d = hoje(), sem = [...Array(7)].map((_, n) => mais(new Date(), -n));
     const feitoSem = sem.reduce((s, x) => s + Object.keys(TR).filter(ativa).reduce((a, t) => a + somaDia(iso(x), t), 0), 0);
     const metaSem = sem.reduce((s, x) => s + Object.keys(TR).filter(ativa).reduce((a, t) => a + metaDia(t, x), 0), 0);
-    q('#erelogio').innerHTML = Object.entries(TR).filter(([t]) => ativa(t)).map(([t, nome]) => {
-      const seg = somaDia(d, t), meta = metaDia(t), on = st.rel && st.rel.t === t, pct = meta ? Math.min(100, 100 * seg / meta) : 0;
-      return `<div class="erel${on ? ' on' : ''}" data-t="${t}">
-        <button class="erelbt" data-rel="${t}">${on ? '⏸️' : '▶️'}</button>
-        <span><b>${nome}</b> <i class="erelt">${relo(seg)}</i><small>${meta ? `meta de hoje: ${hm(meta / 60)}${seg >= meta ? ' ✅' : ''}` : 'sem meta hoje'}</small>
-        <em class="ebarra"><i style="width:${pct}%"></i></em></span>
-        <span class="erelaj"><button data-aj="${t}:-5">−5</button><button data-aj="${t}:5">+5</button></span></div>`;
-    }).join('') + `<p class="dica">Últimos 7 dias: <b>${hm(feitoSem / 60)}</b> estudados de ${hm(metaSem / 60)} planejados.${metaSem && feitoSem >= 0.8 * metaSem ? ' 🔥 Bateu 80% da meta: se bater de novo na próxima semana, suba um degrau em “🧭 Estratégia”.' : ''}</p>`;
+    document.querySelectorAll('#ehoje .ecab').forEach(el => {
+      const t = el.dataset.t, seg = somaDia(d, t), meta = metaDia(t), on = !!st.rel && st.rel.t === t, pct = meta ? Math.min(100, 100 * seg / meta) : 0;
+      el.classList.toggle('on', on);
+      el.innerHTML = `<h3>${TR[t]}<small>${el.dataset.oque ? esc(el.dataset.oque) : meta ? `meta: ${hm(meta / 60)}` : 'sem meta hoje'}${meta && seg >= meta ? ' ✅' : ''}</small></h3>
+        <i class="erelt">${relo(seg)}</i><button class="erelbt" data-rel="${t}" aria-label="${on ? 'Parar' : 'Ligar'} o relógio">${on ? '⏸️' : '▶️'}</button>`;
+      q(`#ehoje [data-tb="${t}"] i`).style.width = pct + '%';
+    });
+    q('#esemtotal').innerHTML = `⏱️ Últimos 7 dias: <b>${hm(feitoSem / 60)}</b> estudados de ${hm(metaSem / 60)} planejados.${metaSem && feitoSem >= 0.8 * metaSem ? ' 🔥 Bateu 80% da meta: se bater de novo na próxima semana, suba um degrau em ⚙️ Ajustes.' : ''}` +
+      `<details class="eaj"${q('#esemtotal details[open]') ? ' open' : ''}><summary>Corrigir o tempo de hoje</summary>` + Object.keys(TR).filter(ativa).map(t => `<div class="eajl"><span>${TR[t]} · ${relo(somaDia(d, t))}</span><button data-aj="${t}:-5">−5 min</button><button data-aj="${t}:5">+5 min</button></div>`).join('') + '</details>';
   }
   setInterval(() => {  // atualiza só o número do relógio ligado, e avisa quando bater a meta do dia
-    if (!st || !st.rel || !q('#erelogio') || q('#estudo').hidden) return;
-    const box = q(`.erel[data-t="${st.rel.t}"] .erelt`), seg = somaDia(hoje(), st.rel.t), meta = metaDia(st.rel.t);
+    if (!st || !st.rel || q('#estudo').hidden) return;
+    const box = q(`#ehoje .ecab[data-t="${st.rel.t}"] .erelt`), seg = somaDia(hoje(), st.rel.t), meta = metaDia(st.rel.t);
     if (box) box.textContent = relo(seg);
     if (meta && seg >= meta && !st.rel.avisou) { st.rel.avisou = true; gravar(); try { navigator.vibrate && navigator.vibrate([300, 150, 300]); } catch {} relogio(); }
   }, 1000);
@@ -288,10 +297,8 @@ const Estudo = (() => {
     if (!dados) { carregar(); return; }
     converterProgresso();
     if (st.rel && !ativa(st.rel.t)) { pararRelogio(); gravar(); }
-    relogio();
     const fila = tarefas(), {A, L, Q, on, agA, agL, agQ} = duas(fila);
     document.querySelectorAll('#estudo [data-so]').forEach(el => el.hidden = !on[el.dataset.so]);
-    ondeEstou(on.L);
     const tem = m => m.some(x => x > 0);
     const rod = (Q.find(t => !st.feito[t.id]) || {}).rodada, fimRod = rod && agQ.find(x => x.lista.some(t => t.rodada === rod)) &&
       [...agQ].reverse().find(x => x.lista.some(t => t.rodada === rod));
@@ -300,14 +307,12 @@ const Estudo = (() => {
       (A.length ? resumo('🖥️ Aulas: slides e listas', A, agA, st.min) : '') + (L.length && tem(st.minLivros) ? resumo('📗 Livros: FME e Lacerda', L, agL, st.minLivros) : '');
     const hA = agA[0], hL = agL[0], hQ = agQ[0];
     const dh = new Date();
-    q('#ehojetit').textContent = `Hoje · ${DIAS[dh.getDay()]}, ${br(dh)} · ${hm((hA ? hA.usado : 0) + (hL ? hL.usado : 0) + (hQ ? hQ.usado : 0))}`;
-    q('#ehoje').innerHTML = blocoDia('🎯 Questões', hQ, true) + blocoDia('🖥️ Aulas', hA, true) + blocoDia('📗 Livros', hL, true) ||
-      '<p class="dica">Nenhuma trilha ligada. Escolha o que quer estudar em “⚙️ Ajustar o plano” e toque em 💾 Salvar.</p>';
-    const adiantar = (h, ag, rot) => {
-      const prox = h && h.lista.length && h.lista.every(t => st.feito[t.id]) && ag[1] ? ag[1].lista.find(t => !t.id.startsWith('rev:')) : null;
-      return prox ? `<button class="sec" data-adiantar="${esc(prox.id)}">⏩ ${rot}: adiantar “${esc(prox.nome)} · ${esc(prox.txt)}”</button>` : '';
-    };
-    q('#eadiantar').innerHTML = adiantar(hQ, agQ, 'Questões') + adiantar(hA, agA, 'Aulas') + adiantar(hL, agL, 'Livros');
+    const tot = [hA, hL, hQ].reduce((s, x) => s + (x ? x.usado : 0), 0), falta = [hA, hL, hQ].reduce((s, x) => s + (x ? x.lista.filter(t => !st.feito[t.id]).reduce((a, t) => a + t.min, 0) : 0), 0);
+    q('#ehojetit').innerHTML = `${DIAS[dh.getDay()]}, ${br(dh)} · ${tot && !falta ? '<b>tudo feito por hoje 🎉</b>' : `faltam <b>${hm(falta)}</b>`}`;
+    q('#ehoje').innerHTML = quadro('L', hL, agL) + quadro('Q', hQ, agQ) + quadro('A', hA, agA) ||
+      '<p class="dica">Nada para estudar ainda. Abra ⚙️ Ajustes, escolha o que quer estudar e toque em 💾 Salvar.</p>';
+    relogio();
+    if (hL) { const at = L.find(t => t.livro && !st.feito[t.id]); ondeEstou(at); }
     const li = x => x ? x.lista.map(t => `<li>${ICONE[t.tipo]} ${esc(t.nome)} — ${esc(t.txt)}</li>`).join('') : '';
     q('#esemana').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => { const a = agA[n], l = agL[n], z = agQ[n], d = mais(new Date(), n);
       return `<div class="edia"><b>${DIAS[d.getDay()]}, ${br(d)}</b> <span>${hm((a ? a.usado : 0) + (l ? l.usado : 0) + (z ? z.usado : 0))}</span>
@@ -315,22 +320,24 @@ const Estudo = (() => {
     trilhaCompleta(fila);
     trilhaLU(Q);
     ajustes();
+    mostrarAba();
+  }
+  function mostrarAba() {
+    document.querySelectorAll('#estudo [data-eaba]').forEach(el => el.hidden = el.dataset.eaba !== aba);
+    document.querySelectorAll('#eabas button').forEach(b => { b.classList.toggle('on', b.dataset.ea === aba); if (b.dataset.ea === 'ajustes') b.textContent = rasc ? 'Ajustes •' : 'Ajustes'; });
   }
 
-  function ondeEstou(mostra) {
-    const box = q('#eonde');
-    box.hidden = !mostra;
-    if (!mostra) return;
-    livroSel = livroSel || st.prioridade.find(l => VOLUMES[l]) || 'FME 1';
-    const p = st.parei[livroSel];
-    box.innerHTML = `<h4 class="etrilhatit">📍 Em que página do livro você está?</h4>
-      <select id="eplivro">${Object.entries(VOLUMES).map(([l, n]) => `<option value="${esc(l)}"${l === livroSel ? ' selected' : ''}>${esc(l)} · ${esc(n)}${st.parei[l] ? ` (p. ${st.parei[l].pag})` : ''}</option>`).join('')}</select>
+  // atual = próxima tarefa dos livros: o formulário já abre no livro e na página em que ele está
+  function ondeEstou(atual) {
+    livroSel = livroSel || (atual ? atual.livro : 'FME 1');
+    const dele = atual && atual.livro === livroSel, p = dele ? {pag: atual.onde, ex: (st.parei[livroSel] || {}).ex} : st.parei[livroSel];
+    q('#eonde').innerHTML = `<select id="eplivro">${Object.entries(VOLUMES).map(([l, n]) => `<option value="${esc(l)}"${l === livroSel ? ' selected' : ''}>${esc(l)} · ${esc(n)}${st.parei[l] ? ` (p. ${st.parei[l].pag})` : ''}</option>`).join('')}</select>
       <div class="eplinha"><label>Página<input id="eppag" type="number" inputmode="numeric" min="1" value="${p ? p.pag : ''}" placeholder="37"></label>
         <label>Exercícios até aí<select id="epex"><option value="feitos">Já fiz</option><option value="fazer"${p && p.ex === 'fazer' ? ' selected' : ''}>Ainda quero fazer</option></select></label></div>
       <label class="check"><input id="epprim" type="checkbox" checked> Continuar por este livro agora</label>
       <p id="epdica">${esc(dicaPagina(livroSel, p ? p.pag : 0))}</p>
       <button id="epsalvar" class="principal">📍 Salvar e recalcular</button>
-      <p id="epmsg" role="status">${p ? `Marcado em ${p.em.split('-').reverse().slice(0, 2).join('/')}: página ${p.pag}.` : ''}</p>`;
+`;
   }
 
   function trilhaCompleta(fila) {
@@ -372,14 +379,12 @@ const Estudo = (() => {
   /* ⚙️ Ajustar o plano: as mudanças ficam num rascunho até o 💾 Salvar e recalcular */
   const CAMPOS = ['usar', 'min', 'minLivros', 'minQuestoes', 'niveisLU', 'prioridade', 'livros', 'porPagina', 'porSlide', 'porQuestao', 'voz', 'trilhas'];
   const editar = () => rasc = rasc || JSON.parse(JSON.stringify(Object.fromEntries(CAMPOS.map(k => [k, st[k]]))));
-  const terminos = () => { const {agA, agL, agQ} = duas(tarefas());
-    return [['Questões', agQ], ['Aulas', agA], ['Livros', agL]].filter(([, a]) => a.length).map(([n, a]) => `${n}: hoje ${hm(a[0].usado)}, termina por volta de ${data(a[a.length - 1].d)}`).join(' · '); };
   function salvarPlano() {
     const havia = !!rasc;
     if (rasc) Object.assign(st, rasc);
     rasc = null; gravar(); mostrar();
     const h = new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
-    q('#esalvomsg').textContent = `✅ ${havia ? 'Salvo' : 'Nada mudou; plano refeito'} às ${h}. ${terminos()}.`;
+    q('#esalvomsg').textContent = `✅ ${havia ? 'Salvo' : 'Nada mudou; plano refeito'} às ${h}. As datas de término estão em Progresso.`;
   }
 
   function ajustes() {
@@ -388,13 +393,15 @@ const Estudo = (() => {
     document.querySelectorAll('#estudo [data-sor]').forEach(el => el.hidden = !ligada(el.dataset.sor, st));
     q('#eusar').innerHTML = [['Q', '🎯 Questões (Lista Única)'], ['L', '📗 Livros (teoria e exercícios)'], ['A', '🖥️ Aulas (slides e listas)']].map(([t, n]) =>
       `<label class="check"><input type="checkbox" data-usar="${t}" ${ligada(t, st) ? 'checked' : ''}> ${n}</label>`).join('');
-    q('#esalvar').classList.toggle('pend', !!rasc);
-    q('#esalvomsg').textContent = rasc ? '⚠️ Você mudou o plano e ainda não salvou.' : '';
+    q('#esalvar').classList.toggle('pend', !!rasc); mostrarAba();
+    q('#esalvomsg').textContent = rasc ? '⚠️ Mudanças ainda não salvas.' : '';
     q('#ediasq').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<label>${DIAS[d].slice(0, 3)}<input type="number" min="0" max="600" step="10" data-diaq="${d}" value="${st.minQuestoes[d]}"></label>`).join('');
     q('#eniveis').innerHTML = Object.entries(NIV).map(([n, nome]) => `<label class="check"><input type="checkbox" data-nivel="${n}" ${st.niveisLU[n] !== false ? 'checked' : ''}> ${esc(nome)}</label>`).join('');
-    const atual = Object.entries(PRESETS).find(([, p]) => ['min', 'minLivros', 'minQuestoes'].every(k => p[k].join() === st[k].join()));
-    q('#epresets').innerHTML = Object.entries(PRESETS).map(([k, p]) => { const h = ['min', 'minLivros', 'minQuestoes'].reduce((s, c) => s + p[c].reduce((a, b) => a + b, 0), 0);
-      return `<button class="${atual && atual[0] === k ? 'principal' : 'sec'}" data-preset="${k}">${p.nome} · ${hm(h)}/semana</button>`; }).join('');
+    const on = Object.keys(MINS).filter(t => (st.usar || {})[t] !== false && ligada(t, st)), semanal = p => on.reduce((s, t) => s + p[MINS[t]].reduce((a, b) => a + b, 0), 0);
+    const igual = p => on.length && on.every(t => p[MINS[t]].join() === st[MINS[t]].join()), algum = Object.values(PRESETS).some(igual);
+    q('#epresets').innerHTML = Object.entries(PRESETS).filter(([, p]) => on.length && on.every(t => p[MINS[t]].some(x => x))).map(([k, p]) =>
+      `<button class="eprio${igual(p) ? ' on' : ''}" data-preset="${k}"><b>${p.nome}</b><small>${hm(semanal(p))} por semana</small></button>`).join('') +
+      (on.length && !algum ? `<button class="eprio on" disabled><b>✏️ Do meu jeito</b><small>${hm(semanal(st))} por semana (minutos escolhidos por você)</small></button>` : '');
     q('#edias').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<label>${DIAS[d].slice(0, 3)}<input type="number" min="0" max="600" step="10" data-dia="${d}" value="${st.min[d]}"></label>`).join('');
     q('#ediaslivros').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<label>${DIAS[d].slice(0, 3)}<input type="number" min="0" max="600" step="10" data-dial="${d}" value="${st.minLivros[d]}"></label>`).join('');
     q('#etrilhas').innerHTML = dados.trilhas.map(t => `<label class="check"><input type="checkbox" data-trilha="${t.id}" ${st.trilhas[t.id] !== false ? 'checked' : ''}> ${esc(t.nome)}</label>`).join('');
@@ -417,7 +424,7 @@ const Estudo = (() => {
     tela.addEventListener('change', e => {
       const el = e.target, card = el.closest('.etarefa');
       if (card && el.type === 'checkbox') return marcar(card.dataset.id, el.checked);
-      if (el.id === 'eplivro') { livroSel = el.value; return ondeEstou(true); }
+      if (el.id === 'eplivro') { livroSel = el.value; return ondeEstou(duas(tarefas()).L.find(t => t.livro && !st.feito[t.id])); }
       if (el.classList.contains('eerros')) { st.erros[card.dataset.id] = el.value.trim(); delete st.revisado[card.dataset.id]; gravar(); return; }
       if (!el.closest('#eajustes')) return;
       { const st = editar();  // só no rascunho: vale depois do 💾
@@ -450,14 +457,15 @@ const Estudo = (() => {
         if (!(pag >= a && pag <= z)) { q('#epmsg').textContent = `⚠️ Digite uma página de ${a} a ${z}.`; return; }
         aplicarParei(livroSel, pag, q('#epex').value, q('#epprim').checked); mostrar();
         const prox = tarefas().find(t => t.livro === livroSel && !st.feito[t.id]);
-        q('#epmsg').textContent = `✅ Plano recalculado a partir da página ${pag}.` + (prox ? ` Próxima tarefa deste livro: ${prox.txt}.` : ' Este livro está completo.');
+        q('#epmsg').textContent = `✅ Pronto! O plano foi refeito a partir da página ${pag}.` + (prox ? '' : ' Este livro está completo.');
         return; }
       if (b.dataset.rel) { const t = b.dataset.rel, era = st.rel && st.rel.t; pararRelogio();
         if (era !== t) st.rel = {t, ini: Date.now()}; gravar(); return relogio(); }
       if (b.dataset.aj) { const [t, m] = b.dataset.aj.split(':'); somar(hoje(), t, +m * 60); gravar(); return relogio(); }
-      if (b.dataset.preset) { const p = PRESETS[b.dataset.preset];
-        if (!confirm(`Trocar os horários para “${p.nome}”? O progresso continua igual.`)) return;
-        st.min = [...p.min]; st.minLivros = [...p.minLivros]; st.minQuestoes = [...p.minQuestoes]; rasc = null; gravar(); return mostrar(); }
+      if (b.dataset.ea) { aba = b.dataset.ea; mostrarAba(); return window.scrollTo(0, 0); }
+      if (b.dataset.preset) { const p = PRESETS[b.dataset.preset], r = editar();
+        for (const t of Object.keys(MINS)) if (ligada(t, r)) r[MINS[t]] = [...p[MINS[t]]]; else r.usar = {...r.usar, [t]: false};
+        return ajustes(); }
       if (b.dataset.adiantar) { st.feito[b.dataset.adiantar] = hoje(); gravar(); return mostrar(); }
       if (b.dataset.prio) { const l = b.dataset.prio, r = editar();
         r.prioridade = r.prioridade.includes(l) ? r.prioridade.filter(x => x !== l) : [...r.prioridade, l]; return ajustes(); }

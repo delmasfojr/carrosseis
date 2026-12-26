@@ -197,7 +197,24 @@ nav button i{position:relative}
 .eonde{background:#fff;border:2px solid var(--lar);border-radius:14px;padding:4px 14px 10px;margin:14px 0}.eonde p{margin:8px 0;font-size:14px}
 .eplinha{display:grid;grid-template-columns:1fr 2fr;gap:8px}
 .econta{margin:4px 0;font-size:14px}
-#esalvar{width:100%;margin-top:16px}#esalvar.pend{outline:3px solid var(--lar);outline-offset:2px}#esalvomsg{font-weight:700;font-size:14px;margin:8px 0}
+#esalvar{margin:0}#esalvar.pend{outline:3px solid var(--navy);outline-offset:2px}#esalvomsg{font-weight:700;font-size:13px;margin:6px 0 0}#esalvomsg:empty{display:none}
+.esalvar{position:sticky;bottom:calc(78px + env(safe-area-inset-bottom));background:var(--creme);padding:10px 0;margin-top:16px;z-index:5}
+#ehojetit{margin:0 0 10px;color:#667;font-size:14px}#ehojetit b{color:var(--navy)}
+.etr{background:#fff;border-radius:16px;padding:12px 14px;margin:0 0 14px}
+.ecab{display:flex;align-items:center;gap:10px}.ecab h3{margin:0;flex:1;font-size:21px}.ecab h3 small{display:block;margin-top:1px}
+.ecab .erelbt{font-size:20px;width:46px;height:46px;border-radius:50%;padding:0;flex:none;background:var(--azul)}.ecab.on .erelbt{background:var(--lar)}
+.ecab .erelt{float:none;font-size:20px;min-width:62px;text-align:right}
+.etr>.ebarra{height:6px;margin:8px 0 10px}
+.epos{margin:0 0 8px;font-size:14px}.epos summary{cursor:pointer;padding:8px 0;color:#556}.epos summary u{color:var(--lar)}#epmsg{font-size:14px;margin:0 0 8px}#epmsg:empty{display:none}
+.etr .etarefa{border:0;border-top:1px solid var(--cinza);border-radius:0;margin:0;padding:10px 0}
+.etr .etarefa.agora{border:2px solid var(--lar);border-radius:12px;background:#FFF6E6;padding:12px;margin:6px 0}.etr .etarefa.agora b{font-size:18px}
+.etr .etarefa .emin{margin-left:auto;color:#667;font-size:13px;white-space:nowrap;padding-top:3px}
+.etr .etarefa .eag{color:#B65200;font-weight:700}
+.etr details.mais{margin:0;padding:0;border-top:1px solid var(--cinza);border-radius:0}
+.eaj summary{cursor:pointer}.eajl{display:flex;align-items:center;margin-top:6px}.eajl span{flex:1}
+.eaj{font-size:13px;color:#667;margin-top:4px}.eaj button{padding:4px 10px;font-size:13px;margin-left:6px;background:#fff;border:2px solid var(--cinza);color:inherit}
+.eusar .check{background:#fff;border-radius:12px;padding:12px;margin:0 0 8px;font-weight:700}
+#eajustes .eprio{padding:12px}#eajustes .eprio small{display:block;color:#667}
 #rvideofinal.pronto{outline:4px solid #FF7A00;outline-offset:6px;border-radius:12px;transition:outline-color .4s}
 
 /* 🎙️ Gravar (gravar.js) */
@@ -419,26 +436,18 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
   </section>
 
   <section class="tela" id="estudo" hidden>
-    <h2>Trilha de <span>estudos</span></h2>
-    <div id="erelogio"></div>
-    <div id="eresumo"></div>
-    <div id="eonde" class="eonde" hidden></div>
-    <h3 id="ehojetit">Hoje</h3>
-    <div id="ehoje"></div>
-    <div id="eadiantar"></div>
-    <details class="mais"><summary>📅 Próximos 7 dias</summary><div id="esemana"></div></details>
-    <details class="mais"><summary>🧭 Estratégia para voltar a estudar (sem tempo)</summary>
-      <p><b>O segredo é não depender de tempo sobrando.</b> Pouco, todo dia, vence muito, de vez em quando.</p>
-      <p><b>1. O mínimo inegociável: 30 min, de segunda a sábado.</b> É um bloco da Lista Única (~8 a 10 questões). Domingo fica livre: é dia de gravar.</p>
-      <p><b>2. Sábado tem revisão:</b> as questões que você anotou como erradas na semana aparecem sozinhas para refazer.</p>
-      <p><b>3. Suba por degraus.</b> Comece no 😮‍💨 <b>Sem tempo</b> (questões todo dia + 2 leituras curtas no livro, ~4 h por semana). Bateu 80% da meta duas semanas seguidas (o relógio avisa)? Suba para 🙂 <b>Normal</b>. Só depois, 🔥.</p>
-      <div id="epresets" class="eprios"></div>
-      <p><b>4. Atrasou? Não existe dívida.</b> O plano só empurra o que falta. Nunca faça dois dias num só para “compensar”: é assim que se larga de novo.</p>
-      <p><b>5. Deixe pronto para encaixar:</b> o PDF da Lista Única no celular ou no tablet e um caderno na bolsa. O bloco cabe no intervalo entre aulas, na espera do médico, antes de dormir.</p>
-      <p><b>6. Ligue o ▶️ do relógio</b> ao começar: o que se mede, melhora.</p>
-      <p><b>7. A escada da Lista Única:</b> em cada assunto você faz um bloco de cada nível, do N1 (concursos) ao N5 (ITA e IME), e passa ao assunto seguinte. Concursos e ENEM vêm primeiro porque é o que você ensina e grava; o ITA/IME no fim mantém a cabeça afiada. Semana apertada? Desligue o N5 em “⚙️ Ajustar o plano”.</p>
-      <p><b>8. Erro vira pauta:</b> a questão que te derrubou é ótima para vídeo. Anote o número e leve para a 🎬 Rotina.</p>
-    </details>
+    <h2>Meus <span>estudos</span></h2>
+    <div class="seg" id="eabas"><button data-ea="hoje">Hoje</button><button data-ea="progresso">Progresso</button><button data-ea="ajustes">Ajustes</button></div>
+
+    <div data-eaba="hoje">
+      <p id="ehojetit"></p>
+      <div id="ehoje"></div>
+      <details class="mais"><summary>📅 Próximos 7 dias</summary><div id="esemana"></div></details>
+    </div>
+
+    <div data-eaba="progresso">
+      <div id="esemtotal" class="dica"></div>
+      <div id="eresumo"></div>
     <details class="mais" data-so="Q"><summary>🎯 Lista Única: progresso por assunto</summary><div id="elu"></div></details>
     <details class="mais" data-so="A"><summary>🗺️ Trilha completa (⭐ = reforço)</summary>
       <p class="dica">⭐ marca a aula em que você sente dificuldade: entram <b>50 min de leitura no livro</b> antes dos slides e <b>30 min dando a aula em voz alta</b> no fim. “✓ Já sei” tira a aula da fila.</p>
@@ -448,11 +457,27 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
       <p><b>Elon (Vol. 1, 2 e 3)</b> onde ele cobre o tema: números reais, conjuntos, indução, funções afim, quadrática, exponencial, log e trigonométricas, sequências, financeira, geometria espacial, analítica, complexos, polinômios, combinatória e probabilidade. Ele explica o <i>porquê</i>, que é o que o aluno pergunta.</p>
       <p><b>FME (Iezzi)</b> onde o Elon não chega: conceito de função, composta e inversa, modular e inequações (vol. 1), geometria plana (9), identidades e equações trigonométricas (3), matrizes e sistemas (4), estatística (11). Bom também como banco de exercícios extras.</p>
       <p><b>Lacerda</b> para aritmética e Matemática Básica; <b>Manual de RLM</b> para lógica. Cada aula com ⭐ já mostra qual livro abrir.</p>
-      <p><b>📗 Livros inteiros:</b> além disso, cada capítulo do <b>FME</b> (vol. 1 a 7, 9, 10 e 11) e do <b>Lacerda</b> tem a <b>sua própria trilha</b>, com horário próprio (1 h por dia), andando junto com a das aulas: os capítulos na ordem do curso e, dentro de cada um, <b>tópico por tópico: a teoria e logo em seguida os exercícios daquele tópico</b> (no Lacerda, os do capítulo). As páginas de exercícios não contam como leitura. No fim de cada volume vêm as questões de vestibular. Nas aulas com ⭐ o capítulo do livro vai para a trilha das aulas, junto da aula. Os volumes com 📌 (em “⚙️ Ajustar o plano”) vêm primeiro, inteiros. O vol. 8 (limites e derivadas) fica de fora porque cálculo não é assunto do curso. O padrão é fazer só os exercícios ímpares; em “⚙️ Ajustar o plano” dá para trocar.</p></details>
-    <details class="mais" id="eajustes"><summary>⚙️ Ajustar o plano</summary>
-      <label>O que você está estudando agora</label>
-      <p class="dica">O que ficar desligado some da tela: relógio, tarefas do dia e progresso. Nada é apagado.</p>
-      <div id="eusar"></div>
+      <p><b>📗 Livros inteiros:</b> além disso, cada capítulo do <b>FME</b> (vol. 1 a 7, 9, 10 e 11) e do <b>Lacerda</b> tem a <b>sua própria trilha</b>, com horário próprio (1 h por dia), andando junto com a das aulas: os capítulos na ordem do curso e, dentro de cada um, <b>tópico por tópico: a teoria e logo em seguida os exercícios daquele tópico</b> (no Lacerda, os do capítulo). As páginas de exercícios não contam como leitura. No fim de cada volume vêm as questões de vestibular. Nas aulas com ⭐ o capítulo do livro vai para a trilha das aulas, junto da aula. Os volumes com 📌 (em ⚙️ Ajustes) vêm primeiro, inteiros. O vol. 8 (limites e derivadas) fica de fora porque cálculo não é assunto do curso. O padrão é fazer só os exercícios ímpares; em ⚙️ Ajustes dá para trocar.</p></details>
+    <details class="mais"><summary>🧭 Estratégia para voltar a estudar (sem tempo)</summary>
+      <p><b>O segredo é não depender de tempo sobrando.</b> Pouco, todo dia, vence muito, de vez em quando.</p>
+      <p><b>1. O mínimo inegociável: 30 min, de segunda a sábado.</b> É um bloco da Lista Única (~8 a 10 questões). Domingo fica livre: é dia de gravar.</p>
+      <p><b>2. Sábado tem revisão:</b> as questões que você anotou como erradas na semana aparecem sozinhas para refazer.</p>
+      <p><b>3. Suba por degraus.</b> Comece no 😮‍💨 <b>Sem tempo</b> (questões todo dia + 2 leituras curtas no livro, ~4 h por semana). Bateu 80% da meta duas semanas seguidas (o relógio avisa)? Suba para 🙂 <b>Normal</b>. Só depois, 🔥.</p>
+      <p><b>4. Atrasou? Não existe dívida.</b> O plano só empurra o que falta. Nunca faça dois dias num só para “compensar”: é assim que se larga de novo.</p>
+      <p><b>5. Deixe pronto para encaixar:</b> o PDF da Lista Única no celular ou no tablet e um caderno na bolsa. O bloco cabe no intervalo entre aulas, na espera do médico, antes de dormir.</p>
+      <p><b>6. Ligue o ▶️ do relógio</b> ao começar: o que se mede, melhora.</p>
+      <p><b>7. A escada da Lista Única:</b> em cada assunto você faz um bloco de cada nível, do N1 (concursos) ao N5 (ITA e IME), e passa ao assunto seguinte. Concursos e ENEM vêm primeiro porque é o que você ensina e grava; o ITA/IME no fim mantém a cabeça afiada. Semana apertada? Desligue o N5 em “⚙️ Ajustar o plano”.</p>
+      <p><b>8. Erro vira pauta:</b> a questão que te derrubou é ótima para vídeo. Anote o número e leve para a 🎬 Rotina.</p>
+    </details>
+    </div>
+
+    <div data-eaba="ajustes" id="eajustes">
+      <h3>1. O que você está estudando?</h3>
+      <div id="eusar" class="eusar"></div>
+      <h3>2. Quanto tempo você tem?</h3>
+      <div id="epresets" class="eprios"></div>
+      <h3>3. Quer mudar algum detalhe? <small>(opcional)</small></h3>
+      <details class="mais"><summary>Minutos por dia, exercícios e ordem dos livros</summary>
       <div data-sor="Q">
       <label>🎯 Questões (Lista Única): minutos em cada dia</label>
       <div id="ediasq" class="edias"></div>
@@ -484,11 +509,10 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
       <p class="dica">Toque nos volumes que quer fazer primeiro, na ordem. Eles vão inteiros para o começo da trilha dos livros; os outros seguem a ordem do curso.</p>
       <div id="eprio" class="eprios"></div>
       </div>
-      <button id="esalvar" class="principal">💾 Salvar e recalcular o plano</button>
-      <p id="esalvomsg" role="status"></p>
-      <p class="dica">O plano se refaz sozinho: se um dia não der, ele só empurra o que falta. O progresso fica guardado neste aparelho.</p>
+      </details>
+      <div class="esalvar"><button id="esalvar" class="principal">💾 Salvar e recalcular</button><p id="esalvomsg" role="status"></p></div>
       <button id="ezerar" class="perigo">Apagar o progresso e começar do zero</button>
-    </details>
+    </div>
   </section>
 
   <section class="tela" id="rotina" hidden>
