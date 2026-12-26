@@ -51,24 +51,62 @@ const Estudo = (() => {
     'FME 11': 'Financeira e Estatística', 'Lacerda': 'Aritmética (Matemática Básica)'};
   const FRAC = {1: '', 2: ' (só os ímpares)', 3: ' (1 a cada 3: o 1º, o 4º, o 7º…)'};
   const conta = (i, f, fr) => Math.ceil((f - i + 1) / fr);  // quantos exercícios de i..f entram com a fração fr
-  // um capítulo de livro vira: leitura em pedaços de ~30 páginas + exercícios em blocos fixos de 20 números
-  // (blocos fixos: mudar "todos/ímpares" não bagunça o que já foi marcado)
+  // um capítulo de livro vira, tópico por tópico e na ordem do próprio livro: 📖 teoria (só as páginas de teoria contam
+  // tempo) e logo em seguida ✏️ os exercícios daquele tópico, em blocos de ~14 números (~20 min fazendo os ímpares).
+  // Os blocos são fixos: mudar "todos/ímpares" não bagunça o que já foi marcado. Medidas: medir_topicos.py (campo top).
+  const pgs = ([a, b]) => a === b ? `p. ${a}` : `p. ${a}–${b}`;
+  const escolhidos = (i, f, fr) => { const r = []; for (let n = i; n <= f; n++) if ((n - 1) % fr === 0) r.push(n); return r.length ? r : [i]; };
   function tarefasCap(c, base, fase2) {
     const out = [], fr = st.livros, b = {...base, nome: c.nome, doLivro: true, fase2};
-    if (c.pag) partes(c.pag[1] - c.pag[0] + 1, 30).forEach(([i, f], k) => out.push({...b, id: `${c.id}#p${k + 1}`, tipo: 'livro',
-      min: (f - i + 1) * st.porPagina, txt: `Ler as páginas ${c.pag[0] + i - 1}–${c.pag[0] + f - 1}`,
-      det: 'Teoria, demonstrações e exercícios resolvidos. Os propostos vêm na tarefa seguinte.'}));
-    const blocos = (ini, fim, rotulo, det) => { for (let i = ini, k = 1; i <= fim; i += 20, k++) {
-      const f = Math.min(fim, i + 19), n = conta(i, f, fr);
-      out.push({...b, id: `${c.id}#e${k}`, tipo: 'lista', min: n * st.porQuestao, txt: `${rotulo} ${i}–${f}${FRAC[fr]}`, det}); } };
-    if (c.ex) blocos(c.ex[0], c.ex[1], 'Exercícios', 'Respostas no fim do livro. Anote os que errou.');
-    if (c.vest) blocos(1, c.vest, 'Questões de vestibular', 'Revisão do volume. Respostas no fim do livro.');
-    if (c.nex) { const n = Math.max(1, Math.round(c.nex / 20));
-      for (let k = 1; k <= n; k++) { const q = Math.ceil(Math.round(c.nex / n) / fr);
-        out.push({...b, id: `${c.id}#e${k}`, tipo: 'lista', min: q * st.porQuestao,
-          txt: `Exercícios propostos: parte ${k} de ${n}${FRAC[fr]}`, det: `Cerca de ${q} exercícios. Respostas no próprio livro. Anote os que errou.`}); } }
+    const resp = c.livro === 'Lacerda' ? 'Respostas no próprio livro.' : 'Respostas no fim do livro.';
+    (c.top || []).forEach((t, k) => {
+      if (t.teo) partes(t.teo[1] - t.teo[0] + 1, 10).forEach(([i, f], j, arr) => out.push({...b, id: `${c.id}#t${k + 1}.${j + 1}`, tipo: 'livro',
+        pag: [t.teo[0] + i - 1, t.teo[0] + f - 1], min: Math.max(3, t.tp / arr.length * st.porPagina),
+        txt: `Teoria: ${t.t} (${pgs([t.teo[0] + i - 1, t.teo[0] + f - 1])})`,
+        det: !t.ex ? 'Só leitura: este trecho não tem exercícios.' : j < arr.length - 1 ? 'Teoria e exercícios resolvidos. Continua na próxima tarefa.'
+          : `Pare quando chegar ao exercício ${t.ex[0]}: os exercícios são a próxima tarefa.`}));
+      if (t.ex) partes(t.ex[1] - t.ex[0] + 1, 14).forEach(([i, f], j) => {
+        const n1 = t.ex[0] + i - 1, n2 = t.ex[0] + f - 1, ns = escolhidos(n1, n2, fr);
+        const quais = n1 === n2 ? `Exercício ${n1}` : fr === 3 || ns.length === 1 ? `Exercício${ns.length > 1 ? 's' : ''} ${ns.join(', ')}` : `Exercícios ${n1}–${n2}${FRAC[fr]}`;
+        out.push({...b, id: `${c.id}#x${k + 1}.${j + 1}`, tipo: 'lista', nums: [n1, n2], min: ns.length * st.porQuestao * (t.peso || 1),
+          txt: `${quais} · ${t.t}`, det: `Os exercícios deste tópico estão na${t.exp[0] === t.exp[1] ? '' : 's'} ${pgs(t.exp)}. ${resp} Anote os que errou.`}); });
+    });
+    if (c.vest) for (let i = 1, k = 1; i <= c.vest; i += 20, k++) {
+      const f = Math.min(c.vest, i + 19);
+      out.push({...b, id: `${c.id}#e${k}`, tipo: 'lista', min: conta(i, f, fr) * st.porQuestao, txt: `Questões de vestibular ${i}–${f}${FRAC[fr]}`,
+        det: 'Revisão do volume. Respostas no fim do livro.'}); }
     return out;
   }
+
+  /* Até 26/12/2026 cada capítulo era "ler tudo" (#p1, #p2… de ~30 páginas) + "exercícios" (#e1… de 20 em 20). Uma vez só, passa o que
+     já estava marcado para a divisão por tópico: a tarefa nova fica feita se TODAS as suas páginas (ou números) já estavam feitas. */
+  function converterProgresso() {
+    if (st.porTopico) return;
+    if (!st.livros) return;  // livros fora do plano: converte quando voltarem
+    for (const c of dados.capitulos || []) {
+      if (!c.top || !Object.keys(st.feito).some(k => k.startsWith(c.id + '#'))) continue;
+      const pag = new Map(), num = new Map(), fr = [];  // página/número (ou fração do capítulo, no Lacerda) -> dia em que foi feito
+      if (c.pag) partes(c.pag[1] - c.pag[0] + 1, 30).forEach(([i, f], k) => { const d = st.feito[`${c.id}#p${k + 1}`];
+        if (d) for (let p = i; p <= f; p++) pag.set(c.pag[0] + p - 1, d); });
+      if (c.ex) for (let i = c.ex[0], k = 1; i <= c.ex[1]; i += 20, k++) { const d = st.feito[`${c.id}#e${k}`];
+        if (d) for (let n = i; n <= Math.min(c.ex[1], i + 19); n++) num.set(n, d); }
+      const partesLac = c.nex ? Math.max(1, Math.round(c.nex / 20)) : 0;
+      for (let k = 1; k <= partesLac; k++) fr.push(st.feito[`${c.id}#e${k}`]);
+      const novas = tarefasCap(c, {}, true), exs = novas.filter(t => t.nums), total = exs.reduce((s, t) => s + t.nums[1] - t.nums[0] + 1, 0);
+      let antes = 0;
+      for (const t of novas) {
+        let ds = [];
+        if (t.pag) for (let p = t.pag[0]; p <= t.pag[1]; p++) { if (c.pag && p >= c.pag[0] && p <= c.pag[1]) ds.push(pag.get(p)); }
+        else if (partesLac) { const q = t.nums[1] - t.nums[0] + 1, a = antes / total, z = (antes + q) / total; antes += q;
+          ds = fr.filter((_, k) => (k + 1) / partesLac > a + 1e-9 && k / partesLac < z - 1e-9); }
+        else for (let n = Math.max(t.nums[0], c.ex ? c.ex[0] : 0); n <= t.nums[1]; n++) ds.push(num.get(n));
+        if (ds.length && ds.every(Boolean) && !st.feito[t.id]) st.feito[t.id] = ds.sort()[ds.length - 1];
+      }
+    }
+    st.porTopico = true; gravar();
+  }
+  // nome de uma tarefa anotada com erro (as da divisão antiga dos livros não existem mais: usa o nome do capítulo)
+  const nomeDe = id => { const t = TODAS.get(id), c = !t && (dados.capitulos || []).find(c => id.startsWith(c.id + '#')); return t ? t.nome : c ? c.nome : id; };
 
   function tarefas() {
     const fila = [], depois = [], caps = {};  // depois = fase 2: livros das aulas sem ⭐, depois de todas as aulas
@@ -120,7 +158,7 @@ const Estudo = (() => {
       const sab = comRev && d.getDay() === 6 && cap > 0;
       if (sab && (n > 0 || errosAbertos.length || st.feito['rev:' + chave]))
         lista.push({id: 'rev:' + chave, tipo: 'rev', min: 30, nome: 'Revisão da semana', txt: 'Refazer as questões que você errou',
-          det: n === 0 ? (errosAbertos.length ? errosAbertos.map(k => `${(TODAS.get(k) || {nome: k}).nome}: ${st.erros[k]}`).join(' · ') : 'Nenhum erro anotado nesta semana. 👏') : 'As questões anotadas como erradas durante a semana.'});
+          det: n === 0 ? (errosAbertos.length ? errosAbertos.map(k => `${nomeDe(k)}: ${st.erros[k]}`).join(' · ') : 'Nenhum erro anotado nesta semana. 👏') : 'As questões anotadas como erradas durante a semana.'});
       let usado = lista.reduce((s, t) => s + t.min, 0);
       while (i < pend.length && cap > 0 && (usado + pend[i].min <= cap + 10 || usado === 0)) { lista.push(pend[i]); usado += pend[i].min; i++; }
       out.push({d, chave, cap, lista, usado});
@@ -196,6 +234,7 @@ const Estudo = (() => {
 
   function mostrar() {
     if (!dados) { carregar(); return; }
+    converterProgresso();
     relogio();
     const fila = tarefas(), {A, L, Q, agA, agL, agQ} = duas(fila);
     const tem = m => m.some(x => x > 0);

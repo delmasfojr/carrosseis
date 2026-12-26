@@ -1337,6 +1337,104 @@
 "ex": [
 1,
 18
+],
+"top": [
+{
+"t": "Proposição; Negação",
+"teo": [
+1,
+3
+],
+"tp": 2.12,
+"ex": [
+1,
+2
+],
+"exp": [
+3,
+3
+]
+},
+{
+"t": "Proposição composta – Conectivos",
+"teo": [
+3,
+6
+],
+"tp": 2.95,
+"ex": [
+3,
+3
+],
+"exp": [
+6,
+6
+]
+},
+{
+"t": "Condicionais",
+"teo": [
+6,
+9
+],
+"tp": 2.43,
+"ex": [
+4,
+6
+],
+"exp": [
+9,
+9
+]
+},
+{
+"t": "Tautologias; Proposições logicamente falsas e mais 2",
+"teo": [
+9,
+12
+],
+"tp": 2.84,
+"ex": [
+7,
+7
+],
+"exp": [
+12,
+12
+]
+},
+{
+"t": "Sentenças abertas, quantificadores",
+"teo": [
+12,
+14
+],
+"tp": 1.94,
+"ex": [
+8,
+8
+],
+"exp": [
+14,
+15
+]
+},
+{
+"t": "Como negar proposições",
+"teo": [
+15,
+17
+],
+"tp": 2.3,
+"ex": [
+9,
+10
+],
+"exp": [
+17,
+17
+]
+}
 ]
 },
 {
@@ -1351,6 +1449,80 @@
 "ex": [
 19,
 61
+],
+"top": [
+{
+"t": "Conjunto – Elemento – Pertinência e mais 3",
+"teo": [
+18,
+23
+],
+"tp": 5.12,
+"ex": [
+11,
+16
+],
+"exp": [
+23,
+24
+]
+},
+{
+"t": "Conjuntos iguais; Subconjuntos",
+"teo": [
+24,
+27
+],
+"tp": 2.9,
+"ex": [
+17,
+22
+],
+"exp": [
+27,
+28
+]
+},
+{
+"t": "Reunião de conjuntos; Interseção de conjuntos e mais 1",
+"teo": [
+28,
+30
+],
+"tp": 2.45,
+"ex": [
+23,
+37
+],
+"exp": [
+30,
+33
+]
+},
+{
+"t": "Diferença de conjuntos; Complementar de B em A",
+"teo": [
+33,
+34
+],
+"tp": 1.54,
+"ex": [
+38,
+61
+],
+"exp": [
+34,
+38
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+38,
+39
+],
+"tp": 1.98
+}
 ]
 },
 {
@@ -1365,6 +1537,96 @@
 "ex": [
 62,
 116
+],
+"top": [
+{
+"t": "Conjunto dos números naturais e mais 1",
+"teo": [
+40,
+44
+],
+"tp": 3.89,
+"ex": [
+62,
+69
+],
+"exp": [
+41,
+44
+]
+},
+{
+"t": "Conjunto dos números racionais",
+"teo": [
+44,
+48
+],
+"tp": 3.63,
+"ex": [
+70,
+79
+],
+"exp": [
+48,
+49
+]
+},
+{
+"t": "Conjunto dos números reais",
+"teo": [
+49,
+52
+],
+"tp": 2.68,
+"ex": [
+80,
+88
+],
+"exp": [
+52,
+53
+]
+},
+{
+"t": "Intervalos",
+"teo": [
+53,
+55
+],
+"tp": 1.8,
+"ex": [
+89,
+97
+],
+"exp": [
+55,
+56
+]
+},
+{
+"t": "Conjunto dos números complexos; Resumo",
+"teo": [
+56,
+59
+],
+"tp": 3.15,
+"ex": [
+98,
+116
+],
+"exp": [
+59,
+62
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+62,
+63
+],
+"tp": 1.98
+}
 ]
 },
 {
@@ -1379,6 +1641,72 @@
 "ex": [
 117,
 141
+],
+"top": [
+{
+"t": "Par ordenado; Representação gráfica",
+"teo": [
+64,
+67
+],
+"tp": 3.11,
+"ex": [
+117,
+118
+],
+"exp": [
+67,
+67
+]
+},
+{
+"t": "Produto cartesiano",
+"teo": [
+67,
+69
+],
+"tp": 1.98,
+"ex": [
+119,
+128
+],
+"exp": [
+69,
+71
+]
+},
+{
+"t": "Relação binária",
+"teo": [
+71,
+73
+],
+"tp": 2.74,
+"ex": [
+129,
+132
+],
+"exp": [
+73,
+74
+]
+},
+{
+"t": "Domínio e imagem; Relação inversa e mais 1",
+"teo": [
+74,
+78
+],
+"tp": 3.15,
+"ex": [
+133,
+141
+],
+"exp": [
+75,
+78
+]
+}
 ]
 },
 {
@@ -1393,6 +1721,64 @@
 "ex": [
 142,
 168
+],
+"top": [
+{
+"t": "Conceito de função; Definição de função",
+"teo": [
+79,
+83
+],
+"tp": 4.12,
+"ex": [
+142,
+144
+],
+"exp": [
+83,
+84
+]
+},
+{
+"t": "Notação das funções",
+"teo": [
+84,
+86
+],
+"tp": 1.58,
+"ex": [
+145,
+157
+],
+"exp": [
+86,
+88
+]
+},
+{
+"t": "Domínio e imagem; Funções iguais",
+"teo": [
+88,
+94
+],
+"tp": 3.86,
+"ex": [
+158,
+168
+],
+"exp": [
+91,
+95
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+95,
+96
+],
+"tp": 1.98
+}
 ]
 },
 {
@@ -1407,6 +1793,152 @@
 "ex": [
 169,
 224
+],
+"top": [
+{
+"t": "Função constante; Função identidade; Função linear",
+"teo": [
+97,
+99
+],
+"tp": 2.85,
+"ex": [
+169,
+171
+],
+"exp": [
+99,
+100
+]
+},
+{
+"t": "Função afim; Gráfico",
+"teo": [
+100,
+102
+],
+"tp": 2.24,
+"ex": [
+172,
+179
+],
+"exp": [
+102,
+105
+]
+},
+{
+"t": "Imagem; Coeficientes da função afim e mais 1",
+"teo": [
+105,
+109
+],
+"tp": 1.73,
+"ex": [
+180,
+193
+],
+"exp": [
+106,
+110
+]
+},
+{
+"t": "Funções crescentes e decrescentes e mais 2",
+"teo": [
+110,
+115
+],
+"tp": 3.79,
+"ex": [
+194,
+199
+],
+"exp": [
+112,
+116
+]
+},
+{
+"t": "Sinal da função afim",
+"teo": [
+116,
+119
+],
+"tp": 3.3,
+"ex": [
+200,
+205
+],
+"exp": [
+119,
+121
+]
+},
+{
+"t": "Inequações",
+"teo": [
+121,
+124
+],
+"tp": 3.81,
+"ex": [
+206,
+211
+],
+"exp": [
+124,
+126
+]
+},
+{
+"t": "Inequações simultâneas",
+"teo": [
+126,
+127
+],
+"tp": 0.88,
+"ex": [
+212,
+214
+],
+"exp": [
+127,
+128
+]
+},
+{
+"t": "Inequações-produto",
+"teo": [
+128,
+133
+],
+"tp": 5.38,
+"ex": [
+215,
+219
+],
+"exp": [
+133,
+135
+]
+},
+{
+"t": "Inequações-quociente",
+"teo": [
+135,
+136
+],
+"tp": 1.25,
+"ex": [
+220,
+224
+],
+"exp": [
+136,
+136
+]
+}
 ]
 },
 {
@@ -1421,6 +1953,160 @@
 "ex": [
 225,
 353
+],
+"top": [
+{
+"t": "Definição; Gráfico",
+"teo": [
+137,
+138
+],
+"tp": 1.82,
+"ex": [
+225,
+228
+],
+"exp": [
+138,
+139
+]
+},
+{
+"t": "Concavidade; Forma canônica; Zeros",
+"teo": [
+139,
+142
+],
+"tp": 2.89,
+"ex": [
+229,
+255
+],
+"exp": [
+142,
+145
+]
+},
+{
+"t": "Máximo e mínimo; Vértice da parábola",
+"teo": [
+145,
+147
+],
+"tp": 2.2,
+"ex": [
+256,
+274
+],
+"exp": [
+147,
+149
+]
+},
+{
+"t": "Imagem",
+"teo": [
+149,
+151
+],
+"tp": 2.08,
+"ex": [
+275,
+277
+],
+"exp": [
+151,
+152
+]
+},
+{
+"t": "Eixo de simetria e mais 1",
+"teo": [
+152,
+154
+],
+"tp": 2.1,
+"ex": [
+278,
+287
+],
+"exp": [
+154,
+159
+]
+},
+{
+"t": "Sinal da função quadrática",
+"teo": [
+159,
+163
+],
+"tp": 4.76,
+"ex": [
+288,
+290
+],
+"exp": [
+163,
+163
+]
+},
+{
+"t": "Inequação do 2o grau",
+"teo": [
+164,
+165
+],
+"tp": 1.1,
+"ex": [
+291,
+329
+],
+"exp": [
+165,
+172
+]
+},
+{
+"t": "Comparação de um número real com as raízes da equação do 2o grau",
+"teo": [
+172,
+176
+],
+"tp": 4.03,
+"ex": [
+330,
+343
+],
+"exp": [
+176,
+178
+]
+},
+{
+"t": "Sinais das raízes da equação do 2o grau",
+"teo": [
+179,
+181
+],
+"tp": 2.1,
+"ex": [
+344,
+353
+],
+"exp": [
+181,
+182
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+182,
+183
+],
+"tp": 1.98
+}
 ]
 },
 {
@@ -1435,6 +2121,80 @@
 "ex": [
 354,
 406
+],
+"top": [
+{
+"t": "Função definida por várias sentenças abertas",
+"teo": [
+184,
+185
+],
+"tp": 1.38,
+"ex": [
+354,
+360
+],
+"exp": [
+185,
+187
+]
+},
+{
+"t": "Módulo; Função modular",
+"teo": [
+187,
+189
+],
+"tp": 2.16,
+"ex": [
+361,
+380
+],
+"exp": [
+189,
+195
+]
+},
+{
+"t": "Equações modulares",
+"teo": [
+195,
+197
+],
+"tp": 1.32,
+"ex": [
+381,
+387
+],
+"exp": [
+197,
+199
+]
+},
+{
+"t": "Inequações modulares",
+"teo": [
+199,
+199
+],
+"tp": 0.58,
+"ex": [
+388,
+406
+],
+"exp": [
+199,
+203
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+203,
+204
+],
+"tp": 1.71
+}
 ]
 },
 {
@@ -1449,6 +2209,24 @@
 "ex": [
 407,
 420
+],
+"top": [
+{
+"t": "Função f(x)  x3; Função recíproca e mais 1",
+"teo": [
+205,
+211
+],
+"tp": 3.25,
+"ex": [
+407,
+420
+],
+"exp": [
+206,
+211
+]
+}
 ]
 },
 {
@@ -1463,6 +2241,120 @@
 "ex": [
 421,
 568
+],
+"top": [
+{
+"t": "Função composta",
+"teo": [
+212,
+214
+],
+"tp": 2.84,
+"ex": [
+421,
+459
+],
+"exp": [
+214,
+220
+]
+},
+{
+"t": "Função sobrejetora; Função injetora; Função bijetora",
+"teo": [
+220,
+226
+],
+"tp": 5.54,
+"ex": [
+460,
+483
+],
+"exp": [
+226,
+232
+]
+},
+{
+"t": "Função inversa",
+"teo": [
+232,
+239
+],
+"tp": 6.79,
+"ex": [
+484,
+512
+],
+"exp": [
+239,
+247
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+247,
+250
+],
+"tp": 3.64,
+"ex": [
+513,
+541
+],
+"exp": [
+250,
+257
+]
+},
+{
+"t": "Leitura (história da matemática) (continuação)",
+"teo": [
+257,
+257
+],
+"tp": 0.66,
+"ex": [
+542,
+552
+],
+"exp": [
+257,
+260
+]
+},
+{
+"t": "Leitura (história da matemática) (continuação)",
+"teo": [
+260,
+264
+],
+"tp": 2.93,
+"ex": [
+553,
+561
+],
+"exp": [
+262,
+267
+]
+},
+{
+"t": "Leitura (história da matemática) (continuação)",
+"teo": [
+267,
+268
+],
+"tp": 0.71,
+"ex": [
+562,
+568
+],
+"exp": [
+268,
+269
+]
+}
 ]
 },
 {
@@ -1484,6 +2376,96 @@
 "ex": [
 1,
 58
+],
+"top": [
+{
+"t": "Potência de expoente natural",
+"teo": [
+1,
+5
+],
+"tp": 3.52,
+"ex": [
+1,
+9
+],
+"exp": [
+2,
+6
+]
+},
+{
+"t": "Potência de expoente inteiro negativo e mais 1",
+"teo": [
+6,
+10
+],
+"tp": 2.93,
+"ex": [
+10,
+20
+],
+"exp": [
+6,
+11
+]
+},
+{
+"t": "Raiz enésima aritmética (continuação)",
+"teo": [
+11,
+13
+],
+"tp": 1.74,
+"ex": [
+21,
+44
+],
+"exp": [
+13,
+17
+]
+},
+{
+"t": "Potência de expoente racional e mais 1",
+"teo": [
+17,
+23
+],
+"tp": 3.4,
+"ex": [
+45,
+55
+],
+"exp": [
+18,
+23
+]
+},
+{
+"t": "Potência de expoente real",
+"teo": [
+23,
+24
+],
+"tp": 0.71,
+"ex": [
+56,
+58
+],
+"exp": [
+24,
+24
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+24,
+26
+],
+"tp": 2.57
+}
 ]
 },
 {
@@ -1498,6 +2480,80 @@
 "ex": [
 59,
 133
+],
+"top": [
+{
+"t": "Definição; Propriedades",
+"teo": [
+27,
+33
+],
+"tp": 6.13,
+"ex": [
+59,
+59
+],
+"exp": [
+33,
+33
+]
+},
+{
+"t": "Imagem; Gráfico",
+"teo": [
+33,
+36
+],
+"tp": 2.9,
+"ex": [
+60,
+69
+],
+"exp": [
+36,
+39
+]
+},
+{
+"t": "Equações exponenciais",
+"teo": [
+39,
+39
+],
+"tp": 0.71,
+"ex": [
+70,
+111
+],
+"exp": [
+39,
+48
+]
+},
+{
+"t": "Inequações exponenciais",
+"teo": [
+48,
+48
+],
+"tp": 0.8,
+"ex": [
+112,
+133
+],
+"exp": [
+48,
+55
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+55,
+56
+],
+"tp": 1.64
+}
 ]
 },
 {
@@ -1512,6 +2568,80 @@
 "ex": [
 134,
 204
+],
+"top": [
+{
+"t": "Conceito de logaritmo; Antilogaritmo e mais 1",
+"teo": [
+57,
+61
+],
+"tp": 3.03,
+"ex": [
+134,
+147
+],
+"exp": [
+59,
+62
+]
+},
+{
+"t": "Sistemas de logaritmos",
+"teo": [
+62,
+62
+],
+"tp": 0.76,
+"ex": [
+148,
+152
+],
+"exp": [
+62,
+63
+]
+},
+{
+"t": "Propriedades dos logaritmos",
+"teo": [
+63,
+69
+],
+"tp": 5.97,
+"ex": [
+153,
+174
+],
+"exp": [
+69,
+72
+]
+},
+{
+"t": "Mudança de base",
+"teo": [
+72,
+75
+],
+"tp": 2.8,
+"ex": [
+175,
+204
+],
+"exp": [
+75,
+77
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+77,
+79
+],
+"tp": 2.48
+}
 ]
 },
 {
@@ -1526,6 +2656,24 @@
 "ex": [
 205,
 222
+],
+"top": [
+{
+"t": "Definição; Propriedades; Imagem; Gráfico",
+"teo": [
+80,
+85
+],
+"tp": 5.59,
+"ex": [
+205,
+222
+],
+"exp": [
+85,
+87
+]
+}
 ]
 },
 {
@@ -1540,6 +2688,48 @@
 "ex": [
 223,
 320
+],
+"top": [
+{
+"t": "Equações exponenciais",
+"teo": [
+88,
+88
+],
+"tp": 0.89,
+"ex": [
+223,
+237
+],
+"exp": [
+88,
+91
+]
+},
+{
+"t": "Equações logarítmicas",
+"teo": [
+91,
+94
+],
+"tp": 3.62,
+"ex": [
+238,
+320
+],
+"exp": [
+94,
+109
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+109,
+111
+],
+"tp": 2.98
+}
 ]
 },
 {
@@ -1554,6 +2744,48 @@
 "ex": [
 321,
 382
+],
+"top": [
+{
+"t": "Inequações exponenciais",
+"teo": [
+112,
+113
+],
+"tp": 1.12,
+"ex": [
+321,
+330
+],
+"exp": [
+113,
+115
+]
+},
+{
+"t": "Inequações logarítmicas",
+"teo": [
+115,
+119
+],
+"tp": 4.11,
+"ex": [
+331,
+382
+],
+"exp": [
+119,
+126
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+126,
+129
+],
+"tp": 3.63
+}
 ]
 },
 {
@@ -1568,6 +2800,24 @@
 "ex": [
 383,
 407
+],
+"top": [
+{
+"t": "Introdução; Característica e mantissa e mais 3",
+"teo": [
+130,
+139
+],
+"tp": 9.14,
+"ex": [
+383,
+407
+],
+"exp": [
+139,
+141
+]
+}
 ]
 },
 {
@@ -1586,7 +2836,17 @@
 2,
 9
 ],
-"ex": null
+"ex": null,
+"top": [
+{
+"t": "Revisão inicial de geometria",
+"teo": [
+2,
+9
+],
+"tp": 8
+}
+]
 },
 {
 "id": "fme3:II",
@@ -1600,6 +2860,56 @@
 "ex": [
 1,
 29
+],
+"top": [
+{
+"t": "Triângulo retângulo: conceito, elementos, teorema de Pitágoras e mais 1",
+"teo": [
+10,
+13
+],
+"tp": 3.12,
+"ex": [
+1,
+6
+],
+"exp": [
+13,
+14
+]
+},
+{
+"t": "Relações entre seno, cosseno, tangente e cotangente e mais 1",
+"teo": [
+14,
+16
+],
+"tp": 2.09,
+"ex": [
+7,
+10
+],
+"exp": [
+16,
+16
+]
+},
+{
+"t": "Razões trigonométricas especiais",
+"teo": [
+16,
+19
+],
+"tp": 2.47,
+"ex": [
+11,
+26
+],
+"exp": [
+19,
+23
+]
+}
 ]
 },
 {
@@ -1614,6 +2924,48 @@
 "ex": [
 30,
 47
+],
+"top": [
+{
+"t": "Arcos de circunferência; Medidas de arcos",
+"teo": [
+24,
+28
+],
+"tp": 4.12,
+"ex": [
+27,
+36
+],
+"exp": [
+28,
+30
+]
+},
+{
+"t": "Medidas de ângulos; Ciclo trigonométrico",
+"teo": [
+30,
+35
+],
+"tp": 2.48,
+"ex": [
+37,
+45
+],
+"exp": [
+31,
+36
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+36,
+38
+],
+"tp": 2.98
+}
 ]
 },
 {
@@ -1628,6 +2980,88 @@
 "ex": [
 48,
 90
+],
+"top": [
+{
+"t": "Noções gerais; Seno",
+"teo": [
+39,
+44
+],
+"tp": 5.42,
+"ex": [
+46,
+53
+],
+"exp": [
+44,
+45
+]
+},
+{
+"t": "Cosseno",
+"teo": [
+45,
+49
+],
+"tp": 3.92,
+"ex": [
+54,
+63
+],
+"exp": [
+49,
+51
+]
+},
+{
+"t": "Tangente",
+"teo": [
+51,
+54
+],
+"tp": 2.61,
+"ex": [
+64,
+71
+],
+"exp": [
+54,
+55
+]
+},
+{
+"t": "Cotangente; Secante",
+"teo": [
+55,
+58
+],
+"tp": 1.54,
+"ex": [
+72,
+84
+],
+"exp": [
+56,
+59
+]
+},
+{
+"t": "Cossecante",
+"teo": [
+59,
+59
+],
+"tp": 0.77,
+"ex": [
+85,
+90
+],
+"exp": [
+59,
+60
+]
+}
 ]
 },
 {
@@ -1642,6 +3076,24 @@
 "ex": [
 91,
 110
+],
+"top": [
+{
+"t": "Introdução; Relações fundamentais",
+"teo": [
+61,
+66
+],
+"tp": 5.88,
+"ex": [
+91,
+110
+],
+"exp": [
+66,
+71
+]
+}
 ]
 },
 {
@@ -1656,6 +3108,32 @@
 "ex": [
 111,
 115
+],
+"top": [
+{
+"t": "Teorema; Aplicações",
+"teo": [
+72,
+75
+],
+"tp": 3.36,
+"ex": [
+111,
+115
+],
+"exp": [
+75,
+77
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+77,
+78
+],
+"tp": 1.98
+}
 ]
 },
 {
@@ -1670,6 +3148,40 @@
 "ex": [
 116,
 122
+],
+"top": [
+{
+"t": "Redução do 2o ao 1o quadrante e mais 2",
+"teo": [
+79,
+82
+],
+"tp": 3.36,
+"ex": [
+116,
+116
+],
+"exp": [
+82,
+82
+]
+},
+{
+"t": "Redução de  4",
+"teo": [
+82,
+84
+],
+"tp": 1.51,
+"ex": [
+117,
+122
+],
+"exp": [
+84,
+85
+]
+}
 ]
 },
 {
@@ -1684,6 +3196,104 @@
 "ex": [
 123,
 186
+],
+"top": [
+{
+"t": "Noções básicas; Funções periódicas e mais 1",
+"teo": [
+86,
+91
+],
+"tp": 5.13,
+"ex": [
+123,
+127
+],
+"exp": [
+91,
+93
+]
+},
+{
+"t": "Função seno",
+"teo": [
+93,
+95
+],
+"tp": 1.95,
+"ex": [
+128,
+152
+],
+"exp": [
+95,
+103
+]
+},
+{
+"t": "Função cosseno",
+"teo": [
+103,
+105
+],
+"tp": 1.88,
+"ex": [
+153,
+169
+],
+"exp": [
+105,
+106
+]
+},
+{
+"t": "Função tangente",
+"teo": [
+106,
+108
+],
+"tp": 2.28,
+"ex": [
+170,
+174
+],
+"exp": [
+108,
+110
+]
+},
+{
+"t": "Função cotangente; Função secante; Função cossecante",
+"teo": [
+110,
+115
+],
+"tp": 5.71,
+"ex": [
+175,
+183
+],
+"exp": [
+115,
+116
+]
+},
+{
+"t": "Funções pares e funções ímpares",
+"teo": [
+116,
+118
+],
+"tp": 1.78,
+"ex": [
+184,
+186
+],
+"exp": [
+118,
+118
+]
+}
 ]
 },
 {
@@ -1698,6 +3308,80 @@
 "ex": [
 187,
 248
+],
+"top": [
+{
+"t": "Fórmulas de adição",
+"teo": [
+119,
+123
+],
+"tp": 4.37,
+"ex": [
+187,
+197
+],
+"exp": [
+123,
+126
+]
+},
+{
+"t": "Fórmulas de multiplicação",
+"teo": [
+126,
+128
+],
+"tp": 1.9,
+"ex": [
+198,
+212
+],
+"exp": [
+128,
+131
+]
+},
+{
+"t": "Fórmulas de divisão; É dada a tg x 2",
+"teo": [
+131,
+136
+],
+"tp": 2.6,
+"ex": [
+213,
+225
+],
+"exp": [
+132,
+136
+]
+},
+{
+"t": "Transformação em produto",
+"teo": [
+136,
+138
+],
+"tp": 2.04,
+"ex": [
+226,
+248
+],
+"exp": [
+138,
+145
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+145,
+146
+],
+"tp": 1.98
+}
 ]
 },
 {
@@ -1712,6 +3396,40 @@
 "ex": [
 249,
 289
+],
+"top": [
+{
+"t": "Demonstração de identidade",
+"teo": [
+147,
+149
+],
+"tp": 2.12,
+"ex": [
+249,
+282
+],
+"exp": [
+149,
+155
+]
+},
+{
+"t": "Identidades no ciclo trigonométrico",
+"teo": [
+155,
+156
+],
+"tp": 1.11,
+"ex": [
+283,
+289
+],
+"exp": [
+156,
+158
+]
+}
 ]
 },
 {
@@ -1726,6 +3444,88 @@
 "ex": [
 290,
 333
+],
+"top": [
+{
+"t": "Equações fundamentais; Resolução da equação sen  5 sen",
+"teo": [
+159,
+160
+],
+"tp": 1.72,
+"ex": [
+290,
+297
+],
+"exp": [
+160,
+164
+]
+},
+{
+"t": "Resolução da equação cos  5 cos",
+"teo": [
+165,
+165
+],
+"tp": 0.68,
+"ex": [
+298,
+306
+],
+"exp": [
+165,
+168
+]
+},
+{
+"t": "Resolução da equação tg  5 tg",
+"teo": [
+169,
+169
+],
+"tp": 0.64,
+"ex": [
+307,
+314
+],
+"exp": [
+169,
+172
+]
+},
+{
+"t": "Equações clássicas",
+"teo": [
+172,
+173
+],
+"tp": 1.2,
+"ex": [
+315,
+321
+],
+"exp": [
+173,
+176
+]
+},
+{
+"t": "Equações clássicas (continuação)",
+"teo": [
+176,
+180
+],
+"tp": 1.37,
+"ex": [
+322,
+333
+],
+"exp": [
+176,
+181
+]
+}
 ]
 },
 {
@@ -1740,6 +3540,64 @@
 "ex": [
 334,
 361
+],
+"top": [
+{
+"t": "Inequações fundamentais; Resolução de sen x . m e mais 1",
+"teo": [
+182,
+184
+],
+"tp": 2.89,
+"ex": [
+334,
+342
+],
+"exp": [
+184,
+186
+]
+},
+{
+"t": "Resolução de cos x . m; Resolução de cos x , m",
+"teo": [
+186,
+188
+],
+"tp": 1.71,
+"ex": [
+343,
+355
+],
+"exp": [
+188,
+191
+]
+},
+{
+"t": "Resolução de tg x . m; Resolução de tg x , m",
+"teo": [
+191,
+193
+],
+"tp": 1.84,
+"ex": [
+356,
+361
+],
+"exp": [
+193,
+194
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+194,
+196
+],
+"tp": 2.65
+}
 ]
 },
 {
@@ -1754,6 +3612,152 @@
 "ex": [
 362,
 506
+],
+"top": [
+{
+"t": "Introdução; Função arco-seno",
+"teo": [
+197,
+202
+],
+"tp": 5.12,
+"ex": [
+362,
+368
+],
+"exp": [
+202,
+204
+]
+},
+{
+"t": "Função arco-cosseno",
+"teo": [
+204,
+205
+],
+"tp": 1.1,
+"ex": [
+369,
+378
+],
+"exp": [
+205,
+207
+]
+},
+{
+"t": "Função arco-tangente",
+"teo": [
+207,
+208
+],
+"tp": 1.56,
+"ex": [
+379,
+390
+],
+"exp": [
+208,
+214
+]
+},
+{
+"t": "Resolução de equações",
+"teo": [
+214,
+214
+],
+"tp": 0.51,
+"ex": [
+391,
+426
+],
+"exp": [
+214,
+220
+]
+},
+{
+"t": "Resolução de inequações",
+"teo": [
+220,
+220
+],
+"tp": 0.05,
+"ex": [
+427,
+459
+],
+"exp": [
+220,
+226
+]
+},
+{
+"t": "Lei dos cossenos; Lei dos senos",
+"teo": [
+226,
+230
+],
+"tp": 2.24,
+"ex": [
+460,
+473
+],
+"exp": [
+227,
+231
+]
+},
+{
+"t": "Lei dos senos (continuação)",
+"teo": [
+231,
+234
+],
+"tp": 3.21,
+"ex": [
+474,
+488
+],
+"exp": [
+234,
+236
+]
+},
+{
+"t": "Propriedades geométricas; Triângulos retângulos",
+"teo": [
+236,
+242
+],
+"tp": 6.18,
+"ex": [
+489,
+493
+],
+"exp": [
+242,
+243
+]
+},
+{
+"t": "Triângulos quaisquer",
+"teo": [
+243,
+245
+],
+"tp": 2.73,
+"ex": [
+494,
+506
+],
+"exp": [
+245,
+246
+]
+}
 ]
 },
 {
@@ -1775,6 +3779,24 @@
 "ex": [
 1,
 7
+],
+"top": [
+{
+"t": "Noções iniciais; Igualdade; Lei de formação",
+"teo": [
+1,
+4
+],
+"tp": 3.81,
+"ex": [
+1,
+4
+],
+"exp": [
+4,
+5
+]
+}
 ]
 },
 {
@@ -1789,6 +3811,80 @@
 "ex": [
 8,
 91
+],
+"top": [
+{
+"t": "Definição; Classificação; Notações especiais",
+"teo": [
+6,
+7
+],
+"tp": 1.89,
+"ex": [
+5,
+28
+],
+"exp": [
+7,
+11
+]
+},
+{
+"t": "Fórmula do termo geral",
+"teo": [
+11,
+12
+],
+"tp": 0.83,
+"ex": [
+29,
+47
+],
+"exp": [
+12,
+14
+]
+},
+{
+"t": "Interpolação aritmética",
+"teo": [
+14,
+15
+],
+"tp": 0.64,
+"ex": [
+48,
+56
+],
+"exp": [
+15,
+15
+]
+},
+{
+"t": "Soma",
+"teo": [
+15,
+18
+],
+"tp": 2.38,
+"ex": [
+57,
+91
+],
+"exp": [
+18,
+21
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+22,
+23
+],
+"tp": 2
+}
 ]
 },
 {
@@ -1803,6 +3899,88 @@
 "ex": [
 92,
 185
+],
+"top": [
+{
+"t": "Definição; Classificação; Notações especiais",
+"teo": [
+24,
+26
+],
+"tp": 2.87,
+"ex": [
+92,
+114
+],
+"exp": [
+26,
+29
+]
+},
+{
+"t": "Fórmula do termo geral",
+"teo": [
+29,
+30
+],
+"tp": 0.79,
+"ex": [
+115,
+133
+],
+"exp": [
+30,
+31
+]
+},
+{
+"t": "Interpolação geométrica; Produto",
+"teo": [
+31,
+33
+],
+"tp": 1.5,
+"ex": [
+134,
+143
+],
+"exp": [
+32,
+34
+]
+},
+{
+"t": "Soma dos termos de P.G. finita",
+"teo": [
+34,
+35
+],
+"tp": 1.58,
+"ex": [
+144,
+159
+],
+"exp": [
+35,
+36
+]
+},
+{
+"t": "Limite de uma sequência e mais 1",
+"teo": [
+37,
+41
+],
+"tp": 4.44,
+"ex": [
+160,
+185
+],
+"exp": [
+41,
+44
+]
+}
 ]
 },
 {
@@ -1817,6 +3995,128 @@
 "ex": [
 186,
 251
+],
+"top": [
+{
+"t": "Noção de matriz; Matrizes especiais",
+"teo": [
+45,
+48
+],
+"tp": 3.58,
+"ex": [
+186,
+189
+],
+"exp": [
+48,
+49
+]
+},
+{
+"t": "Igualdade; Adição",
+"teo": [
+49,
+52
+],
+"tp": 2.82,
+"ex": [
+190,
+201
+],
+"exp": [
+50,
+54
+]
+},
+{
+"t": "Produto de número por matriz",
+"teo": [
+54,
+55
+],
+"tp": 0.95,
+"ex": [
+202,
+208
+],
+"exp": [
+55,
+57
+]
+},
+{
+"t": "Produto de matrizes",
+"teo": [
+57,
+59
+],
+"tp": 2.52,
+"ex": [
+209,
+219
+],
+"exp": [
+59,
+62
+]
+},
+{
+"t": "Produto de matrizes (continuação)",
+"teo": [
+63,
+66
+],
+"tp": 3.25,
+"ex": [
+220,
+229
+],
+"exp": [
+66,
+68
+]
+},
+{
+"t": "Matriz transposta",
+"teo": [
+69,
+72
+],
+"tp": 3.09,
+"ex": [
+230,
+234
+],
+"exp": [
+72,
+72
+]
+},
+{
+"t": "Matrizes inversíveis",
+"teo": [
+73,
+76
+],
+"tp": 3.66,
+"ex": [
+235,
+251
+],
+"exp": [
+76,
+79
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+80,
+81
+],
+"tp": 2
+}
 ]
 },
 {
@@ -1831,6 +4131,144 @@
 "ex": [
 252,
 343
+],
+"top": [
+{
+"t": "Introdução; Definição de determinante (n  3)",
+"teo": [
+82,
+84
+],
+"tp": 2.82,
+"ex": [
+252,
+268
+],
+"exp": [
+84,
+87
+]
+},
+{
+"t": "Menor complementar e complemento algébrico e mais 1",
+"teo": [
+87,
+90
+],
+"tp": 3.6,
+"ex": [
+269,
+274
+],
+"exp": [
+90,
+91
+]
+},
+{
+"t": "Teorema fundamental (de Laplace)",
+"teo": [
+91,
+93
+],
+"tp": 1.26,
+"ex": [
+275,
+278
+],
+"exp": [
+93,
+94
+]
+},
+{
+"t": "Propriedades dos determinantes",
+"teo": [
+94,
+101
+],
+"tp": 7.39,
+"ex": [
+279,
+286
+],
+"exp": [
+101,
+103
+]
+},
+{
+"t": "Propriedades dos determinantes (continuação)",
+"teo": [
+103,
+109
+],
+"tp": 5.68,
+"ex": [
+287,
+302
+],
+"exp": [
+109,
+112
+]
+},
+{
+"t": "Abaixamento de ordem de um determinante – Regra de Chió",
+"teo": [
+112,
+116
+],
+"tp": 4.63,
+"ex": [
+303,
+319
+],
+"exp": [
+116,
+120
+]
+},
+{
+"t": "Matriz de Vandermonde (ou das potências)",
+"teo": [
+120,
+123
+],
+"tp": 2.88,
+"ex": [
+320,
+338
+],
+"exp": [
+123,
+127
+]
+},
+{
+"t": "Matriz de Vandermonde (ou das potências) (continuação)",
+"teo": [
+127,
+132
+],
+"tp": 4.91,
+"ex": [
+339,
+343
+],
+"exp": [
+132,
+132
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+133,
+134
+],
+"tp": 2
+}
 ]
 },
 {
@@ -1845,6 +4283,128 @@
 "ex": [
 344,
 450
+],
+"top": [
+{
+"t": "Introdução",
+"teo": [
+135,
+140
+],
+"tp": 5.84,
+"ex": [
+344,
+352
+],
+"exp": [
+140,
+142
+]
+},
+{
+"t": "Teorema de Cramer",
+"teo": [
+143,
+145
+],
+"tp": 2.82,
+"ex": [
+353,
+362
+],
+"exp": [
+145,
+148
+]
+},
+{
+"t": "Sistemas escalonados",
+"teo": [
+149,
+153
+],
+"tp": 4.44,
+"ex": [
+363,
+365
+],
+"exp": [
+153,
+154
+]
+},
+{
+"t": "Sistemas equivalentes – Escalonamento de um sistema",
+"teo": [
+154,
+163
+],
+"tp": 8.75,
+"ex": [
+366,
+409
+],
+"exp": [
+163,
+174
+]
+},
+{
+"t": "Sistema linear homogêneo",
+"teo": [
+174,
+176
+],
+"tp": 1.91,
+"ex": [
+410,
+428
+],
+"exp": [
+176,
+180
+]
+},
+{
+"t": "Característica de uma matriz – Teorema de Rouché-Capelli",
+"teo": [
+180,
+183
+],
+"tp": 2.99,
+"ex": [
+429,
+435
+],
+"exp": [
+183,
+184
+]
+},
+{
+"t": "Característica de uma matriz – Teorema de Rouché-Capelli (continuação)",
+"teo": [
+185,
+186
+],
+"tp": 1.36,
+"ex": [
+436,
+450
+],
+"exp": [
+186,
+190
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+191,
+192
+],
+"tp": 2
+}
 ]
 },
 {
@@ -1866,6 +4426,96 @@
 "ex": [
 1,
 229
+],
+"top": [
+{
+"t": "Introdução; Princípio fundamental da contagem",
+"teo": [
+1,
+9
+],
+"tp": 8.8,
+"ex": [
+1,
+40
+],
+"exp": [
+9,
+15
+]
+},
+{
+"t": "Consequências do princípio fundamental da contagem e mais 4",
+"teo": [
+15,
+20
+],
+"tp": 5.44,
+"ex": [
+41,
+123
+],
+"exp": [
+20,
+32
+]
+},
+{
+"t": "Combinações",
+"teo": [
+33,
+36
+],
+"tp": 3.78,
+"ex": [
+124,
+197
+],
+"exp": [
+36,
+44
+]
+},
+{
+"t": "Permutações com elementos repetidos",
+"teo": [
+44,
+48
+],
+"tp": 3.97,
+"ex": [
+198,
+210
+],
+"exp": [
+48,
+49
+]
+},
+{
+"t": "Complementos",
+"teo": [
+49,
+54
+],
+"tp": 5.16,
+"ex": [
+211,
+229
+],
+"exp": [
+54,
+56
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+56,
+57
+],
+"tp": 1.67
+}
 ]
 },
 {
@@ -1880,6 +4530,96 @@
 "ex": [
 230,
 338
+],
+"top": [
+{
+"t": "Introdução; Teorema binomial",
+"teo": [
+58,
+63
+],
+"tp": 5.12,
+"ex": [
+230,
+237
+],
+"exp": [
+63,
+63
+]
+},
+{
+"t": "Observações",
+"teo": [
+63,
+64
+],
+"tp": 0.64,
+"ex": [
+238,
+245
+],
+"exp": [
+64,
+64
+]
+},
+{
+"t": "Observações (continuação)",
+"teo": [
+65,
+66
+],
+"tp": 1.64,
+"ex": [
+246,
+293
+],
+"exp": [
+66,
+70
+]
+},
+{
+"t": "Triângulo aritmético de Pascal (ou de Tartaglia)",
+"teo": [
+70,
+74
+],
+"tp": 3.65,
+"ex": [
+294,
+332
+],
+"exp": [
+74,
+80
+]
+},
+{
+"t": "Expansão multinomial",
+"teo": [
+80,
+82
+],
+"tp": 2.22,
+"ex": [
+333,
+338
+],
+"exp": [
+82,
+83
+]
+},
+{
+"t": "Leitura (história da matemática) e mais 1",
+"teo": [
+83,
+88
+],
+"tp": 5.7
+}
 ]
 },
 {
@@ -1894,6 +4634,144 @@
 "ex": [
 339,
 481
+],
+"top": [
+{
+"t": "Experimentos aleatórios; Espaço amostral",
+"teo": [
+89,
+91
+],
+"tp": 2.17,
+"ex": [
+339,
+348
+],
+"exp": [
+91,
+92
+]
+},
+{
+"t": "Evento; Combinações de eventos",
+"teo": [
+92,
+95
+],
+"tp": 3.25,
+"ex": [
+349,
+354
+],
+"exp": [
+95,
+96
+]
+},
+{
+"t": "Frequência relativa; Definição de probabilidade e mais 1",
+"teo": [
+96,
+104
+],
+"tp": 7.36,
+"ex": [
+355,
+369
+],
+"exp": [
+104,
+106
+]
+},
+{
+"t": "Espaços amostrais equiprováveis e mais 1",
+"teo": [
+106,
+109
+],
+"tp": 2.65,
+"ex": [
+370,
+424
+],
+"exp": [
+109,
+117
+]
+},
+{
+"t": "Probabilidade condicional",
+"teo": [
+118,
+121
+],
+"tp": 3.44,
+"ex": [
+425,
+434
+],
+"exp": [
+121,
+123
+]
+},
+{
+"t": "Teorema da multiplicação e mais 1",
+"teo": [
+123,
+129
+],
+"tp": 6.21,
+"ex": [
+435,
+453
+],
+"exp": [
+129,
+133
+]
+},
+{
+"t": "Independência de dois eventos e mais 1",
+"teo": [
+133,
+137
+],
+"tp": 3.68,
+"ex": [
+454,
+465
+],
+"exp": [
+137,
+139
+]
+},
+{
+"t": "Lei binomial da probabilidade",
+"teo": [
+139,
+144
+],
+"tp": 4.31,
+"ex": [
+466,
+481
+],
+"exp": [
+144,
+146
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+146,
+147
+],
+"tp": 1.67
+}
 ]
 },
 {
@@ -1915,6 +4793,112 @@
 "ex": [
 1,
 103
+],
+"top": [
+{
+"t": "Operações com pares ordenados; Forma algébrica",
+"teo": [
+1,
+9
+],
+"tp": 8.83,
+"ex": [
+1,
+18
+],
+"exp": [
+9,
+12
+]
+},
+{
+"t": "Forma algébrica (continuação)",
+"teo": [
+12,
+14
+],
+"tp": 1.96,
+"ex": [
+19,
+44
+],
+"exp": [
+14,
+17
+]
+},
+{
+"t": "Forma trigonométrica",
+"teo": [
+17,
+23
+],
+"tp": 6.1,
+"ex": [
+45,
+75
+],
+"exp": [
+23,
+32
+]
+},
+{
+"t": "Potenciação",
+"teo": [
+32,
+36
+],
+"tp": 3.87,
+"ex": [
+76,
+83
+],
+"exp": [
+36,
+38
+]
+},
+{
+"t": "Radiciação",
+"teo": [
+38,
+43
+],
+"tp": 5.06,
+"ex": [
+84,
+100
+],
+"exp": [
+43,
+46
+]
+},
+{
+"t": "Equações binômias e trinômias",
+"teo": [
+46,
+50
+],
+"tp": 2.82,
+"ex": [
+101,
+103
+],
+"exp": [
+48,
+50
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+50,
+52
+],
+"tp": 2.64
+}
 ]
 },
 {
@@ -1929,6 +4913,112 @@
 "ex": [
 104,
 258
+],
+"top": [
+{
+"t": "Polinômios; Igualdade",
+"teo": [
+53,
+56
+],
+"tp": 3.71,
+"ex": [
+104,
+118
+],
+"exp": [
+56,
+59
+]
+},
+{
+"t": "Operações",
+"teo": [
+59,
+63
+],
+"tp": 4.1,
+"ex": [
+119,
+139
+],
+"exp": [
+63,
+65
+]
+},
+{
+"t": "Grau",
+"teo": [
+65,
+67
+],
+"tp": 2.39,
+"ex": [
+140,
+152
+],
+"exp": [
+67,
+69
+]
+},
+{
+"t": "Divisão",
+"teo": [
+69,
+76
+],
+"tp": 7.0,
+"ex": [
+153,
+181
+],
+"exp": [
+76,
+80
+]
+},
+{
+"t": "Divisão por binômios do 1o grau",
+"teo": [
+80,
+84
+],
+"tp": 4.28,
+"ex": [
+182,
+232
+],
+"exp": [
+84,
+92
+]
+},
+{
+"t": "Divisão por binômios do 1o grau (continuação)",
+"teo": [
+92,
+94
+],
+"tp": 1.33,
+"ex": [
+233,
+258
+],
+"exp": [
+94,
+98
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+98,
+99
+],
+"tp": 1.9
+}
 ]
 },
 {
@@ -1943,6 +5033,112 @@
 "ex": [
 259,
 413
+],
+"top": [
+{
+"t": "Introdução; Definições; Número de raízes",
+"teo": [
+100,
+108
+],
+"tp": 8.32,
+"ex": [
+259,
+278
+],
+"exp": [
+108,
+111
+]
+},
+{
+"t": "Multiplicidade de uma raiz",
+"teo": [
+111,
+111
+],
+"tp": 0.79,
+"ex": [
+279,
+297
+],
+"exp": [
+111,
+114
+]
+},
+{
+"t": "Relações entre coeficientes e raízes (Relações de Girard)",
+"teo": [
+114,
+118
+],
+"tp": 4.02,
+"ex": [
+298,
+353
+],
+"exp": [
+118,
+128
+]
+},
+{
+"t": "Raízes complexas",
+"teo": [
+128,
+130
+],
+"tp": 2.6,
+"ex": [
+354,
+368
+],
+"exp": [
+130,
+132
+]
+},
+{
+"t": "Raízes reais",
+"teo": [
+132,
+138
+],
+"tp": 5.38,
+"ex": [
+369,
+384
+],
+"exp": [
+138,
+140
+]
+},
+{
+"t": "Raízes racionais",
+"teo": [
+140,
+143
+],
+"tp": 2.91,
+"ex": [
+385,
+413
+],
+"exp": [
+143,
+146
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+146,
+147
+],
+"tp": 1.69
+}
 ]
 },
 {
@@ -1957,6 +5153,56 @@
 "ex": [
 414,
 446
+],
+"top": [
+{
+"t": "Transformações",
+"teo": [
+148,
+154
+],
+"tp": 6.49,
+"ex": [
+414,
+426
+],
+"exp": [
+154,
+157
+]
+},
+{
+"t": "Transformações",
+"teo": [
+157,
+158
+],
+"tp": 1.21,
+"ex": [
+427,
+430
+],
+"exp": [
+158,
+159
+]
+},
+{
+"t": "Equações recíprocas",
+"teo": [
+159,
+168
+],
+"tp": 8.65,
+"ex": [
+431,
+446
+],
+"exp": [
+168,
+170
+]
+}
 ]
 },
 {
@@ -1971,6 +5217,96 @@
 "ex": [
 447,
 511
+],
+"top": [
+{
+"t": "Derivada de uma função polinomial",
+"teo": [
+171,
+176
+],
+"tp": 5.11,
+"ex": [
+447,
+455
+],
+"exp": [
+176,
+177
+]
+},
+{
+"t": "Raízes múltiplas",
+"teo": [
+177,
+178
+],
+"tp": 1.23,
+"ex": [
+456,
+480
+],
+"exp": [
+178,
+182
+]
+},
+{
+"t": "Máximo divisor comum",
+"teo": [
+182,
+185
+],
+"tp": 3.02,
+"ex": [
+481,
+486
+],
+"exp": [
+185,
+186
+]
+},
+{
+"t": "Raízes comuns",
+"teo": [
+186,
+190
+],
+"tp": 3.8,
+"ex": [
+487,
+492
+],
+"exp": [
+190,
+190
+]
+},
+{
+"t": "Mínimo múltiplo comum",
+"teo": [
+190,
+192
+],
+"tp": 1.73,
+"ex": [
+493,
+511
+],
+"exp": [
+192,
+196
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+196,
+198
+],
+"tp": 2.88
+}
 ]
 },
 {
@@ -1992,6 +5328,88 @@
 "ex": [
 1,
 50
+],
+"top": [
+{
+"t": "Noções básicas e mais 1",
+"teo": [
+1,
+5
+],
+"tp": 4.64,
+"ex": [
+1,
+1
+],
+"exp": [
+5,
+6
+]
+},
+{
+"t": "Distância entre dois pontos",
+"teo": [
+6,
+7
+],
+"tp": 1.76,
+"ex": [
+2,
+17
+],
+"exp": [
+7,
+10
+]
+},
+{
+"t": "Razão entre segmentos colineares e mais 1",
+"teo": [
+10,
+14
+],
+"tp": 4.37,
+"ex": [
+18,
+34
+],
+"exp": [
+14,
+20
+]
+},
+{
+"t": "Condição para alinhamento de três pontos",
+"teo": [
+20,
+23
+],
+"tp": 3.25,
+"ex": [
+35,
+49
+],
+"exp": [
+23,
+25
+]
+},
+{
+"t": "Complemento — Cálculo de determinantes",
+"teo": [
+25,
+27
+],
+"tp": 1.68,
+"ex": [
+50,
+50
+],
+"exp": [
+27,
+27
+]
+}
 ]
 },
 {
@@ -2006,6 +5424,112 @@
 "ex": [
 51,
 114
+],
+"top": [
+{
+"t": "Equação geral",
+"teo": [
+28,
+33
+],
+"tp": 5.13,
+"ex": [
+51,
+60
+],
+"exp": [
+33,
+35
+]
+},
+{
+"t": "Interseção de duas retas",
+"teo": [
+35,
+35
+],
+"tp": 0.71,
+"ex": [
+61,
+79
+],
+"exp": [
+35,
+39
+]
+},
+{
+"t": "Posições relativas de duas retas",
+"teo": [
+39,
+42
+],
+"tp": 3.3,
+"ex": [
+80,
+88
+],
+"exp": [
+42,
+44
+]
+},
+{
+"t": "Feixe de retas concorrentes",
+"teo": [
+44,
+47
+],
+"tp": 2.83,
+"ex": [
+89,
+98
+],
+"exp": [
+47,
+49
+]
+},
+{
+"t": "Feixe de retas paralelas",
+"teo": [
+49,
+51
+],
+"tp": 1.49,
+"ex": [
+99,
+104
+],
+"exp": [
+51,
+52
+]
+},
+{
+"t": "Formas da equação da reta",
+"teo": [
+52,
+56
+],
+"tp": 4.1,
+"ex": [
+105,
+114
+],
+"exp": [
+56,
+58
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+58,
+59
+],
+"tp": 1.92
+}
 ]
 },
 {
@@ -2020,6 +5544,88 @@
 "ex": [
 115,
 186
+],
+"top": [
+{
+"t": "Coeficiente angular; Cálculo de m",
+"teo": [
+60,
+64
+],
+"tp": 4.84,
+"ex": [
+115,
+118
+],
+"exp": [
+64,
+65
+]
+},
+{
+"t": "Equação de uma reta passando por P(x0, y0)",
+"teo": [
+65,
+66
+],
+"tp": 1.47,
+"ex": [
+119,
+122
+],
+"exp": [
+66,
+67
+]
+},
+{
+"t": "Condição de paralelismo",
+"teo": [
+67,
+69
+],
+"tp": 2.3,
+"ex": [
+123,
+133
+],
+"exp": [
+69,
+71
+]
+},
+{
+"t": "Condição de perpendicularismo",
+"teo": [
+71,
+73
+],
+"tp": 2.87,
+"ex": [
+134,
+169
+],
+"exp": [
+73,
+81
+]
+},
+{
+"t": "Ângulo de duas retas",
+"teo": [
+81,
+85
+],
+"tp": 4.31,
+"ex": [
+170,
+186
+],
+"exp": [
+85,
+89
+]
+}
 ]
 },
 {
@@ -2034,6 +5640,80 @@
 "ex": [
 187,
 247
+],
+"top": [
+{
+"t": "Translação de sistema; Distância entre ponto e reta",
+"teo": [
+90,
+94
+],
+"tp": 4.35,
+"ex": [
+187,
+200
+],
+"exp": [
+94,
+96
+]
+},
+{
+"t": "Área do triângulo",
+"teo": [
+96,
+98
+],
+"tp": 1.61,
+"ex": [
+201,
+221
+],
+"exp": [
+98,
+101
+]
+},
+{
+"t": "Variação de sinal da função E(x, y) 5 ax 1 by 1 c e mais 1",
+"teo": [
+101,
+105
+],
+"tp": 3.41,
+"ex": [
+222,
+235
+],
+"exp": [
+105,
+108
+]
+},
+{
+"t": "Bissetrizes dos ângulos de duas retas",
+"teo": [
+108,
+110
+],
+"tp": 2.03,
+"ex": [
+236,
+247
+],
+"exp": [
+110,
+114
+]
+},
+{
+"t": "Complemento — Rotação de sistema e mais 1",
+"teo": [
+114,
+117
+],
+"tp": 3.43
+}
 ]
 },
 {
@@ -2048,6 +5728,88 @@
 "ex": [
 248,
 307
+],
+"top": [
+{
+"t": "Equação reduzida",
+"teo": [
+118,
+119
+],
+"tp": 1.63,
+"ex": [
+248,
+252
+],
+"exp": [
+119,
+120
+]
+},
+{
+"t": "Equação normal; Reconhecimento",
+"teo": [
+120,
+124
+],
+"tp": 3.88,
+"ex": [
+253,
+268
+],
+"exp": [
+124,
+126
+]
+},
+{
+"t": "Ponto e circunferência; Inequações do 2o grau",
+"teo": [
+126,
+131
+],
+"tp": 3.85,
+"ex": [
+269,
+281
+],
+"exp": [
+128,
+133
+]
+},
+{
+"t": "Reta e circunferência",
+"teo": [
+133,
+136
+],
+"tp": 3.02,
+"ex": [
+282,
+300
+],
+"exp": [
+136,
+140
+]
+},
+{
+"t": "Duas circunferências",
+"teo": [
+140,
+143
+],
+"tp": 3.59,
+"ex": [
+301,
+307
+],
+"exp": [
+143,
+145
+]
+}
 ]
 },
 {
@@ -2062,6 +5824,64 @@
 "ex": [
 308,
 351
+],
+"top": [
+{
+"t": "Problemas de tangência",
+"teo": [
+146,
+148
+],
+"tp": 2.12,
+"ex": [
+308,
+312
+],
+"exp": [
+148,
+148
+]
+},
+{
+"t": "Problemas de tangência (continuação)",
+"teo": [
+148,
+151
+],
+"tp": 2.89,
+"ex": [
+313,
+327
+],
+"exp": [
+151,
+153
+]
+},
+{
+"t": "Determinação de circunferências",
+"teo": [
+153,
+163
+],
+"tp": 10.11,
+"ex": [
+328,
+351
+],
+"exp": [
+163,
+165
+]
+},
+{
+"t": "Complemento; Leitura (história da matemática)",
+"teo": [
+165,
+167
+],
+"tp": 2.98
+}
 ]
 },
 {
@@ -2076,6 +5896,104 @@
 "ex": [
 352,
 422
+],
+"top": [
+{
+"t": "Elipse",
+"teo": [
+168,
+172
+],
+"tp": 4.6,
+"ex": [
+352,
+365
+],
+"exp": [
+172,
+174
+]
+},
+{
+"t": "Hipérbole",
+"teo": [
+174,
+177
+],
+"tp": 3.56,
+"ex": [
+366,
+372
+],
+"exp": [
+177,
+178
+]
+},
+{
+"t": "Parábola",
+"teo": [
+178,
+181
+],
+"tp": 3.43,
+"ex": [
+373,
+384
+],
+"exp": [
+181,
+183
+]
+},
+{
+"t": "Reconhecimento de uma cônica",
+"teo": [
+183,
+189
+],
+"tp": 2.12,
+"ex": [
+385,
+394
+],
+"exp": [
+185,
+189
+]
+},
+{
+"t": "Interseções de cônicas",
+"teo": [
+189,
+190
+],
+"tp": 0.45,
+"ex": [
+395,
+408
+],
+"exp": [
+190,
+191
+]
+},
+{
+"t": "Tangentes a uma cônica",
+"teo": [
+191,
+197
+],
+"tp": 1.78,
+"ex": [
+409,
+422
+],
+"exp": [
+192,
+197
+]
+}
 ]
 },
 {
@@ -2090,6 +6008,64 @@
 "ex": [
 423,
 478
+],
+"top": [
+{
+"t": "Equação de um lugar geométrico",
+"teo": [
+198,
+199
+],
+"tp": 1.74,
+"ex": [
+423,
+449
+],
+"exp": [
+199,
+204
+]
+},
+{
+"t": "Interpretação de uma equação do 2o grau",
+"teo": [
+204,
+210
+],
+"tp": 5.57,
+"ex": [
+450,
+471
+],
+"exp": [
+210,
+212
+]
+},
+{
+"t": "Interpretação de uma equação do 2o grau (continuação)",
+"teo": [
+212,
+212
+],
+"tp": 0.35,
+"ex": [
+472,
+478
+],
+"exp": [
+212,
+214
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+214,
+215
+],
+"tp": 1.95
+}
 ]
 },
 {
@@ -2111,6 +6087,24 @@
 "ex": [
 1,
 10
+],
+"top": [
+{
+"t": "Noções primitivas; Proposições primitivas",
+"teo": [
+1,
+5
+],
+"tp": 4.59,
+"ex": [
+1,
+5
+],
+"exp": [
+5,
+6
+]
+}
 ]
 },
 {
@@ -2125,6 +6119,24 @@
 "ex": [
 11,
 28
+],
+"top": [
+{
+"t": "Segmento de reta",
+"teo": [
+7,
+14
+],
+"tp": 7.76,
+"ex": [
+6,
+28
+],
+"exp": [
+14,
+17
+]
+}
 ]
 },
 {
@@ -2139,6 +6151,24 @@
 "ex": [
 29,
 79
+],
+"top": [
+{
+"t": "Introdução; Definições; Congruência e comparação e mais 1",
+"teo": [
+18,
+28
+],
+"tp": 10.48,
+"ex": [
+29,
+79
+],
+"exp": [
+28,
+34
+]
+}
 ]
 },
 {
@@ -2153,6 +6183,48 @@
 "ex": [
 80,
 129
+],
+"top": [
+{
+"t": "Conceito — Elementos — Classificação e mais 1",
+"teo": [
+35,
+46
+],
+"tp": 11.7,
+"ex": [
+80,
+112
+],
+"exp": [
+46,
+53
+]
+},
+{
+"t": "Desigualdades nos triângulos",
+"teo": [
+53,
+56
+],
+"tp": 2.49,
+"ex": [
+113,
+129
+],
+"exp": [
+56,
+58
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+58,
+59
+],
+"tp": 1.98
+}
 ]
 },
 {
@@ -2167,6 +6239,24 @@
 "ex": [
 130,
 188
+],
+"top": [
+{
+"t": "Paralelismo",
+"teo": [
+60,
+67
+],
+"tp": 7.13,
+"ex": [
+130,
+188
+],
+"exp": [
+67,
+77
+]
+}
 ]
 },
 {
@@ -2181,6 +6271,24 @@
 "ex": [
 189,
 223
+],
+"top": [
+{
+"t": "Definições — Ângulo reto e mais 2",
+"teo": [
+78,
+88
+],
+"tp": 10.72,
+"ex": [
+189,
+223
+],
+"exp": [
+88,
+95
+]
+}
 ]
 },
 {
@@ -2195,6 +6303,24 @@
 "ex": [
 224,
 273
+],
+"top": [
+{
+"t": "Quadrilátero — Definição e elementos e mais 5",
+"teo": [
+96,
+111
+],
+"tp": 15.12,
+"ex": [
+224,
+273
+],
+"exp": [
+111,
+118
+]
+}
 ]
 },
 {
@@ -2209,6 +6335,32 @@
 "ex": [
 274,
 291
+],
+"top": [
+{
+"t": "Incentro — Bissetrizes internas e mais 2",
+"teo": [
+119,
+124
+],
+"tp": 5.53,
+"ex": [
+274,
+291
+],
+"exp": [
+124,
+127
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+127,
+128
+],
+"tp": 1.98
+}
 ]
 },
 {
@@ -2223,6 +6375,24 @@
 "ex": [
 292,
 335
+],
+"top": [
+{
+"t": "Definições e elementos e mais 1",
+"teo": [
+129,
+137
+],
+"tp": 8.33,
+"ex": [
+292,
+335
+],
+"exp": [
+137,
+142
+]
+}
 ]
 },
 {
@@ -2237,6 +6407,24 @@
 "ex": [
 336,
 376
+],
+"top": [
+{
+"t": "Definições — Elementos e mais 3",
+"teo": [
+143,
+154
+],
+"tp": 11.47,
+"ex": [
+336,
+376
+],
+"exp": [
+154,
+160
+]
+}
 ]
 },
 {
@@ -2251,6 +6439,24 @@
 "ex": [
 377,
 412
+],
+"top": [
+{
+"t": "Congruência, adição e desigualdade de arcos e mais 3",
+"teo": [
+161,
+171
+],
+"tp": 10.13,
+"ex": [
+377,
+412
+],
+"exp": [
+171,
+176
+]
+}
 ]
 },
 {
@@ -2265,6 +6471,48 @@
 "ex": [
 413,
 444
+],
+"top": [
+{
+"t": "Teorema de Tales",
+"teo": [
+177,
+181
+],
+"tp": 4.37,
+"ex": [
+413,
+427
+],
+"exp": [
+181,
+184
+]
+},
+{
+"t": "Teorema das bissetrizes",
+"teo": [
+184,
+187
+],
+"tp": 2.83,
+"ex": [
+428,
+444
+],
+"exp": [
+187,
+190
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+190,
+191
+],
+"tp": 1.98
+}
 ]
 },
 {
@@ -2279,6 +6527,56 @@
 "ex": [
 445,
 505
+],
+"top": [
+{
+"t": "Semelhança de triângulos",
+"teo": [
+192,
+195
+],
+"tp": 3.69,
+"ex": [
+445,
+458
+],
+"exp": [
+195,
+198
+]
+},
+{
+"t": "Casos ou critérios de semelhança",
+"teo": [
+198,
+201
+],
+"tp": 3.21,
+"ex": [
+459,
+490
+],
+"exp": [
+201,
+207
+]
+},
+{
+"t": "Potência de ponto",
+"teo": [
+207,
+209
+],
+"tp": 2.75,
+"ex": [
+491,
+505
+],
+"exp": [
+209,
+213
+]
+}
 ]
 },
 {
@@ -2293,6 +6591,40 @@
 "ex": [
 506,
 623
+],
+"top": [
+{
+"t": "Relações métricas",
+"teo": [
+214,
+219
+],
+"tp": 5.7,
+"ex": [
+506,
+593
+],
+"exp": [
+219,
+232
+]
+},
+{
+"t": "Aplicações do teorema de Pitágoras",
+"teo": [
+232,
+235
+],
+"tp": 2.92,
+"ex": [
+594,
+623
+],
+"exp": [
+235,
+238
+]
+}
 ]
 },
 {
@@ -2307,6 +6639,56 @@
 "ex": [
 624,
 684
+],
+"top": [
+{
+"t": "Triângulos quaisquer",
+"teo": [
+239,
+240
+],
+"tp": 1.86,
+"ex": [
+624,
+634
+],
+"exp": [
+240,
+242
+]
+},
+{
+"t": "Triângulos quaisquer",
+"teo": [
+242,
+244
+],
+"tp": 2.2,
+"ex": [
+635,
+670
+],
+"exp": [
+244,
+248
+]
+},
+{
+"t": "Triângulos quaisquer",
+"teo": [
+248,
+256
+],
+"tp": 7.77,
+"ex": [
+671,
+684
+],
+"exp": [
+256,
+257
+]
+}
 ]
 },
 {
@@ -2321,6 +6703,48 @@
 "ex": [
 685,
 732
+],
+"top": [
+{
+"t": "Polígonos regulares",
+"teo": [
+258,
+263
+],
+"tp": 5.74,
+"ex": [
+685,
+702
+],
+"exp": [
+263,
+266
+]
+},
+{
+"t": "Polígonos regulares",
+"teo": [
+266,
+273
+],
+"tp": 6.5,
+"ex": [
+703,
+732
+],
+"exp": [
+273,
+276
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+276,
+277
+],
+"tp": 1.98
+}
 ]
 },
 {
@@ -2335,6 +6759,24 @@
 "ex": [
 733,
 775
+],
+"top": [
+{
+"t": "Comprimento da circunferência",
+"teo": [
+278,
+284
+],
+"tp": 6.74,
+"ex": [
+733,
+775
+],
+"exp": [
+284,
+289
+]
+}
 ]
 },
 {
@@ -2349,6 +6791,24 @@
 "ex": [
 776,
 792
+],
+"top": [
+{
+"t": "Definições; Redução de polígonos por equivalência",
+"teo": [
+290,
+298
+],
+"tp": 8.38,
+"ex": [
+776,
+792
+],
+"exp": [
+298,
+301
+]
+}
 ]
 },
 {
@@ -2363,6 +6823,56 @@
 "ex": [
 793,
 1012
+],
+"top": [
+{
+"t": "Áreas de superfícies planas; Áreas de polígonos",
+"teo": [
+302,
+309
+],
+"tp": 7.74,
+"ex": [
+793,
+854
+],
+"exp": [
+309,
+319
+]
+},
+{
+"t": "Expressões da área do triângulo",
+"teo": [
+319,
+322
+],
+"tp": 3.59,
+"ex": [
+855,
+891
+],
+"exp": [
+322,
+327
+]
+},
+{
+"t": "Área do círculo e de suas partes; Razão entre áreas",
+"teo": [
+327,
+332
+],
+"tp": 5.1,
+"ex": [
+892,
+1012
+],
+"exp": [
+332,
+350
+]
+}
 ]
 },
 {
@@ -2384,6 +6894,72 @@
 "ex": [
 1,
 31
+],
+"top": [
+{
+"t": "Conceitos primitivos e postulados",
+"teo": [
+1,
+3
+],
+"tp": 2.12,
+"ex": [
+1,
+6
+],
+"exp": [
+3,
+4
+]
+},
+{
+"t": "Determinação de plano",
+"teo": [
+4,
+7
+],
+"tp": 3.1,
+"ex": [
+7,
+12
+],
+"exp": [
+7,
+8
+]
+},
+{
+"t": "Posições das retas",
+"teo": [
+8,
+9
+],
+"tp": 1.51,
+"ex": [
+13,
+19
+],
+"exp": [
+9,
+11
+]
+},
+{
+"t": "Interseção de planos",
+"teo": [
+11,
+13
+],
+"tp": 1.49,
+"ex": [
+20,
+31
+],
+"exp": [
+13,
+16
+]
+}
 ]
 },
 {
@@ -2398,6 +6974,104 @@
 "ex": [
 32,
 66
+],
+"top": [
+{
+"t": "Paralelismo de retas",
+"teo": [
+17,
+18
+],
+"tp": 1.69,
+"ex": [
+32,
+34
+],
+"exp": [
+18,
+19
+]
+},
+{
+"t": "Paralelismo entre retas e planos e mais 1",
+"teo": [
+19,
+22
+],
+"tp": 3.11,
+"ex": [
+35,
+42
+],
+"exp": [
+22,
+23
+]
+},
+{
+"t": "Duas retas reversas",
+"teo": [
+23,
+24
+],
+"tp": 1.09,
+"ex": [
+43,
+48
+],
+"exp": [
+24,
+25
+]
+},
+{
+"t": "Paralelismo entre planos e mais 1",
+"teo": [
+25,
+27
+],
+"tp": 1.68,
+"ex": [
+49,
+60
+],
+"exp": [
+27,
+29
+]
+},
+{
+"t": "Três retas reversas duas a duas",
+"teo": [
+29,
+29
+],
+"tp": 0.62,
+"ex": [
+61,
+65
+],
+"exp": [
+29,
+31
+]
+},
+{
+"t": "Ângulo de duas retas — Retas ortogonais",
+"teo": [
+31,
+34
+],
+"tp": 3.39,
+"ex": [
+66,
+66
+],
+"exp": [
+34,
+34
+]
+}
 ]
 },
 {
@@ -2412,6 +7086,40 @@
 "ex": [
 67,
 91
+],
+"top": [
+{
+"t": "Reta e plano perpendiculares",
+"teo": [
+35,
+39
+],
+"tp": 4.33,
+"ex": [
+67,
+82
+],
+"exp": [
+39,
+47
+]
+},
+{
+"t": "Planos perpendiculares",
+"teo": [
+47,
+48
+],
+"tp": 1.1,
+"ex": [
+83,
+91
+],
+"exp": [
+48,
+50
+]
+}
 ]
 },
 {
@@ -2426,6 +7134,80 @@
 "ex": [
 92,
 119
+],
+"top": [
+{
+"t": "Projeção ortogonal sobre um plano",
+"teo": [
+51,
+52
+],
+"tp": 1.54,
+"ex": [
+92,
+100
+],
+"exp": [
+52,
+55
+]
+},
+{
+"t": "Segmento perpendicular e segmentos oblíquos a um plano por um ponto e mais 1",
+"teo": [
+55,
+63
+],
+"tp": 8.65,
+"ex": [
+101,
+111
+],
+"exp": [
+63,
+66
+]
+},
+{
+"t": "Ângulo de uma reta com um plano e mais 1",
+"teo": [
+66,
+68
+],
+"tp": 2.05,
+"ex": [
+112,
+114
+],
+"exp": [
+68,
+68
+]
+},
+{
+"t": "Lugares geométricos",
+"teo": [
+68,
+73
+],
+"tp": 4.69,
+"ex": [
+115,
+119
+],
+"exp": [
+73,
+75
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+75,
+76
+],
+"tp": 1.98
+}
 ]
 },
 {
@@ -2440,6 +7222,40 @@
 "ex": [
 120,
 147
+],
+"top": [
+{
+"t": "Definições; Seções e mais 1",
+"teo": [
+77,
+84
+],
+"tp": 7.12,
+"ex": [
+120,
+142
+],
+"exp": [
+84,
+90
+]
+},
+{
+"t": "Seções igualmente inclinadas — Congruência de diedros",
+"teo": [
+90,
+94
+],
+"tp": 4.3,
+"ex": [
+143,
+147
+],
+"exp": [
+94,
+97
+]
+}
 ]
 },
 {
@@ -2454,6 +7270,72 @@
 "ex": [
 148,
 179
+],
+"top": [
+{
+"t": "Conceito e elementos; Relações entre as faces",
+"teo": [
+98,
+101
+],
+"tp": 3.55,
+"ex": [
+148,
+155
+],
+"exp": [
+101,
+103
+]
+},
+{
+"t": "Congruência de triedros e mais 1",
+"teo": [
+103,
+110
+],
+"tp": 7.1,
+"ex": [
+156,
+160
+],
+"exp": [
+110,
+110
+]
+},
+{
+"t": "Critérios ou casos de congruência entre triedros",
+"teo": [
+110,
+113
+],
+"tp": 2.46,
+"ex": [
+161,
+172
+],
+"exp": [
+113,
+116
+]
+},
+{
+"t": "Ângulos poliédricos convexos",
+"teo": [
+116,
+119
+],
+"tp": 3.31,
+"ex": [
+173,
+179
+],
+"exp": [
+119,
+119
+]
+}
 ]
 },
 {
@@ -2468,6 +7350,40 @@
 "ex": [
 180,
 212
+],
+"top": [
+{
+"t": "Poliedros convexos",
+"teo": [
+120,
+124
+],
+"tp": 4.51,
+"ex": [
+180,
+197
+],
+"exp": [
+124,
+126
+]
+},
+{
+"t": "Poliedros de Platão; Poliedros regulares",
+"teo": [
+126,
+131
+],
+"tp": 4.64,
+"ex": [
+198,
+212
+],
+"exp": [
+131,
+133
+]
+}
 ]
 },
 {
@@ -2482,6 +7398,128 @@
 "ex": [
 213,
 376
+],
+"top": [
+{
+"t": "Prisma ilimitado; Prisma",
+"teo": [
+134,
+138
+],
+"tp": 4.12,
+"ex": [
+213,
+222
+],
+"exp": [
+138,
+139
+]
+},
+{
+"t": "Paralelepípedos e romboedros",
+"teo": [
+139,
+140
+],
+"tp": 1.06,
+"ex": [
+223,
+227
+],
+"exp": [
+140,
+141
+]
+},
+{
+"t": "Diagonal e área do cubo e mais 1",
+"teo": [
+141,
+143
+],
+"tp": 2.03,
+"ex": [
+228,
+252
+],
+"exp": [
+143,
+146
+]
+},
+{
+"t": "Razão entre paralelepípedos retângulos e mais 2",
+"teo": [
+146,
+150
+],
+"tp": 3.99,
+"ex": [
+253,
+301
+],
+"exp": [
+150,
+157
+]
+},
+{
+"t": "Área lateral e área total do prisma e mais 2",
+"teo": [
+157,
+161
+],
+"tp": 4.47,
+"ex": [
+302,
+342
+],
+"exp": [
+161,
+168
+]
+},
+{
+"t": "Seções planas do cubo",
+"teo": [
+168,
+170
+],
+"tp": 1.94,
+"ex": [
+343,
+350
+],
+"exp": [
+170,
+172
+]
+},
+{
+"t": "Problemas gerais sobre prismas",
+"teo": [
+172,
+172
+],
+"tp": 0.14,
+"ex": [
+351,
+376
+],
+"exp": [
+172,
+175
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+175,
+176
+],
+"tp": 1.98
+}
 ]
 },
 {
@@ -2496,6 +7534,40 @@
 "ex": [
 377,
 493
+],
+"top": [
+{
+"t": "Pirâmide ilimitada; Pirâmide",
+"teo": [
+177,
+180
+],
+"tp": 3.77,
+"ex": [
+377,
+383
+],
+"exp": [
+180,
+181
+]
+},
+{
+"t": "Volume da pirâmide e mais 1",
+"teo": [
+181,
+187
+],
+"tp": 5.63,
+"ex": [
+384,
+493
+],
+"exp": [
+187,
+206
+]
+}
 ]
 },
 {
@@ -2510,6 +7582,24 @@
 "ex": [
 494,
 590
+],
+"top": [
+{
+"t": "Preliminar: noções intuitivas de geração de superfícies cilíndricas e mais 3",
+"teo": [
+207,
+213
+],
+"tp": 6.27,
+"ex": [
+494,
+590
+],
+"exp": [
+213,
+223
+]
+}
 ]
 },
 {
@@ -2524,6 +7614,24 @@
 "ex": [
 591,
 668
+],
+"top": [
+{
+"t": "Preliminar: noções intuitivas de geração de superfícies cônicas e mais 3",
+"teo": [
+224,
+231
+],
+"tp": 7.4,
+"ex": [
+591,
+668
+],
+"exp": [
+231,
+240
+]
+}
 ]
 },
 {
@@ -2538,6 +7646,32 @@
 "ex": [
 669,
 744
+],
+"top": [
+{
+"t": "Definições; Área e volume; Fuso e cunha",
+"teo": [
+241,
+246
+],
+"tp": 5.29,
+"ex": [
+669,
+744
+],
+"exp": [
+246,
+253
+]
+},
+{
+"t": "Dedução das fórmulas das áreas do cilindro, do cone e da esfera e mais 1",
+"teo": [
+253,
+257
+],
+"tp": 4.47
+}
 ]
 },
 {
@@ -2552,6 +7686,88 @@
 "ex": [
 745,
 879
+],
+"top": [
+{
+"t": "Seção de uma pirâmide por um plano paralelo à base",
+"teo": [
+258,
+265
+],
+"tp": 7.11,
+"ex": [
+745,
+765
+],
+"exp": [
+265,
+267
+]
+},
+{
+"t": "Tronco de pirâmide de bases paralelas",
+"teo": [
+267,
+269
+],
+"tp": 2.51,
+"ex": [
+766,
+794
+],
+"exp": [
+269,
+274
+]
+},
+{
+"t": "Tronco de cone de bases paralelas",
+"teo": [
+274,
+276
+],
+"tp": 2.5,
+"ex": [
+795,
+822
+],
+"exp": [
+276,
+279
+]
+},
+{
+"t": "Problemas gerais sobre sólidos semelhantes e troncos",
+"teo": [
+279,
+279
+],
+"tp": 0.19,
+"ex": [
+823,
+868
+],
+"exp": [
+279,
+284
+]
+},
+{
+"t": "Tronco de prisma triangular; Tronco de cilindro",
+"teo": [
+284,
+287
+],
+"tp": 3.02,
+"ex": [
+869,
+879
+],
+"exp": [
+287,
+289
+]
+}
 ]
 },
 {
@@ -2566,6 +7782,200 @@
 "ex": [
 880,
 1036
+],
+"top": [
+{
+"t": "Esfera e cubo",
+"teo": [
+290,
+291
+],
+"tp": 1.54,
+"ex": [
+880,
+896
+],
+"exp": [
+291,
+292
+]
+},
+{
+"t": "Esfera e octaedro regular",
+"teo": [
+292,
+293
+],
+"tp": 1.13,
+"ex": [
+897,
+902
+],
+"exp": [
+293,
+294
+]
+},
+{
+"t": "Esfera e tetraedro regular",
+"teo": [
+294,
+296
+],
+"tp": 1.88,
+"ex": [
+903,
+911
+],
+"exp": [
+296,
+297
+]
+},
+{
+"t": "Inscrição e circunscrição envolvendo poliedros regulares",
+"teo": [
+297,
+299
+],
+"tp": 2.11,
+"ex": [
+912,
+919
+],
+"exp": [
+299,
+300
+]
+},
+{
+"t": "Prisma e cilindro; Pirâmide e cone",
+"teo": [
+300,
+302
+],
+"tp": 1.64,
+"ex": [
+920,
+933
+],
+"exp": [
+300,
+303
+]
+},
+{
+"t": "Prisma e pirâmide",
+"teo": [
+303,
+303
+],
+"tp": 0.81,
+"ex": [
+934,
+943
+],
+"exp": [
+303,
+305
+]
+},
+{
+"t": "Cilindro e cone",
+"teo": [
+305,
+306
+],
+"tp": 1.06,
+"ex": [
+944,
+953
+],
+"exp": [
+306,
+307
+]
+},
+{
+"t": "Cilindro e esfera",
+"teo": [
+307,
+308
+],
+"tp": 1.08,
+"ex": [
+954,
+978
+],
+"exp": [
+308,
+310
+]
+},
+{
+"t": "Esfera e cone reto",
+"teo": [
+310,
+311
+],
+"tp": 1.04,
+"ex": [
+979,
+999
+],
+"exp": [
+311,
+314
+]
+},
+{
+"t": "Esfera e cone reto (continuação) e mais 1",
+"teo": [
+314,
+318
+],
+"tp": 2.73,
+"ex": [
+1000,
+1014
+],
+"exp": [
+314,
+318
+]
+},
+{
+"t": "Esfera e tronco de cone",
+"teo": [
+318,
+319
+],
+"tp": 0.83,
+"ex": [
+1015,
+1020
+],
+"exp": [
+319,
+320
+]
+},
+{
+"t": "Exercícios gerais sobre inscrição e circunscrição de sólidos",
+"teo": [
+320,
+320
+],
+"tp": 0.07,
+"ex": [
+1021,
+1036
+],
+"exp": [
+320,
+321
+]
+}
 ]
 },
 {
@@ -2580,6 +7990,24 @@
 "ex": [
 1037,
 1093
+],
+"top": [
+{
+"t": "Superfícies de revolução; Sólidos de revolução",
+"teo": [
+322,
+327
+],
+"tp": 5.12,
+"ex": [
+1037,
+1093
+],
+"exp": [
+327,
+336
+]
+}
 ]
 },
 {
@@ -2594,6 +8022,64 @@
 "ex": [
 1094,
 1150
+],
+"top": [
+{
+"t": "Superfícies — Definições e mais 1",
+"teo": [
+337,
+339
+],
+"tp": 2.39,
+"ex": [
+1094,
+1124
+],
+"exp": [
+339,
+343
+]
+},
+{
+"t": "Sólidos esféricos: definições e volumes",
+"teo": [
+343,
+345
+],
+"tp": 2.8,
+"ex": [
+1125,
+1138
+],
+"exp": [
+345,
+348
+]
+},
+{
+"t": "Sólidos esféricos: definições e volumes (continuação)",
+"teo": [
+348,
+351
+],
+"tp": 2.33,
+"ex": [
+1139,
+1150
+],
+"exp": [
+351,
+353
+]
+},
+{
+"t": "Deduções das fórmulas de volumes dos sólidos esféricos e mais 1",
+"teo": [
+353,
+360
+],
+"tp": 7.59
+}
 ]
 },
 {
@@ -2615,6 +8101,88 @@
 "ex": [
 1,
 127
+],
+"top": [
+{
+"t": "Razões e proporções",
+"teo": [
+1,
+5
+],
+"tp": 4.09,
+"ex": [
+1,
+18
+],
+"exp": [
+5,
+6
+]
+},
+{
+"t": "Grandezas diretamente e inversamente proporcionais",
+"teo": [
+7,
+9
+],
+"tp": 2.24,
+"ex": [
+19,
+35
+],
+"exp": [
+9,
+11
+]
+},
+{
+"t": "Porcentagem",
+"teo": [
+11,
+16
+],
+"tp": 4.85,
+"ex": [
+36,
+86
+],
+"exp": [
+16,
+25
+]
+},
+{
+"t": "Variação percentual",
+"teo": [
+25,
+28
+],
+"tp": 2.95,
+"ex": [
+87,
+110
+],
+"exp": [
+28,
+32
+]
+},
+{
+"t": "Taxas de inflação",
+"teo": [
+32,
+35
+],
+"tp": 2.77,
+"ex": [
+111,
+127
+],
+"exp": [
+35,
+36
+]
+}
 ]
 },
 {
@@ -2629,6 +8197,160 @@
 "ex": [
 128,
 254
+],
+"top": [
+{
+"t": "Capital, juros, taxa de juros e montante",
+"teo": [
+37,
+39
+],
+"tp": 2.52,
+"ex": [
+128,
+142
+],
+"exp": [
+39,
+41
+]
+},
+{
+"t": "Regimes de capitalização",
+"teo": [
+41,
+42
+],
+"tp": 1.59,
+"ex": [
+143,
+149
+],
+"exp": [
+42,
+43
+]
+},
+{
+"t": "Juros simples",
+"teo": [
+43,
+45
+],
+"tp": 2.16,
+"ex": [
+150,
+175
+],
+"exp": [
+45,
+48
+]
+},
+{
+"t": "Descontos simples",
+"teo": [
+48,
+50
+],
+"tp": 2.33,
+"ex": [
+176,
+187
+],
+"exp": [
+50,
+51
+]
+},
+{
+"t": "Juros compostos",
+"teo": [
+52,
+55
+],
+"tp": 3.09,
+"ex": [
+188,
+219
+],
+"exp": [
+55,
+58
+]
+},
+{
+"t": "Juros compostos com taxa de juros variáveis",
+"teo": [
+58,
+59
+],
+"tp": 1.47,
+"ex": [
+220,
+225
+],
+"exp": [
+59,
+60
+]
+},
+{
+"t": "Valor atual de um conjunto de capitais",
+"teo": [
+60,
+62
+],
+"tp": 2.03,
+"ex": [
+226,
+234
+],
+"exp": [
+62,
+63
+]
+},
+{
+"t": "Sequência uniforme de pagamentos",
+"teo": [
+63,
+66
+],
+"tp": 2.65,
+"ex": [
+235,
+246
+],
+"exp": [
+66,
+67
+]
+},
+{
+"t": "Montante de uma sequência uniforme de depósitos",
+"teo": [
+68,
+69
+],
+"tp": 1.81,
+"ex": [
+247,
+254
+],
+"exp": [
+69,
+70
+]
+},
+{
+"t": "Leitura (história da matemática)",
+"teo": [
+71,
+72
+],
+"tp": 2
+}
 ]
 },
 {
@@ -2643,6 +8365,184 @@
 "ex": [
 255,
 418
+],
+"top": [
+{
+"t": "Introdução; Variável",
+"teo": [
+73,
+76
+],
+"tp": 3.09,
+"ex": [
+255,
+257
+],
+"exp": [
+76,
+77
+]
+},
+{
+"t": "Tabelas de frequência",
+"teo": [
+77,
+80
+],
+"tp": 3.29,
+"ex": [
+258,
+266
+],
+"exp": [
+80,
+83
+]
+},
+{
+"t": "Representação gráfica; Gráfico de setores",
+"teo": [
+83,
+85
+],
+"tp": 2.76,
+"ex": [
+267,
+273
+],
+"exp": [
+85,
+89
+]
+},
+{
+"t": "Gráfico de barras",
+"teo": [
+90,
+91
+],
+"tp": 1.27,
+"ex": [
+274,
+285
+],
+"exp": [
+91,
+98
+]
+},
+{
+"t": "Histograma; Gráfico de linhas (poligonal)",
+"teo": [
+98,
+102
+],
+"tp": 1.94,
+"ex": [
+286,
+296
+],
+"exp": [
+99,
+106
+]
+},
+{
+"t": "Medidas de centralidade e variabilidade e mais 2",
+"teo": [
+107,
+111
+],
+"tp": 4.1,
+"ex": [
+297,
+337
+],
+"exp": [
+111,
+118
+]
+},
+{
+"t": "Mediana; Moda",
+"teo": [
+118,
+122
+],
+"tp": 3.75,
+"ex": [
+338,
+348
+],
+"exp": [
+122,
+126
+]
+},
+{
+"t": "Variância; Desvio padrão",
+"teo": [
+126,
+132
+],
+"tp": 5.63,
+"ex": [
+349,
+378
+],
+"exp": [
+132,
+140
+]
+},
+{
+"t": "Medidas de centralidade e dispersão para dados agrupados",
+"teo": [
+140,
+145
+],
+"tp": 4.63,
+"ex": [
+379,
+396
+],
+"exp": [
+145,
+153
+]
+},
+{
+"t": "Outras medidas de separação de dados",
+"teo": [
+153,
+156
+],
+"tp": 2.83,
+"ex": [
+397,
+405
+],
+"exp": [
+156,
+159
+]
+},
+{
+"t": "Leitura (história da matemática) e mais 1",
+"teo": [
+160,
+165
+],
+"tp": 5.13,
+"ex": [
+406,
+418
+],
+"exp": [
+165,
+167
+]
+}
 ]
 },
 {
@@ -2661,7 +8561,25 @@
 2,
 24
 ],
-"nex": 108
+"nex": 108,
+"top": [
+{
+"t": "Conjunto; Correspondência; Conjuntos Equivalentes e mais 9",
+"teo": [
+1,
+19
+],
+"tp": 18.02,
+"ex": [
+1,
+54
+],
+"exp": [
+19,
+22
+]
+}
+]
 },
 {
 "id": "lac:2",
@@ -2672,7 +8590,89 @@
 26,
 100
 ],
-"nex": 255
+"nex": 255,
+"top": [
+{
+"t": "Introdução; Adição; Subtração",
+"teo": [
+25,
+33
+],
+"tp": 8.03,
+"ex": [
+1,
+23
+],
+"exp": [
+33,
+34
+]
+},
+{
+"t": "Multiplicação",
+"teo": [
+35,
+40
+],
+"tp": 5.4,
+"ex": [
+1,
+17
+],
+"exp": [
+40,
+42
+]
+},
+{
+"t": "Divisão",
+"teo": [
+42,
+62
+],
+"tp": 19.4,
+"ex": [
+1,
+50
+],
+"exp": [
+62,
+66
+]
+},
+{
+"t": "Potenciação",
+"teo": [
+68,
+79
+],
+"tp": 11.15,
+"ex": [
+1,
+2
+],
+"exp": [
+79,
+79
+]
+},
+{
+"t": "Raiz Quadrada Exata e Raiz Cúbica Exata e mais 2",
+"teo": [
+79,
+93
+],
+"tp": 14.13,
+"ex": [
+1,
+40
+],
+"exp": [
+93,
+99
+]
+}
+]
 },
 {
 "id": "lac:3",
@@ -2683,7 +8683,25 @@
 102,
 132
 ],
-"nex": 117
+"nex": 117,
+"top": [
+{
+"t": "Introdução; Terminologia das Bases e Símbolos e mais 8",
+"teo": [
+101,
+119
+],
+"tp": 18.02,
+"ex": [
+1,
+103
+],
+"exp": [
+119,
+128
+]
+}
+]
 },
 {
 "id": "lac:4",
@@ -2694,7 +8712,25 @@
 134,
 184
 ],
-"nex": 94
+"nex": 94,
+"top": [
+{
+"t": "Introdução; Múltiplo de um Número Natural e mais 23",
+"teo": [
+133,
+177
+],
+"tp": 44.02,
+"ex": [
+1,
+70
+],
+"exp": [
+177,
+182
+]
+}
+]
 },
 {
 "id": "lac:5",
@@ -2705,7 +8741,25 @@
 186,
 228
 ],
-"nex": 128
+"nex": 128,
+"top": [
+{
+"t": "Introdução; Conguência e mais 6",
+"teo": [
+185,
+215
+],
+"tp": 30.56,
+"ex": [
+1,
+120
+],
+"exp": [
+215,
+226
+]
+}
+]
 },
 {
 "id": "lac:6",
@@ -2716,7 +8770,25 @@
 230,
 260
 ],
-"nex": 144
+"nex": 144,
+"top": [
+{
+"t": "Máximo Divisor Comum (MDC) e mais 1",
+"teo": [
+229,
+250
+],
+"tp": 21.69,
+"ex": [
+1,
+72
+],
+"exp": [
+250,
+258
+]
+}
+]
 },
 {
 "id": "lac:7",
@@ -2727,7 +8799,26 @@
 262,
 296
 ],
-"nex": 60
+"nex": 60,
+"top": [
+{
+"t": "Fração; Representação das Frações e mais 18",
+"teo": [
+261,
+287
+],
+"tp": 26.02,
+"ex": [
+1,
+37
+],
+"exp": [
+287,
+293
+],
+"peso": 1.6
+}
+]
 },
 {
 "id": "lac:8",
@@ -2738,7 +8829,43 @@
 298,
 342
 ],
-"nex": 50
+"nex": 50,
+"top": [
+{
+"t": "Introdução; Nomenclatura Numa Base Qualquer β e mais 9",
+"teo": [
+297,
+311
+],
+"tp": 14.1,
+"ex": [
+1,
+4
+],
+"exp": [
+311,
+312
+],
+"peso": 1.3
+},
+{
+"t": "Critérios de Convertibilidade de uma Fração e mais 4",
+"teo": [
+314,
+331
+],
+"tp": 17.16,
+"ex": [
+1,
+34
+],
+"exp": [
+331,
+338
+],
+"peso": 1.3
+}
+]
 },
 {
 "id": "lac:9",
@@ -2749,7 +8876,41 @@
 344,
 360
 ],
-"nex": 32
+"nex": 32,
+"top": [
+{
+"t": "Radiciação; Notação; Raiz Quadrada e mais 4",
+"teo": [
+343,
+352
+],
+"tp": 9.52,
+"ex": [
+1,
+9
+],
+"exp": [
+352,
+353
+]
+},
+{
+"t": "Raiz Cúbica; Raiz Cúbica de Frações Ordinárias e mais 2",
+"teo": [
+353,
+358
+],
+"tp": 5.44,
+"ex": [
+1,
+7
+],
+"exp": [
+358,
+359
+]
+}
+]
 },
 {
 "id": "lac:10",
@@ -2760,7 +8921,25 @@
 362,
 386
 ],
-"nex": 86
+"nex": 86,
+"top": [
+{
+"t": "Introdução; Grandeza; Medição de Grandeza e mais 12",
+"teo": [
+361,
+372
+],
+"tp": 11.37,
+"ex": [
+1,
+43
+],
+"exp": [
+372,
+380
+]
+}
+]
 },
 {
 "id": "lac:11",
@@ -2771,7 +8950,57 @@
 388,
 402
 ],
-"nex": 41
+"nex": 41,
+"top": [
+{
+"t": "Arredondamento",
+"teo": [
+387,
+388
+],
+"tp": 1.36,
+"ex": [
+1,
+2
+],
+"exp": [
+388,
+388
+]
+},
+{
+"t": "Notação Científica",
+"teo": [
+389,
+390
+],
+"tp": 1.49,
+"ex": [
+1,
+9
+],
+"exp": [
+390,
+394
+]
+},
+{
+"t": "Ordem de Grandeza",
+"teo": [
+396,
+398
+],
+"tp": 2.01,
+"ex": [
+1,
+18
+],
+"exp": [
+398,
+401
+]
+}
+]
 },
 {
 "id": "lac:12",
@@ -2782,7 +9011,73 @@
 404,
 426
 ],
-"nex": 124
+"nex": 124,
+"top": [
+{
+"t": "Razão; Escala",
+"teo": [
+403,
+405
+],
+"tp": 2.94,
+"ex": [
+1,
+6
+],
+"exp": [
+405,
+406
+]
+},
+{
+"t": "Razões Iguais",
+"teo": [
+406,
+407
+],
+"tp": 1.1,
+"ex": [
+1,
+17
+],
+"exp": [
+407,
+409
+]
+},
+{
+"t": "Proporção; Proporção Contínua e mais 1",
+"teo": [
+410,
+415
+],
+"tp": 4.42,
+"ex": [
+1,
+31
+],
+"exp": [
+415,
+420
+]
+},
+{
+"t": "Proporção Contínua com Quatro Termos; Média Diferencial e mais 4",
+"teo": [
+421,
+424
+],
+"tp": 3.09,
+"ex": [
+1,
+8
+],
+"exp": [
+424,
+425
+]
+}
+]
 },
 {
 "id": "lac:13",
@@ -2793,7 +9088,41 @@
 428,
 442
 ],
-"nex": 66
+"nex": 66,
+"top": [
+{
+"t": "Divisão Proporcional; Propriedades e mais 2",
+"teo": [
+427,
+434
+],
+"tp": 7.41,
+"ex": [
+1,
+23
+],
+"exp": [
+434,
+437
+]
+},
+{
+"t": "Regra de Sociedade",
+"teo": [
+438,
+441
+],
+"tp": 2.49,
+"ex": [
+1,
+10
+],
+"exp": [
+441,
+442
+]
+}
+]
 },
 {
 "id": "lac:14",
@@ -2804,7 +9133,25 @@
 444,
 452
 ],
-"nex": 36
+"nex": 36,
+"top": [
+{
+"t": "Introdução; Médias Simples; Médias Ponderadas e mais 1",
+"teo": [
+443,
+449
+],
+"tp": 6.76,
+"ex": [
+1,
+18
+],
+"exp": [
+449,
+451
+]
+}
+]
 },
 {
 "id": "lac:15",
@@ -2815,7 +9162,25 @@
 454,
 464
 ],
-"nex": 24
+"nex": 24,
+"top": [
+{
+"t": "Medidas Complexas; Medidas Incomplexas e mais 3",
+"teo": [
+453,
+463
+],
+"tp": 10.74,
+"ex": [
+1,
+12
+],
+"exp": [
+463,
+464
+]
+}
+]
 },
 {
 "id": "lac:16",
@@ -2826,7 +9191,25 @@
 466,
 486
 ],
-"nex": 144
+"nex": 144,
+"top": [
+{
+"t": "Conceito; Análise e Resoluções Teóricas com Regra e mais 1",
+"teo": [
+465,
+475
+],
+"tp": 10.17,
+"ex": [
+1,
+72
+],
+"exp": [
+475,
+483
+]
+}
+]
 },
 {
 "id": "lac:17",
@@ -2837,7 +9220,41 @@
 488,
 512
 ],
-"nex": 205
+"nex": 205,
+"top": [
+{
+"t": "Porcentagem; Principal; Taxa; Notações e mais 2",
+"teo": [
+487,
+492
+],
+"tp": 5.42,
+"ex": [
+1,
+54
+],
+"exp": [
+492,
+498
+]
+},
+{
+"t": "Misturas",
+"teo": [
+501,
+503
+],
+"tp": 2.44,
+"ex": [
+1,
+49
+],
+"exp": [
+503,
+509
+]
+}
+]
 },
 {
 "id": "lac:18",
@@ -2848,7 +9265,25 @@
 514,
 520
 ],
-"nex": 48
+"nex": 48,
+"top": [
+{
+"t": "Preço de Custo, Preço de Compra e Preço; Notações e mais 2",
+"teo": [
+513,
+516
+],
+"tp": 3.88,
+"ex": [
+1,
+24
+],
+"exp": [
+516,
+518
+]
+}
+]
 },
 {
 "id": "lac:19",
@@ -2859,7 +9294,25 @@
 522,
 532
 ],
-"nex": 112
+"nex": 112,
+"top": [
+{
+"t": "Juro; Fórmula do Juro ao Ano (ja.a) e mais 3",
+"teo": [
+521,
+526
+],
+"tp": 5.73,
+"ex": [
+1,
+56
+],
+"exp": [
+526,
+530
+]
+}
+]
 },
 {
 "id": "lac:20",
@@ -2867,7 +9320,20 @@
 "livro": "Lacerda",
 "nome": "Lacerda, cap. 20 · Miscelânea",
 "pag": null,
-"nex": 655
+"nex": 655,
+"top": [
+{
+"t": "Miscelânea",
+"ex": [
+1,
+655
+],
+"exp": [
+533,
+632
+]
+}
+]
 }
 ]
 }
