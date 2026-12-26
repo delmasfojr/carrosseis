@@ -1,6 +1,7 @@
 /* 🎬 ROTINA — o cronograma de vídeos do professor, em quatro trilhas: 📘 ENEM, 🏛️ Concurso, 🧩 Lógica (livro de RLM)
  * e 📸 Instagram (concursos: desafio às 19h → resposta às 12h; roteiros já prontos, com cartão PNG, legenda e comentário fixado).
  *
+ * A trilha 📖 Leitura (livros e meta de páginas) fica no leitura.js.
  * Cada semana tem um assunto e um vídeo por dia (seg a dom); grava no DOMINGO anterior e posta 1 por dia.
  *   ENEM:     seg/qua/qui/sex questões do ENEM (fácil → difícil), ter curiosidade, dom aula resumida.
  *   Concurso: seg/qua/qui/sex questões das bancas (FGV, Cebraspe, Vunesp, Cesgranrio), ter macete, dom aula resumida.
@@ -244,12 +245,18 @@ const Rotina = (() => {
     caneta: 'Toda semana, de seg a sáb: <b>2 resoluções por dia</b> com a caneta (12h uma mais leve, 19h uma mais puxada), com as questões novas de ensino médio em card 9:16. Toque em <b>✍️ Resolver com a caneta</b>: abre a lousa já com a questão. Depois de gravar, poste e marque <b>✅ Postei</b>. Domingo livre.',
     logica: 'Toda semana, pelo livro de Raciocínio Lógico: <b>2 vídeos longos</b> no YouTube (ter = aula, sex = treino), <b>3 curtos gravados</b> (pegadinha, desafio, curiosidade) e <b>3 cortes</b> dos longos, um curto por dia de seg a sáb no Reels e no Shorts. Grava tudo no domingo.',
   };
+  function abrirTrilha(t) { trilha = t; try { localStorage.setItem('rotinaTrilha', t); } catch {} desenhar(); }
   function desenhar() {
     const c = $('#rotconteudo');
     c.innerHTML = '';
+    const lendo = trilha === 'leitura';
+    $('#rotvistas').hidden = lendo;
+    $('#rotsub').textContent = lendo ? 'de leitura' : 'de vídeos';
     document.querySelectorAll('[data-rv]').forEach(b => b.classList.toggle('on', b.dataset.rv === vista));
     document.querySelectorAll('[data-rt]').forEach(b => b.classList.toggle('on', b.dataset.rt === trilha));
-    if (!semanas().length) { c.innerHTML = '<p class="dica">O cronograma ainda não chegou. Abra com internet.</p>'; return; }
+    if (lendo) return Leitura.desenhar(c);
+    if (vista === 'hoje') Leitura.lembrete(c, () => abrirTrilha('leitura'));
+    if (!semanas().length) { c.insertAdjacentHTML('beforeend', '<p class="dica">O cronograma ainda não chegou. Abra com internet.</p>'); return; }
     ({hoje: vistaHoje, semana: vistaSemana, calendario: vistaCalendario})[vista](c);
     if (trilha === 'instagram') extrasInsta(c);
     c.insertAdjacentHTML('beforeend', `<p class="dica" style="margin-top:18px">${EXPLICA[trilha]}${['logica', 'instagram', 'caneta'].includes(trilha) ? '' : ' Grava no domingo e posta 1 por dia.'} Plano de ${plano.atualizado.split('-').reverse().join('/')}.</p>`);
@@ -257,10 +264,11 @@ const Rotina = (() => {
 
   async function mostrar() {
     document.querySelectorAll('[data-rv]').forEach(b => b.onclick = () => { vista = b.dataset.rv; try { localStorage.setItem('rotinaVista', vista); } catch {} desenhar(); });
-    document.querySelectorAll('[data-rt]').forEach(b => b.onclick = () => { trilha = b.dataset.rt; try { localStorage.setItem('rotinaTrilha', trilha); } catch {} desenhar(); });
-    if (!plano) $('#rotconteudo').innerHTML = '<p class="dica">Buscando o cronograma…</p>';
+    document.querySelectorAll('[data-rt]').forEach(b => b.onclick = () => abrirTrilha(b.dataset.rt));
+    if (trilha === 'leitura') desenhar();  // não depende do cronograma
+    else if (!plano) $('#rotconteudo').innerHTML = '<p class="dica">Buscando o cronograma…</p>';
     await carregar();
-    desenhar();
+    if (trilha !== 'leitura') desenhar();  // redesenhar apagaria o que ele já estivesse digitando
   }
   return {mostrar};
 })();

@@ -259,6 +259,18 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
 .rottrilha{flex-wrap:wrap}
 .rottrilha button{flex:1 1 30%}
 .rottrilha button.on{background:var(--lar)}
+#rotvistas[hidden]{display:none}
+/* 📖 Leitura (leitura.js) */
+.leilembra{width:100%;text-align:left;margin-top:10px;border-color:var(--lar)}
+.leicaixa{background:#fff;border-radius:12px;padding:12px 14px;margin:8px 0}.leicaixa b{display:block;margin-bottom:8px}.leicaixa small{color:#667}
+.leilinha>div{display:flex;gap:8px}.leilinha input{flex:1;min-width:0}.leilinha button{width:auto;margin:0;flex:none}
+.leirapido{display:flex;gap:8px;margin-top:8px}.leirapido button{flex:1}
+#leiaviso{font-weight:700;margin:10px 0}#leiaviso:empty{display:none}
+.leidesfaz{width:100%;margin-top:8px;font-size:14px}
+.leisemana{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.leisemana div{background:#fff;border:2px solid var(--cinza);border-radius:10px;text-align:center;padding:6px 0;min-width:0}
+.leisemana b,.leisemana small{display:block}.leisemana b{min-height:1.4em}.leisemana small{font-size:12px;color:#667}
+.leisemana .leu{background:var(--azul)}.leisemana .meta{background:#ffe3c7}.leisemana .hoje{border-color:var(--lar)}
 </style>
 </head>
 <body>
@@ -480,9 +492,9 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
   </section>
 
   <section class="tela" id="rotina" hidden>
-    <h2>Rotina <span>de vídeos</span></h2>
-    <div class="seg rottrilha"><button data-rt="enem">📘 ENEM</button><button data-rt="concurso">🏛️ Concurso</button><button data-rt="logica">🧩 Lógica</button><button data-rt="instagram">📸 Instagram</button><button data-rt="caneta">✍️ Resoluções</button></div>
-    <div class="seg"><button data-rv="hoje">📲 Hoje</button><button data-rv="semana">🗓️ Semana</button><button data-rv="calendario">📅 Calendário</button></div>
+    <h2>Rotina <span id="rotsub">de vídeos</span></h2>
+    <div class="seg rottrilha"><button data-rt="enem">📘 ENEM</button><button data-rt="concurso">🏛️ Concurso</button><button data-rt="logica">🧩 Lógica</button><button data-rt="instagram">📸 Instagram</button><button data-rt="caneta">✍️ Resoluções</button><button data-rt="leitura">📖 Leitura</button></div>
+    <div class="seg" id="rotvistas"><button data-rv="hoje">📲 Hoje</button><button data-rv="semana">🗓️ Semana</button><button data-rv="calendario">📅 Calendário</button></div>
     <div id="rotconteudo"></div>
   </section>
 
@@ -617,6 +629,7 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
 <script src="youtube.js"></script>
 <script src="gravador.js"></script>
 <script src="gravar.js"></script>
+<script src="leitura.js"></script>
 <script src="rotina.js"></script>
 <script type="module" src="resolver.js"></script>
 <script>
