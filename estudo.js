@@ -15,6 +15,8 @@ const Estudo = (() => {
     livros: 2, porPagina: 1.5,  // livros inteiros (FME + Lacerda): 1 = todos os exercícios, 2 = ímpares, 3 = 1 a cada 3, 0 = fora
     trilhas: {principal: true, enem: true, concursos: true, mb: true},
     reforco: ['principal:61 - Análise Combinatória', 'principal:63 - Probabilidade'],
+    usar: {},  // trilhas ligadas {Q, A, L}: false = some da tela (relógio, dia, resumo)
+    parei: {},  // 📍 onde está em cada livro {'FME 1': {pag, ex: 'feitos'|'fazer', em}}
     feito: {}, erros: {}, revisado: {},
     tempo: {}, rel: null,  // ⏱️ tempo estudado por dia {data: {A: seg, L: seg}} e o relógio ligado {t: 'A'|'L', ini: ms}
   };
@@ -22,6 +24,7 @@ const Estudo = (() => {
   const LIVRO_TRILHA = {mb: 'Lacerda, Praticando a Aritmética (capítulo do tema)', concursos: 'Manual Completo de RLM ou o FME do tema',
     enem: 'refaça as questões erradas olhando a resolução comentada'};
   let dados = null, st = null, lu = null, TODAS = new Map();
+  let rasc = null, livroSel = null;  // rasc = ajustes mudados e ainda não salvos; livroSel = livro aberto no 📍
   // 🧭 degraus do plano (dom..sáb, em minutos): começa no "sem tempo" e sobe quando bater a meta 2 semanas seguidas
   const PRESETS = {
     sem: {nome: '😮‍💨 Sem tempo', min: [0, 0, 0, 0, 0, 0, 0], minLivros: [0, 0, 30, 0, 30, 0, 0], minQuestoes: [0, 30, 30, 30, 30, 30, 30]},
@@ -44,6 +47,12 @@ const Estudo = (() => {
     return r;
   };
 
+  // a trilha está ligada? Desligada (ou sem minuto nenhum na semana) ela some da tela inteira
+  const MINS = {Q: 'minQuestoes', A: 'min', L: 'minLivros'};
+  const ligada = (t, s = st) => (s.usar || {})[t] !== false && s[MINS[t]].some(x => x > 0) &&
+    (t === 'A' ? dados.trilhas.some(x => s.trilhas[x.id] !== false) : t === 'L' ? !!s.livros : [1, 2, 3, 4, 5].some(n => s.niveisLU[n] !== false));
+  const ativa = t => ligada(t) && (t !== 'Q' || !!lu);
+
   /* ---------------------------------------------------------------- a fila de tarefas */
   const VOLUMES = {'FME 1': 'Conjuntos e Funções', 'FME 2': 'Logaritmos', 'FME 3': 'Trigonometria',
     'FME 4': 'Sequências, Matrizes e Sistemas', 'FME 5': 'Combinatória e Probabilidade', 'FME 6': 'Complexos e Polinômios',
@@ -58,22 +67,27 @@ const Estudo = (() => {
   const escolhidos = (i, f, fr) => { const r = []; for (let n = i; n <= f; n++) if ((n - 1) % fr === 0) r.push(n); return r.length ? r : [i]; };
   function tarefasCap(c, base, fase2) {
     const out = [], fr = st.livros, b = {...base, nome: c.nome, doLivro: true, fase2};
+    const pos = st.parei[c.livro], P = pos ? pos.pag : 0;  // 📍 a tarefa em que ele parou no meio começa na página dele
     const resp = c.livro === 'Lacerda' ? 'Respostas no próprio livro.' : 'Respostas no fim do livro.';
     (c.top || []).forEach((t, k) => {
-      if (t.teo) partes(t.teo[1] - t.teo[0] + 1, 10).forEach(([i, f], j, arr) => out.push({...b, id: `${c.id}#t${k + 1}.${j + 1}`, tipo: 'livro',
-        pag: [t.teo[0] + i - 1, t.teo[0] + f - 1], min: Math.max(3, t.tp / arr.length * st.porPagina),
-        txt: `Teoria: ${t.t} (${pgs([t.teo[0] + i - 1, t.teo[0] + f - 1])})`,
+      if (t.teo) partes(t.teo[1] - t.teo[0] + 1, 10).forEach(([i, f], j, arr) => { const a = t.teo[0] + i - 1, z = t.teo[0] + f - 1, de = P > a && P <= z ? P : a;
+        out.push({...b, id: `${c.id}#t${k + 1}.${j + 1}`, tipo: 'livro', livro: c.livro,
+        pag: [a, z], np: z - de + 1, min: Math.max(3, t.tp / arr.length * st.porPagina * (z - de + 1) / (z - a + 1)),
+        txt: `Teoria: ${t.t} (${pgs([de, z])})`,
         det: !t.ex ? 'Só leitura: este trecho não tem exercícios.' : j < arr.length - 1 ? 'Teoria e exercícios resolvidos. Continua na próxima tarefa.'
-          : `Pare quando chegar ao exercício ${t.ex[0]}: os exercícios são a próxima tarefa.`}));
+          : `Pare quando chegar ao exercício ${t.ex[0]}: os exercícios são a próxima tarefa.`}); });
       if (t.ex) partes(t.ex[1] - t.ex[0] + 1, 14).forEach(([i, f], j) => {
-        const n1 = t.ex[0] + i - 1, n2 = t.ex[0] + f - 1, ns = escolhidos(n1, n2, fr);
+        const ini = t.ex[0] + i - 1, n2 = t.ex[0] + f - 1, onde = n => (t.px.filter(x => x[1] <= n).pop() || t.px[0])[0];
+        let n1 = ini;
+        if (P && pos.ex === 'feitos' && onde(n2) >= P) while (n1 < n2 && onde(n1) < P) n1++;
+        const ns = escolhidos(n1, n2, fr), pe = [onde(n1), onde(n2)];
         const quais = n1 === n2 ? `Exercício ${n1}` : fr === 3 || ns.length === 1 ? `Exercício${ns.length > 1 ? 's' : ''} ${ns.join(', ')}` : `Exercícios ${n1}–${n2}${FRAC[fr]}`;
-        out.push({...b, id: `${c.id}#x${k + 1}.${j + 1}`, tipo: 'lista', nums: [n1, n2], min: ns.length * st.porQuestao * (t.peso || 1),
-          txt: `${quais} · ${t.t}`, det: `Os exercícios deste tópico estão na${t.exp[0] === t.exp[1] ? '' : 's'} ${pgs(t.exp)}. ${resp} Anote os que errou.`}); });
+        out.push({...b, id: `${c.id}#x${k + 1}.${j + 1}`, tipo: 'lista', livro: c.livro, nums: [ini, n2], pex: [onde(ini), onde(n2)], nq: ns.length, min: ns.length * st.porQuestao * (t.peso || 1),
+          txt: `${quais} · ${t.t}`, det: `Estão na${pe[0] === pe[1] ? '' : 's'} ${pgs(pe)} do livro. ${resp} Anote os que errou.`}); });
     });
     if (c.vest) for (let i = 1, k = 1; i <= c.vest; i += 20, k++) {
       const f = Math.min(c.vest, i + 19);
-      out.push({...b, id: `${c.id}#e${k}`, tipo: 'lista', min: conta(i, f, fr) * st.porQuestao, txt: `Questões de vestibular ${i}–${f}${FRAC[fr]}`,
+      out.push({...b, id: `${c.id}#e${k}`, tipo: 'lista', nq: conta(i, f, fr), min: conta(i, f, fr) * st.porQuestao, txt: `Questões de vestibular ${i}–${f}${FRAC[fr]}`,
         det: 'Revisão do volume. Respostas no fim do livro.'}); }
     return out;
   }
@@ -105,6 +119,34 @@ const Estudo = (() => {
     }
     st.porTopico = true; gravar();
   }
+  /* 📍 "estou na página 37 do FME 1": o que vem antes fica feito (valor 'parei', para dar para corrigir depois), o que vem depois
+     continua pendente. Exercícios de antes: 'feitos' ou 'fazer' (só leu a teoria: os exercícios entram na fila). */
+  const capsDe = livro => dados.capitulos.filter(c => c.livro === livro && c.top);
+  const paginasDe = livro => { const ps = capsDe(livro).flatMap(c => c.top.flatMap(t => [...(t.teo || []), ...(t.exp || [])])); return [Math.min(...ps), Math.max(...ps)]; };
+  function aplicarParei(livro, pag, ex, primeiro) {
+    st.parei = {...st.parei, [livro]: {pag, ex, em: hoje()}};
+    for (const t of capsDe(livro).flatMap(c => tarefasCap(c, {}, true))) {
+      if (!t.pag && !t.pex) continue;
+      const passou = t.pag ? t.pag[1] < pag : ex === 'feitos' && t.pex[1] < pag;
+      if (passou) st.feito[t.id] = st.feito[t.id] || 'parei';
+      else if (st.feito[t.id] === 'parei') delete st.feito[t.id];
+    }
+    if (primeiro) { st.prioridade = [livro, ...st.prioridade.filter(l => l !== livro)]; if (rasc) rasc.prioridade = [...st.prioridade]; }
+    gravar();
+  }
+  function dicaPagina(livro, pag) {  // confere com ele: em que capítulo e tópico cai essa página
+    const [a, z] = paginasDe(livro);
+    if (!pag) return `Use o número impresso na página (de ${a} a ${z}).`;
+    if (pag < a || pag > z) return `⚠️ Este livro vai da página ${a} à ${z}.`;
+    let r = '';
+    for (const c of capsDe(livro)) for (const t of c.top) {
+      const n = (t.px || []).filter(x => x[0] === pag)[0];
+      if (t.teo && t.teo[0] <= pag && pag <= t.teo[1]) r = `${c.nome} · teoria de ${t.t}`;
+      else if (t.exp && t.exp[0] <= pag && pag <= t.exp[1]) r = `${c.nome} · exercícios de ${t.t}${n ? ` (a partir do ${n[1]})` : ''}`;
+    }
+    return r ? `📖 ${r}` : '';
+  }
+
   // nome de uma tarefa anotada com erro (as da divisão antiga dos livros não existem mais: usa o nome do capítulo)
   const nomeDe = id => { const t = TODAS.get(id), c = !t && (dados.capitulos || []).find(c => id.startsWith(c.id + '#')); return t ? t.nome : c ? c.nome : id; };
 
@@ -112,9 +154,14 @@ const Estudo = (() => {
     const fila = [], depois = [], caps = {};  // depois = fase 2: livros das aulas sem ⭐, depois de todas as aulas
     const prio = st.livros ? st.prioridade.filter(l => VOLUMES[l]) : [];
     if (st.livros) (dados.capitulos || []).forEach(c => prio.includes(c.livro) || (caps[c.aula] = caps[c.aula] || []).push(c));
+    const comAulas = ligada('A');
     for (const a of dados.aulas) {
-      if (st.trilhas[a.trilha] === false) continue;
-      const nome = `${a.num} · ${a.titulo}`, reforco = st.reforco.includes(a.id), base = {aula: a.id, nome};
+      const nome = `${a.num} · ${a.titulo}`, base = {aula: a.id, nome};
+      if (!comAulas || st.trilhas[a.trilha] === false) {  // aula desligada: os capítulos dos livros continuam, na trilha dos livros
+        (caps[a.id] || []).forEach(c => depois.push(...tarefasCap(c, base, true)));
+        continue;
+      }
+      const reforco = st.reforco.includes(a.id);
       if (reforco) fila.push({...base, id: a.id + '#livro', tipo: 'livro', min: 50,
         txt: 'Ler a teoria no livro', det: a.livro || LIVRO_TRILHA[a.trilha] || 'livro do tema'});
       partes(a.slides, 40).forEach(([i, f], k, arr) => a.slides && fila.push({...base, id: `${a.id}#s${k + 1}`, tipo: 'slides',
@@ -180,11 +227,13 @@ const Estudo = (() => {
   // duas trilhas em paralelo, cada uma com o seu horário: aulas (slides + listas) e livros (FME + Lacerda).
   // Os capítulos das aulas com ⭐ ficam na trilha das aulas, junto da aula.
   function duas(fila) {
-    const A = fila.filter(t => !t.fase2), L = fila.filter(t => t.fase2), Q = tarefasLU();
+    const on = {A: ligada('A'), L: ligada('L'), Q: ativa('Q')};
+    const A = on.A ? fila.filter(t => !t.fase2) : [], L = on.L ? fila.filter(t => t.fase2) : [], Q = on.Q ? tarefasLU() : [];
     TODAS = new Map([...fila, ...Q].map(t => [t.id, t]));
-    const revA = st.min[6] > 0;  // a revisão de sábado fica na trilha das aulas; sem aula no sábado, vai para a das questões
-    return {A, L, Q, agA: agenda(A, st.min, revA), agL: L.length ? agenda(L, st.minLivros, false) : [],
-      agQ: Q.length ? agenda(Q, st.minQuestoes, !revA) : []};
+    // a revisão de sábado fica na trilha das aulas; sem aula no sábado, vai para a das questões; senão, para a dos livros
+    const rev = on.A && st.min[6] > 0 ? 'A' : on.Q && st.minQuestoes[6] > 0 ? 'Q' : 'L';
+    return {A, L, Q, on, agA: A.length ? agenda(A, st.min, rev === 'A') : [], agL: L.length ? agenda(L, st.minLivros, rev === 'L') : [],
+      agQ: Q.length ? agenda(Q, st.minQuestoes, rev === 'Q') : []};
   }
   const data = d => d.toLocaleDateString('pt-BR', {day: 'numeric', month: 'long', year: 'numeric'});
   function resumo(nome, f, ag, minutos) {
@@ -195,7 +244,10 @@ const Estudo = (() => {
   }
   function blocoDia(titulo, x, podeMarcar) {
     if (!x) return '';
-    return `<h4 class="etrilhatit">${titulo} <span>${hm(x.usado)}</span></h4>` + (x.lista.length ? x.lista.map(t => cartao(t, podeMarcar)).join('')
+    const te = x.lista.filter(t => t.np), ex = x.lista.filter(t => t.nq), som = (l, k) => l.reduce((s, t) => s + t[k], 0);
+    const np = som(te, 'np'), nq = som(ex, 'nq');  // livros: quantas páginas de teoria e quantos exercícios, com o tempo de cada um
+    const conta2 = [np ? `📚 <b>${np} página${np > 1 ? 's' : ''}</b> de teoria (${hm(som(te, 'min'))})` : '', nq ? `✏️ <b>${nq} exercício${nq > 1 ? 's' : ''}</b> do livro (${hm(som(ex, 'min'))})` : ''].filter(Boolean).join(' + ');
+    return `<h4 class="etrilhatit">${titulo} <span>${hm(x.usado)}</span></h4>` + (conta2 ? `<p class="econta">${conta2}</p>` : '') + (x.lista.length ? x.lista.map(t => cartao(t, podeMarcar)).join('')
       : `<p class="dica">${x.cap ? 'Tudo feito! 🎉' : 'Sem horário hoje para esta trilha.'}</p>`);
   }
 
@@ -214,9 +266,9 @@ const Estudo = (() => {
   }
   function relogio() {
     const d = hoje(), sem = [...Array(7)].map((_, n) => mais(new Date(), -n));
-    const feitoSem = sem.reduce((s, x) => s + Object.keys(TR).reduce((a, t) => a + somaDia(iso(x), t), 0), 0);
-    const metaSem = sem.reduce((s, x) => s + Object.keys(TR).reduce((a, t) => a + metaDia(t, x), 0), 0);
-    q('#erelogio').innerHTML = Object.entries(TR).filter(([t]) => t !== 'Q' || lu).map(([t, nome]) => {
+    const feitoSem = sem.reduce((s, x) => s + Object.keys(TR).filter(ativa).reduce((a, t) => a + somaDia(iso(x), t), 0), 0);
+    const metaSem = sem.reduce((s, x) => s + Object.keys(TR).filter(ativa).reduce((a, t) => a + metaDia(t, x), 0), 0);
+    q('#erelogio').innerHTML = Object.entries(TR).filter(([t]) => ativa(t)).map(([t, nome]) => {
       const seg = somaDia(d, t), meta = metaDia(t), on = st.rel && st.rel.t === t, pct = meta ? Math.min(100, 100 * seg / meta) : 0;
       return `<div class="erel${on ? ' on' : ''}" data-t="${t}">
         <button class="erelbt" data-rel="${t}">${on ? '⏸️' : '▶️'}</button>
@@ -235,17 +287,22 @@ const Estudo = (() => {
   function mostrar() {
     if (!dados) { carregar(); return; }
     converterProgresso();
+    if (st.rel && !ativa(st.rel.t)) { pararRelogio(); gravar(); }
     relogio();
-    const fila = tarefas(), {A, L, Q, agA, agL, agQ} = duas(fila);
+    const fila = tarefas(), {A, L, Q, on, agA, agL, agQ} = duas(fila);
+    document.querySelectorAll('#estudo [data-so]').forEach(el => el.hidden = !on[el.dataset.so]);
+    ondeEstou(on.L);
     const tem = m => m.some(x => x > 0);
     const rod = (Q.find(t => !st.feito[t.id]) || {}).rodada, fimRod = rod && agQ.find(x => x.lista.some(t => t.rodada === rod)) &&
       [...agQ].reverse().find(x => x.lista.some(t => t.rodada === rod));
     q('#eresumo').innerHTML = (Q.length && tem(st.minQuestoes) ? resumo('🎯 Questões: Lista Única', Q, agQ, st.minQuestoes) +
       (fimRod ? `<p class="dica">🎯 Meta realista: fechar a <b>rodada ${rod}</b> (todos os assuntos, um bloco de cada nível) por volta de <b>${data(fimRod.d)}</b>.</p>` : '') : '') +
-      (tem(st.min) ? resumo('🖥️ Aulas: slides e listas', A, agA, st.min) : '') + (L.length && tem(st.minLivros) ? resumo('📗 Livros: FME e Lacerda', L, agL, st.minLivros) : '');
+      (A.length ? resumo('🖥️ Aulas: slides e listas', A, agA, st.min) : '') + (L.length && tem(st.minLivros) ? resumo('📗 Livros: FME e Lacerda', L, agL, st.minLivros) : '');
     const hA = agA[0], hL = agL[0], hQ = agQ[0];
-    q('#ehojetit').textContent = `Hoje · ${DIAS[hA.d.getDay()]}, ${br(hA.d)} · ${hm(hA.usado + (hL ? hL.usado : 0) + (hQ ? hQ.usado : 0))}`;
-    q('#ehoje').innerHTML = blocoDia('🎯 Questões', hQ, true) + blocoDia('🖥️ Aulas', hA, true) + blocoDia('📗 Livros', hL, true);
+    const dh = new Date();
+    q('#ehojetit').textContent = `Hoje · ${DIAS[dh.getDay()]}, ${br(dh)} · ${hm((hA ? hA.usado : 0) + (hL ? hL.usado : 0) + (hQ ? hQ.usado : 0))}`;
+    q('#ehoje').innerHTML = blocoDia('🎯 Questões', hQ, true) + blocoDia('🖥️ Aulas', hA, true) + blocoDia('📗 Livros', hL, true) ||
+      '<p class="dica">Nenhuma trilha ligada. Escolha o que quer estudar em “⚙️ Ajustar o plano” e toque em 💾 Salvar.</p>';
     const adiantar = (h, ag, rot) => {
       const prox = h && h.lista.length && h.lista.every(t => st.feito[t.id]) && ag[1] ? ag[1].lista.find(t => !t.id.startsWith('rev:')) : null;
       return prox ? `<button class="sec" data-adiantar="${esc(prox.id)}">⏩ ${rot}: adiantar “${esc(prox.nome)} · ${esc(prox.txt)}”</button>` : '';
@@ -258,6 +315,22 @@ const Estudo = (() => {
     trilhaCompleta(fila);
     trilhaLU(Q);
     ajustes();
+  }
+
+  function ondeEstou(mostra) {
+    const box = q('#eonde');
+    box.hidden = !mostra;
+    if (!mostra) return;
+    livroSel = livroSel || st.prioridade.find(l => VOLUMES[l]) || 'FME 1';
+    const p = st.parei[livroSel];
+    box.innerHTML = `<h4 class="etrilhatit">📍 Em que página do livro você está?</h4>
+      <select id="eplivro">${Object.entries(VOLUMES).map(([l, n]) => `<option value="${esc(l)}"${l === livroSel ? ' selected' : ''}>${esc(l)} · ${esc(n)}${st.parei[l] ? ` (p. ${st.parei[l].pag})` : ''}</option>`).join('')}</select>
+      <div class="eplinha"><label>Página<input id="eppag" type="number" inputmode="numeric" min="1" value="${p ? p.pag : ''}" placeholder="37"></label>
+        <label>Exercícios até aí<select id="epex"><option value="feitos">Já fiz</option><option value="fazer"${p && p.ex === 'fazer' ? ' selected' : ''}>Ainda quero fazer</option></select></label></div>
+      <label class="check"><input id="epprim" type="checkbox" checked> Continuar por este livro agora</label>
+      <p id="epdica">${esc(dicaPagina(livroSel, p ? p.pag : 0))}</p>
+      <button id="epsalvar" class="principal">📍 Salvar e recalcular</button>
+      <p id="epmsg" role="status">${p ? `Marcado em ${p.em.split('-').reverse().slice(0, 2).join('/')}: página ${p.pag}.` : ''}</p>`;
   }
 
   function trilhaCompleta(fila) {
@@ -296,7 +369,27 @@ const Estudo = (() => {
     box.innerHTML = html;
   }
 
+  /* ⚙️ Ajustar o plano: as mudanças ficam num rascunho até o 💾 Salvar e recalcular */
+  const CAMPOS = ['usar', 'min', 'minLivros', 'minQuestoes', 'niveisLU', 'prioridade', 'livros', 'porPagina', 'porSlide', 'porQuestao', 'voz', 'trilhas'];
+  const editar = () => rasc = rasc || JSON.parse(JSON.stringify(Object.fromEntries(CAMPOS.map(k => [k, st[k]]))));
+  const terminos = () => { const {agA, agL, agQ} = duas(tarefas());
+    return [['Questões', agQ], ['Aulas', agA], ['Livros', agL]].filter(([, a]) => a.length).map(([n, a]) => `${n}: hoje ${hm(a[0].usado)}, termina por volta de ${data(a[a.length - 1].d)}`).join(' · '); };
+  function salvarPlano() {
+    const havia = !!rasc;
+    if (rasc) Object.assign(st, rasc);
+    rasc = null; gravar(); mostrar();
+    const h = new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
+    q('#esalvomsg').textContent = `✅ ${havia ? 'Salvo' : 'Nada mudou; plano refeito'} às ${h}. ${terminos()}.`;
+  }
+
   function ajustes() {
+    const st0 = st;
+    { const st = rasc || st0;  // desenha o rascunho, se houver
+    document.querySelectorAll('#estudo [data-sor]').forEach(el => el.hidden = !ligada(el.dataset.sor, st));
+    q('#eusar').innerHTML = [['Q', '🎯 Questões (Lista Única)'], ['L', '📗 Livros (teoria e exercícios)'], ['A', '🖥️ Aulas (slides e listas)']].map(([t, n]) =>
+      `<label class="check"><input type="checkbox" data-usar="${t}" ${ligada(t, st) ? 'checked' : ''}> ${n}</label>`).join('');
+    q('#esalvar').classList.toggle('pend', !!rasc);
+    q('#esalvomsg').textContent = rasc ? '⚠️ Você mudou o plano e ainda não salvou.' : '';
     q('#ediasq').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<label>${DIAS[d].slice(0, 3)}<input type="number" min="0" max="600" step="10" data-diaq="${d}" value="${st.minQuestoes[d]}"></label>`).join('');
     q('#eniveis').innerHTML = Object.entries(NIV).map(([n, nome]) => `<label class="check"><input type="checkbox" data-nivel="${n}" ${st.niveisLU[n] !== false ? 'checked' : ''}> ${esc(nome)}</label>`).join('');
     const atual = Object.entries(PRESETS).find(([, p]) => ['min', 'minLivros', 'minQuestoes'].every(k => p[k].join() === st[k].join()));
@@ -309,6 +402,7 @@ const Estudo = (() => {
       return `<button class="eprio${n >= 0 ? ' on' : ''}" data-prio="${esc(l)}">${n >= 0 ? `📌 ${n + 1}º` : '📌'} <b>${esc(l)}</b> ${esc(nome)}</button>`; }).join('');
     q('#elivros').value = st.livros; q('#epagina').value = st.porPagina;
     q('#eslide').value = st.porSlide; q('#equestao').value = st.porQuestao; q('#evoz').value = st.voz;
+    }
   }
 
   /* ---------------------------------------------------------------- ações */
@@ -323,8 +417,17 @@ const Estudo = (() => {
     tela.addEventListener('change', e => {
       const el = e.target, card = el.closest('.etarefa');
       if (card && el.type === 'checkbox') return marcar(card.dataset.id, el.checked);
+      if (el.id === 'eplivro') { livroSel = el.value; return ondeEstou(true); }
       if (el.classList.contains('eerros')) { st.erros[card.dataset.id] = el.value.trim(); delete st.revisado[card.dataset.id]; gravar(); return; }
-      if (el.dataset.dia) st.min[+el.dataset.dia] = Math.max(0, +el.value || 0);
+      if (!el.closest('#eajustes')) return;
+      { const st = editar();  // só no rascunho: vale depois do 💾
+      if (el.dataset.usar) { const t = el.dataset.usar; st.usar = {...st.usar, [t]: el.checked};
+        if (el.checked) {  // ligou: precisa ter horário e conteúdo, senão continuaria sumida
+          if (!st[MINS[t]].some(x => x > 0)) st[MINS[t]] = [...PRESETS.normal[MINS[t]]];
+          if (t === 'L' && !st.livros) st.livros = 2;
+          if (t === 'A' && !dados.trilhas.some(x => st.trilhas[x.id] !== false)) st.trilhas = {};
+          if (t === 'Q' && ![1, 2, 3, 4, 5].some(n => st.niveisLU[n] !== false)) st.niveisLU = {}; } }
+      else if (el.dataset.dia) st.min[+el.dataset.dia] = Math.max(0, +el.value || 0);
       else if (el.dataset.diaq) st.minQuestoes[+el.dataset.diaq] = Math.max(0, +el.value || 0);
       else if (el.dataset.nivel) st.niveisLU = {...st.niveisLU, [el.dataset.nivel]: el.checked};
       else if (el.dataset.dial) st.minLivros[+el.dataset.dial] = Math.max(0, +el.value || 0);
@@ -334,21 +437,30 @@ const Estudo = (() => {
       else if (el.id === 'evoz') st.voz = Math.max(0, +el.value || 0);
       else if (el.id === 'elivros') st.livros = +el.value;
       else if (el.id === 'epagina') st.porPagina = Math.max(0.2, +el.value || 1.5);
-      else return;
-      gravar(); mostrar();
+      else return; }
+      ajustes();
     });
+    tela.addEventListener('input', e => { if (e.target.id === 'eppag') q('#epdica').textContent = dicaPagina(livroSel, +e.target.value); });
     tela.addEventListener('click', e => {
       const b = e.target.closest('button');
       if (!b) return;
+      if (b.id === 'esalvar') return salvarPlano();
+      if (b.id === 'epsalvar') {
+        const pag = Math.round(+q('#eppag').value), [a, z] = paginasDe(livroSel);
+        if (!(pag >= a && pag <= z)) { q('#epmsg').textContent = `⚠️ Digite uma página de ${a} a ${z}.`; return; }
+        aplicarParei(livroSel, pag, q('#epex').value, q('#epprim').checked); mostrar();
+        const prox = tarefas().find(t => t.livro === livroSel && !st.feito[t.id]);
+        q('#epmsg').textContent = `✅ Plano recalculado a partir da página ${pag}.` + (prox ? ` Próxima tarefa deste livro: ${prox.txt}.` : ' Este livro está completo.');
+        return; }
       if (b.dataset.rel) { const t = b.dataset.rel, era = st.rel && st.rel.t; pararRelogio();
         if (era !== t) st.rel = {t, ini: Date.now()}; gravar(); return relogio(); }
       if (b.dataset.aj) { const [t, m] = b.dataset.aj.split(':'); somar(hoje(), t, +m * 60); gravar(); return relogio(); }
       if (b.dataset.preset) { const p = PRESETS[b.dataset.preset];
         if (!confirm(`Trocar os horários para “${p.nome}”? O progresso continua igual.`)) return;
-        st.min = [...p.min]; st.minLivros = [...p.minLivros]; st.minQuestoes = [...p.minQuestoes]; gravar(); return mostrar(); }
+        st.min = [...p.min]; st.minLivros = [...p.minLivros]; st.minQuestoes = [...p.minQuestoes]; rasc = null; gravar(); return mostrar(); }
       if (b.dataset.adiantar) { st.feito[b.dataset.adiantar] = hoje(); gravar(); return mostrar(); }
-      if (b.dataset.prio) { const l = b.dataset.prio;
-        st.prioridade = st.prioridade.includes(l) ? st.prioridade.filter(x => x !== l) : [...st.prioridade, l]; gravar(); return mostrar(); }
+      if (b.dataset.prio) { const l = b.dataset.prio, r = editar();
+        r.prioridade = r.prioridade.includes(l) ? r.prioridade.filter(x => x !== l) : [...r.prioridade, l]; return ajustes(); }
       const linha = b.closest('.eaula');
       if (!linha) return;
       const id = linha.dataset.aula;
@@ -363,7 +475,7 @@ const Estudo = (() => {
     });
     q('#ezerar').addEventListener('click', () => {
       if (!confirm('Apagar todo o progresso da trilha e começar do zero? (os ajustes de horário continuam)')) return;
-      st.feito = {}; st.erros = {}; st.revisado = {}; gravar(); mostrar();
+      st.feito = {}; st.erros = {}; st.revisado = {}; st.parei = {}; gravar(); mostrar();
     });
   }
 

@@ -193,6 +193,11 @@ nav button i{position:relative}
 .erelaj{display:flex;flex-direction:column;gap:4px}.erelaj button{padding:4px 8px;font-size:12px;background:#fff;border:2px solid var(--cinza);color:inherit}
 .eprios{display:flex;flex-direction:column;gap:6px}.eprio{text-align:left;padding:8px 10px;font-size:14px;font-weight:400;background:#fff;border:2px solid var(--cinza);color:var(--navy,#0F1B2D)}.eprio.on{border-color:var(--lar);background:#FFF6E6}
 .edias3{grid-template-columns:repeat(3,1fr);margin-top:14px}
+#estudo [hidden]{display:none !important}
+.eonde{background:#fff;border:2px solid var(--lar);border-radius:14px;padding:4px 14px 10px;margin:14px 0}.eonde p{margin:8px 0;font-size:14px}
+.eplinha{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.econta{margin:4px 0;font-size:14px}
+#esalvar{width:100%;margin-top:16px}#esalvar.pend{outline:3px solid var(--lar);outline-offset:2px}#esalvomsg{font-weight:700;font-size:14px;margin:8px 0}
 #rvideofinal.pronto{outline:4px solid #FF7A00;outline-offset:6px;border-radius:12px;transition:outline-color .4s}
 
 /* 🎙️ Gravar (gravar.js) */
@@ -405,6 +410,7 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
     <h2>Trilha de <span>estudos</span></h2>
     <div id="erelogio"></div>
     <div id="eresumo"></div>
+    <div id="eonde" class="eonde" hidden></div>
     <h3 id="ehojetit">Hoje</h3>
     <div id="ehoje"></div>
     <div id="eadiantar"></div>
@@ -421,32 +427,42 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
       <p><b>7. A escada da Lista Única:</b> em cada assunto você faz um bloco de cada nível, do N1 (concursos) ao N5 (ITA e IME), e passa ao assunto seguinte. Concursos e ENEM vêm primeiro porque é o que você ensina e grava; o ITA/IME no fim mantém a cabeça afiada. Semana apertada? Desligue o N5 em “⚙️ Ajustar o plano”.</p>
       <p><b>8. Erro vira pauta:</b> a questão que te derrubou é ótima para vídeo. Anote o número e leve para a 🎬 Rotina.</p>
     </details>
-    <details class="mais"><summary>🎯 Lista Única: progresso por assunto</summary><div id="elu"></div></details>
-    <details class="mais"><summary>🗺️ Trilha completa (⭐ = reforço)</summary>
+    <details class="mais" data-so="Q"><summary>🎯 Lista Única: progresso por assunto</summary><div id="elu"></div></details>
+    <details class="mais" data-so="A"><summary>🗺️ Trilha completa (⭐ = reforço)</summary>
       <p class="dica">⭐ marca a aula em que você sente dificuldade: entram <b>50 min de leitura no livro</b> antes dos slides e <b>30 min dando a aula em voz alta</b> no fim. “✓ Já sei” tira a aula da fila.</p>
       <div id="etrilha"></div></details>
-    <details class="mais"><summary>📚 Que livro usar no reforço</summary>
+    <details class="mais" data-so="A"><summary>📚 Que livro usar no reforço</summary>
       <p><b>Um livro só por assunto</b>, para não dispersar:</p>
       <p><b>Elon (Vol. 1, 2 e 3)</b> onde ele cobre o tema: números reais, conjuntos, indução, funções afim, quadrática, exponencial, log e trigonométricas, sequências, financeira, geometria espacial, analítica, complexos, polinômios, combinatória e probabilidade. Ele explica o <i>porquê</i>, que é o que o aluno pergunta.</p>
       <p><b>FME (Iezzi)</b> onde o Elon não chega: conceito de função, composta e inversa, modular e inequações (vol. 1), geometria plana (9), identidades e equações trigonométricas (3), matrizes e sistemas (4), estatística (11). Bom também como banco de exercícios extras.</p>
       <p><b>Lacerda</b> para aritmética e Matemática Básica; <b>Manual de RLM</b> para lógica. Cada aula com ⭐ já mostra qual livro abrir.</p>
       <p><b>📗 Livros inteiros:</b> além disso, cada capítulo do <b>FME</b> (vol. 1 a 7, 9, 10 e 11) e do <b>Lacerda</b> tem a <b>sua própria trilha</b>, com horário próprio (1 h por dia), andando junto com a das aulas: os capítulos na ordem do curso e, dentro de cada um, <b>tópico por tópico: a teoria e logo em seguida os exercícios daquele tópico</b> (no Lacerda, os do capítulo). As páginas de exercícios não contam como leitura. No fim de cada volume vêm as questões de vestibular. Nas aulas com ⭐ o capítulo do livro vai para a trilha das aulas, junto da aula. Os volumes com 📌 (em “⚙️ Ajustar o plano”) vêm primeiro, inteiros. O vol. 8 (limites e derivadas) fica de fora porque cálculo não é assunto do curso. O padrão é fazer só os exercícios ímpares; em “⚙️ Ajustar o plano” dá para trocar.</p></details>
-    <details class="mais"><summary>⚙️ Ajustar o plano</summary>
+    <details class="mais" id="eajustes"><summary>⚙️ Ajustar o plano</summary>
+      <label>O que você está estudando agora</label>
+      <p class="dica">O que ficar desligado some da tela: relógio, tarefas do dia e progresso. Nada é apagado.</p>
+      <div id="eusar"></div>
+      <div data-sor="Q">
       <label>🎯 Questões (Lista Única): minutos em cada dia</label>
       <div id="ediasq" class="edias"></div>
       <label>Níveis da Lista Única que entram</label>
       <div id="eniveis"></div>
+      </div>
+      <div data-sor="A">
       <label>🖥️ Aulas: minutos em cada dia</label>
       <div id="edias" class="edias"></div>
+      <label>Aulas que entram na trilha</label>
+      <div id="etrilhas"></div>
+      </div>
+      <div data-sor="L">
       <label>📗 Livros: minutos em cada dia</label>
       <div id="ediaslivros" class="edias"></div>
-      <label>O que entra na trilha</label>
-      <div id="etrilhas"></div>
-      <div class="edias edias3">
-        <label>Min por slide<input id="eslide" type="number" min="0.2" step="0.1"></label>
-        <label>Min por questão<input id="equestao" type="number" min="0.5" step="0.5"></label>
-        <label>Voz alta (min)<input id="evoz" type="number" min="0" step="5"></label>
       </div>
+      <div class="edias edias3">
+        <label data-sor="A">Min por slide<input id="eslide" type="number" min="0.2" step="0.1"></label>
+        <label>Min por questão<input id="equestao" type="number" min="0.5" step="0.5"></label>
+        <label data-sor="A">Voz alta (min)<input id="evoz" type="number" min="0" step="5"></label>
+      </div>
+      <div data-sor="L">
       <label for="elivros">Livros inteiros (FME + Lacerda)</label>
       <div class="edias edias3" style="grid-template-columns:2fr 1fr">
         <select id="elivros"><option value="1">Todos os exercícios</option><option value="2">Só os ímpares</option><option value="3">1 a cada 3</option><option value="0">Fora do plano</option></select>
@@ -455,6 +471,9 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
       <label>📌 Começar os livros pelos assuntos difíceis</label>
       <p class="dica">Toque nos volumes que quer fazer primeiro, na ordem. Eles vão inteiros para o começo da trilha dos livros; os outros seguem a ordem do curso.</p>
       <div id="eprio" class="eprios"></div>
+      </div>
+      <button id="esalvar" class="principal">💾 Salvar e recalcular o plano</button>
+      <p id="esalvomsg" role="status"></p>
       <p class="dica">O plano se refaz sozinho: se um dia não der, ele só empurra o que falta. O progresso fica guardado neste aparelho.</p>
       <button id="ezerar" class="perigo">Apagar o progresso e começar do zero</button>
     </details>
