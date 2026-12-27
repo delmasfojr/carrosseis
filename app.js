@@ -436,4 +436,7 @@ async function iniciar() {
   tela('hoje');
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
-iniciar().catch(e => alert('Erro ao abrir o app: ' + e.message));
+// só começa com a página inteira lida: com internet lenta, as telas dos outros arquivos ainda não existiriam
+const comecar = () => iniciar().catch(e => alert('Erro ao abrir o app: ' + e.message));
+if (document.readyState !== 'loading') comecar();
+else document.addEventListener('readystatechange', comecar, {once: true});
