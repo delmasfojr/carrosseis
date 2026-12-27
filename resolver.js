@@ -8,6 +8,7 @@
    Uma gravação só (canvas 1080×1920 + microfone → MediaRecorder): sai um MP4 pronto para salvar/compartilhar.
    🙂 Eu na lousa: a câmera continua numa bolinha enquanto ele escreve (arrasta com o dedo; um toque muda o tamanho).
    Com dados.roteiro (aba Roteiros): sem questão obrigatória, a fala de cada bloco aparece acima do quadro (não sai no vídeo).
+   Com dados.livre (aba Lousa): sem questão, gabarito nem roteiro; só câmera e lousa. aoGravar/aoSom guardam o vídeo na lista.
    📤 Drive: manda a gravação crua + o texto para a pasta "Delmão - Vídeos para editar" (o PC puxa com puxar_gravacoes.py).
    🖊️ Tablet: mesa.html vira mesa digitalizadora (mesa-celular.js); a gravação continua toda no celular.
    Dá para usar a lousa sem gravar (treino). O gabarito aparece só na tela, nunca no vídeo. */
@@ -198,17 +199,18 @@ let hist = {desf: [], ref: []}, ov, ox, ovSujo = false, teclas = null;
 let efQ = 'deslizar', qDe = 0, qAlvo = 1, qT0 = 0, seloOn = true, seloPos = {x: .5, y: .86}, seloT0 = 0, mascoteSelo = null, efSelo = 'pular';
 let notas = [], camVid = null, ampliada = false, ultToque = 0, vz = 1, vx = 0, vy = 0, ui, cv, cx, fundo, fx, img, q, video, stream, rec, partes, cena, paginas, pag, atual, cor, esp, borracha, gravando, t0, laco, wake;
 let mesaOn = false, mesaSujo = true, mesaVisto = 0, mesaUlt = 0, mesaEst = 0, mesaCv = null, mesaFeita = false;
-let deit = false, rot = null, rotI = 0, bolha = false, bolhaPos = {x: .84, y: .16, r: 150}, ligando = false, pausado = false, tPausa = 0;
+let deit = false, livre = false, rot = null, rotI = 0, bolha = false, bolhaPos = {x: .84, y: .16, r: 150}, ligando = false, pausado = false, tPausa = 0;
 let ehCard = false;  // a questão é um card pronto (com moldura própria): sem a placa branca por trás
 const $ = s => ui.querySelector(s);
 
-/** abre a tela. dados = {id, img (url do recorte), titulo, gabarito (texto), aoFim()} */
+const modoBolha = () => rot ? 'Roteiro' : livre ? 'Livre' : '';  // cada modo lembra se a bolinha estava ligada
+/** abre a tela. dados = {id, img (url do recorte), titulo, gabarito (texto), livre, aoGravar(blob, nome, segundos), aoSom(blob), aoFim()} */
 export async function abrir(dados) {
   if (ui) return;
   q = dados;
   deit = !!dados.deitado; [W, H] = deit ? [1920, 1080] : [1080, 1920];
-  rot = dados.roteiro || null; rotI = 0; pausado = false;
-  const bv = localStorage.getItem(CHAVE_BOLHA + (rot ? 'Roteiro' : '')); bolha = rot ? bv !== '0' : bv === '1';
+  rot = dados.roteiro || null; livre = !!dados.livre && !rot; rotI = 0; pausado = false;
+  const bv = localStorage.getItem(CHAVE_BOLHA + modoBolha()); bolha = rot || livre ? bv !== '0' : bv === '1';
   bolhaPos = lerJSON(CHAVE_BOLHA_POS + (deit ? 'Deitado' : ''), deit ? {x: .9, y: .2, r: 150} : {x: .84, y: .16, r: 150});
   // card pronto (concursos, questões novas): já tem moldura própria, então vai sem a placa branca por trás
   ehCard = /\/(concq|cards)\//.test(dados.img || '');
@@ -264,13 +266,14 @@ export async function abrir(dados) {
   Q_CARD = Q_H = img.naturalWidth ? Math.round(Math.min(760, Math.max(300, encaixe(img.naturalWidth, img.naturalHeight, W - 88, 680)[1] + 80))) : 300;
 
   if (deit) Q_CARD = Q_H = Math.min(Q_CARD, 400);  // tela baixa: a questão ocupa menos (o toque amplia)
-  if (rot && !img.naturalWidth) Q_H = 0;  // roteiro sem questão: a lousa ocupa a tela toda
+  if ((rot || livre) && !img.naturalWidth) Q_H = 0;  // sem questão: a lousa ocupa a tela toda
 
   $('#rx').onclick = fechar;
   $('#rgab').onclick = mostrarGabarito;
   if (rot) prepararRoteiro();
+  if (livre) prepararLivre();
   $('#rbolha').onclick = () => {
-    bolha = !bolha; localStorage.setItem(CHAVE_BOLHA + (rot ? 'Roteiro' : ''), bolha ? '1' : '0'); mostrarBolha();
+    bolha = !bolha; localStorage.setItem(CHAVE_BOLHA + modoBolha(), bolha ? '1' : '0'); mostrarBolha();
     if (bolha) religarCamera(); else if (cena === 'lousa') desligarCamera();
   };
   mostrarBolha();
@@ -361,7 +364,8 @@ export async function abrir(dados) {
     localStorage.setItem(CHAVE_EFQ, efQ); mostrarEfeito(); animarQuestao(true, 0);  // mostra o efeito novo
   };
   // selo @ do encerramento: ligado ou não, e onde fica (guardados)
-  seloOn = localStorage.getItem(CHAVE_SELO) !== '0';
+  const chSelo = CHAVE_SELO + (livre ? 'Livre' : '');
+  seloOn = localStorage.getItem(chSelo) !== '0';
   try { const s = JSON.parse(localStorage.getItem(CHAVE_SELO_POS)); if (s && Number.isFinite(s.x) && Number.isFinite(s.y)) seloPos = s; } catch {}
   efSelo = EFEITOS_SELO.some(f => f[0] === localStorage.getItem(CHAVE_EFSELO)) ? localStorage.getItem(CHAVE_EFSELO) : 'pular';
   if (rot) seloOn = false;  // no roteiro a câmera volta várias vezes: o @ só entra se ele pedir
@@ -370,7 +374,7 @@ export async function abrir(dados) {
     localStorage.setItem(CHAVE_EFSELO, efSelo); seloT0 = performance.now(); mostrarSelo();  // já mostra o efeito novo
   };
   mostrarSelo(); document.fonts?.load('58px Anton').catch(() => {});
-  $('#rselo').onclick = () => { seloOn = !seloOn; if (!rot) localStorage.setItem(CHAVE_SELO, seloOn ? '1' : '0'); seloT0 = performance.now(); mostrarSelo(); };
+  $('#rselo').onclick = () => { seloOn = !seloOn; if (!rot) localStorage.setItem(chSelo, seloOn ? '1' : '0'); seloT0 = performance.now(); mostrarSelo(); };
   moverCartao(posCartao);
   ligarCaneta();
   document.addEventListener('fullscreenchange', saiuDaTelaCheia);
@@ -513,6 +517,11 @@ function atualizarMesa() {
 
 /* ---------- roteiro na tela (fora do canvas: não sai no vídeo) ---------- */
 const NOME_CENA = {camera: '🎥 olhando para a câmera', quadro: '✍️ na lousa', tela: '✍️ na lousa'};
+const semQuestao = () => { for (const s of ['#rposi', '#ramp', '#rq']) $(s).hidden = true; };
+function prepararLivre() {
+  $('#rgab').hidden = true; $('#rfim').textContent = '🎥 Só eu na tela'; semQuestao();
+  $('#raviso').textContent = 'Fale olhando para a câmera e toque em “Ir para a lousa” quando quiser escrever. Dá para trocar entre câmera e lousa sem parar de gravar.';
+}
 function prepararRoteiro() {
   $('#rtele').hidden = false;
   $('#rgab').textContent = '📜 Roteiro'; $('#rgab').classList.add('on');
@@ -520,7 +529,7 @@ function prepararRoteiro() {
   $('#rtant').onclick = () => mostrarFala(rotI - 1);
   $('#rtprox').onclick = () => mostrarFala(rotI + 1);
   $('#rfim').textContent = '🎥 Só eu na tela';
-  if (!img.naturalWidth) { $('#rposi').hidden = true; $('#ramp').hidden = true; $('#rq').hidden = true; }
+  if (!img.naturalWidth) semQuestao();
   $('#raviso').textContent = 'Fale olhando para a câmera. ▶ passa para a próxima fala. Troque entre câmera e lousa quando quiser, sem parar de gravar. Errou? Pause ou repita a frase inteira: o corte sai na edição.';
   mostrarFala(0);
 }
@@ -663,7 +672,7 @@ function desenharSelo(c) {
     c.drawImage(mascoteSelo, -w / 2 + 10, h / 2 - mh, mw, mh);
   }
   c.textBaseline = 'middle'; c.textAlign = 'left';
-  c.font = '30px Anton, Impact, sans-serif'; c.fillStyle = LAR; c.fillText('SIGA PARA MAIS RESOLUÇÕES', -w / 2 + 190, -h / 2 + 38);
+  c.font = '30px Anton, Impact, sans-serif'; c.fillStyle = LAR; c.fillText(livre ? 'SIGA PARA MAIS AULAS' : 'SIGA PARA MAIS RESOLUÇÕES', -w / 2 + 190, -h / 2 + 38);
   const arroba = '@DELMAOSIMPLIFICA', vis = arroba.slice(0, letras);
   c.font = '58px Anton, Impact, sans-serif'; c.fillStyle = '#fff'; c.fillText(vis, -w / 2 + 190, 18);
   // cursor piscando enquanto "digita" (e um pouquinho depois)
@@ -1400,7 +1409,7 @@ function irParaLousa() {
   redesenharFundo(); $('#rbolha').hidden = false;
   $('#rlousa').hidden = true; $('#rposi').hidden = true; $('#rselo').hidden = true; $('#refselo').hidden = true; $('#rferr').hidden = false; $('#rfim').hidden = false;
   $('#raviso').textContent = 'Cena 2: só a S Pen risca (o dedo não). Botão da caneta = borracha. Toque na questão para ampliar e riscar nela; um toque com o dedo volta. Dois dedos = zoom na lousa. Desenhe uma forma e segure a caneta parada no fim: ela vira círculo, reta, triângulo… 🖊️ troca a caneta (tinteiro, lápis, marca-texto); 🧽 tocado de novo escolhe a borracha; ➰ seleciona para mover, girar e aumentar. No fim, 🎥 Encerramento volta para a câmera.';
-  if (rot) $('#raviso').textContent = 'Só a S Pen risca. Dedo: arrasta a sua câmera (um toque muda o tamanho) e dois dedos dão zoom na lousa. “Só eu na tela” volta para a câmera; a gravação continua.';
+  if (rot || livre) $('#raviso').textContent = 'Só a S Pen risca. Dedo: arrasta a sua câmera (um toque muda o tamanho) e dois dedos dão zoom na lousa. “Só eu na tela” volta para a câmera; a gravação continua.';
 }
 function irParaEncerramento() {
   if (atual) return;
@@ -1409,7 +1418,7 @@ function irParaEncerramento() {
   seloT0 = performance.now() + 700;  // o selo "pula" na tela logo depois que a câmera volta
   $('#rlousa').hidden = false; $('#rlousa').textContent = '✍️ Voltar à lousa';
   $('#raviso').textContent = 'Encerramento: só você na tela, sem a questão. O selo @ aparece sozinho: arraste-o com o dedo para onde quiser (🏷️ tira ou põe). Despeça-se e toque em ⏹ Parar.';
-  if (rot) $('#raviso').textContent = 'Só você na tela. Toque em “Voltar à lousa” para escrever de novo. 🏷️ põe o @ na tela.';
+  if (rot || livre) $('#raviso').textContent = 'Só você na tela. Toque em “Voltar à lousa” para escrever de novo. 🏷️ põe ou tira o @ da tela.';
   religarCamera();
 }
 /* pausa: o trecho parado não entra no vídeo */
@@ -1454,6 +1463,7 @@ async function gravar() {
 }
 async function parar() {
   if (!rec) return;
+  const segundos = Math.round(((pausado ? tPausa : performance.now()) - t0) / 1000);
   const fim = new Promise(ok => { rec.onstop = ok; });
   rec.stop(); await fim;
   gravando = pausado = false; mostrarPausa(); $('.rec').hidden = true; $('#rgrava').textContent = '⏺ Gravar'; $('#rparar').hidden = true;
@@ -1461,10 +1471,10 @@ async function parar() {
   const ext = (rec.mimeType || '').includes('mp4') ? 'mp4' : 'webm';
   const cru = new Blob(partes, {type: (rec.mimeType || 'video/webm').split(';')[0]});
   rec = null;
-  if (!rot) marcarResolvida(q.id);
-  const base = `${(q.titulo || 'Questão').replace(/[\\/:*?"<>|·]+/g, '-').replace(/\s+/g, ' ').trim()}`;
-  const nome = `${base} - ${rot ? 'GRAVAÇÃO' : 'resolução'}.${ext}`;
-  if (q.aoGravar) q.aoGravar(cru, nome);
+  if (!rot && !livre) marcarResolvida(q.id);
+  const base = `${(q.titulo || (livre ? 'Lousa' : 'Questão')).replace(/[\\/:*?"<>|·]+/g, '-').replace(/\s+/g, ' ').trim()}`;
+  const nome = `${base} - ${rot || livre ? 'GRAVAÇÃO' : 'resolução'}.${ext}`;
+  if (q.aoGravar) q.aoGravar(cru, nome, segundos);
   const fim_ = document.createElement('div'); fim_.className = 'fim';
   (deit ? ui : $('.palco')).appendChild(fim_);  // deitado: o quadro é baixo, a tela final usa a tela toda
   /* som: o professor escolhe ouvindo (fica guardado para a próxima). Cada versão é feita uma vez só. */
@@ -1472,6 +1482,7 @@ async function parar() {
   const fazer = m => versoes[m] ||= videoComVozLimpa(cru, m);
   let modo = SONS.some(s => s[0] === localStorage.getItem(CHAVE_SOM)) ? localStorage.getItem(CHAVE_SOM) : 'medio';
   if (rot) modo = 'original';  // vai para a edição: a voz é limpa no PC (e vídeo longo demoraria no celular)
+  if (livre && segundos > 180) modo = 'original';  // vídeo longo: mostra logo; limpar a voz fica a um toque
   let blob = cru, url = '';
   async function mostrar(m) {
     fim_.querySelectorAll('[data-som]').forEach(b => { b.disabled = true; b.classList.toggle('lar', b.dataset.som === m); });
@@ -1481,6 +1492,7 @@ async function parar() {
     try { blob = await fazer(m); modo = m; if (!rot) localStorage.setItem(CHAVE_SOM, m); }
     catch (e) { console.warn('limpeza da voz:', e); delete versoes[m]; if (m !== 'original') return mostrar('original'); }
     if (!ui) return;
+    if (q.aoSom) q.aoSom(blob);  // a lista guarda a versão com o som escolhido
     if (url) URL.revokeObjectURL(url);
     url = URL.createObjectURL(blob);
     desenharFim();
@@ -1494,7 +1506,7 @@ async function parar() {
       <div class="linha"><button id="rcomp">📲 Compartilhar</button><a id="rbaixar" download="${nome}" href="${url}"><button>⬇️ Salvar</button></a></div>
       <div class="linha"><button id="rcont">✍️ Continuar na lousa</button><button id="rsair">Fechar</button></div>`;
     fim_.querySelectorAll('[data-som]').forEach(b => b.onclick = () => b.dataset.som !== modo && mostrar(b.dataset.som));
-    fim_.querySelector('#rdrive').onclick = () => mandarDrive(cru, `${base} - GRAVAÇÃO.${ext}`, rot ? rot.texto : `${q.titulo || 'Questão'}\n\nGABARITO:\n${q.gabarito || 'sem gabarito'}`);
+    fim_.querySelector('#rdrive').onclick = () => mandarDrive(cru, `${base} - GRAVAÇÃO.${ext}`, rot ? rot.texto : livre ? '' : `${q.titulo || 'Questão'}\n\nGABARITO:\n${q.gabarito || 'sem gabarito'}`);
     fim_.querySelector('#rcomp').onclick = async () => {
       const arq = new File([blob], nome, {type: blob.type});
       if (navigator.canShare && navigator.canShare({files: [arq]})) { try { await navigator.share({files: [arq], title: nome}); } catch {} }

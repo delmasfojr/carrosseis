@@ -619,6 +619,17 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
     <div id="rotconteudo"></div>
   </section>
 
+  <section class="tela" id="lousa" hidden>
+    <h2>Lousa <span>livre</span></h2>
+    <p class="dica">Você, a câmera e a lousa, sem questão nem roteiro. Fale do que quiser.</p>
+    <div class="seg" id="lformato"><button data-lf="pe">📱 Em pé (Reels)</button><button data-lf="deitado">🖥️ Deitado (YouTube)</button></div>
+    <label for="ltitulo">Título (opcional, só dá nome ao arquivo)</label>
+    <input type="text" id="ltitulo" maxlength="80" autocomplete="off" placeholder="Ex.: Dica de porcentagem">
+    <button id="labrir" class="principal">🎥✍️ Abrir câmera e lousa</button>
+    <h3 style="margin-top:22px">Minhas gravações</h3>
+    <div id="llista"></div>
+  </section>
+
   <section class="tela" id="gravar" hidden>
     <h2>Gravar <span>minha voz</span></h2>
     <div class="seg" id="gabas"><button data-ga="slides">📊 Aulas (slides)</button><button data-ga="questoes">🧩 Questões</button><button data-ga="app">🎬 Do app</button></div>
@@ -747,6 +758,7 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
 <script src="youtube.js"></script>
 <script src="gravador.js"></script>
 <script src="gravar.js"></script>
+<script src="lousa.js"></script>
 <script src="leitura.js"></script>
 <script src="rotina.js"></script>
 <script src="alimentos.js"></script>
