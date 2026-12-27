@@ -1,6 +1,650 @@
 {
-  "atualizado": "2026-12-25",
+  "atualizado": "2026-12-26",
   "macetes": [
+    {
+      "id": "mac36-tabuada-9-dedos",
+      "nivel": "basica",
+      "assunto": "Multiplicação",
+      "titulo": "A tabuada do 9 está nos seus dedos",
+      "gancho": "Esqueceu a tabuada do 9? Ela está na sua mão.",
+      "macete": ["Abra as duas mãos e conte os dedos da esquerda para a direita, de 1 a 10.", "Abaixe o dedo do número que multiplica o 9.", "Dedos antes dele são as dezenas; dedos depois dele são as unidades."],
+      "exemplos": [
+        {"conta": "9 × 7", "passos": "abaixa o 7º dedo → 6 antes e 3 depois → 63"},
+        {"conta": "9 × 4", "passos": "3 antes e 6 depois → 36"},
+        {"conta": "9 × 8", "passos": "7 antes e 2 depois → 72"}
+      ],
+      "porque": "9 × 7 = 70 − 7 = 63: a dezena perde 1 (vira 6) e a unidade é o que falta para 10 (3).",
+      "cuidado": "Só vale de 9 × 1 até 9 × 10. Conte sempre da esquerda para a direita, do seu ponto de vista.",
+      "blocos": [
+        ["Esqueceu a tabuada do 9? Ela está na sua mão."],
+        ["Abre as duas mãos. Quer 9 vezes 7? Abaixa o sétimo dedo."],
+        ["Antes dele tem 6 dedos. Depois dele tem 3.", "63!"],
+        ["Mais uma: 9 vezes 4. Abaixa o quarto dedo.", "3 de um lado, 6 do outro. 36."],
+        ["Por que funciona? 9 vezes 7 é 70 menos 7.", "A dezena perde 1, e a unidade é o que falta para 10."],
+        ["Agora você: 9 vezes 8. Faz na mão e comenta!", "E manda para uma criança que está aprendendo a tabuada."]
+      ]
+    },
+    {
+      "id": "mac50-pratica-leve-3-pague-2",
+      "nivel": "basica",
+      "assunto": "Na prática (dia a dia)",
+      "titulo": "Leve 3, pague 2: qual é o desconto de verdade?",
+      "gancho": "“Leve 3, pague 2” não é 50% de desconto. É quanto?",
+      "macete": ["Conte quantos saem de graça.", "Divida pelo total que você leva."],
+      "exemplos": [
+        {"conta": "Leve 3, pague 2", "passos": "1 grátis em 3 → 1 ÷ 3 ≈ 33%"},
+        {"conta": "Segunda unidade pela metade", "passos": "meio grátis em 2 → 0,5 ÷ 2 = 25%"},
+        {"conta": "Leve 4, pague 3", "passos": "1 grátis em 4 → 1 ÷ 4 = 25%"}
+      ],
+      "porque": "Desconto é a parte que você deixou de pagar, comparada com tudo o que levou.",
+      "cuidado": "O desconto só existe se você precisava de todas as unidades e se o preço de uma não subiu antes.",
+      "blocos": [
+        ["Leve 3, pague 2 não é 50% de desconto. É quanto?"],
+        ["Você leva 3 e 1 sai de graça.", "1 dividido por 3: 33%, mais ou menos."],
+        ["E a segunda unidade pela metade do preço?", "Parece 50%. Só que é meia unidade grátis em 2."],
+        ["Isso dá 25% de desconto."],
+        ["Macete: quanto sai de graça, dividido por quanto você leva."],
+        ["E leve 4, pague 3? Comenta a porcentagem!", "E manda para quem adora uma promoção."]
+      ]
+    },
+    {
+      "id": "mac45-fracao-borboleta",
+      "nivel": "basica",
+      "assunto": "Frações",
+      "titulo": "Somar frações pela borboleta",
+      "gancho": "Somar fração sem procurar MMC? Desenha uma borboleta.",
+      "macete": ["Multiplique em cruz: são as duas asas.", "Some as asas: esse é o número de cima.", "Multiplique os de baixo: esse é o número de baixo."],
+      "exemplos": [
+        {"conta": "2/3 + 1/5", "passos": "asas 10 e 3 → 13; embaixo 15 → 13/15"},
+        {"conta": "3/4 − 2/5", "passos": "asas 15 e 8 → 7; embaixo 20 → 7/20"},
+        {"conta": "1/2 + 1/3", "passos": "asas 3 e 2 → 5; embaixo 6 → 5/6"}
+      ],
+      "porque": "Você está pondo as duas frações no mesmo denominador, que é o produto dos dois.",
+      "cuidado": "Às vezes dá para simplificar no final. Na subtração, a ordem das asas importa: comece pelo numerador da primeira.",
+      "blocos": [
+        ["Somar fração sem procurar MMC? Desenha uma borboleta."],
+        ["2 terços mais 1 quinto. Multiplica em cruz.", "2 vezes 5, 10. 1 vezes 3, 3. São as asas."],
+        ["Soma as asas: 13. Esse vai em cima."],
+        ["Embaixo, multiplica os dois: 3 vezes 5, 15.", "Resposta: 13 quinze avos!"],
+        ["Funciona porque as duas ficam com o mesmo denominador.", "Só lembra de simplificar no final, se der."],
+        ["Sua vez: 1 meio mais 1 terço. Comenta!", "E salva para a próxima prova."]
+      ]
+    },
+    {
+      "id": "mac60-pratica-alcool-ou-gasolina",
+      "nivel": "basica",
+      "assunto": "Na prática (dia a dia)",
+      "titulo": "Álcool ou gasolina? A conta dos 70% de cabeça",
+      "gancho": "Gasolina a 6 reais, álcool a 4 e 10. Qual você põe?",
+      "macete": ["Ache 10% do preço da gasolina: ande a vírgula.", "Multiplique por 7: é o limite do álcool.", "Álcool abaixo do limite: compensa. Acima: gasolina."],
+      "exemplos": [
+        {"conta": "Gasolina R$ 6,00 e álcool R$ 4,10", "passos": "limite 7 × 0,60 = 4,20 → álcool"},
+        {"conta": "Gasolina R$ 5,80 e álcool R$ 4,30", "passos": "limite 7 × 0,58 = 4,06 → gasolina"},
+        {"conta": "Gasolina R$ 6,20 e álcool R$ 4,20", "passos": "limite 7 × 0,62 = 4,34 → álcool"}
+      ],
+      "porque": "Em média, com álcool o carro anda cerca de 70% do que anda com gasolina, por litro.",
+      "cuidado": "70% é uma média e muda de carro para carro. Se você souber o consumo do seu, use o dele.",
+      "blocos": [
+        ["Gasolina a 6 reais, álcool a 4 e 10. Qual você põe?"],
+        ["Com álcool, o carro costuma andar uns 70% do que anda com gasolina."],
+        ["Então acha 70% de 6. 10% é 60 centavos. Vezes 7, 4 e 20."],
+        ["O álcool está 4 e 10, abaixo do limite. Vai de álcool!"],
+        ["Se passar do limite, gasolina. E 70% é uma média: muda de carro para carro."],
+        ["Gasolina a 6 e 20, álcool a 4 e 20. Qual você põe? Comenta!", "E manda para quem vai abastecer hoje."]
+      ]
+    },
+    {
+      "id": "mac39-tirar-de-1000",
+      "nivel": "basica",
+      "assunto": "Subtração",
+      "titulo": "1000 menos qualquer número, sem “pedir emprestado”",
+      "gancho": "1000 menos 647 sem pedir emprestado.",
+      "macete": ["Vá da esquerda para a direita.", "Cada algarismo: veja quanto falta para 9.", "No último: veja quanto falta para 10."],
+      "exemplos": [
+        {"conta": "1000 − 647", "passos": "faltam 3, 5 e 3 → 353"},
+        {"conta": "1000 − 382", "passos": "faltam 6, 1 e 8 → 618"},
+        {"conta": "100 − 37", "passos": "faltam 6 e 3 → 63"}
+      ],
+      "porque": "1000 é 999 + 1. Tirar de 999 nunca pede emprestado, e o 1 que sobra entra no último algarismo.",
+      "cuidado": "Se o número termina em zero, o “falta para 10” vai no último algarismo que não é zero: 1000 − 640 = 360.",
+      "blocos": [
+        ["1000 menos 647 sem pedir emprestado."],
+        ["Vai da esquerda para a direita.", "6 para 9, faltam 3. 4 para 9, faltam 5."],
+        ["O último é diferente: falta para 10.", "7 para 10, 3. Resposta: 353!"],
+        ["Por que funciona? 1000 é 999 mais 1.", "Tirando de 999, ninguém pede emprestado. O 1 que sobrou entra no final."],
+        ["Serve para troco de 100 também: 100 menos 37.", "3 para 9, 6. 7 para 10, 3. Dá 63."],
+        ["Quanto é 1000 menos 382? Comenta!", "E segue o Delmão Simplifica, que tem mais."]
+      ]
+    },
+    {
+      "id": "mac51-pratica-dez-por-cento-da-conta",
+      "nivel": "basica",
+      "assunto": "Na prática (dia a dia)",
+      "titulo": "Os 10% do garçom sem calculadora",
+      "gancho": "A conta deu 86 reais. Quanto fica com os 10%?",
+      "macete": ["10%: ande a vírgula uma casa para a esquerda.", "Some com a conta.", "Para dividir por 4, faça metade da metade."],
+      "exemplos": [
+        {"conta": "R$ 86", "passos": "10% = 8,60 → R$ 94,60"},
+        {"conta": "R$ 64 para 4 pessoas", "passos": "64 + 6,40 = 70,40 → metade 35,20 → metade 17,60"},
+        {"conta": "R$ 120", "passos": "120 + 12 = R$ 132"}
+      ],
+      "porque": "10% é uma décima parte, e dividir por 10 é só andar a vírgula.",
+      "cuidado": "Os 10% são opcionais. Confira também se eles já não vieram somados na conta.",
+      "blocos": [
+        ["A conta deu 86 reais. Quanto fica com os 10%?"],
+        ["Anda a vírgula uma casa: 8 reais e 60.", "Soma: 94 e 60. Pronto!"],
+        ["Agora 64 reais para dividir em 4 amigos, com os 10%."],
+        ["10% é 6 e 40. Total, 70 e 40.", "Para dividir por 4, metade da metade: 35 e 20, depois 17 e 60."],
+        ["17 reais e 60 para cada um, sem pegar o celular."],
+        ["A conta deu 120. Quanto fica com os 10%? Comenta!", "E marca o amigo que sempre faz essa conta errada."]
+      ]
+    },
+    {
+      "id": "mac43-divisivel-por-4",
+      "nivel": "basica",
+      "assunto": "Divisibilidade",
+      "titulo": "Divide por 4? Olhe só os dois últimos algarismos",
+      "gancho": "O número 1.316 divide por 4? Você só precisa olhar o final.",
+      "macete": ["Esqueça o começo do número.", "Olhe só os dois últimos algarismos.", "Se eles formam um múltiplo de 4, o número todo divide por 4."],
+      "exemplos": [
+        {"conta": "1.316", "passos": "16 divide por 4 → sim"},
+        {"conta": "2.722", "passos": "22 não divide por 4 → não"},
+        {"conta": "573.948", "passos": "48 divide por 4 → sim"}
+      ],
+      "porque": "100 é múltiplo de 4, então as centenas inteiras sempre dividem. Só os dois últimos algarismos decidem.",
+      "cuidado": "Terminar em número par não basta: 2.722 é par e não divide por 4.",
+      "blocos": [
+        ["O número 1.316 divide por 4? Você só precisa olhar o final."],
+        ["Tapa o começo. Sobrou o 16.", "16 divide por 4? Divide. Então o número todo divide!"],
+        ["E 2.722? Sobrou 22. Não divide.", "É par, e mesmo assim não vai."],
+        ["Por que funciona? Porque 100 divide por 4.", "Então toda centena já está garantida."],
+        ["Pode ser um número gigante: 573.948.", "Divide por 4 ou não? Comenta sim ou não!"],
+        ["E segue o Delmão Simplifica, que tem mais."]
+      ]
+    },
+    {
+      "id": "mac56-pratica-preco-com-99",
+      "nivel": "basica",
+      "assunto": "Na prática (dia a dia)",
+      "titulo": "Preço que termina em ,99 ou ,90: arredonde e devolva",
+      "gancho": "3 camisetas de 39 e 99. Quanto dá, exato?",
+      "macete": ["Arredonde o preço para cima.", "Multiplique.", "Devolva os centavos que você somou a mais, um para cada peça."],
+      "exemplos": [
+        {"conta": "3 × R$ 39,99", "passos": "3 × 40 = 120 → tira 3 centavos → R$ 119,97"},
+        {"conta": "4 × R$ 19,90", "passos": "4 × 20 = 80 → tira 40 centavos → R$ 79,60"},
+        {"conta": "6 × R$ 9,90", "passos": "6 × 10 = 60 → tira 60 centavos → R$ 59,40"}
+      ],
+      "porque": "É a distributiva: 3 × (40 − 0,01) = 120 − 0,03.",
+      "cuidado": "Devolva os centavos de todas as peças, não de uma só.",
+      "blocos": [
+        ["3 camisetas de 39 e 99. Quanto dá, exato?"],
+        ["Finge que é 40. 3 vezes 40, 120."],
+        ["Você colocou 1 centavo a mais em cada uma.", "Devolve 3 centavos: 119 e 97!"],
+        ["Com 90 é igual. 4 caixas de 19 e 90.", "4 vezes 20, 80. Devolve 40 centavos: 79 e 60."],
+        ["Arredonda, multiplica e devolve."],
+        ["Agora você: 6 vezes 9 e 90. Comenta!", "E segue o Delmão Simplifica, que tem mais."]
+      ]
+    },
+    {
+      "id": "mac40-dobra-e-metade",
+      "nivel": "basica",
+      "assunto": "Multiplicação",
+      "titulo": "Dobra um, corta o outro pela metade",
+      "gancho": "35 vezes 16 parece chato? Deixa a conta fácil antes de fazer.",
+      "macete": ["Dobre um dos números.", "Divida o outro por 2.", "Repita até a conta ficar fácil."],
+      "exemplos": [
+        {"conta": "35 × 16", "passos": "70 × 8 = 560"},
+        {"conta": "25 × 44", "passos": "50 × 22 → 100 × 11 = 1100"},
+        {"conta": "15 × 18", "passos": "30 × 9 = 270"}
+      ],
+      "porque": "Multiplicar por 2 e dividir por 2 se cancelam, então o produto não muda.",
+      "cuidado": "Só vale na multiplicação. Na divisão, os dois números precisam dobrar juntos.",
+      "blocos": [
+        ["35 vezes 16 parece chato? Deixa a conta fácil antes de fazer."],
+        ["Dobra o 35: 70. Corta o 16 pela metade: 8."],
+        ["Virou 70 vezes 8. 560!"],
+        ["Por que pode? Você multiplicou por 2 de um lado e dividiu por 2 do outro.", "Não mudou nada."],
+        ["Dá para repetir. 25 vezes 44 vira 50 vezes 22, que vira 100 vezes 11.", "1100. De cabeça!"],
+        ["Sua vez: 15 vezes 18. Comenta!", "E segue o Delmão Simplifica, que tem mais macete desse."]
+      ]
+    },
+    {
+      "id": "mac57-pratica-qual-embalagem",
+      "nivel": "basica",
+      "assunto": "Na prática (dia a dia)",
+      "titulo": "Qual embalagem compensa? Iguale a quantidade",
+      "gancho": "Café de 250 gramas por 10 reais ou de 500 por 18?",
+      "macete": ["Escolha uma quantidade que sirva para as duas embalagens.", "Calcule quanto cada uma custaria nessa quantidade.", "A mais barata vence."],
+      "exemplos": [
+        {"conta": "250 g por R$ 10 ou 500 g por R$ 18", "passos": "em 500 g: R$ 20 contra R$ 18 → a de 500 g compensa"},
+        {"conta": "2 kg por R$ 14 ou 3 kg por R$ 20", "passos": "em 6 kg: 3 × 14 = R$ 42 contra 2 × 20 = R$ 40 → a de 3 kg compensa"},
+        {"conta": "1 L por R$ 8 ou 1,5 L por R$ 11", "passos": "em 3 L: 3 × 8 = R$ 24 contra 2 × 11 = R$ 22 → a de 1,5 L compensa"}
+      ],
+      "porque": "Preço só se compara quando a quantidade é a mesma.",
+      "cuidado": "Nem sempre a maior é a mais barata: faça a conta. E só compensa se você for usar tudo.",
+      "blocos": [
+        ["Café de 250 gramas por 10 reais ou de 500 por 18?"],
+        ["Iguala a quantidade. Dois de 250 dão 500 gramas e custam 20.", "O outro custa 18. O grande compensa!"],
+        ["E sabão: 2 quilos por 14 ou 3 quilos por 20?"],
+        ["Iguala em 6 quilos. 3 pacotes de 14, 42.", "2 pacotes de 20, 40. O de 3 quilos vence."],
+        ["Nem sempre o maior é mais barato, então faz a conta."],
+        ["Suco: 1 litro por 8 ou 1 litro e meio por 11? Comenta qual você leva!", "E manda para quem faz o mercado da casa."]
+      ]
+    },
+    {
+      "id": "mac48-quadrado-perto-de-50",
+      "nivel": "basica",
+      "assunto": "Potenciação",
+      "titulo": "Quadrado de número perto de 50",
+      "gancho": "52 ao quadrado de cabeça. Parte do 25.",
+      "macete": ["Veja a distância até 50.", "Começo: 25 mais a distância (ou menos, se for menor que 50).", "Final: a distância ao quadrado, com dois algarismos."],
+      "exemplos": [
+        {"conta": "52²", "passos": "25 + 2 = 27 e 2² = 04 → 2704"},
+        {"conta": "47²", "passos": "25 − 3 = 22 e 3² = 09 → 2209"},
+        {"conta": "56²", "passos": "25 + 6 = 31 e 6² = 36 → 3136"}
+      ],
+      "porque": "(50 + d)² = 2500 + 100d + d² = 100 × (25 + d) + d².",
+      "cuidado": "O final ocupa duas casas: 4 vira 04. Se a distância for 10 ou mais, o quadrado passa de 99 e tem vai um.",
+      "blocos": [
+        ["52 ao quadrado de cabeça. Parte do 25."],
+        ["O 52 passa 2 do 50. Então 25 mais 2, 27. Esse é o começo."],
+        ["O final é 2 vezes 2, 4. Escreve zero 4.", "2704!"],
+        ["E abaixo de 50? Diminui. 47 está 3 antes.", "25 menos 3, 22. 3 vezes 3, zero 9. Dá 2209."],
+        ["Por que 25? Porque 50 vezes 50 é 2500.", "Você só ajusta a partir daí."],
+        ["Faz o 56 ao quadrado e comenta!", "E segue o Delmão Simplifica, que amanhã tem outro."]
+      ]
+    },
+    {
+      "id": "mac63-pratica-promocao-falsa",
+      "nivel": "basica",
+      "assunto": "Na prática (dia a dia)",
+      "titulo": "Subiu 50% e deu 30% de desconto: ficou mais barato?",
+      "gancho": "A loja subiu 50% e depois deu 30% de desconto. Você ganhou?",
+      "macete": ["Comece com R$ 100.", "Aplique o aumento e depois o desconto sobre o preço novo.", "Compare com 100."],
+      "exemplos": [
+        {"conta": "Sobe 50%, desconta 30%", "passos": "100 → 150 → tira 45 → R$ 105 (5% mais caro)"},
+        {"conta": "Sobe 20%, desconta 20%", "passos": "100 → 120 → tira 24 → R$ 96 (4% mais barato)"},
+        {"conta": "Sobe 25%, desconta 20%", "passos": "100 → 125 → tira 25 → R$ 100 (igual)"}
+      ],
+      "porque": "O desconto é calculado sobre o preço já aumentado, então as porcentagens não se somam nem se cancelam direto.",
+      "cuidado": "Nunca faça 50 − 30 = 20. Cada porcentagem é de um valor diferente.",
+      "blocos": [
+        ["A loja subiu 50% e depois deu 30% de desconto. Você ganhou?"],
+        ["Testa com 100 reais. Subiu 50%: 150."],
+        ["30% de 150 é 45. 150 menos 45, 105.", "Com desconto e tudo, ficou mais caro!"],
+        ["O desconto é em cima do preço novo.", "Por isso não dá para fazer 50 menos 30."],
+        ["Na dúvida, sempre testa com 100."],
+        ["Subiu 25% e deu 20% de desconto. Ficou mais caro, mais barato ou igual? Comenta!", "E manda para quem ama uma liquidação."]
+      ]
+    },
+    {
+      "id": "mac46-fracao-de-um-numero",
+      "nivel": "basica",
+      "assunto": "Frações",
+      "titulo": "Fração de um número: divide pelo de baixo, multiplica pelo de cima",
+      "gancho": "Quanto é 3 quartos de 60? Tem gente que trava aqui.",
+      "macete": ["Divida o número pelo de baixo.", "Multiplique o resultado pelo de cima."],
+      "exemplos": [
+        {"conta": "3/4 de 60", "passos": "60 ÷ 4 = 15 → 15 × 3 = 45"},
+        {"conta": "2/5 de 35", "passos": "35 ÷ 5 = 7 → 7 × 2 = 14"},
+        {"conta": "5/8 de 40", "passos": "40 ÷ 8 = 5 → 5 × 5 = 25"}
+      ],
+      "porque": "O de baixo diz em quantas partes iguais você corta; o de cima diz quantas partes você pega.",
+      "cuidado": "Se a divisão não der exata, multiplique primeiro e divida depois: o resultado é o mesmo.",
+      "blocos": [
+        ["Quanto é 3 quartos de 60? Tem gente que trava aqui."],
+        ["Pensa numa pizza. O 4 de baixo manda cortar em 4 partes.", "60 dividido por 4, 15."],
+        ["O 3 de cima manda pegar 3 partes.", "3 vezes 15, 45. Pronto!"],
+        ["Outra: 2 quintos de 35.", "35 dividido por 5, 7. Vezes 2, 14."],
+        ["Grava assim: o de baixo corta, o de cima pega."],
+        ["Quanto é 5 oitavos de 40? Comenta!", "E segue o Delmão Simplifica, que tem mais."]
+      ]
+    },
+    {
+      "id": "mac52-pratica-desconto-na-etiqueta",
+      "nivel": "basica",
+      "assunto": "Na prática (dia a dia)",
+      "titulo": "35% de desconto: calcule direto o que você paga",
+      "gancho": "Tênis de 80 reais com 35% de desconto. Quanto você paga?",
+      "macete": ["Faça 100% menos o desconto: é a parte que você paga.", "Ache 10% do preço.", "Monte a parte que você paga com pedaços de 10% e 5%."],
+      "exemplos": [
+        {"conta": "R$ 80 com 35% de desconto", "passos": "paga 65% → 10% = 8 → 60% = 48 e 5% = 4 → R$ 52"},
+        {"conta": "R$ 250 com 15% de desconto", "passos": "paga 85% → 80% = 200 e 5% = 12,50 → R$ 212,50"},
+        {"conta": "R$ 120 com 40% de desconto", "passos": "paga 60% → 6 × 12 = R$ 72"}
+      ],
+      "porque": "O preço inteiro é 100%. Se saem 35%, ficam 65%, e você pula a subtração do final.",
+      "cuidado": "Calcular 35% dá o desconto, não o preço final.",
+      "blocos": [
+        ["Tênis de 80 reais com 35% de desconto. Quanto você paga?"],
+        ["Não calcula o desconto. Calcula o que sobra.", "Tirou 35%, você paga 65%."],
+        ["10% de 80 é 8. Então 60% é 48."],
+        ["5% é a metade de 10%: 4.", "48 mais 4, 52 reais!"],
+        ["Você já sai com o preço final, sem subtrair nada."],
+        ["E 120 reais com 40% de desconto? Comenta quanto paga!", "E segue o Delmão Simplifica, que tem mais."]
+      ]
+    },
+    {
+      "id": "mac37-vezes-15",
+      "nivel": "basica",
+      "assunto": "Multiplicação",
+      "titulo": "Vezes 15: faz vezes 10 e soma a metade",
+      "gancho": "24 vezes 15 de cabeça? Duas continhas e acabou.",
+      "macete": ["Multiplique por 10.", "Ache a metade desse resultado.", "Some os dois."],
+      "exemplos": [
+        {"conta": "24 × 15", "passos": "240 + 120 = 360"},
+        {"conta": "46 × 15", "passos": "460 + 230 = 690"},
+        {"conta": "18 × 15", "passos": "180 + 90 = 270"}
+      ],
+      "porque": "15 é 10 + 5, e vezes 5 é a metade de vezes 10.",
+      "cuidado": "A metade é do resultado de vezes 10, não do número original.",
+      "blocos": [
+        ["24 vezes 15 de cabeça? Duas continhas e acabou."],
+        ["Primeiro, vezes 10: 240."],
+        ["Agora soma a metade disso: 120.", "240 mais 120, 360. Pronto!"],
+        ["Por que funciona? 15 é 10 mais 5.", "E vezes 5 é sempre a metade de vezes 10."],
+        ["Outra: 46 vezes 15.", "460, mais a metade, 230. Dá 690."],
+        ["Sua vez: 18 vezes 15. Comenta o resultado!", "E segue o Delmão Simplifica, que amanhã tem mais."]
+      ]
+    },
+    {
+      "id": "mac58-pratica-receita",
+      "nivel": "basica",
+      "assunto": "Na prática (dia a dia)",
+      "titulo": "Receita para 4, mas vêm 6: ache quanto vai para 1",
+      "gancho": "A receita é para 4 pessoas e vêm 6. E agora?",
+      "macete": ["Divida pelo número de pessoas da receita: é a parte de 1.", "Multiplique pelo número de pessoas que vêm."],
+      "exemplos": [
+        {"conta": "300 g para 4 → para 6", "passos": "300 ÷ 4 = 75 → 75 × 6 = 450 g"},
+        {"conta": "2 ovos para 4 → para 10", "passos": "meio ovo por pessoa → 0,5 × 10 = 5 ovos"},
+        {"conta": "900 ml para 6 → para 8", "passos": "900 ÷ 6 = 150 → 150 × 8 = 1200 ml"}
+      ],
+      "porque": "A quantidade cresce junto com as pessoas: o que vai para cada uma não muda.",
+      "cuidado": "Tempo de forno não entra nessa conta: receita dobrada não assa no dobro do tempo.",
+      "blocos": [
+        ["A receita é para 4 pessoas e vêm 6. E agora?"],
+        ["Pede 300 gramas de farinha. Acha a parte de 1 pessoa.", "300 dividido por 4, 75 gramas."],
+        ["São 6 pessoas: 6 vezes 75, 450 gramas. Pronto!"],
+        ["E os ovos? São 2 para 4 pessoas: meio ovo para cada.", "Para 10 pessoas, 5 ovos."],
+        ["Só não faz isso com o tempo de forno!", "Dobrar a receita não dobra o tempo."],
+        ["900 ml de leite para 6 pessoas. E para 8? Comenta!", "E manda para quem cozinha na sua casa."]
+      ]
+    },
+    {
+      "id": "mac44-divisivel-por-6",
+      "nivel": "basica",
+      "assunto": "Divisibilidade",
+      "titulo": "Divide por 6? São só duas perguntas",
+      "gancho": "Duas perguntas e você sabe se um número divide por 6.",
+      "macete": ["É par?", "A soma dos algarismos divide por 3?", "Dois “sim”: divide por 6. Um “não”: não divide."],
+      "exemplos": [
+        {"conta": "138", "passos": "par; 1 + 3 + 8 = 12 → divide"},
+        {"conta": "124", "passos": "par; 1 + 2 + 4 = 7 → não divide"},
+        {"conta": "135", "passos": "ímpar → não divide"}
+      ],
+      "porque": "6 = 2 × 3, e 2 e 3 não têm fator em comum. Quem divide pelos dois divide por 6.",
+      "cuidado": "Precisa passar nos dois testes. Só par ou só múltiplo de 3 não basta.",
+      "blocos": [
+        ["Duas perguntas e você sabe se um número divide por 6."],
+        ["Pega o 138. Primeira: é par? É."],
+        ["Segunda: a soma divide por 3?", "1 mais 3 mais 8, 12. Divide!"],
+        ["Dois sins: 138 divide por 6. Dá 23."],
+        ["Já o 124 é par, só que a soma dá 7.", "7 não divide por 3. Então não vai."],
+        ["E 135, divide por 6? Comenta sim ou não, e por quê.", "E segue o Delmão Simplifica, que tem mais."]
+      ]
+    },
+    {
+      "id": "mac54-pratica-vezes-11",
+      "nivel": "basica",
+      "assunto": "Na prática (dia a dia)",
+      "titulo": "11 ingressos de R$ 36: abre e soma no meio",
+      "gancho": "11 ingressos de 36 reais. Quanto deu?",
+      "macete": ["Separe os algarismos.", "No meio, ponha a soma dos vizinhos.", "Com 3 algarismos são duas somas no meio."],
+      "exemplos": [
+        {"conta": "11 × R$ 36", "passos": "3 | 3+6 | 6 → R$ 396"},
+        {"conta": "11 × R$ 243", "passos": "2 | 2+4 | 4+3 | 3 → R$ 2.673"},
+        {"conta": "11 × R$ 58", "passos": "5 | 13 | 8 → vai um → R$ 638"}
+      ],
+      "porque": "11 vezes é 10 vezes mais 1 vez: 360 + 36.",
+      "cuidado": "Se a soma passar de 9, o “vai um” sobe para o algarismo da esquerda.",
+      "blocos": [
+        ["11 ingressos de 36 reais. Quanto deu?"],
+        ["Abre o 36. No meio, 3 mais 6, 9.", "396 reais!"],
+        ["E se for 11 diárias de 243 reais?", "Abre do mesmo jeito."],
+        ["Fica o 2. Depois 2 mais 4, 6. Depois 4 mais 3, 7. Fica o 3.", "2.673 reais. De cabeça!"],
+        ["Agora um com pegadinha: 11 camisas de 58 reais.", "5 mais 8 passa de 9, então tem vai um."],
+        ["Quanto deu? Comenta!", "E segue o Delmão Simplifica, que tem mais."]
+      ]
+    },
+    {
+      "id": "mac41-vizinhos-do-meio",
+      "nivel": "basica",
+      "assunto": "Multiplicação",
+      "titulo": "19 × 21: use o número do meio",
+      "gancho": "19 vezes 21 em 3 segundos.",
+      "macete": ["Ache o número que fica bem no meio dos dois.", "Eleve o do meio ao quadrado.", "Tire o quadrado da distância até o meio."],
+      "exemplos": [
+        {"conta": "19 × 21", "passos": "meio 20, distância 1 → 400 − 1 = 399"},
+        {"conta": "28 × 32", "passos": "meio 30, distância 2 → 900 − 4 = 896"},
+        {"conta": "47 × 53", "passos": "meio 50, distância 3 → 2500 − 9 = 2491"}
+      ],
+      "porque": "É o produto notável (a − b)(a + b) = a² − b².",
+      "cuidado": "Os dois números têm de estar à mesma distância do meio, e a distância também vai ao quadrado.",
+      "blocos": [
+        ["19 vezes 21 em 3 segundos."],
+        ["Quem está bem no meio dos dois? O 20.", "20 vezes 20, 400."],
+        ["A distância até o meio é 1. Tira 1 vezes 1.", "399. Acabou!"],
+        ["Outra: 28 vezes 32. O meio é 30: 900.", "A distância é 2. Tira 2 vezes 2, que é 4. Dá 896."],
+        ["Isso é produto notável, aquele da escola: soma vezes diferença.", "Era para isso que servia!"],
+        ["Agora você: 47 vezes 53. Comenta!", "E segue o Delmão Simplifica, que tem mais."]
+      ]
+    },
+    {
+      "id": "mac59-pratica-desafio-52-semanas",
+      "nivel": "basica",
+      "assunto": "Na prática (dia a dia)",
+      "titulo": "Guardar R$ 1, R$ 2, R$ 3… quanto dá em 52 semanas?",
+      "gancho": "1 real na primeira semana, 2 na segunda, 3 na terceira. Quanto dá em um ano?",
+      "macete": ["Some o primeiro com o último.", "Multiplique pela quantidade de parcelas.", "Divida por 2."],
+      "exemplos": [
+        {"conta": "52 semanas", "passos": "(1 + 52) × 52 ÷ 2 = 53 × 26 = R$ 1.378"},
+        {"conta": "Por dia, durante 365 dias", "passos": "366 × 365 ÷ 2 = 183 × 365 = R$ 66.795"},
+        {"conta": "Por dia, durante 30 dias", "passos": "31 × 30 ÷ 2 = 31 × 15 = R$ 465"}
+      ],
+      "porque": "Primeiro com último dá 53, segundo com penúltimo também. São 26 pares iguais.",
+      "cuidado": "O valor aumenta toda semana: na última você guarda R$ 52. A conta não inclui rendimento.",
+      "blocos": [
+        ["1 real na primeira semana, 2 na segunda, 3 na terceira. Quanto dá em um ano?"],
+        ["Não soma tudo. Junta as pontas: 1 mais 52, 53.", "2 mais 51, 53 de novo."],
+        ["São 26 pares de 53.", "1.378 reais!"],
+        ["Agora a loucura: se fosse por dia, até o dia 365?", "Daria 66.795 reais. Só que no último dia você guarda 365."],
+        ["Quem fez essa conta famosa das pontas foi o Gauss, segundo a história, ainda criança."],
+        ["E por dia, só durante 30 dias? Comenta quanto dá!", "E segue o Delmão Simplifica, que tem mais."]
+      ]
+    },
+    {
+      "id": "mac47-dividir-fracoes",
+      "nivel": "basica",
+      "assunto": "Frações",
+      "titulo": "Dividir fração: repete a primeira e vira a segunda",
+      "gancho": "Meio dividido por 1 quarto dá 2. Como assim, aumentou?",
+      "macete": ["Repita a primeira fração.", "Troque a divisão por multiplicação.", "Vire a segunda fração de cabeça para baixo e multiplique."],
+      "exemplos": [
+        {"conta": "1/2 ÷ 1/4", "passos": "1/2 × 4/1 = 4/2 = 2"},
+        {"conta": "2/3 ÷ 4/5", "passos": "2/3 × 5/4 = 10/12 = 5/6"},
+        {"conta": "3/4 ÷ 1/8", "passos": "3/4 × 8/1 = 24/4 = 6"}
+      ],
+      "porque": "Dividir é perguntar quantas vezes cabe. Em meia pizza cabem 2 pedaços de 1/4.",
+      "cuidado": "Só a segunda fração vira. A primeira fica como está.",
+      "blocos": [
+        ["Meio dividido por 1 quarto dá 2. Como assim, aumentou?"],
+        ["Pensa em meia pizza. Quantos pedaços de 1 quarto cabem nela?", "Cabem 2!"],
+        ["Na conta: repete a primeira e vira a segunda.", "1 meio vezes 4. Dá 4 sobre 2, que é 2."],
+        ["Outra: 2 terços dividido por 4 quintos.", "2 terços vezes 5 quartos. 10 sobre 12, que simplifica para 5 sextos."],
+        ["Cuidado: só a segunda vira. A primeira ninguém mexe."],
+        ["Agora você: 3 quartos dividido por 1 oitavo. Comenta!", "E segue o Delmão Simplifica, que tem mais."]
+      ]
+    },
+    {
+      "id": "mac53-pratica-troca-da-porcentagem",
+      "nivel": "basica",
+      "assunto": "Na prática (dia a dia)",
+      "titulo": "24% de 50 na hora: troque os números de lugar",
+      "gancho": "24% de 50. Não faz essa conta. Troca!",
+      "macete": ["Troque os números: a% de b = b% de a.", "Procure o lado que vira 50%, 25% ou 75%.", "50% é a metade, 25% é a metade da metade, 75% é tirar um quarto."],
+      "exemplos": [
+        {"conta": "24% de 50", "passos": "50% de 24 = 12"},
+        {"conta": "36% de 25", "passos": "25% de 36 = 9"},
+        {"conta": "12% de 75", "passos": "75% de 12 = 12 − 3 = 9"}
+      ],
+      "porque": "Os dois são o mesmo produto dividido por 100: 24 × 50 ÷ 100.",
+      "cuidado": "A troca vale sempre, mas só ajuda quando um dos números é uma porcentagem fácil.",
+      "blocos": [
+        ["24% de 50. Não faz essa conta. Troca!"],
+        ["24% de 50 é igual a 50% de 24.", "Metade de 24: 12. Acabou!"],
+        ["Um produto de 25 reais subiu 36%. Quanto aumentou?"],
+        ["Troca: 25% de 36. Metade é 18, metade de novo, 9.", "Subiu 9 reais."],
+        ["Pode trocar porque é a mesma multiplicação, dividida por 100."],
+        ["Agora 12% de 75. Troca e comenta!", "E salva, que esse você usa toda semana."]
+      ]
+    },
+    {
+      "id": "mac38-dividir-por-5",
+      "nivel": "basica",
+      "assunto": "Divisão",
+      "titulo": "Dividir por 5 sem armar a conta: dobra e anda a vírgula",
+      "gancho": "130 dividido por 5 sem armar conta. Olha isso.",
+      "macete": ["Dobre o número.", "Divida por 10: ande a vírgula uma casa para a esquerda."],
+      "exemplos": [
+        {"conta": "130 ÷ 5", "passos": "dobro 260 → 26"},
+        {"conta": "43 ÷ 5", "passos": "dobro 86 → 8,6"},
+        {"conta": "85 ÷ 5", "passos": "dobro 170 → 17"}
+      ],
+      "porque": "Dividir por 5 é o mesmo que multiplicar por 2 e dividir por 10, porque 2/10 = 1/5.",
+      "cuidado": "Se o dobro não termina em zero, a resposta tem vírgula: 86 vira 8,6.",
+      "blocos": [
+        ["130 dividido por 5 sem armar conta. Olha isso."],
+        ["Dobra o número: 260."],
+        ["Agora divide por 10: corta o zero.", "26. Só isso!"],
+        ["Funciona até quando não dá exato.", "43 dividido por 5: o dobro é 86. Anda a vírgula: 8 vírgula 6."],
+        ["Por quê? Dividir por 5 é multiplicar por 2 e dividir por 10.", "2 décimos é igual a 1 quinto."],
+        ["Testa aí: 85 dividido por 5. Comenta!", "E salva para não esquecer."]
+      ]
+    },
+    {
+      "id": "mac61-pratica-piso-do-quarto",
+      "nivel": "basica",
+      "assunto": "Na prática (dia a dia)",
+      "titulo": "Quarto de 3,5 m por 3,5 m: quanto piso comprar?",
+      "gancho": "Quarto de 3 e meio por 3 e meio. Quantos metros quadrados?",
+      "macete": ["Esqueça a vírgula por um instante: 35 × 35.", "Multiplique o algarismo da frente pelo seguinte e ponha 25 no final.", "Devolva a vírgula: duas casas."],
+      "exemplos": [
+        {"conta": "3,5 m × 3,5 m", "passos": "3 × 4 = 12 → 1225 → 12,25 m²"},
+        {"conta": "Terreno de 25 m × 25 m", "passos": "2 × 3 = 6 → 625 m²"},
+        {"conta": "4,5 m × 4,5 m", "passos": "4 × 5 = 20 → 2025 → 20,25 m²"}
+      ],
+      "porque": "(10a + 5)² = 100 × a × (a + 1) + 25. Por isso o final é sempre 25.",
+      "cuidado": "Só vale quando os dois lados são iguais e terminam em 5. Na obra, compre um pouco a mais por causa dos recortes.",
+      "blocos": [
+        ["Quarto de 3 e meio por 3 e meio. Quantos metros quadrados?"],
+        ["3 vezes o próximo, 4: 12.", "E no final, sempre 25."],
+        ["12 vírgula 25 metros quadrados. Sem armar conta!"],
+        ["Terreno de 25 por 25?", "2 vezes 3, 6. Põe o 25: 625 metros quadrados."],
+        ["Vale quando os dois lados são iguais e terminam em 5.", "E compra piso a mais, que sempre tem recorte."],
+        ["Sala de 4 e meio por 4 e meio. Comenta a área!", "E manda para quem está reformando."]
+      ]
+    },
+    {
+      "id": "mac42-unidades-somam-10",
+      "nivel": "basica",
+      "assunto": "Multiplicação",
+      "titulo": "43 × 47: mesma dezena e unidades que somam 10",
+      "gancho": "43 vezes 47 dá 2021. Eu fiz sem armar conta.",
+      "macete": ["Confira: a dezena é igual e as unidades somam 10.", "Multiplique a dezena pela seguinte: esse é o começo.", "Multiplique as unidades: esse é o final, com dois algarismos."],
+      "exemplos": [
+        {"conta": "43 × 47", "passos": "4 × 5 = 20 e 3 × 7 = 21 → 2021"},
+        {"conta": "62 × 68", "passos": "6 × 7 = 42 e 2 × 8 = 16 → 4216"},
+        {"conta": "81 × 89", "passos": "8 × 9 = 72 e 1 × 9 = 09 → 7209"}
+      ],
+      "porque": "(40 + 3)(40 + 7) = 40² + 40 × 10 + 21 = 40 × 50 + 21. Como 3 + 7 = 10, aparece a dezena seguinte.",
+      "cuidado": "Só funciona com a mesma dezena e unidades somando 10. O final sempre ocupa duas casas: 9 vira 09.",
+      "blocos": [
+        ["43 vezes 47 dá 2021. Eu fiz sem armar conta."],
+        ["Repara: os dois começam com 4, e 3 mais 7 dá 10.", "Quando isso acontece, tem atalho."],
+        ["4 vezes o próximo, 5: 20.", "3 vezes 7: 21. Junta: 2021!"],
+        ["Mais uma: 62 vezes 68.", "6 vezes 7, 42. 2 vezes 8, 16. Dá 4216."],
+        ["Cuidado: o final sempre tem duas casas.", "Se der 9, você escreve zero 9."],
+        ["Com esse aviso, faz 81 vezes 89. Comenta!", "E segue o Delmão Simplifica, que amanhã tem outro."]
+      ]
+    },
+    {
+      "id": "mac55-pratica-cinco-marmitas",
+      "nivel": "basica",
+      "assunto": "Na prática (dia a dia)",
+      "titulo": "5 marmitas de R$ 18: metade e um zero",
+      "gancho": "5 marmitas de 18 reais. Responde antes de mim!",
+      "macete": ["Multiplique por 10.", "Tire a metade."],
+      "exemplos": [
+        {"conta": "5 × R$ 18", "passos": "180 → metade → R$ 90"},
+        {"conta": "5 × R$ 14,60", "passos": "146 → metade → R$ 73"},
+        {"conta": "5 × R$ 27", "passos": "270 → metade → R$ 135"}
+      ],
+      "porque": "5 é a metade de 10, então 5 vezes é a metade de 10 vezes.",
+      "cuidado": "Com centavos, primeiro ande a vírgula: 14,60 × 10 = 146.",
+      "blocos": [
+        ["5 marmitas de 18 reais. Responde antes de mim!"],
+        ["10 marmitas seriam 180.", "5 é a metade: 90 reais."],
+        ["Com centavos também vai. 5 cafés de 14 reais e 60."],
+        ["Vezes 10, 146. Metade, 73 reais!"],
+        ["Pensa sempre em 10 e corta no meio.", "5 é a metade de 10, então o preço também é."],
+        ["E 5 lanches de 27 reais? Comenta!", "E marca quem sempre fica de fazer a conta da galera."]
+      ]
+    },
+    {
+      "id": "mac49-quadrado-seguinte",
+      "nivel": "basica",
+      "assunto": "Potenciação",
+      "titulo": "Sabe 30²? Então você já sabe 31²",
+      "gancho": "30 ao quadrado é 900. E 31 ao quadrado? Sem multiplicar!",
+      "macete": ["Comece pelo quadrado que você já sabe.", "Some esse número.", "Some o número seguinte."],
+      "exemplos": [
+        {"conta": "31²", "passos": "900 + 30 + 31 = 961"},
+        {"conta": "21²", "passos": "400 + 20 + 21 = 441"},
+        {"conta": "41²", "passos": "1600 + 40 + 41 = 1681"}
+      ],
+      "porque": "Num quadrado de 30 por 30 bolinhas, para chegar a 31 por 31 faltam uma fileira de 30 e outra de 31.",
+      "cuidado": "São dois números na soma: o antigo e o novo. Somar 30 + 30 dá errado.",
+      "blocos": [
+        ["30 ao quadrado é 900. E 31 ao quadrado? Sem multiplicar!"],
+        ["Soma o 30. Depois soma o 31.", "900 mais 30, 930. Mais 31, 961!"],
+        ["Por que funciona? Imagina um quadrado de 30 por 30 bolinhas."],
+        ["Para crescer, ele ganha uma fileira de 30 de um lado.", "E uma de 31 do outro, que já conta o cantinho."],
+        ["Mesma coisa no 21: 400, mais 20, mais 21. 441."],
+        ["E 41 ao quadrado? Comenta!", "E segue o Delmão Simplifica, que tem mais."]
+      ]
+    },
+    {
+      "id": "mac62-pratica-dias-de-ferias",
+      "nivel": "basica",
+      "assunto": "Na prática (dia a dia)",
+      "titulo": "Férias do dia 8 ao dia 22: são quantos dias?",
+      "gancho": "Férias do dia 8 ao dia 22. São 14 dias? Não!",
+      "macete": ["Faça o último menos o primeiro.", "Some 1, porque o primeiro também conta."],
+      "exemplos": [
+        {"conta": "Do dia 8 ao dia 22", "passos": "22 − 8 + 1 = 15 dias"},
+        {"conta": "Senhas da 37 à 52", "passos": "52 − 37 + 1 = 16 pessoas"},
+        {"conta": "Da página 24 à 60", "passos": "60 − 24 + 1 = 37 páginas"}
+      ],
+      "porque": "A subtração conta os passos entre os dois, e o ponto de partida fica de fora.",
+      "cuidado": "Noites de hotel são diferentes: do dia 8 ao dia 22 são 14 noites, sem somar 1.",
+      "blocos": [
+        ["Férias do dia 8 ao dia 22. São 14 dias? Não!"],
+        ["22 menos 8 dá 14, só que a conta esqueceu o dia 8.", "Soma 1: 15 dias."],
+        ["Na fila é igual. Da senha 37 até a 52, quantas pessoas?", "52 menos 37, 15. Mais 1, 16."],
+        ["Agora cuidado com hotel!", "Do dia 8 ao dia 22 são 14 noites, porque no dia 22 você vai embora."],
+        ["Dia conta as duas pontas. Noite, não."],
+        ["Da página 24 até a 60, quantas você leu? Comenta!", "E segue o Delmão Simplifica, que tem mais."]
+      ]
+    },
     {
       "id": "mac01-porcentagem-10",
       "nivel": "basica",
