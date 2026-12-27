@@ -17,12 +17,21 @@ const Dinheiro = (() => {
     try { const s = JSON.parse(localStorage.getItem(CHAVE)); if (s && Array.isArray(s.lanc)) return {...D.novo(hoje()), ...s}; } catch {}
     return D.novo(hoje());
   }
-  function gravar(st) { try { localStorage.setItem(CHAVE, JSON.stringify(st)); return true; } catch { alert('Não consegui salvar neste aparelho.'); return false; } }
+  function gravar(st) { try { localStorage.setItem(CHAVE, JSON.stringify(st)); Copia.proteger(); return true; } catch { alert('Não consegui salvar neste aparelho.'); return false; } }
   const cat = (st, id) => st.cats.find(c => c.id === id) || {icone: '📦', nome: 'Outros'};
   const opcoes = (st, sel) => st.cats.map(c => `<option value="${esc(c.id)}"${c.id === sel ? ' selected' : ''}>${esc(c.icone)} ${esc(c.nome)}</option>`).join('');
   const dica = t => `<p class="dica">${t}</p>`;
   const navMes = () => `<div class="dinmes"><button class="sec" data-mes="-1" aria-label="Mês anterior">‹</button><b>${nomeMes(mes)}</b><button class="sec" data-mes="1" aria-label="Próximo mês">›</button></div>`;
   const aviso = (c, t) => { const a = c.querySelector('.dinaviso'); a.textContent = t; a.scrollIntoView({block: 'nearest'}); };
+
+  const selPag = v => `<label>Como paga?<select name="pag"><option value="conta">Boleto, Pix ou débito</option><option value="cartao"${v === 'cartao' ? ' selected' : ''}>Cartão de crédito (entra na fatura)</option></select></label>`;
+  const avisoCartao = (st, m) => D.faltaCartao(st, m) ? '<button class="hojeitem" data-ir="dinajustes"><i>💳</i><span><b>Falta dizer os dias do cartão</b><small>Sem o dia em que fecha e o dia em que vence, não consigo somar a fatura nem avisar. Toque para preencher em Ajustes.</small></span><em aria-hidden="true">›</em></button>' : '';
+  /** contas a vencer; de meses anteriores, uma linha por mês, para a lista não crescer sem fim */
+  function aVencer(st, d, ate) {
+    const v = D.vencendo(st, d, ate), m = d.slice(0, 7), velhas = v.filter(x => x.mes < m && x.dias < 0);
+    const juntas = [...new Set(velhas.map(x => x.mes))].map(k => { const l = velhas.filter(x => x.mes === k); return {nome: l.length > 1 ? `${l.length} contas de ${nomeMes(k)}` : l[0].nome, valor: l.reduce((s, x) => s + x.valor, 0), quando: l.length > 1 ? 'Em aberto' : quando(l[0].dias), atrasada: true, mes: k}; });
+    return [...juntas, ...v.filter(x => !velhas.includes(x)).map(x => ({nome: x.nome, valor: x.valor, quando: quando(x.dias), atrasada: x.dias < 0, mes: x.mes}))];
+  }
 
   /* ---------------------------------------------------------------- Resumo */
   function lancador(st) {
@@ -39,22 +48,22 @@ const Dinheiro = (() => {
   }
   function resumo(c, st, msg) {
     const d = hoje(), m = d.slice(0, 7), h = D.hoje(st, d), temRenda = h.entra > 0, cats = D.categorias(st, m), eco = D.economia(st, m);
-    const venc = D.vencendo(st, d, 7), alerta = cats.filter(x => x.nivel !== 'ok');
+    const venc = aVencer(st, d, 7), alerta = cats.filter(x => x.nivel !== 'ok');
     const antes = D.mesesCheios(st, m).map(x => [x, D.doMes(st, x)]);
     const topo = !temRenda ? `<div class="rotsemana"><small>Quanto posso gastar hoje?</small><b>Falta dizer o que entra</b><small>Cadastre o seu salário e as contas fixas para o aplicativo calcular.</small><button class="principal" data-ir="dincontas">Cadastrar o que entra</button></div>`
       : h.livre < 0 ? `<div class="rotsemana dinruim"><small>Quanto posso gastar hoje?</small><b>O mês passou ${rs(-h.livre)}</b><small>É o que falta para fechar ${st.poupar ? `guardando ${rs(st.poupar)}` : 'no zero'}. Segure os gastos que puder até o dia ${D.diasNoMes(m)}.</small></div>`
       : `<div class="rotsemana"><small>Quanto posso gastar hoje?</small><b class="dingrande">${rs(Math.max(0, h.resta))}</b><small>${h.resta < 0 ? `Você passou ${rs(-h.resta)} da cota de hoje. Amanhã a conta se refaz com o que sobrou.` : h.gastoHoje ? `Você já gastou ${rs(h.gastoHoje)} hoje.` : 'Nada gasto hoje.'} Livre até o fim do mês: ${rs(h.livre)}.</small></div>`;
-    c.innerHTML = `${topo}<p class="dinaviso" role="status">${esc(msg)}</p>${lancador(st)}
-      ${venc.length ? `<h3>Contas a vencer</h3>${venc.map(x => `<button class="hojeitem" data-irmes="${x.mes}"><i>${x.dias < 0 ? '⚠️' : '🧾'}</i><span><b>${esc(x.nome)} · ${rs(x.valor)}</b><small>${quando(x.dias)}</small></span><em aria-hidden="true">›</em></button>`).join('')}` : ''}
+    c.innerHTML = `${topo}<p class="dinaviso" role="status">${esc(msg)}</p>${avisoCartao(st, m)}${lancador(st)}
+      ${venc.length ? `<h3>Contas a vencer</h3>${venc.map(x => `<button class="hojeitem" data-irmes="${x.mes}"><i>${x.atrasada ? '⚠️' : '🧾'}</i><span><b>${esc(x.nome)} · ${rs(x.valor)}</b><small>${x.quando}</small></span><em aria-hidden="true">›</em></button>`).join('')}` : ''}
       <h3>Como está o mês</h3><div class="dincaixa dintab">
         <div><span>Entra</span><b>${rs(h.entra)}</b></div><div><span>Contas fixas</span><b>− ${rs(h.fixas)}</b></div><div><span>Outros gastos</span><b>− ${rs(h.gastos)}</b></div>
-        <div><span>Guardar</span><b>− ${rs(Math.max(st.poupar, h.guardado))}</b></div><div class="dintotal"><span>Livre</span><b>${rs(h.livre)}</b></div></div>
+        <div><span>Guardar</span><b>− ${rs(Math.max(st.poupar, h.guardado))}</b></div>${h.daReserva ? `<div><span>Veio da reserva</span><b>+ ${rs(h.daReserva)}</b></div>` : ''}<div class="dintotal"><span>Livre</span><b>${rs(h.livre)}</b></div></div>
       <h3>Onde estou exagerando?</h3>
       ${alerta.length ? alerta.map(x => barra(x)).join('') : dica(cats.length ? 'Nenhuma categoria passou do limite ou da sua média. 👏' : 'Lance os primeiros gastos para comparar.')}
       ${cats.length ? `<details class="mais"><summary>Todas as categorias</summary>${cats.map(x => barra(x)).join('')}</details>` : ''}
       <h3>Quanto dá para economizar?</h3>${economizar(st, eco, cats)}
       ${antes.length ? `<details class="mais"><summary>Meses anteriores</summary>${antes.map(([x, r]) => `<div class="edia"><b>${nomeMes(x)}</b> <span>${r.sobra < 0 ? 'faltou' : 'sobrou'} ${rs(Math.abs(r.sobra))}</span><small>Entrou ${rs(r.entra)}, saiu ${rs(r.gastos + r.fixas)}</small></div>`).join('')}</details>` : ''}
-      ${Copia.lembrete(st.lanc.length)}`;
+      ${Copia.lembrete(st.lanc.length + st.fixas.length + st.metas.length)}`;
 
     c.querySelectorAll('[data-tipo]').forEach(b => b.onclick = () => { const v = $('#dinvalor').value; form.tipo = b.dataset.tipo; resumo(c, ler(), ''); $('#dinvalor').value = v; });
     c.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { form.cat = b.dataset.cat; c.querySelectorAll('[data-cat]').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); });
@@ -113,36 +122,37 @@ const Dinheiro = (() => {
   /* ---------------------------------------------------------------- Contas (fixas do mês e o que entra) */
   function contas(c, st, msg) {
     const lista = D.contasDoMes(st, mes), fat = D.fatura(st, mes), rendas = st.fixas.filter(x => x.tipo === 'e' && x.desde <= mes && (!x.ate || x.ate >= mes));
-    const falta = lista.filter(x => !x.pago).reduce((s, x) => s + x.valor, 0), d = hoje(), velhas = D.vencendo(st, d, -1).filter(x => x.mes < mes && mes === d.slice(0, 7));
+    const boletos = lista.filter(x => !x.cartao), falta = boletos.filter(x => !x.pago).reduce((s, x) => s + x.valor, 0), d = hoje(), velhas = mes === d.slice(0, 7) ? aVencer(st, d, -1).filter(x => x.mes < mes) : [];
     const editor = x => fixaAberta !== x.id ? '' : `<form novalidate class="dineditafixa" data-id="${esc(x.id)}"><label>Nome<input name="nome" type="text" maxlength="60" value="${esc(x.nome)}"></label><label>Valor por mês<input name="valor" type="text" inputmode="decimal" value="${campo(st.fixas.find(y => y.id === x.id).valor)}"></label>
-      ${x.tipo === 's' ? `<label>Vence no dia<input name="dia" type="number" inputmode="numeric" min="1" max="31" value="${x.dia}"></label><label>Categoria<select name="cat">${opcoes(st, x.cat)}</select></label>` : ''}
+      ${x.tipo === 's' ? `<label>Vence no dia<input name="dia" type="number" inputmode="numeric" min="1" max="31" value="${x.dia}"></label><label>Categoria<select name="cat">${opcoes(st, x.cat)}</select></label>${selPag(x.pag)}` : ''}
       <small>A mudança vale de ${nomeMes(mes)} em diante.</small><button class="principal">Salvar</button><button type="button" class="perigo" data-encerra>Encerrar a partir deste mês</button></form>`;
-    const linha = x => `<div class="dincaixa dinconta${x.pago ? ' paga' : ''}"><div class="dinlinha"><label class="check"><input type="checkbox" data-paga="${esc(x.id)}"${x.pago ? ' checked' : ''}><span><b>${esc(x.nome)}</b><small>${x.pago ? 'Paga' : x.vence < d ? `Atrasada, venceu em ${curto(x.vence)}` : `Vence em ${curto(x.vence)}`}</small></span></label><em>${rs(x.valor)}</em></div>
-      ${x.id === '_fatura' ? '<small>Lembrete: estas compras já estão contadas nos seus gastos.</small>' : `<div class="dinacoes">${x.pago ? '' : `<button data-outro="${esc(x.id)}">Paguei outro valor</button>`}<button data-fixa="${esc(x.id)}">Editar</button></div>${editor(x)}`}</div>`;
-    c.innerHTML = `${navMes()}${velhas.length ? `<button class="hojeitem" data-irmes="${velhas[0].mes}"><i>⚠️</i><span><b>${pl(velhas.length, 'conta ficou', 'contas ficaram')} em aberto em ${nomeMes(velhas[0].mes)}</b><small>Toque para ver</small></span><em aria-hidden="true">›</em></button>` : ''}
+    const linha = x => `<div class="dincaixa dinconta${x.pago && !x.cartao ? ' paga' : ''}"><div class="dinlinha">${x.cartao ? `<span><b>💳 ${esc(x.nome)}</b><small>No cartão, ${curto(x.vence)}. Você paga junto com a fatura.</small></span>` : `<label class="check"><input type="checkbox" data-paga="${esc(x.id)}"${x.pago ? ' checked' : ''}><span><b>${esc(x.nome)}</b><small>${x.pago ? 'Paga' : x.vence < d ? `Atrasada, venceu em ${curto(x.vence)}` : `Vence em ${curto(x.vence)}`}</small></span></label>`}<em>${rs(x.valor)}</em></div>
+      ${x.id === '_fatura' ? `<small>${x.jaPago && !x.pago ? `Você já pagou ${rs(x.jaPago)}. Isto é o que foi comprado depois. ` : ''}Lembrete: estas compras já estão contadas no seu mês.</small>` : `<div class="dinacoes">${x.pago ? x.cartao ? `<button data-normal="${esc(x.id)}">Voltar ao valor normal</button>` : '' : `<button data-outro="${esc(x.id)}">${x.cartao ? 'Veio outro valor' : 'Paguei outro valor'}</button>`}<button data-fixa="${esc(x.id)}">Editar</button></div>${editor(x)}`}</div>`;
+    c.innerHTML = `${navMes()}${velhas.map(x => `<button class="hojeitem" data-irmes="${x.mes}"><i>⚠️</i><span><b>${esc(x.nome)} · ${rs(x.valor)}</b><small>${x.quando}. Toque para ver ${nomeMes(x.mes)}</small></span><em aria-hidden="true">›</em></button>`).join('')}${avisoCartao(st, mes)}
       <p class="dinaviso" role="status">${esc(msg)}</p>
-      <h3>Contas do mês ${lista.length ? `<small>${falta ? `faltam ${rs(falta)}` : 'tudo pago ✅'}</small>` : ''}</h3>
+      <h3>Contas do mês ${boletos.length ? `<small>${falta ? `faltam ${rs(falta)}` : 'tudo pago ✅'}</small>` : ''}</h3>
       ${lista.map(linha).join('')}${fat ? linha(fat) : ''}${lista.length || fat ? '' : dica('Aluguel, luz, internet, escola: cadastre uma vez e a conta volta todo mês.')}
       <details class="mais"${lista.length ? '' : ' open'}><summary>Nova conta fixa</summary><form novalidate data-nova="s"><label>Nome<input name="nome" type="text" maxlength="60" autocomplete="off"></label><label>Valor por mês<input name="valor" type="text" inputmode="decimal" placeholder="0,00"></label><label>Vence no dia<input name="dia" type="number" inputmode="numeric" min="1" max="31"></label>
-        <label>Categoria<select name="cat">${opcoes(st, 'moradia')}</select></label><label>Faltam quantos meses? (vazio = sem fim)<input name="meses" type="number" inputmode="numeric" min="1" max="480"></label><button class="principal">Adicionar conta</button></form></details>
+        <label>Categoria<select name="cat">${opcoes(st, 'moradia')}</select></label>${selPag()}<label>Faltam quantos meses? (vazio = sem fim)<input name="meses" type="number" inputmode="numeric" min="1" max="480"></label><button class="principal">Adicionar conta</button></form></details>
       <h3>O que entra todo mês</h3>
       ${rendas.map(x => `<div class="dincaixa"><div class="dinlinha"><b>${esc(x.nome)}</b><em>${rs(x.valor)}</em></div><div class="dinacoes"><button data-fixa="${esc(x.id)}">Editar</button></div>${editor(x)}</div>`).join('') || dica('Salário e outras entradas certas. O que cai de vez em quando você lança em <b>Resumo → Recebi</b>.')}
       <details class="mais"${rendas.length ? '' : ' open'}><summary>Nova entrada fixa</summary><form novalidate data-nova="e"><label>Nome<input name="nome" type="text" maxlength="60" placeholder="Ex.: salário da agência" autocomplete="off"></label><label>Valor por mês<input name="valor" type="text" inputmode="decimal" placeholder="0,00"></label><button class="principal">Adicionar entrada</button></form></details>`;
     const salvar = t => { if (gravar(st)) contas(c, st, t); };
     const achar = id => id === '_fatura' ? fat : lista.find(x => x.id === id);
     c.querySelectorAll('[data-irmes]').forEach(b => b.onclick = () => { mes = b.dataset.irmes; contas(c, ler(), ''); });
-    c.querySelectorAll('[data-paga]').forEach(b => b.onchange = () => { const x = achar(b.dataset.paga); if (b.checked) D.pagar(st, mes, x.id, x.valor, d); else D.despagar(st, mes, x.id); salvar(b.checked ? `${x.nome}: paga.` : `${x.nome}: em aberto.`); });
+    c.querySelectorAll('[data-paga]').forEach(b => b.onchange = () => { const x = achar(b.dataset.paga); if (b.checked) D.pagar(st, mes, x.id, x.total || x.valor, d); else D.despagar(st, mes, x.id); salvar(b.checked ? `${x.nome}: paga.` : `${x.nome}: em aberto.`); });
     c.querySelectorAll('[data-outro]').forEach(b => b.onclick = () => {
-      const x = achar(b.dataset.outro), t = prompt(`Quanto você pagou em ${x.nome}?`, campo(x.valor)); if (t === null) return;
+      const x = achar(b.dataset.outro), t = prompt(x.cartao ? `Quanto veio de ${x.nome} neste mês?` : `Quanto você pagou em ${x.nome}?`, campo(x.valor)); if (t === null) return;
       const v = D.centavos(t); if (!v) return aviso(c, 'Não entendi o valor. Use, por exemplo, 98,40.');
-      D.pagar(st, mes, x.id, v, d); salvar(`${x.nome}: paga, ${rs(v)}.`);
+      D.pagar(st, mes, x.id, v, d); salvar(x.cartao ? `${x.nome}: ${rs(v)} neste mês.` : `${x.nome}: paga, ${rs(v)}.`);
     });
+    c.querySelectorAll('[data-normal]').forEach(b => b.onclick = () => { const x = achar(b.dataset.normal); D.despagar(st, mes, x.id); salvar(`${x.nome}: valor normal de volta.`); });
     c.querySelectorAll('[data-fixa]').forEach(b => b.onclick = () => { fixaAberta = fixaAberta === b.dataset.fixa ? null : b.dataset.fixa; contas(c, ler(), ''); });
     const campos = (f, tipo) => {
       const nome = f.nome.value.trim(), valor = D.centavos(f.valor.value), dia = tipo === 's' ? Number(f.dia.value) : 1;
       const erro = !nome ? 'Escreva o nome.' : !valor ? 'Confira o valor.' : !Number.isInteger(dia) || dia < 1 || dia > 31 ? 'O dia do vencimento vai de 1 a 31.' : '';
       if (erro) { aviso(c, erro); return null; }
-      return {nome, valor, dia, cat: tipo === 's' ? f.cat.value : null};
+      return {nome, valor, dia, cat: tipo === 's' ? f.cat.value : null, pag: tipo === 's' ? f.pag.value : 'conta'};
     };
     c.querySelectorAll('[data-nova]').forEach(f => f.onsubmit = e => {
       e.preventDefault(); const tipo = f.dataset.nova, v = campos(f, tipo); if (!v) return;
@@ -152,7 +162,7 @@ const Dinheiro = (() => {
     c.querySelectorAll('.dineditafixa').forEach(f => {
       const x = st.fixas.find(y => y.id === f.dataset.id);
       f.onsubmit = e => { e.preventDefault(); const v = campos(f, x.tipo); if (!v) return; D.mudarFixa(st, x.id, v, mes); fixaAberta = null; salvar(`${v.nome}: mudança salva.`); };
-      f.querySelector('[data-encerra]').onclick = () => { if (!confirm(`Encerrar ${x.nome} a partir de ${nomeMes(mes)}? Os meses anteriores continuam como estão.`)) return; D.tirarFixa(st, x.id, mes); fixaAberta = null; salvar(`${x.nome}: encerrada.`); };
+      f.querySelector('[data-encerra]').onclick = () => { if (!confirm(`Encerrar ${x.nome} a partir de ${nomeMes(mes)}? Os meses anteriores continuam como estão.`)) return; D.tirarFixa(st, x.id, mes, d); fixaAberta = null; salvar(`${x.nome}: encerrada.`); };
     });
   }
 
@@ -160,11 +170,12 @@ const Dinheiro = (() => {
   function metas(c, st, msg) {
     const m = mesHoje(), r = D.doMes(st, m), nec = st.metas.reduce((s, x) => s + (D.meta(x, m).porMes || 0), 0);
     c.innerHTML = `<form novalidate id="dinpoupar" class="dincaixa"><label for="dinguardar">Quanto quero guardar por mês?</label><div class="dinlado"><input id="dinguardar" type="text" inputmode="decimal" placeholder="0,00" value="${campo(st.poupar)}"><button class="sec">Salvar</button></div>
-        <small>Este valor sai da conta antes do "quanto posso gastar hoje". Guardado neste mês: ${rs(r.guardado)}.</small>${nec > st.poupar ? `<p>Para cumprir os prazos das metas, seriam ${rs(nec)} por mês.</p>` : ''}</form>
+        <small>Este valor sai da conta antes do "quanto posso gastar hoje". Guardado neste mês: ${rs(r.guardado)}.${r.daReserva ? ` Tirado para gastar: ${rs(r.daReserva)}.` : ''}</small>${nec > st.poupar ? `<p>Para cumprir os prazos das metas, seriam ${rs(nec)} por mês.</p>` : ''}</form>
       <p class="dinaviso" role="status">${esc(msg)}</p>
       <h3>Minhas metas</h3>${st.metas.map(x => { const k = D.meta(x, m), pct = Math.max(0, Math.min(100, Math.floor(100 * k.tem / x.alvo)));
         return `<div class="dincaixa" data-meta="${esc(x.id)}"><div class="dinlinha"><b>${k.falta ? '🎯' : '🎉'} ${esc(x.nome)}</b><em>${pct}%</em></div><div class="ebarra"><i style="width:${pct}%"></i></div><small>${rs(k.tem)} de ${rs(x.alvo)}${k.falta ? '' : ' · meta batida!'}${k.venceu ? ` · o prazo era ${nomeMes(x.prazo)}` : k.porMes ? ` · ${rs(k.porMes)} por mês até ${nomeMes(x.prazo)}` : ''}</small>
-          <div class="dinacoes"><button data-g="1">Guardei</button><button data-g="-1">Tirei</button><button data-g="0">Excluir</button></div></div>`; }).join('') || dica('Reserva de emergência, viagem, um equipamento: crie a primeira meta.')}
+          <div class="dinacoes"><button data-g="1">Guardei</button><button data-g="-1" data-uso>Tirei para gastar</button><button data-g="-1">Tirei sem gastar</button><button data-g="0">Excluir</button></div></div>`; }).join('') || dica('Reserva de emergência, viagem, um equipamento: crie a primeira meta.')}
+      ${st.metas.length ? dica('<b>Tirei para gastar</b>: o valor entra no que você pode gastar neste mês; lance o gasto normalmente. <b>Tirei sem gastar</b>: para corrigir ou passar para outra meta.') : ''}
       <details class="mais"${st.metas.length ? '' : ' open'}><summary>Nova meta</summary><form novalidate id="dinmeta"><label>Para quê?<input name="nome" type="text" maxlength="60" placeholder="Ex.: reserva de emergência" autocomplete="off"></label><label>Quanto precisa juntar?<input name="alvo" type="text" inputmode="decimal" placeholder="0,00"></label>
         <label>Quanto já tem? (opcional)<input name="inicio" type="text" inputmode="decimal" placeholder="0,00"></label><label>Até quando? (opcional)<input name="prazo" type="month" min="${m}"></label><button class="principal">Criar meta</button></form></details>`;
     const salvar = t => { if (gravar(st)) metas(c, st, t); };
@@ -177,11 +188,11 @@ const Dinheiro = (() => {
     };
     c.querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
       const x = st.metas.find(y => y.id === b.closest('[data-meta]').dataset.meta), g = Number(b.dataset.g);
-      if (!g) { if (!confirm(`Excluir a meta ${x.nome} e o histórico dela?`)) return; st.metas = st.metas.filter(y => y !== x); return salvar('Meta excluída.'); }
+      if (!g) { if (!confirm(`Excluir a meta ${x.nome} e o histórico dela?`)) return; D.tirarMeta(st, x.id); return salvar('Meta excluída.'); }
       const t = prompt(g > 0 ? `Quanto você guardou para ${x.nome}?` : `Quanto você tirou de ${x.nome}?`); if (t === null) return;
       const v = D.centavos(t); if (!v) return aviso(c, 'Não entendi o valor. Use, por exemplo, 150,00.');
       if (g < 0 && v > D.meta(x, m).tem) return aviso(c, `Nesta meta há só ${rs(D.meta(x, m).tem)}.`);
-      x.regs.push({em: hoje(), v: g * v}); salvar(g > 0 ? `${rs(v)} guardados.` : `${rs(v)} retirados.`);
+      const uso = 'uso' in b.dataset; x.regs.push({em: hoje(), v: g * v, ...(uso ? {uso} : {})}); salvar(g > 0 ? `${rs(v)} guardados.` : uso ? `${rs(v)} retirados e liberados para gastar. Agora lance o gasto no Resumo.` : `${rs(v)} retirados.`);
     });
   }
 
@@ -205,7 +216,7 @@ const Dinheiro = (() => {
       e.preventDefault(); const f = e.target, fecha = Number(f.fecha.value), vence = Number(f.vence.value), ok = x => Number.isInteger(x) && x >= 1 && x <= 31;
       if (!f.fecha.value && !f.vence.value) { st.cartao = null; return salvar('Cartão removido dos avisos.'); }
       if (!ok(fecha) || !ok(vence)) return aviso(c, 'Os dias vão de 1 a 31.');
-      st.cartao = {fecha, vence}; salvar('Cartão salvo.');
+      st.cartao = {fecha, vence, ...(st.cartao ? st.cartao.desde && {desde: st.cartao.desde} : {desde: hoje()})}; salvar('Cartão salvo.');
     };
     Copia.desenhar($('#dincopia'));
   }
@@ -222,7 +233,7 @@ const Dinheiro = (() => {
   /** para a tela 🏠 Hoje */
   function paraHoje() {
     const st = ler(), d = hoje(), h = D.hoje(st, d);
-    return {temRenda: h.entra > 0, livre: h.livre, resta: h.resta, vencendo: D.vencendo(st, d).map(x => ({nome: x.nome, valor: rs(x.valor), quando: quando(x.dias), atrasada: x.dias < 0, mes: x.mes})), texto: rs(Math.max(0, h.resta)), falta: rs(Math.abs(h.livre))};
+    return {temRenda: h.entra > 0, livre: h.livre, resta: h.resta, vencendo: aVencer(st, d, 3).map(x => ({...x, valor: rs(x.valor)})), texto: rs(Math.max(0, h.resta)), falta: rs(Math.abs(h.livre))};
   }
   /** para os avisos: contas em aberto até 40 dias à frente, sem valores */
   const paraAvisos = () => D.vencendo(ler(), hoje(), 40).map(x => ({nome: x.nome, vence: x.vence}));
