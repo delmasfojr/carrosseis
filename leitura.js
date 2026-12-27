@@ -1,4 +1,4 @@
-/* 📖 LEITURA — trilha da aba Rotina para o professor retomar o hábito de ler: meta de páginas por dia, registro pela página
+/* 📖 LEITURA — aba de Estudos para o professor retomar o hábito de ler: meta de páginas por dia, registro pela página
  * em que parou, dias seguidos e previsão de término. Falhou um dia? A meta continua a mesma, sem páginas "atrasadas".
  * Tudo fica neste aparelho (localStorage 'leitura'):
  *   {meta, atual: id do livro, livros: [{id, titulo, pag, total, fim, regs: [{em, dia, de, ate, meta}]}]}
@@ -85,15 +85,10 @@ const Leitura = (() => {
     return n >= st.meta ? `✅ Meta de hoje batida: ${pl(n, 'página', 'páginas')}` : `${st.meta - n === 1 ? 'Falta' : 'Faltam'} ${pl(st.meta - n, 'página', 'páginas')} para a meta de hoje`;
   };
 
-  /** linha curta no topo do "Hoje" das outras trilhas */
-  function lembrete(c, abrir) {
-    const st = ler();
-    if (!livroAtual(st)) return;
-    const b = document.createElement('button');
-    b.className = 'sec leilembra';
-    b.textContent = `📖 ${fraseHoje(st, iso(new Date()))}`;
-    b.onclick = abrir;
-    c.append(b);
+  /** o que a tela 🏠 Hoje precisa saber */
+  function paraHoje() {
+    const st = ler(), l = livroAtual(st);
+    return {livro: l && l.titulo, pag: l && l.pag, total: l && l.total, meta: st.meta, lidas: (porDia(st)[iso(new Date())] || {n: 0}).n};
   }
 
   function desenhar(c, aviso = '') {
@@ -172,6 +167,6 @@ const Leitura = (() => {
       st.meta = v.meta; st.livros.push({id, titulo: v.titulo, pag: v.pag, total: v.total, fim: null, regs: []}); st.atual = id; salvar('Boa leitura!');
     });
   }
-  return {desenhar, lembrete, contas: {padrao, iso, mais, porDia, sequencia, ritmo, previsao, registrar, desfazivel, desfazer}};
+  return {desenhar, paraHoje, contas: {padrao, iso, mais, porDia, sequencia, ritmo, previsao, registrar, desfazivel, desfazer}};
 })();
 if (typeof module !== 'undefined') module.exports = Leitura;

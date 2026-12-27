@@ -487,18 +487,35 @@ const Estudo = (() => {
     });
   }
 
-  async function carregar() {
-    st = ler();
-    q('#ehoje').innerHTML = '<p class="dica">Carregando a trilha…</p>';
-    try {
-      const r = await fetch(BASE + 'estudo.json', {cache: 'no-cache'});
-      dados = await r.json();
+  let buscando = null;  // a tela Hoje e a aba Estudo podem pedir ao mesmo tempo: uma busca só
+  function buscar() {
+    if (dados) return Promise.resolve();
+    return buscando = buscando || (async () => {
+      st = ler();
+      const r = await fetch(BASE + 'estudo.json', {cache: 'no-cache'}), d = await r.json();
       try { const r2 = await fetch(BASE + 'lista_unica.json', {cache: 'no-cache'}); if (r2.ok) lu = await r2.json(); } catch {}
-    } catch (e) { q('#ehoje').innerHTML = `<p class="dica">Não consegui abrir a trilha (${esc(e.message)}).</p>`; return; }
+      dados = d;
+    })().finally(() => { buscando = null; });
+  }
+  /** para a tela 🏠 Hoje: as tarefas do dia (questões, livros, aulas) e o que vem depois */
+  async function paraHoje() {
+    await buscar();
+    converterProgresso();
+    const {agA, agL, agQ} = duas(tarefas()), ags = [agQ, agL, agA];
+    const limpa = t => ({id: t.id, tipo: t.tipo, nome: t.sub || t.nome, txt: t.txt, curto: t.curto, min: t.min, feito: !!st.feito[t.id]});
+    const dia1 = ags.flatMap(a => a.length ? a[0].lista.map(limpa) : []);
+    // só a próxima de cada trilha: as seguintes dependem dela (exercício depois da teoria, voz alta depois dos slides)
+    const proximas = ags.map(a => a.slice(0, 8).flatMap(x => x.lista).find(t => t.tipo !== 'rev' && !st.feito[t.id])).filter(Boolean).map(limpa);
+    return {hoje: dia1, proximas, porQuestao: st.porQuestao};
+  }
+
+  async function carregar() {
+    q('#ehoje').innerHTML = '<p class="dica">Carregando a trilha…</p>';
+    try { await buscar(); } catch (e) { q('#ehoje').innerHTML = `<p class="dica">Não consegui abrir a trilha (${esc(e.message)}).</p>`; return; }
     mostrar();
   }
 
   document.addEventListener('DOMContentLoaded', ligar);
   if (document.readyState !== 'loading') ligar();
-  return {mostrar, _agenda: () => agenda(tarefas()), _duas: () => duas(tarefas()), _tarefas: () => tarefas()};
+  return {mostrar, paraHoje, _agenda: () => agenda(tarefas()), _duas: () => duas(tarefas()), _tarefas: () => tarefas()};
 })();

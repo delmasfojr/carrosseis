@@ -1,7 +1,7 @@
 /* 🎬 ROTINA — o cronograma de vídeos do professor, em quatro trilhas: 📘 ENEM, 🏛️ Concurso, 🧩 Lógica (livro de RLM)
  * e 📸 Instagram (concursos: desafio às 19h → resposta às 12h; roteiros já prontos, com cartão PNG, legenda e comentário fixado).
  *
- * A trilha 📖 Leitura (livros e meta de páginas) fica no leitura.js.
+ * A 📖 Leitura fica na aba Estudos (leitura.js).
  * Cada semana tem um assunto e um vídeo por dia (seg a dom); grava no DOMINGO anterior e posta 1 por dia.
  *   ENEM:     seg/qua/qui/sex questões do ENEM (fácil → difícil), ter curiosidade, dom aula resumida.
  *   Concurso: seg/qua/qui/sex questões das bancas (FGV, Cebraspe, Vunesp, Cesgranrio), ter macete, dom aula resumida.
@@ -20,12 +20,14 @@ const Rotina = (() => {
   const TIPO = {enem: '📘 ENEM', curiosidade: '🧠 Curiosidade', concurso: '🏛️ Concurso', macete: '⚡ Macete', vestibular: '🎓 Vestibular', aula: '🖥️ Aula', longo: '🎥 Vídeo longo', pegadinha: '🪤 Pegadinha', desafio: '🧩 Desafio', corte: '✂️ Corte', resposta: '✅ Resposta', vida: '🤳 Matemática da vida', react: '🎭 React', react_quiz: '❓ React de quiz', react_aula: '🎓 React de aula', meme: '😂 Meme', comparativo: '⚖️ Comparativo', caneta: '✍️ Resolução'};
   const DIAS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
   const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const NOMES = {enem: 'ENEM', concurso: 'Concurso', logica: 'Lógica', instagram: 'Instagram', caneta: 'Resoluções'};
   let plano = null, doApp = new Map(), criando = false;
   let vista = 'hoje', trilha = 'enem';
 
   const lerLS = (k, p) => { try { return JSON.parse(localStorage.getItem(k)) ?? p; } catch { return p; } };
   const gravarLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   try { vista = localStorage.getItem('rotinaVista') || 'hoje'; trilha = localStorage.getItem('rotinaTrilha') || 'enem'; } catch {}
+  if (!NOMES[trilha]) trilha = 'enem';  // a Leitura já foi uma trilha daqui
 
   const data = s => { const [a, m, d] = s.split('-').map(Number); return new Date(a, m - 1, d); };
   const mais = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
@@ -249,13 +251,8 @@ const Rotina = (() => {
   function desenhar() {
     const c = $('#rotconteudo');
     c.innerHTML = '';
-    const lendo = trilha === 'leitura';
-    $('#rotvistas').hidden = lendo;
-    $('#rotsub').textContent = lendo ? 'de leitura' : 'de vídeos';
     document.querySelectorAll('[data-rv]').forEach(b => b.classList.toggle('on', b.dataset.rv === vista));
     document.querySelectorAll('[data-rt]').forEach(b => b.classList.toggle('on', b.dataset.rt === trilha));
-    if (lendo) return Leitura.desenhar(c);
-    if (vista === 'hoje') Leitura.lembrete(c, () => abrirTrilha('leitura'));
     if (!semanas().length) { c.insertAdjacentHTML('beforeend', '<p class="dica">O cronograma ainda não chegou. Abra com internet.</p>'); return; }
     ({hoje: vistaHoje, semana: vistaSemana, calendario: vistaCalendario})[vista](c);
     if (trilha === 'instagram') extrasInsta(c);
@@ -265,10 +262,31 @@ const Rotina = (() => {
   async function mostrar() {
     document.querySelectorAll('[data-rv]').forEach(b => b.onclick = () => { vista = b.dataset.rv; try { localStorage.setItem('rotinaVista', vista); } catch {} desenhar(); });
     document.querySelectorAll('[data-rt]').forEach(b => b.onclick = () => abrirTrilha(b.dataset.rt));
-    if (trilha === 'leitura') desenhar();  // não depende do cronograma
-    else if (!plano) $('#rotconteudo').innerHTML = '<p class="dica">Buscando o cronograma…</p>';
+    if (!plano) $('#rotconteudo').innerHTML = '<p class="dica">Buscando o cronograma…</p>';
     await carregar();
-    if (trilha !== 'leitura') desenhar();  // redesenhar apagaria o que ele já estivesse digitando
+    desenhar();
   }
-  return {mostrar};
+
+  /** para a tela 🏠 Hoje: os vídeos de postar hoje em todas as trilhas e, no dia de gravar, quantos faltam */
+  async function paraHoje() {
+    await carregar();
+    if (!plano || !plano.trilhas) throw new Error('sem cronograma');
+    const d = hoje0(), videos = [], g = {n: 0, nomes: [], trilha: ''};
+    for (const t of Object.keys(NOMES)) {
+      let n = 0;
+      for (const s of plano.trilhas[t] || []) {
+        for (const x of s.itens) {
+          const e = etapa(x);
+          if (+diaPost(s, x) === +d) videos.push({trilha: t, nome: NOMES[t], titulo: x.titulo, hora: x.hora, feito: e === 'postado', etapa: ROTULO[e].replace(/^\S+\s/, '')});
+          if (+data(s.grava) === +d && ETAPAS.indexOf(e) < 2) n++;
+        }
+      }
+      if (n) { g.n += n; g.nomes.push(`${NOMES[t]} (${n})`); g.trilha = g.trilha || t; }
+    }
+    videos.sort((a, b) => (a.hora || '').localeCompare(b.hora || '', 'pt', {numeric: true}));
+    return {videos, gravar: g.n ? g : null};
+  }
+  /** abre a Rotina nesta trilha, em 📲 Hoje */
+  function escolher(t) { trilha = t; vista = 'hoje'; try { localStorage.setItem('rotinaTrilha', t); localStorage.setItem('rotinaVista', vista); } catch {} }
+  return {mostrar, paraHoje, escolher};
 })();

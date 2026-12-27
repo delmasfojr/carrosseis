@@ -130,6 +130,8 @@ ${lista.map((m, k) => `${k} | ${m.data} | ${m.fonte} | ${m.t}`).join('\n')}`;
   function marcarBadge() {
     const n = novidades().length, b = $('#nconcursos');
     if (b) { b.textContent = n > 9 ? '9+' : n; b.hidden = !n; }
+    const sub = document.querySelector('#subabas [data-sub="concursos"]');  // o mesmo aviso na aba lá do alto
+    if (sub) { sub.querySelector('.badge')?.remove(); if (n) sub.insertAdjacentHTML('beforeend', `<em class="badge">${n > 9 ? '9+' : n}</em>`); }
   }
   const ordemFase = f => { const i = FASES.indexOf(sem(f).replace('inscricoes', 'inscrições')); return i < 0 ? 0 : i; };
   const quandoTxt = t => {
@@ -280,5 +282,5 @@ tema: "Concurso {SIGLA}: {FASE}".`;
     if (chave() && estado().quando) setTimeout(() => buscar(true), 3000);
   }
 
-  return {iniciar, mostrar, buscar, organizar, carrossel};
+  return {iniciar, mostrar, marcarBadge, buscar, organizar, carrossel};
 })();

@@ -193,12 +193,31 @@ async function desenharCarrossel(item, aviso) {
 
 /* ---------------------------------------------------------------- telas */
 // "Meus posts" junta Carrosséis e Roteiros (seletor no topo); abre no último que ele usou
-const ABA_MENU = {novo: 'novo', virais: 'virais', lista: 'meus', ver: 'meus', roteiros: 'meus', verroteiro: 'meus', concursos: 'concursos', estudo: 'estudo', gravar: 'gravar', rotina: 'rotina'};
+const ABA_MENU = {hoje: 'hoje', alimentacao: 'alimentacao', trabalho: 'trabalho', novo: 'novo', virais: 'virais', lista: 'meus', ver: 'meus', roteiros: 'meus', verroteiro: 'meus', concursos: 'concursos', estudo: 'estudo', leitura: 'leitura', gravar: 'gravar', rotina: 'rotina'};
+// o menu de baixo tem 4 botões; o Hoje sempre abre no resumo do dia, Conteúdo e Estudos abrem na última aba usada e mostram as outras no alto
+const GRUPOS = {
+  dia: [['hoje', 'Hoje'], ['alimentacao', 'Alimentação'], ['trabalho', 'Trabalho']],
+  conteudo: [['rotina', 'Rotina'], ['virais', 'Ideias'], ['novo', 'Criar'], ['gravar', 'Gravar'], ['meus', 'Posts']],
+  estudos: [['estudo', 'Estudo'], ['leitura', 'Leitura'], ['concursos', 'Concursos']],
+};
+const grupoDe = aba => Object.keys(GRUPOS).find(g => GRUPOS[g].some(x => x[0] === aba));
+function subAbas(id) {
+  const aba = ABA_MENU[id], g = grupoDe(aba), box = $('#subabas');
+  box.hidden = !g || id === 'ver' || id === 'verroteiro';  // dentro de um post já existe o ← Voltar
+  if (!g) return;
+  if (g !== 'dia') try { localStorage.setItem('menu-' + g, aba); } catch {}
+  box.innerHTML = GRUPOS[g].map(([a, nome]) => `<button data-sub="${a}" class="${a === aba ? 'on' : ''}"${a === aba ? ' aria-current="page"' : ''}>${nome}</button>`).join('');
+  box.querySelectorAll('button').forEach(b => b.onclick = () => tela(b.dataset.sub));
+  if (typeof Radar !== 'undefined') Radar.marcarBadge();
+  const on = box.querySelector('.on'); if (on && !box.hidden) box.scrollLeft = on.offsetLeft - (box.clientWidth - on.offsetWidth) / 2;
+}
 function tela(id) {
+  if (GRUPOS[id]) { let u; try { u = localStorage.getItem('menu-' + id); } catch {} id = GRUPOS[id].some(x => x[0] === u) ? u : GRUPOS[id][0][0]; }
   if (id === 'meus') { try { id = localStorage.getItem('meus') || 'lista'; } catch { id = 'lista'; } }
   if (id === 'lista' || id === 'roteiros') try { localStorage.setItem('meus', id); } catch {}
   document.querySelectorAll('.tela').forEach(t => t.hidden = t.id !== id);
-  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tela === ABA_MENU[id]));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tela === (grupoDe(ABA_MENU[id]) || id)));
+  subAbas(id);
   $('#engrenagem').classList.toggle('on', id === 'config');
   if (id === 'lista') {
     mostrarLista();
@@ -211,6 +230,10 @@ function tela(id) {
   if (id === 'virais' && typeof Roteiro !== 'undefined') Roteiro.abrirVirais();
   if (id === 'concursos' && typeof Radar !== 'undefined') Radar.mostrar();
   if (id === 'estudo' && typeof Estudo !== 'undefined') Estudo.mostrar();
+  if (id === 'hoje') Hoje.mostrar();
+  if (id === 'alimentacao') Alimentacao.desenhar($('#alimconteudo'));
+  if (id === 'trabalho') Trabalho.desenhar($('#trabconteudo'));
+  if (id === 'leitura') Leitura.desenhar($('#leiconteudo'));
   if (id === 'gravar' && typeof Gravar !== 'undefined') Gravar.mostrar();
   if (id === 'rotina' && typeof Rotina !== 'undefined') Rotina.mostrar();
   window.scrollTo(0, 0);
@@ -410,7 +433,7 @@ async function iniciar() {
   mostrarFila();
   await Roteiro.iniciar();
   if (typeof Radar !== 'undefined') Radar.iniciar();  // radar de concursos: busca sozinho ao abrir (no máximo a cada 6 h)
-  tela(chave() ? 'lista' : 'config');
+  tela('hoje');
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 iniciar().catch(e => alert('Erro ao abrir o app: ' + e.message));
