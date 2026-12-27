@@ -11,10 +11,12 @@
    Com dados.livre (aba Lousa): sem questão, gabarito nem roteiro; só câmera e lousa. aoGravar/aoSom guardam o vídeo na lista.
    📤 Drive: manda a gravação crua + o texto para a pasta "Delmão - Vídeos para editar" (o PC puxa com puxar_gravacoes.py).
    🖊️ Tablet: mesa.html vira mesa digitalizadora (mesa-celular.js); a gravação continua toda no celular.
+   🖼️ Imagem: fotos da galeria ficam numa bandeja; na lousa viram objeto da página (laço), na câmera flutuam (arrasta e pinça).
    Dá para usar a lousa sem gravar (treino). O gabarito aparece só na tela, nunca no vídeo. */
 import {desenharTraco, novoId, espDe, espMarca, reconhecer, virarForma, desfazerForma, MEXEU_DESFAZ, pontosReais, mult, aplicar, IDENT} from './tinta.js';
 import {videoComVozLimpa} from './som-limpo.js';
 import * as Mesa from './mesa-celular.js';
+import * as Imagens from './imagens.js';
 
 let W = 1080, H = 1920;  // em pé; deitado (YouTube) = 1920×1080, definido ao abrir
 const NAVY = '#0F1B2D', LAR = '#FF7A00', CREME = '#FFF6E6';
@@ -154,6 +156,13 @@ const CSS = `
 #resolver .selbar{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:#1b2433;padding:6px;border-radius:14px;box-shadow:0 6px 20px #000a;z-index:3;max-width:96%;flex-wrap:wrap;justify-content:center}
 #resolver .selbar span{font:700 12px 'Open Sans',sans-serif;opacity:.8;padding:0 4px;white-space:nowrap}
 #resolver .selbar button{padding:7px 10px;font-size:13px}
+#resolver .bandeja .fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-height:34vh;overflow:auto}
+#resolver .bandeja .fotos button{padding:4px;background:#fff;height:74px;display:flex;align-items:center;justify-content:center}
+#resolver .bandeja .fotos canvas{max-width:100%;max-height:100%;aspect-ratio:auto;background:none;border-radius:4px;touch-action:auto}
+#resolver .bandeja p{margin:0 0 8px;font-size:13px;opacity:.8}
+#resolver .retoma{position:absolute;bottom:46px;left:50%;transform:translateX(-50%);z-index:4;background:${LAR};box-shadow:0 6px 20px #000a;white-space:nowrap}
+#resolver .palco:has(.bandeja) .retoma{bottom:auto;top:12px}
+#resolver:not(.cheia) #rimg2{display:none}
 #resolver .tipos .grade{grid-template-columns:repeat(2,1fr)}
 #resolver .tipos .canetab{width:100%;padding:12px;font-size:15px;text-align:left}
 #resolver .borr .seg2{display:flex;gap:6px;margin-bottom:12px}
@@ -200,6 +209,8 @@ let efQ = 'deslizar', qDe = 0, qAlvo = 1, qT0 = 0, seloOn = true, seloPos = {x: 
 let notas = [], camVid = null, ampliada = false, ultToque = 0, vz = 1, vx = 0, vy = 0, ui, cv, cx, fundo, fx, img, q, video, stream, rec, partes, cena, paginas, pag, atual, cor, esp, borracha, gravando, t0, laco, wake;
 let mesaOn = false, mesaSujo = true, mesaVisto = 0, mesaUlt = 0, mesaEst = 0, mesaCv = null, mesaFeita = false;
 let deit = false, livre = false, rot = null, rotI = 0, bolha = false, bolhaPos = {x: .84, y: .16, r: 150}, ligando = false, pausado = false, tPausa = 0;
+/* 🖼️ bandeja = imagens escolhidas nesta gravação; flut = a que flutua na câmera {im, de, alvo, t0} */
+let bandeja = [], flut = null, flutPos = null, camada = null, pausaImg = false;
 let ehCard = false;  // a questão é um card pronto (com moldura própria): sem a placa branca por trás
 const $ = s => ui.querySelector(s);
 
@@ -230,7 +241,7 @@ export async function abrir(dados) {
     <div class="rbar" id="rferr" hidden>
       <div class="rgrp" id="rg-parar"><button id="rpausa2" hidden>⏸</button><button id="rparar" class="grava" hidden>⏹ Parar</button></div>
       <div class="rgrp" id="rg-escrever"><button id="rtipo" title="tipo de caneta (toque de novo para trocar)">🖊️</button><button id="rborr" title="borracha (toque de novo: tipo e tamanho)">🧽</button><button id="rlaco" title="laço: selecionar para mover, girar, aumentar, trocar a cor, copiar ou apagar">➰</button><button id="resp" title="espessura da caneta"><i class="bol"></i><span></span></button><button id="rcolar" title="colar o que foi copiado" hidden>📌 Colar</button><button id="rdesf" title="desfazer">↶</button><button id="rrefaz" title="refazer">↷</button></div>
-      <div class="rgrp" id="rg-cores"><span id="rcores"></span><button id="rbanco" title="banco de cores">🎨</button></div>
+      <div class="rgrp" id="rg-cores"><span id="rcores"></span><button id="rbanco" title="banco de cores">🎨</button><button id="rimg2" title="colocar uma imagem da galeria">🖼️</button></div>
       <div class="rgrp" id="rg-lousa"><button id="rant">◀</button><span id="rnum">1/1</span><button id="rprox">▶</button><button id="rpag" title="nova página">📄＋</button><button id="ramp" title="questão em tela cheia, para riscar nela">🔎 Questão</button><button id="rzoom" title="voltar ao tamanho normal" hidden>🔍 1×</button><button id="rmaisb" title="mais opções da lousa">⋯<span class="rot"> Mais</span></button><button id="rcheia" title="esconde as barras e aumenta a lousa">⛶</button></div>
     </div>
     <div class="rbar" id="rposi"><button data-pos="0">⬆️ Em cima</button><button data-pos="0.5">↕️ Meio</button><button data-pos="1">⬇️ Embaixo</button><button id="rtmenos" title="diminuir o cartão da questão (ou faça pinça com dois dedos)">➖</button><button id="rtam" title="voltar ao tamanho normal">100%</button><button id="rtmais" title="aumentar o cartão da questão (ou faça pinça com dois dedos)">➕</button><button id="rqvis" class="on" title="a questão entra ou sai com o efeito escolhido (sai no vídeo)">🙈 Tirar questão</button><button id="refeito" title="efeito da questão (toque para trocar e ver)"></button></div>
@@ -238,6 +249,7 @@ export async function abrir(dados) {
       <button id="rselo" hidden title="selo @DELMAOSIMPLIFICA no encerramento (arraste com o dedo para onde quiser)">🏷️ @ na tela</button><button id="refselo" hidden title="efeito do @ (toque para trocar e ver)"></button>
       <button id="rlousa" class="lar">✍️ Ir para a lousa</button>
       <button id="rbolha" hidden title="a sua câmera numa bolinha em cima da lousa (arraste com o dedo; um toque muda o tamanho)"></button>
+      <button id="rimg" title="colocar uma imagem da galeria no vídeo">🖼️ Imagem</button><button id="rimgtira" class="on" hidden>🙈 Tirar imagem</button>
       <button id="rfim" hidden>🎥 Encerramento</button>
       <button id="rmesa" title="usar o tablet como mesa digitalizadora: ele escreve, o celular grava">🖊️ Tablet</button>
       <button id="rpausa" hidden>⏸ Pausar</button>
@@ -251,7 +263,7 @@ export async function abrir(dados) {
     pr.append($('.rtele'), $('.palco')); la.append($('.topo'), $('.acoes'), $('#rposi'), $('#rferr'), $('.aviso')); ui.append(pr, la);  // Parar e Pausar sempre à vista
     const g = document.createElement('div'); g.className = 'gira'; g.textContent = '🔄 Deite o celular para gravar'; $('.palco').appendChild(g);
     // tela cheia + trava deitada (Android); se o aparelho não deixar, é só virar o celular
-    try { ui.requestFullscreen?.({navigationUI: 'hide'})?.then(() => screen.orientation?.lock?.('landscape')).catch(() => {}); } catch {}
+    deitarTela();
   }
   $('.rtit').textContent = q.titulo || '';
   cv = ui.querySelector('canvas'); cx = cv.getContext('2d');
@@ -280,6 +292,9 @@ export async function abrir(dados) {
   $('#rpausa').onclick = $('#rpausa2').onclick = pausar;
   mesaOn = false; mesaSujo = true; $('#rmesa').onclick = janelaMesa;
   if (localStorage.getItem(CHAVE_MESA) === '1') ligarMesa();  // já usou o tablet antes: ele volta sozinho
+  bandeja = []; flut = null; pausaImg = false; dedosF.clear(); pegaF = null;
+  flutPos = deit ? {x: .77, y: .5, k: 1} : img.naturalWidth && posCartao > .4 ? {x: .5, y: .2, k: .7} : {x: .5, y: .74, k: 1};  // não nasce em cima da questão
+  $('#rimg').onclick = $('#rimg2').onclick = botaoImagem; $('#rimgtira').onclick = () => flutuar(null);
   $('#rlousa').onclick = irParaLousa;
   $('#rfim').onclick = irParaEncerramento;
   $('#ramp').onclick = () => ampliar(!ampliada);
@@ -328,7 +343,7 @@ export async function abrir(dados) {
   sb.querySelector('[data-s=copiar]').onclick = copiarSel;
   sb.querySelector('[data-s=dup]').onclick = duplicarSel;
   sb.querySelector('[data-s=apagar]').onclick = apagarSel;
-  sb.querySelector('[data-s=ok]').onclick = () => limparSel();
+  sb.querySelector('[data-s=ok]').onclick = prontoSel;
   $('.palco').appendChild(sb);
   // páginas: ◀ ▶ andam entre as páginas; "Nova" cria uma página logo depois da atual
   $('#rant').onclick = () => irPag(pag - 1);
@@ -466,7 +481,7 @@ const mesaApi = {
     else if (c === 'refazer') refazer();
     else if (c === 'duplicar') duplicarSel();
     else if (c === 'apagarSel') apagarSel();
-    else if (c === 'soltarSel') limparSel();
+    else if (c === 'soltarSel') prontoSel();
     else if (c === 'ampliar') ampliar(!ampliada);
     else if (c === 'bolha') $('#rbolha').click();
     else if (ampliada) return;
@@ -760,10 +775,17 @@ function desenharPauta(c) {
   for (let y = 40; y < H; y += 60) { c.moveTo(0, y); c.lineTo(W, y); }
   c.stroke();
 }
+const ehImg = t => t.tipo === 'imagem';
+const imgsSel = () => sel ? paginas[pag].filter(t => ehImg(t) && sel.ids.has(t.id)) : [];
+/* a imagem fica sempre por baixo de toda a tinta: dá para escrever em cima dela */
+function desenharImagens(c, l) { for (const t of l) if (ehImg(t)) desenharTraco(c, t); }
+function desenharRiscos(c, l) {
+  for (const t of l) if (t.tipo === 'marca') desenharTraco(c, t);
+  for (const t of l) if (t.tipo !== 'marca' && !ehImg(t)) desenharTraco(c, t);
+}
 /* marca-texto vai por baixo da escrita (como nas Notas da Samsung): grifar não apaga o que já está escrito */
 function desenharLista(c, l) {
-  for (const t of l) if (t.tipo === 'marca') desenharTraco(c, t);
-  for (const t of l) if (t.tipo !== 'marca') desenharTraco(c, t);
+  desenharImagens(c, l); desenharRiscos(c, l);
 }
 /* cena 2: questão + lousa + traços já terminados (fica pronto num canvas de fundo; cada quadro só cola) */
 function redesenharFundo() {
@@ -779,7 +801,13 @@ function redesenharFundo() {
   c.fillStyle = '#fff'; c.fillRect(0, Q_H, W, H - Q_H);
   desenharPauta(c);
   // os traços selecionados pelo laço saem do fundo: são desenhados a cada quadro, no lugar para onde estão indo
-  desenharLista(c, sel ? paginas[pag].filter(t => !sel.ids.has(t.id)) : paginas[pag]);
+  const parados = sel ? paginas[pag].filter(t => !sel.ids.has(t.id)) : paginas[pag];
+  if (imgsSel().length) {  // imagem selecionada: a tinta parada vai numa camada à parte, para continuar por cima dela
+    desenharImagens(c, parados);
+    if (!camada) camada = document.createElement('canvas');
+    camada.width = W; camada.height = H;  // também limpa
+    const k = camada.getContext('2d'); aplicarVista(k); desenharRiscos(k, parados);
+  } else { camada = null; desenharLista(c, parados); }
   c.restore();
   if (Q_H) { c.fillStyle = LAR; c.fillRect(0, Q_H - 6, W, 6); }
   if (paginas.length > 1) { c.font = '700 26px "Open Sans", sans-serif'; c.fillStyle = '#8892a0'; c.textAlign = 'right'; c.fillText(`página ${pag + 1}`, W - 24, H - 24); c.textAlign = 'left'; }
@@ -806,6 +834,7 @@ function quadro() {
     }
     // cartão com a questão onde o professor escolheu (arrastando ou pelos botões em cima/meio/embaixo)
     if (cena === 'chamada' && img.naturalWidth) cartaoComEfeito(cx);
+    desenharFlut(cx);
     if (cena === 'fim') desenharSelo(cx);
   } else if (ampliada) {  // questão em tela cheia (toque na questão): para ler com calma e riscar nela
     cx.fillStyle = CREME; cx.fillRect(0, 0, W, H);
@@ -817,7 +846,12 @@ function quadro() {
     cx.drawImage(fundo, 0, 0);
     if (atual || sel) {
       cx.save(); aplicarVista(cx);
-      if (sel) desenharLista(cx, paginas[pag].filter(t => sel.ids.has(t.id)).map(emSel));
+      if (sel) {
+        const l = paginas[pag].filter(t => sel.ids.has(t.id)).map(emSel);
+        desenharImagens(cx, l);
+        if (camada) { cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(camada, 0, 0); cx.restore(); }
+        desenharRiscos(cx, l);
+      }
       if (atual) desenharTraco(cx, atual);
       cx.restore();
     }
@@ -883,6 +917,7 @@ function cortarTraco(t, p, raio) {
 }
 /* a borracha encosta no traço? (formas usam o contorno, e cada lado conta inteiro, não só as pontas) */
 function toca(t, p, raio) {
+  if (ehImg(t)) return false;  // a borracha só apaga tinta; imagem sai pelo laço (🗑️) ou pelo desfazer
   const c = pontosReais(t), lim = raio + t.esp * escalaDe(t) / 2;
   if (c.length === 1) return Math.hypot(c[0][0] - p[0], c[0][1] - p[1]) < lim;
   for (let i = 1; i < c.length; i++) {
@@ -899,6 +934,7 @@ function ligarCaneta() {
   const fimDedoQ = e => { dedosQ.delete(e.pointerId); if (dedosQ.size < 2) pincaQ = null; };
   cv.addEventListener('pointerup', fimDedoQ); cv.addEventListener('pointercancel', fimDedoQ);
   cv.addEventListener('pointerdown', e => {
+    if (cena !== 'lousa' && flutDesce(e)) return;
     if (cena === 'chamada' && img.naturalWidth) {
       const p = ponto(e), c = cartao();
       dedosQ.set(e.pointerId, p);
@@ -927,7 +963,10 @@ function ligarCaneta() {
       const g = geoBolha();
       if (Math.hypot(p[0] - g.x, p[1] - g.y) < g.r) { e.preventDefault(); capturar(e); arrasto = {bolha: [p[0] - g.x, p[1] - g.y], p0: p, mexeu: false}; return; }
     }
-    if (e.pointerType === 'touch' && !ampliada && p[1] >= Q_H) { dedoDesce(e); return; }
+    if (e.pointerType === 'touch' && !ampliada && p[1] >= Q_H) {
+      if (dedoNaImagem(e, p)) { e.preventDefault(); capturar(e); return; }
+      dedoDesce(e); return;
+    }
     // questão grande: a caneta risca nela; o dedo (um toque) volta para a lousa
     if (ampliada) {
       if (e.pointerType === 'touch') { if (performance.now() - ultToque > 400 && (e.width || 0) <= 45) ampliar(false); return; }
@@ -944,6 +983,7 @@ function ligarCaneta() {
       if (performance.now() - ultToque < 400) return;  // um toque só (alguns aparelhos mandam dois eventos)
       ampliar(true); return; }
     if (e.pointerType === 'touch') return;
+    if (gesto?.toque) { soltarSel(); gesto = null; }  // a caneta chegou: o que o dedo movia fica onde está
     e.preventDefault(); capturar(e);
     // botão lateral da S Pen (barril = 2) ou ponta-borracha (32) apaga
     apagando = borracha || (e.buttons & 2) || (e.buttons & 32);
@@ -956,6 +996,8 @@ function ligarCaneta() {
     armarForma(atual);
   });
   cv.addEventListener('pointermove', e => {
+    if (flutMove(e)) return;
+    if (gesto?.toque && gesto.toque.has(e.pointerId)) { moverImagem(e); return; }
     if (arrasto?.selo) { const p = ponto(e); seloPos = {x: (p[0] - arrasto.selo[0]) / W, y: (p[1] - arrasto.selo[1]) / H}; return; }
     if (arrasto?.bolha) {
       const p = ponto(e);
@@ -989,6 +1031,8 @@ function ligarCaneta() {
   });
   const soltar = e => {
     mesaSujo = true;
+    if (e && flutSobe(e)) return;
+    if (gesto?.toque && e && !gesto.toque.has(e.pointerId)) return;  // outro dedo (palma) não solta a imagem
     if (e && e.pointerType === 'touch') { dedos.delete(e.pointerId); if (dedos.size < 2) pinca = null; }
     if (arrasto?.selo) {  // guarda já "encaixado" na tela (o desenho limita às bordas)
       const g = geoSelo(cx); seloPos = {x: g.x / W, y: g.y / H}; localStorage.setItem(CHAVE_SELO_POS, JSON.stringify(seloPos));
@@ -1162,7 +1206,10 @@ function selecionar(ids) {
   mostrarSelbar(); redesenharFundo();
 }
 function selecionarLaco(poli) {
-  if (poli.length < 3) return selecionar(new Set());
+  if (poli.length < 3) {  // um toque em cima de uma imagem já a seleciona
+    const t = paginas[pag].filter(t => ehImg(t) && dentro(poli[0], cantosImg(t))).pop();
+    return selecionar(new Set(t ? [t.id] : []));
+  }
   const ids = new Set();
   for (const t of paginas[pag]) {
     const p = pontosReais(t), passo = Math.max(1, Math.floor(p.length / 40));
@@ -1184,14 +1231,18 @@ function alcasSel() {
   return {c, topo, girar: [topo[0] + nx * 80 / vz, topo[1] + ny * 80 / vz], escala: c[2], centro: [(c[0][0] + c[2][0]) / 2, (c[0][1] + c[2][1]) / 2]};
 }
 function iniciarSel(p) {
+  const g = iniciarSelEm(p); if (g) return g;
+  limparSel();
+  return {laco: [p]};
+}
+function iniciarSelEm(p) {
   if (sel) {
     const a = alcasSel(), perto = (q, r) => Math.hypot(p[0] - q[0], p[1] - q[1]) < r / vz;
     if (perto(a.girar, 60)) return {arraste: 'girar', p0: p, centro: a.centro};
     if (perto(a.escala, 55)) return {arraste: 'escala', p0: p, centro: a.centro};
     if (dentro(p, a.c)) return {arraste: 'mover', p0: p};
   }
-  limparSel();
-  return {laco: [p]};
+  return null;
 }
 function arrastarSel(p) {
   const g = gesto;
@@ -1227,7 +1278,9 @@ function limparSel(sem) {
 function mostrarSelbar() {
   const b = ui && $('.selbar'); if (!b) return;
   b.hidden = !sel;
-  if (sel) b.querySelector('span').textContent = sel.ids.size === 1 ? '1 traço · toque numa cor para pintar' : `${sel.ids.size} traços · toque numa cor para pintar`;
+  const ni = imgsSel().length;
+  if (sel && ni === sel.ids.size) b.querySelector('span').textContent = '🖼️ Arraste · dois dedos ou ⤡ mudam o tamanho';
+  else if (sel) b.querySelector('span').textContent = sel.ids.size === 1 ? '1 traço · toque numa cor para pintar' : `${sel.ids.size} traços · toque numa cor para pintar`;
 }
 const copias = l => l.map(t => ({...t, id: novoId()}));
 function copiarSel() {
@@ -1300,7 +1353,8 @@ function marcarCor() {
 }
 function escolherCor(c, doBanco) {
   cor = c;
-  if (sel) {  // com algo selecionado pelo laço, a cor pinta a seleção (e o laço continua ligado)
+  if (sel && imgsSel().length === sel.ids.size) definirModo('tinta');  // só imagem selecionada: quer escrever
+  else if (sel) {  // com algo selecionado pelo laço, a cor pinta a seleção (e o laço continua ligado)
     registrar(pag);
     paginas[pag] = paginas[pag].map(t => sel.ids.has(t.id) ? {...t, cor: c} : t);
   } else if (borracha || modoLaco) definirModo('tinta');
@@ -1399,12 +1453,132 @@ function zoomEm(p, z) {
   limitarVista(); redesenharFundo();
 }
 
+/* ---------- 🖼️ imagens da galeria ---------- */
+function botaoImagem() {
+  if (atual || gesto) return;
+  if (!bandeja.length) return escolherImagens();
+  abrirBandeja();
+}
+/* a galeria cobre o app e o celular pode congelar câmera e lousa: gravando, pausa antes de abrir */
+function escolherImagens() {
+  fecharJanelas();
+  if (gravando && !pausado) { pausar(); pausaImg = true; mostrarPausa(); }
+  const i = document.createElement('input'), dona = ui; i.type = 'file'; i.accept = 'image/*'; i.multiple = true;
+  i.onchange = async () => {
+    const novas = [], falhou = [];
+    for (const f of i.files) { try { novas.push(await Imagens.carregar(f)); } catch (e) { console.warn('imagem:', e); falhou.push(f.name); } }
+    if (ui !== dona) return;  // fechou a tela enquanto carregava
+    bandeja.push(...novas); voltouDaGaleria();
+    if (novas.length === 1) usarImagem(novas[0]); else if (novas.length) abrirBandeja();
+    if (falhou.length) alert('Não consegui abrir: ' + falhou.join(', ') + '. Tente uma foto JPG ou PNG, ou um print dela.');
+  };
+  i.oncancel = () => { if (ui === dona) voltouDaGaleria(); };
+  i.click();
+}
+/* na volta da galeria a câmera pode ter parado */
+function voltouDaGaleria() {
+  if (cena !== 'lousa' || bolha) { if (temCam()) video.play().catch(() => {}); else religarCamera(); }
+  const mic = stream?.getAudioTracks()[0];
+  if (gravando && mic && mic.readyState === 'ended') alert('O celular desligou o microfone enquanto a galeria estava aberta. Toque em Parar para guardar o que já gravou e comece outra gravação.');
+}
+function abrirBandeja() {
+  const ja = $('.bandeja'); fecharJanelas(); if (ja) return;
+  const d = document.createElement('div'); d.className = 'banco bandeja';
+  d.innerHTML = `<h4>Imagens desta gravação</h4><p>${cena === 'lousa' ? 'Toque para colocar na lousa.' : 'Toque para mostrar ao seu lado.'}</p><div class="fotos"></div>
+    <div class="linha"><button class="lar" data-b="mais">➕ Da galeria</button><button data-b="fecha">Fechar</button></div>`;
+  for (const im of bandeja) {
+    const b = document.createElement('button'), m = document.createElement('canvas'), [w, h] = Imagens.caber(im.width, im.height, 160, 160, 1);
+    m.width = Math.max(1, w); m.height = Math.max(1, h); m.getContext('2d').drawImage(im, 0, 0, m.width, m.height);
+    b.appendChild(m); b.onclick = () => { d.remove(); usarImagem(im); }; d.querySelector('.fotos').appendChild(b);
+  }
+  d.querySelector('[data-b=mais]').onclick = escolherImagens; d.querySelector('[data-b=fecha]').onclick = () => d.remove();
+  $('.palco').appendChild(d);
+}
+function usarImagem(im) {
+  if (cena !== 'lousa') return flutuar(im);
+  if (atual || gesto) return;
+  if (ampliada) ampliar(false);
+  // no meio da parte da página que está aparecendo
+  const [x, y] = paraPagina([W / 2, Q_H + LH() / 2]);
+  colarLista([Imagens.objeto(im, novoId(), x, y, W * .7 / vz, LH() * .5 / vz)]);
+}
+const cantosImg = t => [[t.x, t.y], [t.x + t.w, t.y], [t.x + t.w, t.y + t.h], [t.x, t.y + t.h]].map(p => t.m ? aplicar(t.m, p) : p);
+const prontoSel = () => sel && imgsSel().length === sel.ids.size ? definirModo('tinta') : limparSel();
+/* imagem selecionada também obedece ao dedo: um arrasta (ou puxa ⟳ e ⤡), dois mudam o tamanho */
+function dedoNaImagem(e, p) {
+  if (!imgsSel().length || atual || dedos.size || (e.width || 0) > 45 || performance.now() - canetaEm < 600) return false;
+  const pp = paraPagina(p);
+  if (gesto) {
+    if (!gesto.toque || gesto.toque.size !== 1) return false;
+    gesto.toque.set(e.pointerId, pp);
+    const [a, b] = [...gesto.toque.values()];
+    gesto = {toque: gesto.toque, arraste: 'pinca', d: Math.max(20 / vz, Math.hypot(a[0] - b[0], a[1] - b[1])), meio: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], m0: sel.m};
+    return true;
+  }
+  const g = iniciarSelEm(pp); if (!g) return false;
+  gesto = {...g, toque: new Map([[e.pointerId, pp]])};
+  return true;
+}
+function moverImagem(e) {
+  const pp = paraPagina(ponto(e)); gesto.toque.set(e.pointerId, pp);
+  if (gesto.arraste !== 'pinca') return arrastarSel(pp);
+  const [a, b] = [...gesto.toque.values()], [mx, my] = gesto.meio;
+  const k = Math.max(.15, Math.min(8, Math.hypot(a[0] - b[0], a[1] - b[1]) / gesto.d));
+  sel.m = mult([k, 0, 0, k, (a[0] + b[0]) / 2 - k * mx, (a[1] + b[1]) / 2 - k * my], gesto.m0);
+}
+/* na câmera: entra e sai com um zoom curto */
+const DUR_F = 350, dedosF = new Map();
+let pegaF = null;  // {x, y, d, pos}: como estava quando os dedos encostaram
+function progF() { return flut ? flut.de + (flut.alvo - flut.de) * Math.min(1, (performance.now() - flut.t0) / DUR_F) : 0; }
+function flutuar(im) {
+  if (im) flut = {im, de: 0, alvo: 1, t0: performance.now()};
+  else if (flut) { flut = {...flut, de: progF(), alvo: 0, t0: performance.now()}; dedosF.clear(); pegaF = null; }
+  mostrarFlut();
+}
+function mostrarFlut() { if (ui) $('#rimgtira').hidden = !flut || !flut.alvo; }
+function desenharFlut(c) {
+  if (!flut) return;
+  const p = progF();
+  if (!flut.alvo && p <= .001) { flut = null; return; }
+  const g = Imagens.geoFlut(flut.im, flutPos, W, H), k = .6 + .4 * (flut.alvo ? mola(p) : saida(p));
+  c.save(); c.globalAlpha = Math.min(1, p * 1.5); c.translate(g.x, g.y); c.scale(k, k);
+  c.fillStyle = '#fff'; retArred(c, -g.w / 2 - g.b, -g.h / 2 - g.b, g.w + 2 * g.b, g.h + 2 * g.b, 24); c.fill();
+  c.imageSmoothingQuality = 'high'; c.drawImage(flut.im, -g.w / 2, -g.h / 2, g.w, g.h);
+  c.restore();
+}
+function pegarFlut() {
+  const l = [...dedosF.values()], g = Imagens.geoFlut(flut.im, flutPos, W, H);
+  flutPos = {x: g.x / W, y: g.y / H, k: g.k};
+  pegaF = {...meioF(l), pos: flutPos};
+}
+const meioF = l => l.length > 1 ? {x: (l[0][0] + l[1][0]) / 2, y: (l[0][1] + l[1][1]) / 2, d: Math.max(30, Math.hypot(l[0][0] - l[1][0], l[0][1] - l[1][1]))} : {x: l[0][0], y: l[0][1], d: 0};
+function flutDesce(e) {
+  if (!flut || !flut.alvo || dedosF.size > 1) return false;
+  const p = ponto(e), g = Imagens.geoFlut(flut.im, flutPos, W, H);
+  if (!dedosF.size && (Math.abs(p[0] - g.x) > g.w / 2 + 30 || Math.abs(p[1] - g.y) > g.h / 2 + 30)) return false;
+  e.preventDefault(); capturar(e); dedosF.set(e.pointerId, p); pegarFlut();
+  return true;
+}
+function flutMove(e) {
+  if (!flut || !pegaF || !dedosF.has(e.pointerId)) return false;
+  dedosF.set(e.pointerId, ponto(e));
+  const m = meioF([...dedosF.values()]), o = pegaF;
+  flutPos = {x: o.pos.x + (m.x - o.x) / W, y: o.pos.y + (m.y - o.y) / H, k: o.d ? Math.min(Imagens.K_MAX, Math.max(Imagens.K_MIN, o.pos.k * m.d / o.d)) : o.pos.k};
+  return true;
+}
+function flutSobe(e) {
+  if (!dedosF.delete(e.pointerId)) return false;
+  if (dedosF.size && flut) pegarFlut(); else pegaF = null;
+  return true;
+}
+
 /* ---------- cenas e gravação ---------- */
 function atualizarPag() {
   $('#rnum').textContent = `${pag + 1}/${paginas.length}`;
   $('#rant').disabled = pag === 0; $('#rprox').disabled = pag === paginas.length - 1;
 }
 function irParaLousa() {
+  flut = null; dedosF.clear(); pegaF = null; mostrarFlut(); fecharJanelas();
   cena = 'lousa'; if (bolha) religarCamera(); else desligarCamera();
   redesenharFundo(); $('#rbolha').hidden = false;
   $('#rlousa').hidden = true; $('#rposi').hidden = true; $('#rselo').hidden = true; $('#refselo').hidden = true; $('#rferr').hidden = false; $('#rfim').hidden = false;
@@ -1413,7 +1587,7 @@ function irParaLousa() {
 }
 function irParaEncerramento() {
   if (atual) return;
-  ampliar(false); limparSel(); telaCheia(false); cena = 'fim'; $('#rbolha').hidden = true;
+  ampliar(false); limparSel(); telaCheia(false); fecharJanelas(); cena = 'fim'; $('#rbolha').hidden = true;
   $('#rferr').hidden = true; $('#rfim').hidden = true; $('#rselo').hidden = false; mostrarSelo();
   seloT0 = performance.now() + 700;  // o selo "pula" na tela logo depois que a câmera volta
   $('#rlousa').hidden = false; $('#rlousa').textContent = '✍️ Voltar à lousa';
@@ -1426,8 +1600,15 @@ function pausar() {
   if (!rec || !gravando) return;
   if (pausado) { rec.resume(); t0 += performance.now() - tPausa; } else { rec.pause(); tPausa = performance.now(); }
   pausado = !pausado; mostrarPausa();
+  if (!pausado && deit && !document.fullscreenElement) deitarTela();  // a galeria pode ter tirado da tela cheia
 }
+function deitarTela() { try { ui.requestFullscreen?.({navigationUI: 'hide'})?.then(() => screen.orientation?.lock?.('landscape')).catch(() => {}); } catch {} }
 function mostrarPausa() {
+  if (!pausado) pausaImg = false;
+  $('.retoma')?.remove();
+  if (pausaImg) {  // pausou sozinho para abrir a galeria: o botão de continuar fica em cima do quadro, em qualquer cena
+    const b = document.createElement('button'); b.className = 'retoma'; b.textContent = '▶ Continuar a gravação'; b.onclick = pausar; $('.palco').appendChild(b);
+  }
   $('#rpausa').hidden = $('#rpausa2').hidden = !gravando;
   $('#rpausa').textContent = pausado ? '▶ Continuar' : '⏸ Pausar'; $('#rpausa2').textContent = pausado ? '▶' : '⏸';
 }
@@ -1540,6 +1721,8 @@ function fechar() {
   if (stream) stream.getTracks().forEach(t => t.stop());
   camVid?.getTracks().forEach(t => t.stop()); camVid = null;
   stream = null; rec = null; gravando = false;
+  bandeja = []; flut = null; camada = null; pausaImg = false;
+  if (clip?.some(ehImg)) clip = null;  // não segura foto na memória depois de fechar
   ui.remove(); ui = null;
   if (q && q.aoFim) q.aoFim();
 }

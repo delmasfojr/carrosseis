@@ -86,6 +86,7 @@ export function pontosReais(t) {
 export function desenharTraco(cx, t) {
   cx.save();
   if (t.m) cx.transform(t.m[0], t.m[1], t.m[2], t.m[3], t.m[4], t.m[5]);
+  if (t.tipo === 'imagem') { cx.imageSmoothingQuality = 'high'; cx.drawImage(t.im, t.x, t.y, t.w, t.h); cx.restore(); return; }
   cx.lineCap = cx.lineJoin = 'round';
   cx.strokeStyle = cx.fillStyle = t.cor;
   cx.lineWidth = t.esp;
