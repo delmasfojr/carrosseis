@@ -1,5 +1,5 @@
 /* 🏠 HOJE — a tela inicial: o que fazer agora, juntando leitura, estudo e vídeos do dia.
- * Não guarda nada: lê o que Leitura, Estudo, Rotina, Alimentacao e Trabalho já guardam. Tocar num item abre a tela dele.
+ * Não guarda nada: lê o que Leitura, Estudo, Rotina, Alimentacao, Trabalho e Dinheiro já guardam. Tocar num item abre a tela dele.
  * "Tenho 10 / 30 min" sugere o que cabe no tempo livre.
  */
 const Hoje = (() => {
@@ -35,6 +35,7 @@ const Hoje = (() => {
   /** tudo o que o dia pede, na ordem em que aparece */
   function itens(d) {
     const r = [], l = d.leitura, e = d.estudo, w = d.trabalho, a = d.comida;
+    for (const x of d.dinheiro ? d.dinheiro.vencendo : []) r.push({icone: x.atrasada ? '⚠️' : '🧾', titulo: `Pagar ${x.nome}`, sub: `${x.quando} · ${x.valor}`, mes: x.mes, ir: 'dincontas'});
     if (w && !w.empresas) r.push({icone: '💼', titulo: 'Cadastrar as empresas da agência', sub: 'Check-in do trabalho', ir: 'trabalho'});
     else if (w && (w.temHoje || w.feitas)) r.push({icone: '💼', titulo: w.feitas === w.total ? 'Check-in do trabalho feito' : 'Fazer o check-in do trabalho', sub: `${w.feitas} de ${w.total} checagens: campanhas e Google Meu Negócio`, feito: w.feitas === w.total, ir: 'trabalho'});
     if (a) r.push({icone: '💧', titulo: a.agua >= a.meta ? 'Meta de água batida' : `Beber mais ${pl(Math.ceil((a.meta - a.agua) / a.copo), 'copo', 'copos')} de água`, sub: `${pl(a.refeicoes, 'refeição anotada', 'refeições anotadas')} hoje`, feito: a.agua >= a.meta, agua: true, ir: 'alimentacao'});
@@ -51,6 +52,7 @@ const Hoje = (() => {
   }
 
   function abrir(x) {
+    if (x.mes) return Dinheiro.abrirContas(x.mes);
     if (x.trilha) Rotina.escolher(x.trilha);
     tela(x.ir);
   }
@@ -62,11 +64,14 @@ const Hoje = (() => {
       <div class="hojelivre"><b>Tem um tempinho agora?</b>
         <div class="hojetempos">${[10, 30].map(m => `<button data-livre="${m}" class="${livre === m ? 'on' : ''}" aria-pressed="${livre === m}">Tenho ${m} min</button>`).join('')}</div>
         ${livre ? sug.map((x, k) => linha(x, k, 'sug')).join('') || '<p>Nada pendente que caiba agora. Aproveite para descansar.</p>' : ''}</div>
+      <div class="hojeagua"><button class="hojeitem" id="hojedin"><i>💰</i><span>${!d.dinheiro.temRenda ? '<b>Organizar o meu dinheiro</b><small>Cadastre o que entra e as contas</small>' : d.dinheiro.livre < 0 ? `<b>O mês passou ${esc(d.dinheiro.falta)}</b><small>Segure os gastos que puder</small>` : `<b>Posso gastar ${esc(d.dinheiro.texto)} hoje</b><small>Já com as contas e o que vou guardar</small>`}</span></button><button class="sec" id="hojegasto">＋ Gasto</button></div>
       <h3>Para hoje${lista.length ? ` <small>${feitos} de ${lista.length} feitos</small>` : ''}</h3>
       ${lista.length ? `<div class="ebarra"><i style="width:${Math.round(100 * feitos / lista.length)}%"></i></div>` : ''}
       ${lista.map((x, k) => [x, k]).sort((a, b) => !!a[0].feito - !!b[0].feito).map(([x, k]) => x.agua ? `<div class="hojeagua">${linha(x, k, 'item')}<button class="sec" id="hojecopo">+1 copo</button></div>` : linha(x, k, 'item')).join('') || '<p class="dica">Nada marcado para hoje.</p>'}
       ${d.falhas.length ? `<p class="dica">Não consegui carregar: ${d.falhas.join(' e ')}. Abra com internet.</p>` : ''}`;
     c.querySelectorAll('[data-livre]').forEach(b => b.onclick = () => { const m = Number(b.dataset.livre); livre = livre === m ? 0 : m; desenhar(); });
+    c.querySelector('#hojedin').onclick = () => tela(d.dinheiro.temRenda ? 'dinresumo' : 'dincontas');
+    c.querySelector('#hojegasto').onclick = () => Dinheiro.lancarGasto();
     const cp = c.querySelector('#hojecopo'); if (cp) cp.onclick = () => { Alimentacao.copoRapido(); dados.comida = Alimentacao.paraHoje(); desenhar(); };
     c.querySelectorAll('[data-sug]').forEach(b => b.onclick = () => abrir(sug[b.dataset.sug]));
     c.querySelectorAll('[data-item]').forEach(b => b.onclick = () => abrir(lista[b.dataset.item]));
@@ -78,7 +83,7 @@ const Hoje = (() => {
     if (!dados) $('#hojeconteudo').innerHTML = '<p class="dica">Montando o seu dia…</p>';
     const [leitura, estudo, rot] = await Promise.all([pegar('a leitura', () => Leitura.paraHoje()), pegar('os estudos', () => Estudo.paraHoje()), pegar('os vídeos', () => Rotina.paraHoje())]);
     if (minha !== vez) return;  // ele voltou à tela enquanto carregava: vale a busca mais nova
-    dados = {comida: Alimentacao.paraHoje(), trabalho: Trabalho.paraHoje(), leitura, estudo, videos: rot && rot.videos, gravar: rot && rot.gravar, falhas};
+    dados = {dinheiro: Dinheiro.paraHoje(), comida: Alimentacao.paraHoje(), trabalho: Trabalho.paraHoje(), leitura, estudo, videos: rot && rot.videos, gravar: rot && rot.gravar, falhas};
     desenhar();
   }
   // o app fica aberto de um dia para o outro: ao voltar para ele, refaz o dia

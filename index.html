@@ -241,9 +241,9 @@ body:not(.gravando-voz) #gtexto p.agora{color:#FFD84D}
 body.gravando-voz nav,body.gravando-voz #subabas{display:none}
 nav button i{position:relative}
 /* abas do Dia, Conteúdo e Estudos */
-#subabas{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:0 16px;position:relative}
+#subabas{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:0 16px;position:relative}
 #subabas[hidden]{display:none}
-#subabas button{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;background:#fff;color:var(--navy);border:2px solid var(--cinza);border-radius:20px;padding:9px 7px;font-size:14px;white-space:nowrap}
+#subabas button{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;background:#fff;color:var(--navy);border:2px solid var(--cinza);border-radius:20px;padding:9px 6px;font-size:14px;white-space:nowrap}
 #subabas button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 #subabas .badge{position:static}
 /* 🏠 Hoje (hoje.js) */
@@ -256,6 +256,24 @@ nav button i{position:relative}
 .hojeitem b{line-height:1.25}.hojeitem small{font-weight:400;color:#556;font-size:13px;margin-top:2px}.hojeitem em{font-style:normal;font-size:24px;color:#889}
 .hojeitem.feito{opacity:.6}
 .hojeagua{display:flex;gap:8px;align-items:stretch;margin-top:10px}.hojeagua .hojeitem{margin:0;flex:1;min-width:0}.hojeagua .sec{flex:none;padding:0 14px}
+/* 💰 Dinheiro (dinheiro.js) */
+.dincaixa{background:#fff;border-radius:14px;padding:14px;margin:10px 0;overflow-wrap:anywhere}.dincaixa small{display:block;color:#556;font-size:13px;margin-top:4px}
+.rotsemana .dingrande{font-size:44px;line-height:1.1}.dinruim{background:#8C1D18}.dinruim b{color:#fff}.dinruim small{color:#fff}
+.dinaviso{font-weight:700;margin:10px 0}.dinaviso:empty{display:none}
+#dinvalor{font-size:26px;font-weight:700}#dinform .chip{padding:9px 12px}#dinform .chip.on{background:var(--navy);border-color:var(--navy)}
+.dinmais{margin-top:14px}.dinmais summary,.dincont details.mais summary{cursor:pointer;font-weight:700;padding:10px 0;color:#556}
+input[type=date],input[type=month]{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--cinza);border-radius:12px;background:#fff;color:var(--navy);min-height:52px}
+.dintab>div,.dinlinha,.dincat>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:12px}.dintab>div{padding:5px 0}.dintab b,.dinlinha em,.dinlanc em,.dincat span{white-space:nowrap;font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.dintotal{border-top:2px solid var(--cinza);margin-top:4px}.dincat .ebarra,.dincaixa .ebarra{height:10px;margin:8px 0 4px}.dincat span{font-weight:400}
+.n-passou .ebarra i{background:#C0281F}.n-passou small{color:#A3211A;font-weight:700}.n-perto small,.n-acima small{color:#8F4700;font-weight:700}.n-ok .ebarra i{background:#2E7D4F}
+.dinmes{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.dinmes button{width:48px;height:48px;padding:0;font-size:24px}.dinmes b{font-size:17px}.dinmes b::first-letter{text-transform:uppercase}
+.dinlanc{padding:0 14px}.dinlanc>button{display:flex;align-items:center;gap:12px;width:100%;background:none;color:var(--navy);padding:12px 0;text-align:left}.dinlanc i{font-style:normal;font-size:22px}.dinlanc span{flex:1;min-width:0}.dinlanc span b{display:block;line-height:1.25}.dinlanc small{font-weight:400}.dinlanc form{padding-bottom:12px}
+.dinconta .check{margin:0;flex:1}.dinconta .check b{display:block;line-height:1.25}.dinconta.paga .dinlinha{opacity:.65}
+.dinacoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.dinacoes button{background:#fff;color:var(--navy);border:2px solid var(--cinza);padding:9px 12px;font-size:14px}
+.dinlado{display:flex;gap:8px}.dinlado input{flex:1;min-width:0}.dincont label>input,.dincont label>select{margin-top:6px}.dincont .check>input{margin-top:2px}
+.dinlimite{display:flex;align-items:center;gap:10px;font-weight:400}.dinlimite span{flex:1}.dinlimite input[type=text]{width:130px;margin:0}
+.dincont .hojeitem+.dinaviso:not(:empty){margin-top:14px}.dincopiar{display:block;margin-top:8px}
+.copiavolta{text-align:center;border:2px solid var(--cinza);border-radius:12px;padding:13px;cursor:pointer}#copiaarq{position:absolute;width:1px;height:1px;opacity:0}#copiaarq:focus-visible{outline:none}.copiavolta:has(+#copiaarq:focus-visible){border-color:var(--lar)}
 /* 💧 Alimentação e 💼 Trabalho */
 .alim{display:flex;gap:10px;align-items:center}.alim span{flex:1;min-width:0;overflow-wrap:anywhere}.alim small,.alim b{display:block}.alim small{color:#556}
 .leirapido .alimcopo{margin:0;font-size:16px;flex:2}#alimaviso,#trabaviso{font-weight:700;margin:10px 0}#alimaviso:empty,#trabaviso:empty{display:none}
@@ -333,9 +351,29 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
     <div id="leiconteudo"></div>
   </section>
 
-  <section class="tela" id="dinheiro" hidden>
+  <section class="tela" id="dinresumo" hidden>
     <h2>Meu <span>dinheiro</span></h2>
-    <p class="dica">Esta parte ainda vai ser montada: gastos, contas a vencer, limites e metas de economia vão ficar aqui.</p>
+    <div class="dincont"></div>
+  </section>
+
+  <section class="tela" id="dingastos" hidden>
+    <h2>Meus <span>gastos</span></h2>
+    <div class="dincont"></div>
+  </section>
+
+  <section class="tela" id="dincontas" hidden>
+    <h2>Contas <span>e entradas</span></h2>
+    <div class="dincont"></div>
+  </section>
+
+  <section class="tela" id="dinmetas" hidden>
+    <h2>Minhas <span>metas</span></h2>
+    <div class="dincont"></div>
+  </section>
+
+  <section class="tela" id="dinajustes" hidden>
+    <h2>Ajustes <span>do dinheiro</span></h2>
+    <div class="dincont"></div>
   </section>
 
   <div id="status" hidden></div>
@@ -699,6 +737,9 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
 <script src="rotina.js"></script>
 <script src="alimentacao.js"></script>
 <script src="trabalho.js"></script>
+<script src="dinheiro-contas.js"></script>
+<script src="copia.js"></script>
+<script src="dinheiro.js"></script>
 <script src="hoje.js"></script>
 <script type="module" src="resolver.js"></script>
 <script>
