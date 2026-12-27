@@ -224,7 +224,9 @@ const Dinheiro = (() => {
     const st = ler(), d = hoje(), h = D.hoje(st, d);
     return {temRenda: h.entra > 0, livre: h.livre, resta: h.resta, vencendo: D.vencendo(st, d).map(x => ({nome: x.nome, valor: rs(x.valor), quando: quando(x.dias), atrasada: x.dias < 0, mes: x.mes})), texto: rs(Math.max(0, h.resta)), falta: rs(Math.abs(h.livre))};
   }
+  /** para os avisos: contas em aberto até 40 dias à frente, sem valores */
+  const paraAvisos = () => D.vencendo(ler(), hoje(), 40).map(x => ({nome: x.nome, vence: x.vence}));
   function lancarGasto() { form = VAZIO_FORM(); tela('dinresumo'); const i = $('#dinvalor'); i.scrollIntoView({block: 'center'}); i.focus({preventScroll: true}); }
   function abrirContas(m) { tela('dincontas'); mes = m; contas($('#dincontas .dincont'), ler(), ''); }
-  return {mostrar, paraHoje, lancarGasto, abrirContas};
+  return {mostrar, paraHoje, paraAvisos, lancarGasto, abrirContas};
 })();

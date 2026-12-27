@@ -286,7 +286,17 @@ const Rotina = (() => {
     videos.sort((a, b) => (a.hora || '').localeCompare(b.hora || '', 'pt', {numeric: true}));
     return {videos, gravar: g.n ? g : null};
   }
+  /** para os avisos: os vídeos de hoje e das próximas 2 semanas, [{dia: '2026-12-28', feito}] */
+  async function agenda() {
+    if (!plano) await carregar();
+    const d = hoje0(), r = [];
+    for (const t of Object.keys(NOMES)) for (const s of (plano && plano.trilhas && plano.trilhas[t]) || []) for (const x of s.itens) {
+      const p = diaPost(s, x);
+      if (p >= d && p < mais(d, 14)) r.push({dia: `${p.getFullYear()}-${String(p.getMonth() + 1).padStart(2, '0')}-${String(p.getDate()).padStart(2, '0')}`, feito: etapa(x) === 'postado'});
+    }
+    return r;
+  }
   /** abre a Rotina nesta trilha, em 📲 Hoje */
   function escolher(t) { trilha = t; vista = 'hoje'; try { localStorage.setItem('rotinaTrilha', t); localStorage.setItem('rotinaVista', vista); } catch {} }
-  return {mostrar, paraHoje, escolher};
+  return {mostrar, paraHoje, agenda, escolher};
 })();

@@ -193,10 +193,10 @@ async function desenharCarrossel(item, aviso) {
 
 /* ---------------------------------------------------------------- telas */
 // "Meus posts" junta Carrosséis e Roteiros (seletor no topo); abre no último que ele usou
-const ABA_MENU = {dinresumo: 'dinresumo', dingastos: 'dingastos', dincontas: 'dincontas', dinmetas: 'dinmetas', dinajustes: 'dinajustes', hoje: 'hoje', alimentacao: 'alimentacao', trabalho: 'trabalho', novo: 'novo', virais: 'virais', lista: 'meus', ver: 'meus', roteiros: 'meus', verroteiro: 'meus', concursos: 'concursos', estudo: 'estudo', leitura: 'leitura', gravar: 'gravar', rotina: 'rotina'};
+const ABA_MENU = {avisos: 'avisos', dinresumo: 'dinresumo', dingastos: 'dingastos', dincontas: 'dincontas', dinmetas: 'dinmetas', dinajustes: 'dinajustes', hoje: 'hoje', alimentacao: 'alimentacao', trabalho: 'trabalho', novo: 'novo', virais: 'virais', lista: 'meus', ver: 'meus', roteiros: 'meus', verroteiro: 'meus', concursos: 'concursos', estudo: 'estudo', leitura: 'leitura', gravar: 'gravar', rotina: 'rotina'};
 // o menu de baixo tem 4 botões; Hoje e Dinheiro sempre abrem no resumo; Conteúdo e Estudos abrem na última aba usada e mostram as outras no alto
 const GRUPOS = {
-  dia: [['hoje', 'Hoje'], ['alimentacao', 'Alimentação'], ['trabalho', 'Trabalho']],
+  dia: [['hoje', 'Hoje'], ['alimentacao', 'Alimentação'], ['trabalho', 'Trabalho'], ['avisos', 'Avisos']],
   conteudo: [['rotina', 'Rotina'], ['virais', 'Ideias'], ['novo', 'Criar'], ['gravar', 'Gravar'], ['meus', 'Posts']],
   estudos: [['estudo', 'Estudo'], ['leitura', 'Leitura'], ['concursos', 'Concursos']],
   dinheiro: [['dinresumo', 'Resumo'], ['dingastos', 'Gastos'], ['dincontas', 'Contas'], ['dinmetas', 'Metas'], ['dinajustes', 'Ajustes']],
@@ -207,7 +207,7 @@ function subAbas(id) {
   box.hidden = !g || id === 'ver' || id === 'verroteiro';  // dentro de um post já existe o ← Voltar
   if (!g) return;
   if (g !== 'dia' && g !== 'dinheiro') try { localStorage.setItem('menu-' + g, aba); } catch {}
-  box.innerHTML = GRUPOS[g].map(([a, nome]) => `<button data-sub="${a}" class="${a === aba ? 'on' : ''}"${a === aba ? ' aria-current="page"' : ''}>${nome}</button>`).join('');
+  box.innerHTML = GRUPOS[g].filter(x => x[0] !== 'avisos' || Avisos.pronto).map(([a, nome]) => `<button data-sub="${a}" class="${a === aba ? 'on' : ''}"${a === aba ? ' aria-current="page"' : ''}>${nome}</button>`).join('');
   box.querySelectorAll('button').forEach(b => b.onclick = () => tela(b.dataset.sub));
   if (typeof Radar !== 'undefined') Radar.marcarBadge();
   const on = box.querySelector('.on'); if (on && !box.hidden) box.scrollLeft = on.offsetLeft - (box.clientWidth - on.offsetWidth) / 2;
@@ -233,6 +233,7 @@ function tela(id) {
   if (id === 'estudo' && typeof Estudo !== 'undefined') Estudo.mostrar();
   if (id === 'hoje') Hoje.mostrar();
   if (id.startsWith('din')) Dinheiro.mostrar(id);
+  if (id === 'avisos') Avisos.desenhar($('#avisosconteudo'));
   if (id === 'alimentacao') Alimentacao.desenhar($('#alimconteudo'));
   if (id === 'trabalho') Trabalho.desenhar($('#trabconteudo'));
   if (id === 'leitura') Leitura.desenhar($('#leiconteudo'));
@@ -435,8 +436,9 @@ async function iniciar() {
   mostrarFila();
   await Roteiro.iniciar();
   if (typeof Radar !== 'undefined') Radar.iniciar();  // radar de concursos: busca sozinho ao abrir (no máximo a cada 6 h)
-  tela('hoje');
+  if (!Avisos.aoAbrir()) tela('hoje');
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  Avisos.iniciar();
 }
 // só começa com a página inteira lida: com internet lenta, as telas dos outros arquivos ainda não existiriam
 const comecar = () => iniciar().catch(e => alert('Erro ao abrir o app: ' + e.message));
