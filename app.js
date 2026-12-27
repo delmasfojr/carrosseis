@@ -193,11 +193,11 @@ async function desenharCarrossel(item, aviso) {
 
 /* ---------------------------------------------------------------- telas */
 // "Meus posts" junta Carrosséis e Roteiros (seletor no topo); abre no último que ele usou
-const ABA_MENU = {avisos: 'avisos', dinresumo: 'dinresumo', dingastos: 'dingastos', dincontas: 'dincontas', dinmetas: 'dinmetas', dinajustes: 'dinajustes', hoje: 'hoje', alimentacao: 'alimentacao', trabalho: 'trabalho', novo: 'novo', virais: 'virais', lista: 'meus', ver: 'meus', roteiros: 'meus', verroteiro: 'meus', concursos: 'concursos', estudo: 'estudo', leitura: 'leitura', gravar: 'gravar', lousa: 'lousa', rotina: 'rotina'};
+const ABA_MENU = {avisos: 'avisos', dinresumo: 'dinresumo', dingastos: 'dingastos', dincontas: 'dincontas', dinmetas: 'dinmetas', dinajustes: 'dinajustes', hoje: 'hoje', alimentacao: 'alimentacao', trabalho: 'trabalho', novo: 'novo', virais: 'virais', perguntas: 'perguntas', lista: 'meus', ver: 'meus', roteiros: 'meus', verroteiro: 'meus', concursos: 'concursos', estudo: 'estudo', leitura: 'leitura', gravar: 'gravar', lousa: 'lousa', rotina: 'rotina'};
 // o menu de baixo tem 4 botões; Hoje e Dinheiro sempre abrem no resumo; Conteúdo e Estudos abrem na última aba usada e mostram as outras no alto
 const GRUPOS = {
   dia: [['hoje', 'Hoje'], ['alimentacao', 'Alimentação'], ['trabalho', 'Trabalho'], ['avisos', 'Avisos']],
-  conteudo: [['rotina', 'Rotina'], ['virais', 'Ideias'], ['novo', 'Criar'], ['gravar', 'Gravar'], ['lousa', 'Lousa'], ['meus', 'Posts']],
+  conteudo: [['rotina', 'Rotina'], ['virais', 'Ideias'], ['perguntas', 'Perguntas'], ['novo', 'Criar'], ['gravar', 'Gravar'], ['lousa', 'Lousa'], ['meus', 'Posts']],
   estudos: [['estudo', 'Estudo'], ['leitura', 'Leitura'], ['concursos', 'Concursos']],
   dinheiro: [['dinresumo', 'Resumo'], ['dingastos', 'Gastos'], ['dincontas', 'Contas'], ['dinmetas', 'Metas'], ['dinajustes', 'Ajustes']],
 };
@@ -239,6 +239,7 @@ function tela(id) {
   if (id === 'leitura') Leitura.desenhar($('#leiconteudo'));
   if (id === 'gravar' && typeof Gravar !== 'undefined') Gravar.mostrar();
   if (id === 'lousa') Lousa.mostrar();
+  if (id === 'perguntas') Perguntas.mostrar();
   if (id === 'rotina' && typeof Rotina !== 'undefined') Rotina.mostrar();
   window.scrollTo(0, 0);
 }

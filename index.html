@@ -96,6 +96,13 @@ select{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--cinza);b
 .mcard .macoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .mcard .macoes .principal{grid-column:1/-1}
 .mcard details{margin-top:6px}
+.perglargo{width:100%;margin-top:14px}
+.pergtit{margin:16px 0 6px}
+.pergdois{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.perglinha{display:flex;gap:8px}.perglinha input{flex:1;min-width:0}
+.pergideias{list-style:none;margin:0;padding:0}
+.pergideias li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--cinza);font-size:15px;overflow-wrap:anywhere}
+.pergideias span{flex:1;padding:6px 0}.pergideias button{flex:none;background:none;color:#667;min-width:44px;min-height:44px;padding:0}
 .qcard{background:#fff;border-radius:12px;padding:10px;margin-top:10px}
 .qcard.usado{opacity:.6}
 .qcard.feita{outline:3px solid #2E9E5B;outline-offset:-3px}
@@ -513,6 +520,12 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
     <div id="vlista"></div>
   </section>
 
+  <section class="tela" id="perguntas" hidden>
+    <h2>Banco de <span>perguntas</span></h2>
+    <p style="margin:-4px 0 0;color:#556">O que o seu público quer saber. Cada pergunta vira um vídeo de resposta.</p>
+    <div id="pergconteudo"></div>
+  </section>
+
   <section class="tela" id="concursos" hidden>
     <h2>Radar de <span>concursos</span></h2>
     <p style="margin:-4px 0 0;color:#556">O app lê as manchetes do Google Notícias e avisa o que é novo ou mudou de fase.</p>
@@ -759,6 +772,7 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
 <script src="gravador.js"></script>
 <script src="gravar.js"></script>
 <script src="lousa.js"></script>
+<script src="perguntas.js"></script>
 <script src="leitura.js"></script>
 <script src="rotina.js"></script>
 <script src="alimentos.js"></script>

@@ -2,7 +2,7 @@
  * Não leva as chaves do Gemini e do YouTube, nem carrosséis, roteiros e vídeos.
  */
 const Copia = (() => {
-  const NOMES = {dinheiro: 'Dinheiro', alimentacao: 'Água e alimentação', trabalho: 'Trabalho', leitura: 'Leitura', estudo: 'Estudo', rotinaPostado: 'Vídeos postados', rotinaTarefas: 'Tarefas do Instagram'};
+  const NOMES = {dinheiro: 'Dinheiro', alimentacao: 'Água e alimentação', trabalho: 'Trabalho', leitura: 'Leitura', estudo: 'Estudo', rotinaPostado: 'Vídeos postados', rotinaTarefas: 'Tarefas do Instagram', perguntas: 'Banco de perguntas'};
   const QUANDO = 'copiaEm';
   function montar(agora = new Date()) {
     const dados = {};

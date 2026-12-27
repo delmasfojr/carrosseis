@@ -393,6 +393,29 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
     } finally { $('#gerar').disabled = false; }
   }
 
+  // ❓ pergunta do banco (perguntas.js): um roteiro só, o professor respondendo para a câmera; devolve o id do roteiro guardado
+  async function gerarPergunta(p) {
+    const deit = deitado(), prompt = PROMPT_R + `
+
+NÃO HÁ VÍDEO DO YOUTUBE NESTE PEDIDO (vale acima de tudo o que fala em "vídeo enviado")
+O vídeo é a RESPOSTA do professor a esta pergunta de quem assiste:
+"""${p.texto}"""${p.ideia ? `
+O que está por trás da pergunta (${p.tipo === 'desejo' ? 'desejo' : 'dor'} da pessoa): """${p.ideia}"""` : ''}
+- Faça UM roteiro só (lista "roteiros" com 1 item). Os 3 ganchos partem da pergunta, cada um de um jeito, e a pessoa se reconhece neles.
+- Responda DE VERDADE e por completo, com o porquê e um exemplo simples. Não culpe nem envergonhe quem perguntou.
+- Se a pergunta não for de conta, não force exercício: dê uma resposta honesta e um passo que a pessoa consegue fazer hoje. Não invente dado nem história.
+- cena: principalmente "camera"; use "quadro" só quando houver conta para escrever.
+- texto_capa: a pergunta encurtada (até 28 caracteres).
+- prova_citada: "" e não cite prova nenhuma, a não ser que a pergunta cite.` + regraDuracao() + regraDeitado();
+    const corpo = JSON.stringify({contents: [{parts: [{text: prompt}]}],
+      generationConfig: {responseMimeType: 'application/json', responseSchema: ESQUEMA, temperature: 0.8}});
+    const [conteudo] = garantirSeguir((limparProvas(await chamarGemini(corpo, aviso), 'roteiros') || []).slice(0, 1));
+    if (!conteudo) throw new Error('O roteiro veio vazio. Tente de novo.');
+    const id = `${Date.now()}-0`;
+    await salvarR({id, criado: new Date().toISOString(), link: '', assunto: p.texto, pergunta: p.id, conteudo, gancho: 0, ...(deit ? {deitado: true} : {})});
+    return id;
+  }
+
   async function gerar(link, inicio = 0, longo = false) {
     if (!chave()) { tela('config'); return alert('Primeiro cole a sua chave do Gemini.'); }
     $('#gerar').disabled = true;
@@ -1117,7 +1140,7 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
     $('#rcopiar').onclick = async () => alert(await copiar(textoRoteiro()) ? 'Roteiro copiado!' : 'Não consegui copiar.');
     $('#rcopiarleg').onclick = async () => alert(await copiar($('#rlegenda').value) ? 'Legenda copiada!' : 'Selecione e copie à mão.');
     $('#rlegenda').onchange = async () => { atual.conteudo.legenda = $('#rlegenda').value; await salvarR(atual); };
-    $('#rmarcar').onclick = async () => { atual.gravado = !atual.gravado; await salvarR(atual); abrir(atual.id); };
+    $('#rmarcar').onclick = async () => { atual.gravado = !atual.gravado; await salvarR(atual); if (atual.pergunta) Perguntas.marcar(atual.pergunta, atual.gravado); abrir(atual.id); };
     // apaga takes e vídeo pronto e abre o gravador no bloco 1; textos, legenda, estilos e música ficam
     $('#rsemvoz').onclick = async () => {
       if ((atual.takes || []).some(Boolean) && !confirm('Trocar o que já foi gravado por um vídeo SEM VOZ (só texto na tela e música)? A sua gravação deste roteiro será apagada.')) return;
@@ -1228,5 +1251,5 @@ Crie os roteiros a partir deste ASSUNTO pedido pelo professor:
       if (n) { await mostrarLista(); aviso(`🤖 ${n} roteiro(s) novo(s) do App de Revisão em Meus posts › Roteiros`); setTimeout(() => aviso(''), 8000); }
     } catch (e) { console.warn('roteiros do robô:', e); }
   }
-  return {iniciar, gerar, gerarAssunto, gerarPdf, daRotina, todos: todosR, abrir, DURACOES, mostrarLista, abrirVirais, contar: async () => (await todosR()).length};
+  return {iniciar, gerar, gerarAssunto, gerarPergunta, gerarPdf, daRotina, todos: todosR, abrir, DURACOES, mostrarLista, abrirVirais, contar: async () => (await todosR()).length};
 })();
