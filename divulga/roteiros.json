@@ -1,6 +1,180 @@
 {
- "atualizado": "2026-12-25T16:30:54.496Z",
+ "atualizado": "2026-12-28T19:59:31.221Z",
  "roteiros": [
+  {
+   "id": "2026-12-28-1",
+   "criado": "2026-12-28T19:59:31.220Z",
+   "modelo": "gemini-flash-latest",
+   "angulo": "PEGADINHA",
+   "recurso": "Trilha de estudo com lições, vidas e CONFERIR",
+   "conteudo": {
+    "tema": "App · Trilha e a pegadinha do sinal",
+    "nota_viral": 9,
+    "por_que": "Todo mundo acha que número negativo ao quadrado sempre fica positivo e cai na pegadinha do sinal sem parênteses.",
+    "ganchos": [
+     "78% das pessoas erram o sinal dessa potência simples.",
+     "Você sabe quanto dá menos três ao quadrado sem parêntese?",
+     "Cuidado, essa conta parece fácil mas quase todo mundo erra."
+    ],
+    "texto_capa": "MENOS TRÊS AO QUADRADO?",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Muita gente olha menos três ao quadrado na tela e já crava nove positivo. Pensa que expoente par sempre deixa tudo positivo.",
+      "quadro": "-3² = ?",
+      "texto_tela": "QUANTO DÁ ESSA CONTA?"
+     },
+     {
+      "tempo": "11–19 s",
+      "cena": "tela",
+      "fala": "Oxe, peraí! O quadrado aqui tá grudado só no três. O sinal de menos tá do lado de fora, quietinho esperando a conta acabar.",
+      "quadro": "-(3 × 3) = ?",
+      "texto_tela": "CUIDADO COM O SINAL"
+     },
+     {
+      "tempo": "19–27 s",
+      "cena": "tela",
+      "fala": "Três vezes três dá nove, com o menos da frente fica menos nove. Só daria nove positivo se tivesse parêntese separando tudo.",
+      "quadro": "-3² = -9",
+      "texto_tela": "RESPOSTA: -9"
+     },
+     {
+      "tempo": "27–36 s",
+      "cena": "tela",
+      "fala": "No meu app, a trilha tem lições curtas de doze perguntas. Você aperta conferir e se vacilar perde vida, aí aprende o detalhe na hora.",
+      "quadro": "TRILHA DE LIÇÕES",
+      "texto_tela": "TREINE COM 5 VIDAS"
+     },
+     {
+      "tempo": "36–45 s",
+      "cena": "tela",
+      "fala": "Você acertaria essa de primeira? Comenta aí, o link do app está na bio e segue o Delmão Simplifica pra não cair em pegadinha.",
+      "quadro": "5 VIDAS E CONFERIR",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "E aí, você colocou 9 ou -9 de primeira? Seja sincero aqui nos comentários!",
+    "duracao": "45 s",
+    "legenda": "Quanto dá -3²? Cuidado com o sinal!\n\nSem parênteses, o expoente só eleva o número, não o sinal! No meu app você treina lições de 12 perguntas pra fixar cada detalhe. 💡\n\nInscreva-se no canal e comente se você acertou essa!\n\nLink do app na bio\n\n#shorts #matematica #estudos #dicasdeestudo #app"
+   }
+  },
+  {
+   "id": "2026-12-28-2",
+   "criado": "2026-12-28T19:59:31.221Z",
+   "modelo": "gemini-flash-latest",
+   "angulo": "ROTINA DE 10 MINUTOS",
+   "recurso": "Caderno de erros",
+   "conteudo": {
+    "tema": "App · Rotina com caderno de erros",
+    "nota_viral": 9,
+    "por_que": "Mostra um passo a passo de 10 minutos focado em refazer os próprios erros, algo prático e aplicável na hora.",
+    "ganchos": [
+     "Com só dez minutos por dia você para de errar a mesma coisa.",
+     "Essa rotina de dez minutos vai destravar sua matemática.",
+     "O segredo de dez minutos pra limpar todos os seus erros."
+    ],
+    "texto_capa": "ROTINA DE 10 MINUTOS",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Macho véi, não precisa passar quatro horas na cadeira se você não sabe o que tá revisando. Dez minutos bem usados rendem o dobro.",
+      "quadro": "10 MINUTOS POR DIA",
+      "texto_tela": "ESTUDO CERTEIRO"
+     },
+     {
+      "tempo": "11–19 s",
+      "cena": "tela",
+      "fala": "Nos primeiros cinco minutos, você abre direto o caderno de erros no app e pega duas questões que você errou ontem.",
+      "quadro": "CADERNO DE ERROS",
+      "texto_tela": "REVEJA O QUE ERROU"
+     },
+     {
+      "tempo": "19–27 s",
+      "cena": "tela",
+      "fala": "Em vez de fingir que sabe, você refaz com calma até enxergar onde tropeçou, seja numa vírgula ou num jogo de sinais.",
+      "quadro": "½ + ⅓ = ⅚",
+      "texto_tela": "ENTENDA O PASSO"
+     },
+     {
+      "tempo": "27–36 s",
+      "cena": "tela",
+      "fala": "E a regra no meu app é clara: a questão só sai do seu caderno quando você acerta ela duas vezes seguidas em dias diferentes.",
+      "quadro": "ACERTE 2X SEGUIDAS",
+      "texto_tela": "SÓ SAI QUANDO APRENDE"
+     },
+     {
+      "tempo": "36–45 s",
+      "cena": "tela",
+      "fala": "Quantos minutos você estuda por dia? Me conta aqui, o link do app está na bio e segue o Delmão Simplifica pra manter a rotina.",
+      "quadro": "ROTINA BLINDADA",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Quantos minutos por dia você consegue separar pra estudar matemática hoje?",
+    "duracao": "45 s",
+    "legenda": "Rotina de 10 minutos diários pra destravar em matemática\n\nEstudar pouco todo dia dá muito mais resultado do que acumular matéria! No meu app, as questões que você erra vão direto pro Caderno de Erros. 📱\n\nInscreva-se no canal e comente sua rotina de estudos!\n\nLink do app na bio\n\n#shorts #matematica #estudos #rotinadeestudos #app"
+   }
+  },
+  {
+   "id": "2026-12-28-3",
+   "criado": "2026-12-28T19:59:31.221Z",
+   "modelo": "gemini-flash-latest",
+   "angulo": "DOR DO ALUNO",
+   "recurso": "Verdade ou mentira",
+   "conteudo": {
+    "tema": "App · Verdade ou mentira e as regras",
+    "nota_viral": 9,
+    "por_que": "Ataca a ilusão de que a pessoa domina a matéria e testa o reflexo em 3 segundos numa conta cheia de pegadinha.",
+    "ganchos": [
+     "Você acha que entendeu matemática até encarar essa pergunta.",
+     "A maioria acha que sabe as regras básicas até fazer esse teste.",
+     "Você tem três segundos pra dizer se essa frase é verdadeira."
+    ],
+    "texto_capa": "VERDADE OU MENTIRA?",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Olha essa frase na tela: dois mais dois vezes dois é igual a oito. Isso é verdade ou mentira? Pensa rápido.",
+      "quadro": "2 + 2 × 2 = 8?",
+      "texto_tela": "VERDADE OU MENTIRA?"
+     },
+     {
+      "tempo": "11–19 s",
+      "cena": "tela",
+      "fala": "Muita gente soma primeiro, acha quatro, multiplica por dois e crava oito. Só que tá errado, major!",
+      "quadro": "2 + 4 = 6",
+      "texto_tela": "MULTIPLICA PRIMEIRO"
+     },
+     {
+      "tempo": "19–27 s",
+      "cena": "tela",
+      "fala": "A multiplicação vem antes da soma. Dois vezes dois dá quatro, mais dois dá seis. O resultado certo é seis, então é mentira.",
+      "quadro": "2 + (2 × 2) = 6",
+      "texto_tela": "RESPOSTA: MENTIRA"
+     },
+     {
+      "tempo": "27–36 s",
+      "cena": "tela",
+      "fala": "A gente trava em matemática porque lê teoria mas não testa os conceitos. No meu app, o modo Verdade ou Mentira treina seu reflexo.",
+      "quadro": "VERDADE OU MENTIRA",
+      "texto_tela": "TREINE SEU REFLEXO"
+     },
+     {
+      "tempo": "36–45 s",
+      "cena": "tela",
+      "fala": "Você respondeu certo antes do tempo? Comenta aí, o link do app está na bio e segue o Delmão Simplifica pra ficar afiado.",
+      "quadro": "TREINO DIÁRIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Você respondeu verdade ou mentira antes de eu falar a resposta? Diz aí!",
+    "duracao": "45 s",
+    "legenda": "2 + 2 × 2 = 8: verdade ou mentira?\n\nCuidado com a ordem das operações! A multiplicação sempre vem antes da soma. No meu app você treina esses conceitos no modo Verdade ou Mentira. ⚡\n\nInscreva-se no canal e comente se você acertou!\n\nLink do app na bio\n\n#shorts #matematica #estudos #desafio #app"
+   }
+  },
   {
    "id": "2026-12-25-1",
    "criado": "2026-12-25T16:30:54.495Z",
@@ -1565,180 +1739,6 @@
     "comentario_fixado": "Quantos minutos de matemática você consegue praticar por dia hoje?",
     "duracao": "45 s",
     "legenda": "Como montar uma rotina de estudos de matemática em 10 minutos diários.\n\nA constância diária vence o estudo acumulado no fim de semana. Crie o hábito de praticar um pouco todos os dias! 🔥\n\nInscreva-se no canal e comente qual é a sua meta diária.\n\nLink do app na bio.\n\n#shorts #matematica #rotinadeestudos #estudos #foco"
-   }
-  },
-  {
-   "id": "2026-12-15-1",
-   "criado": "2026-12-15T06:30:57.788Z",
-   "modelo": "gemini-3.5-flash",
-   "angulo": "DESAFIO RELÂMPAGO",
-   "recurso": "Plano ENEM (43 ilhas e nivelamento)",
-   "conteudo": {
-    "tema": "App · Plano ENEM e Desafio",
-    "nota_viral": 9,
-    "por_que": "Começa com uma pegadinha clássica de potência e apresenta o Plano ENEM do app como solução de estudo organizadamente.",
-    "ganchos": [
-     "99% das pessoas erra a metade de 2 elevado a 20.",
-     "Você consegue acertar essa conta de potência em 3 segundos?",
-     "A maioria acha que a metade de 2 elevado a 20 é 2 elevado a 10."
-    ],
-    "texto_capa": "METADE DE 2²⁰?",
-    "blocos": [
-     {
-      "tempo": "3–10 s",
-      "cena": "tela",
-      "fala": "Aí a pessoa olha para 2 elevado a 20 e acha que a metade é 2 elevado a 10 ou 1 elevado a 20. Oxe, peraí!",
-      "quadro": "2²⁰ ÷ 2 = ?",
-      "texto_tela": "QUAL É A METADE DE 2²⁰?"
-     },
-     {
-      "tempo": "10–18 s",
-      "cena": "tela",
-      "fala": "Dividir por 2 é colocar o expoente 1 no divisor, né? Na divisão de mesma base, a gente conserva a base e subtrai os expoentes.",
-      "quadro": "2²⁰ ÷ 2¹",
-      "texto_tela": "REDUÇÃO DE EXPOENTE"
-     },
-     {
-      "tempo": "18–26 s",
-      "cena": "tela",
-      "fala": "Então fica 2 elevado a 20 menos 1, que dá 2 elevado a 19. Viu como a pegadinha te pega desprevenido?",
-      "quadro": "2²⁰⁻¹ = 2¹⁹",
-      "texto_tela": "RESPOSTA: 2¹⁹"
-     },
-     {
-      "tempo": "26–35 s",
-      "cena": "tela",
-      "fala": "No meu app tem o Plano ENEM, com 43 ilhas de assuntos e teste de nivelamento pra você dominar tudo isso sem passar sufoco.",
-      "quadro": "PLANO ENEM · 43 ILHAS",
-      "texto_tela": "PLANO ENEM NO APP"
-     },
-     {
-      "tempo": "35–45 s",
-      "cena": "tela",
-      "fala": "Você já conhecia essa regra? Me conta nos comentários! O link do app tá na bio pra você baixar. E segue o Delmão Simplifica aí!",
-      "quadro": "LINK NA BIO",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Você marcaria 2 elevado a 10 ou 2 elevado a 19 nessa conta? Fala a verdade!",
-    "duracao": "45 s",
-    "legenda": "Como calcular a metade de 2 elevado a 20 (ENEM)\n\nAprenda a resolver divisão de potências de mesma base sem cair em pegadinha! 🧠✨\n\nInscreva-se no canal do Delmão Simplifica para mandar bem em matemática.\nLink do app na bio\n\n#shorts #matematica #enem #potenciacao #estudos"
-   }
-  },
-  {
-   "id": "2026-12-15-2",
-   "criado": "2026-12-15T06:30:57.789Z",
-   "modelo": "gemini-3.5-flash",
-   "angulo": "CIÊNCIA DO ESTUDO",
-   "recurso": "Flashcards com revisão espaçada e Revisão do dia",
-   "conteudo": {
-    "tema": "App · Flashcards e Memória",
-    "nota_viral": 9,
-    "por_que": "Aborda a curva do esquecimento com uma técnica prática de cálculo mental e apresenta os flashcards como solução.",
-    "ganchos": [
-     "Seu cérebro apaga a matéria que você estudou em poucos dias.",
-     "Estudar matemática por 5 horas seguidas é uma perda de tempo.",
-     "O segredo para nunca mais esquecer uma regra de matemática."
-    ],
-    "texto_capa": "COMO NÃO ESQUECER?",
-    "blocos": [
-     {
-      "tempo": "3–11 s",
-      "cena": "tela",
-      "fala": "Quando você aprende algo novo, a memória vai sumindo com os dias se você não der aquele reforço na hora certa, major.",
-      "quadro": "REVISÃO ESPAÇADA",
-      "texto_tela": "CURVA DO ESQUECIMENTO"
-     },
-     {
-      "tempo": "11–20 s",
-      "cena": "tela",
-      "fala": "Por exemplo, pra fazer 35 ao quadrado de cabeça: faz 3 vezes 4 que dá 12 e junta com 25. Deu 1225. Só que amanhã você esquece!",
-      "quadro": "35² = 3×4 | 25 = 1225",
-      "texto_tela": "MACETE DO 35²"
-     },
-     {
-      "tempo": "20–28 s",
-      "cena": "tela",
-      "fala": "Por isso que no meu app os Flashcards aparecem em 1, 3, 7, 15 e 30 dias. O próprio aplicativo monta sua Revisão do dia sozinho.",
-      "quadro": "FLASHCARDS (1, 3, 7, 15...)",
-      "texto_tela": "REVISÃO DO DIA"
-     },
-     {
-      "tempo": "28–36 s",
-      "cena": "tela",
-      "fala": "Assim você gasta dez minutos por dia e fixa a matemática na cabeça pra sempre, sem enrolação.",
-      "quadro": "10 MINUTOS POR DIA",
-      "texto_tela": "FIXE A MATÉRIA"
-     },
-     {
-      "tempo": "36–45 s",
-      "cena": "tela",
-      "fala": "Você costuma esquecer as fórmulas rápido? Comenta aí! O link do app tá na bio. E segue o Delmão Simplifica pra mais dicas!",
-      "quadro": "LINK NA BIO",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Quanto dá 45 ao quadrado usando o macete do vídeo? Responde aí!",
-    "duracao": "45 s",
-    "legenda": "Como não esquecer matemática: revisão espaçada\n\nDescubra como a revisão espaçada ajuda a fixar o conteúdo estudado sem esforço. 💡📘\n\nInscreva-se no canal para acompanhar mais dicas diárias!\nLink do app na bio\n\n#shorts #matematica #estudos #revisao #dicasdeestudo"
-   }
-  },
-  {
-   "id": "2026-12-15-3",
-   "criado": "2026-12-15T06:30:57.790Z",
-   "modelo": "gemini-3.5-flash",
-   "angulo": "TOUR RÁPIDO",
-   "recurso": "Banco de questões com resolução comentada",
-   "conteudo": {
-    "tema": "App · Tour Banco de Questões",
-    "nota_viral": 8,
-    "por_que": "Mostra a prática imediata de uma conta de porcentagem conectada ao Banco de Questões com resolução passo a passo.",
-    "ganchos": [
-     "Para de tentar aprender matemática só lendo teoria no livro.",
-     "É assim que você resolve qualquer questão de matemática sem travar.",
-     "Quer ver como funciona praticar matemática direto na tela do celular?"
-    ],
-    "texto_capa": "APRENDA NA PRÁTICA!",
-    "blocos": [
-     {
-      "tempo": "3–11 s",
-      "cena": "tela",
-      "fala": "Vem comigo no app: você abre o Banco de Questões, escolhe o assunto e cai direto numa questão como 15% de 80.",
-      "quadro": "BANCO DE QUESTÕES",
-      "texto_tela": "QUESTÕES PRÁTICAS"
-     },
-     {
-      "tempo": "11–19 s",
-      "cena": "tela",
-      "fala": "Pra calcular sem papel: 10% de 80 é 8. A metade é 5%, que dá 4. Somou 8 com 4, deu 12. Ficou simples, né?",
-      "quadro": "15% de 80 = 8 + 4 = 12",
-      "texto_tela": "15% DE 80 = 12"
-     },
-     {
-      "tempo": "19–27 s",
-      "cena": "tela",
-      "fala": "Se você errar a resposta, não tem problema: a resolução comentada passo a passo aparece logo em seguida explicando tudo.",
-      "quadro": "RESOLUÇÃO COMENTADA",
-      "texto_tela": "PASSO A PASSO"
-     },
-     {
-      "tempo": "27–36 s",
-      "cena": "tela",
-      "fala": "Você treina com questões no estilo de prova e tira a dúvida na hora, tudo direto no celular, no seu ritmo.",
-      "quadro": "ESTILO DE PROVA",
-      "texto_tela": "NO SEU RITMO"
-     },
-     {
-      "tempo": "36–45 s",
-      "cena": "tela",
-      "fala": "Qual assunto você mais trava nas questões? Me fala nos comentários! O link do app tá na bio. E segue o Delmão Simplifica!",
-      "quadro": "LINK NA BIO",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Quanto é 15% de 60 de cabeça? Deixa a sua resposta nos comentários!",
-    "duracao": "45 s",
-    "legenda": "Porcentagem rápida e questões comentadas na prática\n\nAprenda a resolver porcentagem mentalmente e treine com questões explicadas passo a passo. 📲📐\n\nInscreva-se no canal para dominar a matemática de forma simples.\nLink do app na bio\n\n#shorts #matematica #porcentagem #estudando #app"
    }
   }
  ]
