@@ -59,7 +59,7 @@ const TIPOS = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1,
   'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
 const tipo = () => TIPOS.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
 const CHAVE_FEITAS = 'questoesResolvidas';
-const CHAVE_MESA = 'resolverMesa', CHAVE_BOLHA = 'resolverBolha', CHAVE_BOLHA_POS = 'resolverBolhaPos', PASTA_DRIVE = 'Delmão - Vídeos para editar';
+const CHAVE_ZOOM = 'resolverZoom', CHAVE_MESA = 'resolverMesa', CHAVE_BOLHA = 'resolverBolha', CHAVE_BOLHA_POS = 'resolverBolhaPos', PASTA_DRIVE = 'Delmão - Vídeos para editar';
 /* microfone cru: com eco/ruído/ganho automático ligados o Android grava em "modo ligação" (voz abafada, robótica,
    sobe e desce). A limpeza boa vem depois, em som-limpo.js (a mesma do gravador). */
 const CHAVE_SOM = 'resolverSom';
@@ -163,6 +163,9 @@ const CSS = `
 #resolver .retoma{position:absolute;bottom:46px;left:50%;transform:translateX(-50%);z-index:4;background:${LAR};box-shadow:0 6px 20px #000a;white-space:nowrap}
 #resolver .palco:has(.bandeja) .retoma{bottom:auto;top:12px}
 #resolver:not(.cheia) #rimg2{display:none}
+#resolver .rzcam{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 14px 0;font:700 14px 'Open Sans',sans-serif}
+#resolver .rzcam input{flex:1;max-width:360px;min-width:0;height:32px;accent-color:${LAR}}
+#resolver .rzcam span{min-width:42px}
 #resolver .tipos .grade{grid-template-columns:repeat(2,1fr)}
 #resolver .tipos .canetab{width:100%;padding:12px;font-size:15px;text-align:left}
 #resolver .borr .seg2{display:flex;gap:6px;margin-bottom:12px}
@@ -211,6 +214,7 @@ let mesaOn = false, mesaSujo = true, mesaVisto = 0, mesaUlt = 0, mesaEst = 0, me
 let deit = false, livre = false, rot = null, rotI = 0, bolha = false, bolhaPos = {x: .84, y: .16, r: 150}, ligando = false, pausado = false, tPausa = 0;
 /* 🖼️ bandeja = imagens escolhidas nesta gravação; flut = a que flutua na câmera {im, de, alvo, t0} */
 let bandeja = [], flut = null, flutPos = null, camada = null, pausaImg = false;
+let zoomDig = 1;  // 🔍 zoom digital da câmera: só quando o aparelho não oferece o da própria câmera
 let ehCard = false;  // a questão é um card pronto (com moldura própria): sem a placa branca por trás
 const $ = s => ui.querySelector(s);
 
@@ -245,6 +249,7 @@ export async function abrir(dados) {
       <div class="rgrp" id="rg-lousa"><button id="rant">◀</button><span id="rnum">1/1</span><button id="rprox">▶</button><button id="rpag" title="nova página">📄＋</button><button id="ramp" title="questão em tela cheia, para riscar nela">🔎 Questão</button><button id="rzoom" title="voltar ao tamanho normal" hidden>🔍 1×</button><button id="rmaisb" title="mais opções da lousa">⋯<span class="rot"> Mais</span></button><button id="rcheia" title="esconde as barras e aumenta a lousa">⛶</button></div>
     </div>
     <div class="rbar" id="rposi"><button data-pos="0">⬆️ Em cima</button><button data-pos="0.5">↕️ Meio</button><button data-pos="1">⬇️ Embaixo</button><button id="rtmenos" title="diminuir o cartão da questão (ou faça pinça com dois dedos)">➖</button><button id="rtam" title="voltar ao tamanho normal">100%</button><button id="rtmais" title="aumentar o cartão da questão (ou faça pinça com dois dedos)">➕</button><button id="rqvis" class="on" title="a questão entra ou sai com o efeito escolhido (sai no vídeo)">🙈 Tirar questão</button><button id="refeito" title="efeito da questão (toque para trocar e ver)"></button></div>
+    <label class="rzcam" id="rzcam" hidden>🔍 <input type="range" aria-label="Zoom da câmera"><span></span></label>
     <div class="rbar acoes">
       <button id="rselo" hidden title="selo @DELMAOSIMPLIFICA no encerramento (arraste com o dedo para onde quiser)">🏷️ @ na tela</button><button id="refselo" hidden title="efeito do @ (toque para trocar e ver)"></button>
       <button id="rlousa" class="lar">✍️ Ir para a lousa</button>
@@ -260,7 +265,7 @@ export async function abrir(dados) {
   if (deit) {
     ui.classList.add('deit');
     const pr = document.createElement('div'), la = document.createElement('div'); pr.className = 'rprinc'; la.className = 'rlado';
-    pr.append($('.rtele'), $('.palco')); la.append($('.topo'), $('.acoes'), $('#rposi'), $('#rferr'), $('.aviso')); ui.append(pr, la);  // Parar e Pausar sempre à vista
+    pr.append($('.rtele'), $('.palco')); la.append($('.topo'), $('#rzcam'), $('.acoes'), $('#rposi'), $('#rferr'), $('.aviso')); ui.append(pr, la);  // Parar e Pausar sempre à vista
     const g = document.createElement('div'); g.className = 'gira'; g.textContent = '🔄 Deite o celular para gravar'; $('.palco').appendChild(g);
     // tela cheia + trava deitada (Android); se o aparelho não deixar, é só virar o celular
     deitarTela();
@@ -292,7 +297,7 @@ export async function abrir(dados) {
   $('#rpausa').onclick = $('#rpausa2').onclick = pausar;
   mesaOn = false; mesaSujo = true; $('#rmesa').onclick = janelaMesa;
   if (localStorage.getItem(CHAVE_MESA) === '1') ligarMesa();  // já usou o tablet antes: ele volta sozinho
-  bandeja = []; flut = null; pausaImg = false; dedosF.clear(); pegaF = null;
+  zoomDig = 1; bandeja = []; flut = null; pausaImg = false; dedosF.clear(); pegaF = null;
   flutPos = deit ? {x: .77, y: .5, k: 1} : img.naturalWidth && posCartao > .4 ? {x: .5, y: .2, k: .7} : {x: .5, y: .74, k: 1};  // não nasce em cima da questão
   $('#rimg').onclick = $('#rimg2').onclick = botaoImagem; $('#rimgtira').onclick = () => flutuar(null);
   $('#rlousa').onclick = irParaLousa;
@@ -407,7 +412,7 @@ async function ligarCamera() {
   }
   if (!ui) { stream?.getTracks().forEach(t => t.stop()); stream = null; return; }  // fechou antes de a câmera abrir
   if (stream && stream.getVideoTracks().length && (cena !== 'lousa' || bolha)) {
-    video.srcObject = stream; await video.play().catch(() => {});
+    video.srcObject = stream; await video.play().catch(() => {}); await zoomCamera();
   }
 }
 function desligarCamera() {
@@ -425,8 +430,24 @@ async function religarCamera() {
   } catch (e) { if (ui) $('#raviso').textContent = 'Não consegui abrir a câmera: ' + e.message; return; }
   finally { ligando = false; }
   if (!ui || (cena === 'lousa' && !bolha)) { camVid.getTracks().forEach(t => t.stop()); camVid = null; return; }
-  video.srcObject = camVid; await video.play().catch(() => {});
+  video.srcObject = camVid; await video.play().catch(() => {}); await zoomCamera();
 }
+/* 🔍 zoom da câmera, igual ao da gravação de macetes: abre no guardado ou no mais aberto. A câmera reabre ao voltar da
+   lousa, então o zoom é aplicado de novo a cada abertura (vale também para a bolinha). A barra não sai no vídeo. */
+async function zoomCamera() {
+  const t = video.srcObject?.getVideoTracks()[0]; if (!ui || !t) return;
+  let z = null; try { z = t.getCapabilities?.().zoom; } catch {}
+  const proprio = !!z && z.max > z.min;
+  if (!proprio) z = {min: 1, max: 3, step: .1};
+  const r = $('#rzcam input'), mostra = () => { $('#rzcam span').textContent = (+r.value).toFixed(1).replace('.', ',') + '×'; };
+  const aplicar = v => { if (proprio) { zoomDig = 1; return t.applyConstraints({advanced: [{zoom: +v}]}).catch(() => {}); } zoomDig = +v; };
+  r.min = z.min; r.max = z.max; r.step = z.step || .1;
+  const g = parseFloat(localStorage.getItem(CHAVE_ZOOM));
+  r.value = Number.isFinite(g) ? Math.min(z.max, Math.max(z.min, g)) : z.min;
+  r.oninput = () => { aplicar(r.value); localStorage.setItem(CHAVE_ZOOM, r.value); mostra(); };
+  mostra(); mostrarZoom(); await aplicar(r.value);
+}
+function mostrarZoom() { if (ui) $('#rzcam').hidden = cena === 'lousa' || !temCam(); }
 
 /* ---------- 🙂 bolinha: a câmera em cima da lousa ---------- */
 function geoBolha() {
@@ -435,7 +456,7 @@ function geoBolha() {
 }
 function desenharBolha(c) {
   if (!bolha || !video.videoWidth || !temCam()) return;
-  const {x, y, r} = geoBolha(), vw = video.videoWidth, vh = video.videoHeight, l = Math.min(vw, vh);
+  const {x, y, r} = geoBolha(), vw = video.videoWidth, vh = video.videoHeight, l = Math.min(vw, vh) / zoomDig;
   c.save();
   c.translate(x, y); c.beginPath(); c.arc(0, 0, r, 0, 7); c.save(); c.clip(); c.scale(-1, 1);  // espelhada, como a tela cheia
   c.drawImage(video, (vw - l) / 2, (vh - l) * .35, l, l, -r, -r, 2 * r, 2 * r);
@@ -1409,7 +1430,7 @@ function abrirEspessura() {
 function mostrarAuto() { const b = $('#rauto'); b.textContent = autoForma ? '📐 Formas: auto' : '📐 Formas: segurar'; b.classList.toggle('on', autoForma); }
 function escalaCam() {
   const vw = video.videoWidth || 1, vh = video.videoHeight || 1;
-  return {k: Math.max(W / vw, H / vh)};  // enche a tela
+  return {k: Math.max(W / vw, H / vh) * zoomDig};  // enche a tela
 }
 /* ---------- tela cheia: só a lousa e uma barra fina de ferramentas ---------- */
 function telaCheia(v) {
@@ -1580,7 +1601,7 @@ function atualizarPag() {
 function irParaLousa() {
   flut = null; dedosF.clear(); pegaF = null; mostrarFlut(); fecharJanelas();
   cena = 'lousa'; if (bolha) religarCamera(); else desligarCamera();
-  redesenharFundo(); $('#rbolha').hidden = false;
+  mostrarZoom(); redesenharFundo(); $('#rbolha').hidden = false;
   $('#rlousa').hidden = true; $('#rposi').hidden = true; $('#rselo').hidden = true; $('#refselo').hidden = true; $('#rferr').hidden = false; $('#rfim').hidden = false;
   $('#raviso').textContent = 'Cena 2: só a S Pen risca (o dedo não). Botão da caneta = borracha. Toque na questão para ampliar e riscar nela; um toque com o dedo volta. Dois dedos = zoom na lousa. Desenhe uma forma e segure a caneta parada no fim: ela vira círculo, reta, triângulo… 🖊️ troca a caneta (tinteiro, lápis, marca-texto); 🧽 tocado de novo escolhe a borracha; ➰ seleciona para mover, girar e aumentar. No fim, 🎥 Encerramento volta para a câmera.';
   if (rot || livre) $('#raviso').textContent = 'Só a S Pen risca. Dedo: arrasta a sua câmera (um toque muda o tamanho) e dois dedos dão zoom na lousa. “Só eu na tela” volta para a câmera; a gravação continua.';
@@ -1588,7 +1609,7 @@ function irParaLousa() {
 function irParaEncerramento() {
   if (atual) return;
   ampliar(false); limparSel(); telaCheia(false); fecharJanelas(); cena = 'fim'; $('#rbolha').hidden = true;
-  $('#rferr').hidden = true; $('#rfim').hidden = true; $('#rselo').hidden = false; mostrarSelo();
+  $('#rferr').hidden = true; $('#rfim').hidden = true; $('#rselo').hidden = false; mostrarSelo(); mostrarZoom();
   seloT0 = performance.now() + 700;  // o selo "pula" na tela logo depois que a câmera volta
   $('#rlousa').hidden = false; $('#rlousa').textContent = '✍️ Voltar à lousa';
   $('#raviso').textContent = 'Encerramento: só você na tela, sem a questão. O selo @ aparece sozinho: arraste-o com o dedo para onde quiser (🏷️ tira ou põe). Despeça-se e toque em ⏹ Parar.';
