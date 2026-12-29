@@ -47,9 +47,26 @@ const coresAtalho = () => { try { const c = JSON.parse(localStorage.getItem(CHAV
 const CAM_4X3 = {facingMode: 'user', width: {ideal: 1920}, height: {ideal: 1440}, aspectRatio: {exact: 4 / 3}, frameRate: {ideal: 30}};
 const CAM_LIVRE = {facingMode: 'user', width: {ideal: 1920}, height: {ideal: 1440}, frameRate: {ideal: 30}};
 const CAM_DEITADA = {facingMode: 'user', width: {ideal: 1920}, height: {ideal: 1080}, frameRate: {ideal: 30}};
+/* ⚡ modo leve (tablet): câmera e vídeo menores e menos quadros desenhados, senão a câmera trava enquanto grava.
+   O desenho continua todo nas medidas W×H; só o quadro que vira vídeo encolhe (ESC). A escolha é a mesma do Gravar Reels. */
+let leve = false, ESC = 1, ultQuadro = 0;
+const menor = v => leve ? {...v, width: {ideal: v.width.ideal * .75}, height: {ideal: v.height.ideal * .75}} : v;
+function medirQuadro() {
+  leve = Gravador.camLeve(); ESC = leve ? 2 / 3 : 1;
+  cv.width = Math.round(W * ESC); cv.height = Math.round(H * ESC); cx.setTransform(ESC, 0, 0, ESC, 0, 0);
+  const b = $('#rleve'); b.hidden = !Gravador.ehTablet; b.disabled = !!gravando;
+  b.textContent = leve ? '⚡ Câmera leve' : '🎞 Qualidade máxima'; b.classList.toggle('on', leve);
+}
+async function trocarLeve() {
+  if (gravando || ligando) return;
+  Gravador.trocarLeve(); medirQuadro(); mesaSujo = true;
+  if (!temCam()) return;
+  desligarCamera(); await new Promise(r => setTimeout(r, 300));  // dá tempo de o aparelho soltar a câmera
+  if (ui && (cena !== 'lousa' || bolha)) await religarCamera();
+}
 async function pedirCamera(comMic) {
   let erro;
-  for (const v of [...(deit ? [CAM_DEITADA] : [CAM_4X3]), CAM_LIVRE, {facingMode: 'user'}]) {
+  for (const v of [menor(deit ? CAM_DEITADA : CAM_4X3), menor(CAM_LIVRE), {facingMode: 'user'}]) {
     try { return await navigator.mediaDevices.getUserMedia({video: v, ...(comMic ? {audio: MIC} : {})}); }
     catch (e) { erro = e; if (e.name === 'NotAllowedError') break; }
   }
@@ -282,6 +299,7 @@ export async function abrir(dados) {
         <button class="soq" id="rqvis" title="a questão entra ou sai com o efeito escolhido (sai no vídeo)">🙈 Tirar questão</button><button class="soq" id="refeito" title="efeito da questão (toque para trocar e ver)"></button>
         <button id="rselo" hidden title="selo @DELMAOSIMPLIFICA no encerramento (arraste com o dedo para onde quiser)">🏷️ @ na tela</button><button id="refselo" hidden title="efeito do @ (toque para trocar e ver)"></button>
         <button id="rbolha" hidden title="a sua câmera numa bolinha em cima da lousa (arraste com o dedo; um toque muda o tamanho)"></button>
+        <button id="rleve" hidden title="leve: não trava no tablet. Máxima: imagem mais nítida, mas pode travar"></button>
         <button id="rimg" title="colocar uma imagem da galeria no vídeo">🖼️ Imagem</button><button id="rimgtira" class="on" hidden>🙈 Tirar imagem</button>
       </div>
       <div class="rbar rfixa">
@@ -304,6 +322,7 @@ export async function abrir(dados) {
   cv = ui.querySelector('canvas'); cx = cv.getContext('2d');
   fundo = document.createElement('canvas'); fundo.width = W; fundo.height = H; fx = fundo.getContext('2d');
   ampliada = false; notas = []; vz = 1; vx = vy = 0; paginas = [[]]; pag = 0; atual = null; cor = NAVY; esp = espDe(22); borracha = false; gravando = false; cena = 'chamada';
+  medirQuadro(); $('#rleve').onclick = trocarLeve;
   video = document.createElement('video'); video.muted = true; video.playsInline = true;
 
   img = new Image(); img.crossOrigin = 'anonymous';
@@ -579,7 +598,7 @@ function atualizarMesa() {
   if (!mesaCv) mesaCv = document.createElement('canvas');
   if (mesaCv.width !== W || mesaCv.height !== H) { mesaCv.width = W; mesaCv.height = H; }
   const c = mesaCv.getContext('2d'), visto = mesaVisto;
-  c.drawImage(cv, 0, 0); if (ovSujo) c.drawImage(ov, 0, 0);
+  c.drawImage(cv, 0, 0, W, H); if (ovSujo) c.drawImage(ov, 0, 0);
   mesaCv.toBlob(async b => { try { if (b) Mesa.imagem(await b.arrayBuffer(), visto); } finally { mesaFeita = false; } }, 'image/jpeg', .82);
 }
 
@@ -867,6 +886,9 @@ function redesenharFundo() {
 }
 function quadro() {
   laco = requestAnimationFrame(quadro);
+  if (leve) {  // tela de 120 Hz desenharia 120 vezes por segundo; o vídeo sai em 30. Na lousa fica em 60, para a caneta não atrasar
+    const t = performance.now(); if (t - ultQuadro < (cena === 'lousa' ? 12 : 28)) return; ultQuadro = t;
+  }
   if (cena === 'chamada' || cena === 'fim') {
     cx.fillStyle = NAVY; cx.fillRect(0, 0, W, H);
     if (video.videoWidth) {  // câmera cobrindo a tela toda, espelhada (como selfie)
@@ -875,7 +897,7 @@ function quadro() {
       const {k} = escalaCam(), vw = video.videoWidth * k, vh = video.videoHeight * k;
       const y = vh < H - 1 ? 0 : (H - vh) / 2;
       cx.save(); cx.translate(W, 0); cx.scale(-1, 1);
-      cx.imageSmoothingQuality = 'high';
+      cx.imageSmoothingQuality = leve ? 'low' : 'high';
       cx.drawImage(video, (W - vw) / 2, y, vw, vh); cx.restore();
       if (vh < H - 120) {
         cx.fillStyle = LAR; cx.fillRect(0, vh, W, 6);
@@ -902,7 +924,7 @@ function quadro() {
       if (sel) {
         const l = paginas[pag].filter(t => sel.ids.has(t.id)).map(emSel);
         desenharImagens(cx, l);
-        if (camada) { cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(camada, 0, 0); cx.restore(); }
+        if (camada) { cx.save(); cx.setTransform(ESC, 0, 0, ESC, 0, 0); cx.drawImage(camada, 0, 0); cx.restore(); }
         desenharRiscos(cx, l);
       }
       if (atual) desenharTraco(cx, atual);
@@ -1662,7 +1684,7 @@ function mostrarPausa() {
   if (pausaImg) {  // pausou sozinho para abrir a galeria: o botão de continuar fica em cima do quadro, em qualquer cena
     const b = document.createElement('button'); b.className = 'retoma'; b.textContent = '▶ Continuar a gravação'; b.onclick = pausar; $('.palco').appendChild(b);
   }
-  $('#rpausa').hidden = $('#rpausa2').hidden = !gravando;
+  $('#rpausa').hidden = $('#rpausa2').hidden = !gravando; $('#rleve').disabled = gravando;
   $('#rpausa').textContent = pausado ? '▶ Continuar' : '⏸ Pausar'; $('#rpausa2').textContent = pausado ? '▶' : '⏸';
 }
 /* manda a gravação crua (e o texto) pelo compartilhar do celular; o Claude edita a partir da pasta do Drive */
@@ -1685,7 +1707,7 @@ async function gravar() {
   const saida = new MediaStream([...cv.captureStream(30).getVideoTracks(), ...stream.getAudioTracks()]);
   const mt = tipo();
   partes = [];
-  rec = new MediaRecorder(saida, {...(mt ? {mimeType: mt} : {}), videoBitsPerSecond: 6e6, audioBitsPerSecond: 128000});
+  rec = new MediaRecorder(saida, {...(mt ? {mimeType: mt} : {}), videoBitsPerSecond: leve ? 4.5e6 : 6e6, audioBitsPerSecond: 128000});
   rec.ondataavailable = e => { if (e.data.size) partes.push(e.data); };
   rec.start(1000);
   gravando = true; pausado = false; t0 = performance.now(); mostrarPausa();

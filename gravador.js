@@ -27,9 +27,15 @@ const Gravador = (() => {
     if (!sim && soltarFundo) { const f = soltarFundo; soltarFundo = fundoLivre = null; f(); }
   }
   // câmera leve (1440×1080 em vez de 1920×1440, bitrate menor): ligada sozinha em tablet Android
-  // (o Chrome do tablet não põe "Mobile" no navegador); dá para trocar no botão ⚡ da tela de gravar
-  const LEVE_PADRAO = /Android/i.test(navigator.userAgent) && !/Mobile/i.test(navigator.userAgent);
+  // (o Chrome do tablet não põe "Mobile" no navegador, e nos maiores ele se apresenta como computador Linux);
+  // dá para trocar no botão ⚡. Vale também para a tela câmera + lousa (resolver.js)
+  const LEVE_PADRAO = (() => {
+    const ua = navigator.userAgent;
+    if (/Android/i.test(ua)) return !/Mobile/i.test(ua);
+    return /X11; Linux/i.test(ua) && navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) >= 600;
+  })();
   const camLeve = () => { try { const v = localStorage.getItem('gravCamLeve'); return v == null ? LEVE_PADRAO : v === '1'; } catch { return LEVE_PADRAO; } };
+  const trocarLeve = () => { try { localStorage.setItem('gravCamLeve', camLeve() ? '0' : '1'); } catch {} };
   const g = id => ui.querySelector('#' + id);
   const takes = () => item.takes || (item.takes = []);
   const PADRAO = {seco: false, legenda: true, legendaVoz: true, mascote: true, voz: true, filtro: 'nenhum', zoomCorte: true, volMusica: 0.15, ruido: false, limpeza: 'normal', soVoz: false, ritmo: 'normal'};
@@ -213,7 +219,7 @@ const Gravador = (() => {
       const lado = facing; pararCamera(); await ligarCamera(lado).catch(erroCamera);
     };
     g('gleve').onclick = async () => {  // troca a resolução da câmera (fica guardado neste aparelho)
-      try { localStorage.setItem('gravCamLeve', camLeve() ? '0' : '1'); } catch {}
+      trocarLeve();
       const lado = facing; pararCamera(); await ligarCamera(lado).catch(erroCamera);
     };
     g('gritmo').onclick = () => {  // devagar → normal → rápida → devagar
@@ -3087,5 +3093,5 @@ os mesmos rótulos e a mesma ordem dos acontecimentos. A figura animada é a fig
     return it;
   }
 
-  return {abrir, prepararSemVoz, prepararComVoz, buscarClipes, pedirFigura, previaFigura, espelharFigura};
+  return {abrir, prepararSemVoz, prepararComVoz, buscarClipes, pedirFigura, previaFigura, espelharFigura, ehTablet: LEVE_PADRAO, camLeve, trocarLeve};
 })();
