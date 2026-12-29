@@ -38,7 +38,7 @@ const Hoje = (() => {
     for (const x of d.dinheiro ? d.dinheiro.vencendo : []) r.push({icone: x.atrasada ? '⚠️' : '🧾', titulo: `Pagar ${x.nome}`, sub: `${x.quando} · ${x.valor}`, mes: x.mes, ir: 'dincontas'});
     if (w && !w.empresas) r.push({icone: '💼', titulo: 'Cadastrar as empresas da agência', sub: 'Check-in do trabalho', ir: 'trabalho'});
     else if (w && (w.temHoje || w.feitas)) r.push({icone: '💼', titulo: w.feitas === w.total ? 'Check-in do trabalho feito' : 'Fazer o check-in do trabalho', sub: `${w.feitas} de ${w.total} checagens: campanhas e Google Meu Negócio`, feito: w.feitas === w.total, ir: 'trabalho'});
-    if (a) r.push({icone: '💧', titulo: a.agua >= a.meta ? 'Meta de água batida' : `Beber mais ${pl(Math.ceil((a.meta - a.agua) / a.copo), 'copo', 'copos')} de água`, sub: `${pl(a.refeicoes, 'refeição anotada', 'refeições anotadas')} hoje`, feito: a.agua >= a.meta, agua: true, ir: 'alimentacao'});
+    if (a) r.push({icone: '💧', titulo: a.agua >= a.meta ? 'Meta de água batida' : `Beber mais ${pl(Math.ceil((a.meta - a.agua) / a.copo), 'copo', 'copos')} de água`, sub: `${pl(a.refeicoes, 'refeição anotada', 'refeições anotadas')} hoje`, feito: a.agua >= a.meta, agua: true, ir: 'alimagua'});
     if (l) r.push(l.livro ? {icone: '📖', titulo: l.lidas >= l.meta ? `Leitura feita: ${pl(l.lidas, 'página', 'páginas')}` : `Ler ${pl(l.meta - l.lidas, 'página', 'páginas')}`, sub: `${l.livro}, página ${l.pag}`, feito: l.lidas >= l.meta, ir: 'leitura'}
       : {icone: '📖', titulo: 'Escolher o próximo livro', sub: 'Leitura', ir: 'leitura'});
     if (e && e.hoje.length) {

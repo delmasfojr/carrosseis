@@ -18,7 +18,7 @@ const AvisosTexto = (() => {
       trabalho: w && w.total && w.dias.includes(agora.getDay()) && feitas < w.total ? {t: 'Hora do check-in do trabalho', c: `${pl(w.total - feitas, 'checagem', 'checagens')} para fazer: Repediu e Google Meu Negócio.`, ir: 'trabalho', curto: 'check-in do trabalho'} : null,
       leitura: l && l.livro && lidas < l.meta ? {t: 'Tem 10 minutos? Leia pelo menos 2 páginas', c: `${l.livro}, a partir da página ${l.pag}.`, ir: 'leitura', curto: 'leitura'} : null,
       estudo: s && s.titulo && !(mesmo && s.feito) ? {t: 'Meia horinha de estudo?', c: `${s.titulo} · ${s.nome}`, ir: 'estudo', curto: 'estudo'} : null,
-      agua: a && bebeu < a.meta ? {t: 'Hora de beber água', c: `Faltam ${pl(Math.ceil((a.meta - bebeu) / a.copo), 'copo', 'copos')} para a sua meta de hoje.`, ir: 'alimentacao', curto: 'água'} : null,
+      agua: a && bebeu < a.meta ? {t: 'Hora de beber água', c: `Faltam ${pl(Math.ceil((a.meta - bebeu) / a.copo), 'copo', 'copos')} para a sua meta de hoje.`, ir: 'alimagua', curto: 'água'} : null,
       contas: contas.length ? {t: contas.some(c => c.dias < 0) ? 'Tem conta atrasada' : contas.some(c => !c.dias) ? 'Tem conta vencendo hoje' : 'Tem conta vencendo amanhã', c: contas.slice(0, 3).map(c => c.nome).join(', ') + (contas.length > 3 ? ` e mais ${contas.length - 3}` : '') + '.', ir: 'dincontas', curto: 'contas'} : null,
       videos: (n => n ? {t: '', c: '', ir: 'rotina', curto: pl(n, 'vídeo para postar', 'vídeos para postar')} : null)((e.videos || []).filter(v => v.dia === hoje && !v.feito).length),
     };

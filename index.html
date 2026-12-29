@@ -267,6 +267,12 @@ nav button i{position:relative}
 .alim .kcal{flex:0 0 auto;font-weight:700;white-space:nowrap}.alimitem{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin:6px 0 0;text-align:left;background:#fff;border:2px solid var(--cinza);color:var(--navy);padding:11px 14px}.alimitem small{color:#556;text-align:right;font-weight:400}
 #alimachados .leirapido{margin-top:10px}#alimachados .sec{font-size:14px}.alimmed{display:flex;gap:10px}.alimmed>div:first-child{flex:0 0 96px}.alimmed>div:last-child{flex:1;min-width:0}.alimmed select,.alimmed input{width:100%}.alimtotal{font-size:22px;font-weight:700;margin:12px 0 4px}#alimvolta{width:100%;margin-top:8px}
 .pesolinha{display:flex;gap:10px;align-items:stretch}.pesolinha input{flex:1;min-width:0;margin:0}.pesolinha .principal{flex:0 0 auto;width:auto;margin:0}#pesoaviso{font-weight:700;margin:8px 0 0}#pesoaviso:empty{display:none}.pesograf{display:block;width:100%;margin:8px 0}.pesograf polyline{fill:none;stroke:var(--lar);stroke-width:2.5}.pesograf circle{fill:var(--navy)}
+.macros{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.macros span{display:block;font-size:12px;color:#556}.macros b{font-size:18px}.macros i,.grafleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.alimtres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.alimtres label{font-size:13px}.alimtres input{width:100%}#aguaaviso{font-weight:700}#aguaaviso:empty{display:none}
+/* 📊 Gráficos (graficos.js) */
+.histcat{margin-top:12px}.dincaixa .histcat .ebarra{margin:5px 0 3px}#histmes::first-letter{text-transform:uppercase}
+.graf{display:block;width:100%;margin-top:8px;touch-action:manipulation}.graf line{stroke:var(--cinza);stroke-width:1}.graf text{font-size:10px;fill:#556;font-variant-numeric:tabular-nums}.graf [data-col]{cursor:pointer;outline:none}.grafalvo{fill:transparent}.graf .on .grafalvo{fill:var(--azul)}.graf [data-col]:hover .grafalvo{fill:#E6F1FF99}.graf [data-col]:focus-visible .grafalvo{stroke:var(--navy);stroke-width:1.5}
+.grafleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#445;margin-top:6px}
 /* 💼 Check-in do trabalho */
 .trablista .check{padding:7px 0;margin:0}.trabem{display:flex;gap:18px}.trabem .check{margin:8px 0 0}#trabaj .eaula{flex-wrap:wrap}#trabaj .eaula span{flex:1 0 100%}#trabaj .eaula button{padding:7px 6px;font-size:12px}.eaula .trabon{background:var(--navy);color:#fff}
 /* 🔔 Avisos (avisos.js) */
@@ -353,8 +359,23 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
   </section>
 
   <section class="tela" id="alimentacao" hidden>
-    <h2>Água e <span>alimentação</span></h2>
-    <div id="alimconteudo"></div>
+    <h2>Minhas <span>refeições</span></h2>
+    <div class="alimcont"></div>
+  </section>
+
+  <section class="tela" id="alimevolucao" hidden>
+    <h2>Minha <span>evolução</span></h2>
+    <div class="alimcont"></div>
+  </section>
+
+  <section class="tela" id="alimagua" hidden>
+    <h2>Minha <span>água</span></h2>
+    <div class="alimcont"></div>
+  </section>
+
+  <section class="tela" id="alimpeso" hidden>
+    <h2>Meu <span>peso</span></h2>
+    <div class="alimcont"></div>
   </section>
 
   <section class="tela" id="trabalho" hidden>
@@ -389,6 +410,11 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
 
   <section class="tela" id="dinmetas" hidden>
     <h2>Minhas <span>metas</span></h2>
+    <div class="dincont"></div>
+  </section>
+
+  <section class="tela" id="dinhistorico" hidden>
+    <h2>Meu <span>histórico</span></h2>
     <div class="dincont"></div>
   </section>
 
@@ -761,6 +787,7 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
   <button data-tela="dia"><i>🏠</i>Hoje</button>
   <button data-tela="conteudo"><i>🎬</i>Conteúdo</button>
   <button data-tela="estudos"><i>📚<em id="nconcursos" class="badge" hidden></em></i>Estudos</button>
+  <button data-tela="comida"><i>🍽️</i>Comida</button>
   <button data-tela="dinheiro"><i>💰</i>Dinheiro</button>
 </nav>
 <script src="cards.js"></script>
@@ -775,6 +802,7 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
 <script src="perguntas.js"></script>
 <script src="leitura.js"></script>
 <script src="rotina.js"></script>
+<script src="graficos.js"></script>
 <script src="alimentos.js"></script>
 <script src="alimentacao.js"></script>
 <script src="trabalho.js"></script>

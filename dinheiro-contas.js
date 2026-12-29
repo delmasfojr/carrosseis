@@ -108,9 +108,11 @@ const DinheiroContas = (() => {
   }
 
   const porCat = (st, m) => { const r = {}, d = doMes(st, m); for (const x of [...d.lancs.filter(l => l.tipo === 's'), ...d.contas]) r[x.cat] = (r[x.cat] || 0) + x.valor; return r; };
-  /** até 3 meses completos antes deste; o mês em que ele começou só entra se começou até o dia 5 */
+  /** primeiro mês completo: o mês em que ele começou só vale se começou até o dia 5 */
+  const primeiroCheio = st => Number(st.desde.slice(8)) <= 5 ? st.desde.slice(0, 7) : maisMes(st.desde.slice(0, 7), 1);
+  /** até 3 meses completos antes deste */
   function mesesCheios(st, m) {
-    const ini = Number(st.desde.slice(8)) <= 5 ? st.desde.slice(0, 7) : maisMes(st.desde.slice(0, 7), 1), r = [];
+    const ini = primeiroCheio(st), r = [];
     for (let k = 1; k <= 3; k++) { const x = maisMes(m, -k); if (x >= ini) r.push(x); }
     return r;
   }
@@ -122,6 +124,11 @@ const DinheiroContas = (() => {
       const nivel = limite && total > limite ? 'passou' : limite && total >= 0.8 * limite ? 'perto' : !limite && media && total > media ? 'acima' : 'ok';
       return {...c, total, limite, media, nivel};
     }).filter(c => c.total || c.limite || c.media).sort((a, b) => b.total - a.total);
+  }
+  /** até n meses, do mais antigo ao mês m, a partir do primeiro com algo anotado; parte: 'andamento' (o mês m) | 'incompleto' (antes do primeiro mês completo) | '' */
+  function historico(st, m, n) {
+    const ini = [st.desde.slice(0, 7), ...st.lanc.map(l => l.data.slice(0, 7)), ...st.fixas.map(c => c.desde)].sort()[0], de = maisMes(m, 1 - n), cheio = primeiroCheio(st);
+    return mesesAte(ini > m ? m : ini > de ? ini : de, m).map(x => { const r = doMes(st, x); return {mes: x, entra: r.entra, sai: r.gastos + r.fixas, sobra: r.sobra, cats: porCat(st, x), parte: x === m ? 'andamento' : x < cheio ? 'incompleto' : ''}; });
   }
   /** quanto costuma sobrar por mês, pelos gastos reais; n = 0 enquanto não houver um mês completo */
   function economia(st, m) {
@@ -186,6 +193,6 @@ const DinheiroContas = (() => {
     const tem = guardadoNa(x), falta = Math.max(0, x.alvo - tem), meses = x.prazo ? Math.max(1, entreMeses(m, x.prazo) + 1) : null;
     return {tem, falta, porMes: meses && falta ? Math.ceil(falta / meses) : null, venceu: !!x.prazo && x.prazo < m && falta > 0};
   }
-  return {real, abertas, informarSaldo, duvida, iso, maisMes, noDia, diasNoMes, centavos, novo, lancar, contasDoMes, doMes, hoje, categorias, mesesCheios, economia, fatura, faltaCartao, vencendo, pagar, despagar, mudarFixa, tirarFixa, tirarMeta, meta};
+  return {historico, real, abertas, informarSaldo, duvida, iso, maisMes, noDia, diasNoMes, centavos, novo, lancar, contasDoMes, doMes, hoje, categorias, mesesCheios, economia, fatura, faltaCartao, vencendo, pagar, despagar, mudarFixa, tirarFixa, tirarMeta, meta};
 })();
 if (typeof module !== 'undefined') module.exports = DinheiroContas;

@@ -1,4 +1,4 @@
-/* 💰 DINHEIRO (telas) — Resumo, Gastos, Contas, Metas e Ajustes. As contas ficam no dinheiro-contas.js.
+/* 💰 DINHEIRO (telas) — Resumo, Histórico, Gastos, Contas, Metas e Ajustes. As contas ficam no dinheiro-contas.js.
  * Fica só neste aparelho (localStorage 'dinheiro'); a cópia de segurança é o copia.js.
  */
 const Dinheiro = (() => {
@@ -11,7 +11,7 @@ const Dinheiro = (() => {
   const curto = d => d.split('-').reverse().slice(0, 2).join('/');
   const pl = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
   const VAZIO_FORM = () => ({tipo: 's', cat: '', pag: 'conta'});
-  let mes = null, form = VAZIO_FORM(), editando = null, fixaAberta = null, saldoAberto = false;
+  let mes = null, form = VAZIO_FORM(), editando = null, fixaAberta = null, saldoAberto = false, nMeses = 6, mesSel = null, catSel = null;
 
   function ler() {
     try { const s = JSON.parse(localStorage.getItem(CHAVE)); if (s && Array.isArray(s.lanc)) return {...D.novo(hoje()), ...s}; } catch {}
@@ -80,7 +80,6 @@ const Dinheiro = (() => {
   function resumo(c, st, msg) {
     const d = hoje(), m = d.slice(0, 7), h = D.hoje(st, d), temRenda = h.entra > 0 || !!h.real, cats = D.categorias(st, m), eco = D.economia(st, m);
     const venc = aVencer(st, d, 7), alerta = cats.filter(x => x.nivel !== 'ok');
-    const antes = D.mesesCheios(st, m).map(x => [x, D.doMes(st, x)]);
     const topo = !temRenda ? `<div class="rotsemana"><small>Quanto posso gastar hoje?</small><b>Falta dizer o que entra</b><small>Cadastre o seu salário e as contas fixas para o aplicativo calcular.</small><button class="principal" data-ir="dincontas">Cadastrar o que entra</button></div>`
       : h.livre < 0 ? `<div class="rotsemana dinruim"><small>Quanto posso gastar hoje?</small><b>O mês passou ${rs(-h.livre)}</b><small>É o que falta para fechar ${st.poupar ? `guardando ${rs(st.poupar)}` : 'no zero'}. Segure os gastos que puder até o dia ${D.diasNoMes(m)}.</small></div>`
       : `<div class="rotsemana"><small>Quanto posso gastar hoje?</small><b class="dingrande">${rs(Math.max(0, h.resta))}</b><small>${h.resta < 0 ? `Você passou ${rs(-h.resta)} da cota de hoje. Amanhã a conta se refaz com o que sobrou.` : h.gastoHoje ? `Você já gastou ${rs(h.gastoHoje)} hoje.` : 'Nada gasto hoje.'} Livre até o fim do mês: ${rs(h.livre)}.</small></div>`;
@@ -93,7 +92,7 @@ const Dinheiro = (() => {
       ${alerta.length ? alerta.map(x => barra(x)).join('') : dica(cats.length ? 'Nenhuma categoria passou do limite ou da sua média. 👏' : 'Lance os primeiros gastos para comparar.')}
       ${cats.length ? `<details class="mais"><summary>Todas as categorias</summary>${cats.map(x => barra(x)).join('')}</details>` : ''}
       <h3>Quanto dá para economizar?</h3>${economizar(st, eco, cats)}
-      ${antes.length ? `<details class="mais"><summary>Meses anteriores</summary>${antes.map(([x, r]) => `<div class="edia"><b>${nomeMes(x)}</b> <span>${r.sobra < 0 ? 'faltou' : 'sobrou'} ${rs(Math.abs(r.sobra))}</span><small>Entrou ${rs(r.entra)}, saiu ${rs(r.gastos + r.fixas)}</small></div>`).join('')}</details>` : ''}
+      <button class="hojeitem" data-ir="dinhistorico"><i>📊</i><span><b>Histórico e gráficos</b><small>Quanto entrou e saiu em cada mês, e com o quê</small></span><em aria-hidden="true">›</em></button>
       ${Copia.lembrete(st.lanc.length + st.fixas.length + st.metas.length)}`;
 
     ligarSaldo(c, st);
@@ -126,6 +125,34 @@ const Dinheiro = (() => {
     return `<div class="dincaixa"><b>${eco.media > 0 ? `Costuma sobrar ${rs(eco.media)} por mês` : `Costuma faltar ${rs(-eco.media)} por mês`}</b><small>Média ${eco.n === 1 ? 'do último mês completo' : `dos últimos ${eco.n} meses completos`}, antes de guardar.</small>
       ${cortes.length ? `<p>Ficando na sua média, você teria economizado neste mês:</p><ul>${cortes.map(x => `<li>${esc(x.nome)}: ${rs(x.total - x.media)}</li>`).join('')}</ul>` : ''}
       ${eco.media > 0 && st.poupar > eco.media ? `<p>A sua meta de guardar ${rs(st.poupar)} está acima do que costuma sobrar.</p>` : ''}</div>`;
+  }
+
+  /* ---------------------------------------------------------------- Histórico (gráficos por mês) */
+  const mesCurto = m => { const [a, b] = m.split('-').map(Number); return new Date(a, b - 1, 1).toLocaleDateString('pt-BR', {month: 'short'}).replace('.', ''); };
+  const PARTE = {andamento: 'em andamento', incompleto: 'mês incompleto', '': ''};
+  function historico(c, st) {
+    const l = D.historico(st, mesHoje(), nMeses), i = Math.max(0, l.findIndex(x => x.mes === mesSel) + 1 || l.length) - 1, x = l[i], ant = l[i - 1] || D.historico(st, x.mes, 2).slice(0, -1)[0];
+    const algo = l.some(y => y.entra || y.sai), tab = c.querySelector('#dintabela')?.open;
+    const ids = o => Object.keys(o).filter(k => o[k]), dif = v => !v ? 'igual ao mês anterior' : `${rs(Math.abs(v))} a ${v > 0 ? 'mais' : 'menos'} que em ${mesCurto(ant.mes)}`;
+    const cats = [...new Set([...ids(x.cats), ...ids(ant ? ant.cats : {})])].map(k => ({...cat(st, k), total: x.cats[k] || 0, antes: ant ? ant.cats[k] || 0 : 0})).sort((a, b) => b.total - a.total || b.antes - a.antes);
+    const usadas = st.cats.filter(k => l.some(y => y.cats[k.id])), escolhida = usadas.find(k => k.id === catSel) || usadas.map(k => [l.reduce((s, y) => s + (y.cats[k.id] || 0), 0), k]).sort((a, b) => b[0] - a[0]).map(p => p[1])[0];
+    const cheios = l.filter(y => !y.parte), rot = y => `${nomeMes(y.mes)}${y.parte ? ` (${PARTE[y.parte]})` : ''}`;
+    const coluna = (y, v, t) => ({eixo: mesCurto(y.mes), titulo: `${rot(y)}: ${t}`, v: v.map(k => k / 100), fraco: !!y.parte});
+    if (!algo) { c.innerHTML = dica('Ainda não há nada lançado. Lance os gastos no <b>Resumo</b> e as contas fixas em <b>Contas</b>: os gráficos aparecem aqui. Para ver meses antigos, lance com a data da época.'); return; }
+    c.innerHTML = `<div class="seg">${[6, 12].map(n => `<button data-nm="${n}" class="${n === nMeses ? 'on' : ''}" aria-pressed="${n === nMeses}">${n} meses</button>`).join('')}</div>
+      <div class="dincaixa" id="grafmes"><b>Entrou e saiu, em reais</b>${Graficos.barras({dados: l.map(y => coluna(y, [y.entra, y.sai], `entrou ${rs(y.entra)}, saiu ${rs(y.sai)}`)), series: [['Entrou', '#2F6FC4'], ['Saiu', '#EB6A00']], sel: i, alt: 'Entradas e saídas por mês'})}<small>Mais claro = mês incompleto ou em andamento. Toque num mês para ver com o que foi.</small></div>
+      <h3 id="histmes">${nomeMes(x.mes)}${x.parte ? ` <small>${PARTE[x.parte]}</small>` : ''}</h3>
+      <div class="dincaixa dintab"><div><span>Entrou</span><b>${rs(x.entra)}</b></div><div><span>Saiu</span><b>${rs(x.sai)}</b></div><div class="dintotal"><span>${x.sobra < 0 ? 'Faltou' : 'Sobrou'}</span><b>${rs(Math.abs(x.sobra))}</b></div>
+        ${x.parte === 'andamento' ? '<small>Já conta as contas fixas e as parcelas do mês inteiro.</small>' : ''}</div>
+      ${cats.length ? `<div class="dincaixa"><b>Para onde foi o dinheiro</b>${ant && (x.parte || ant.parte) ? '<small>Um dos dois meses não está completo, então a diferença ainda não diz muito.</small>' : ''}
+        ${cats.map(k => `<div class="histcat"><div class="dinlinha"><span>${esc(k.icone)} ${esc(k.nome)}</span><em>${rs(k.total)}</em></div><div class="ebarra"><i style="width:${Math.round(100 * k.total / (cats[0].total || 1))}%"></i></div>${ant ? `<small>${dif(k.total - k.antes)}</small>` : ''}</div>`).join('')}</div>` : dica('Nenhum gasto neste mês.')}
+      ${escolhida ? `<h3>Uma categoria ao longo do tempo</h3><div class="dincaixa" id="grafcat"><label for="histcat">Categoria</label><select id="histcat">${usadas.map(k => `<option value="${esc(k.id)}"${k === escolhida ? ' selected' : ''}>${esc(k.icone)} ${esc(k.nome)}</option>`).join('')}</select>
+        ${Graficos.barras({dados: l.map(y => coluna(y, [y.cats[escolhida.id] || 0], rs(y.cats[escolhida.id] || 0))), series: [[escolhida.nome, '#EB6A00']], sel: i, alt: `${escolhida.nome} por mês`})}
+        <small>${nomeMes(x.mes)}: ${rs(x.cats[escolhida.id] || 0)}.${cheios.length ? ` Média ${cheios.length === 1 ? 'do mês completo' : `dos ${cheios.length} meses completos`}: ${rs(Math.round(cheios.reduce((s, y) => s + (y.cats[escolhida.id] || 0), 0) / cheios.length))}.` : ''}</small></div>` : ''}
+      <details class="mais" id="dintabela"${tab ? ' open' : ''}><summary>Ver os números em lista</summary>${[...l].reverse().map(y => `<div class="edia"><b>${rot(y)}</b> <span>${y.sobra < 0 ? 'faltou' : 'sobrou'} ${rs(Math.abs(y.sobra))}</span><small>Entrou ${rs(y.entra)}, saiu ${rs(y.sai)}</small></div>`).join('')}</details>`;
+    c.querySelectorAll('[data-nm]').forEach(b => b.onclick = () => { nMeses = Number(b.dataset.nm); historico(c, ler()); });
+    Graficos.ligar(c, k => { mesSel = l[k].mes; historico(c, ler()); });
+    if (escolhida) $('#histcat').onchange = e => { catSel = e.target.value; historico(c, ler()); };
   }
 
   /* ---------------------------------------------------------------- Gastos (lançamentos do mês) */
@@ -253,11 +280,11 @@ const Dinheiro = (() => {
     Copia.desenhar($('#dincopia'));
   }
 
-  const TELAS = {dinresumo: resumo, dingastos: gastos, dincontas: contas, dinmetas: metas, dinajustes: ajustes};
+  const TELAS = {dinresumo: resumo, dinhistorico: historico, dingastos: gastos, dincontas: contas, dinmetas: metas, dinajustes: ajustes};
   function mostrar(id) {
     const c = $(`#${id} .dincont`);
     if (!mes || id === 'dinresumo') mes = mesHoje();
-    editando = fixaAberta = null; saldoAberto = false;
+    editando = fixaAberta = mesSel = null; saldoAberto = false;
     TELAS[id](c, ler(), '');
     // um ouvinte só por tela, para os botões que levam a outra aba ou a outro mês
     c.onclick = e => { const b = e.target.closest('[data-ir],[data-mes]'); if (!b) return; if (b.dataset.ir) return tela(b.dataset.ir); mes = D.maisMes(mes, Number(b.dataset.mes)); editando = fixaAberta = null; TELAS[id](c, ler(), ''); };

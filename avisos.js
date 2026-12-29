@@ -108,7 +108,7 @@ const Avisos = (() => {
     enviar(st).then(() => { const x = ler(); x.pendente = false; gravar(x); }).catch(e => { if (e.status === 403) { const x = ler(); x.ligado = false; gravar(x); } });
   }
   /** só abre telas que os avisos conhecem */
-  function abrir(ir) { if (['hoje', 'trabalho', 'leitura', 'estudo', 'alimentacao', 'dincontas', 'dinresumo', 'rotina'].includes(ir)) tela(ir); }
+  function abrir(ir) { if (['hoje', 'trabalho', 'leitura', 'estudo', 'alimentacao', 'alimagua', 'dincontas', 'dinresumo', 'rotina'].includes(ir)) tela(ir); }
   function aoAbrir() { const m = location.hash.match(/^#ir=(\w+)$/); if (!m) return false; history.replaceState(null, '', location.pathname); abrir(m[1]); return true; }
   return {pronto: !!SERVIDOR, desenhar, iniciar, aoAbrir, contas: {erroNa, PADRAO}};
 })();
