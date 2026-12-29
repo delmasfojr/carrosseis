@@ -119,7 +119,7 @@ const CSS = `
 #resolver .banco .cor{width:40px;height:40px}
 #resolver .banco .linha{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
 #resolver .banco input[type=color]{width:54px;height:38px;border:0;padding:0;background:none}
-#resolver.cheia .topo,#resolver.cheia #rposi,#resolver.cheia .acoes,#resolver.cheia .aviso{display:none!important}
+#resolver.cheia .topo,#resolver.cheia #rposi,#resolver.cheia .acoes,#resolver.cheia .rfixa,#resolver.cheia .rextra,#resolver.cheia .aviso{display:none!important}
 /* barra da lousa em 3 grupos fixos (escrever · cores · lousa): quebram por grupo, nunca botão por botão */
 #resolver #rferr{gap:6px 14px;padding:6px 8px}
 #resolver .rgrp{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
@@ -151,7 +151,10 @@ const CSS = `
 #resolver .fim p{color:#fff;margin:0;text-align:center;max-width:90%}
 #resolver .fim .som-info{color:#fff;font-size:14px}
 #resolver .fim button:disabled{opacity:.5}
-#resolver .aviso{font-size:12px;opacity:.75;text-align:center;padding:0 10px 6px}
+/* ajuda em uma linha só; um toque abre o texto inteiro (erro aparece sempre inteiro) */
+#resolver .aviso{flex:none;font-size:12px;opacity:.75;text-align:center;padding:0 12px 6px;cursor:pointer}
+#resolver .aviso:not(.aberto):not(.erro){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#resolver .aviso.erro{opacity:1;color:#FFB000}
 #resolver canvas.sobre{position:absolute;pointer-events:none;background:none;border-radius:0;max-width:none;max-height:none;aspect-ratio:auto}
 #resolver .selbar{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:#1b2433;padding:6px;border-radius:14px;box-shadow:0 6px 20px #000a;z-index:3;max-width:96%;flex-wrap:wrap;justify-content:center}
 #resolver .selbar span{font:700 12px 'Open Sans',sans-serif;opacity:.8;padding:0 4px;white-space:nowrap}
@@ -163,9 +166,24 @@ const CSS = `
 #resolver .retoma{position:absolute;bottom:46px;left:50%;transform:translateX(-50%);z-index:4;background:${LAR};box-shadow:0 6px 20px #000a;white-space:nowrap}
 #resolver .palco:has(.bandeja) .retoma{bottom:auto;top:12px}
 #resolver:not(.cheia) #rimg2{display:none}
-#resolver .rzcam{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 14px 0;font:700 14px 'Open Sans',sans-serif}
-#resolver .rzcam input{flex:1;max-width:360px;min-width:0;height:32px;accent-color:${LAR}}
-#resolver .rzcam span{min-width:42px}
+/* em volta da câmera: zoom colado na imagem → ajustes da cena → linha fixa (trocar de cena · gravar · pausar) */
+#resolver .rzcam{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;margin:0;padding:4px 14px 0;font:700 14px 'Open Sans',sans-serif;color:#fff}
+#resolver .rzcam input{flex:1;width:auto;max-width:360px;min-width:0;height:28px;margin:0;padding:0;accent-color:${LAR}}
+#resolver .rzcam span{min-width:42px;text-align:right}
+#resolver .acoes{flex:none;display:block;margin:0}  /* a página tem um .acoes geral (grade com margem) */
+#resolver #rposi{padding:6px 10px 2px}
+#resolver .rseg{display:flex;gap:2px;background:#2a3446;border-radius:10px;padding:2px}
+#resolver .rseg button{white-space:nowrap;padding:8px 10px;border-radius:8px;background:none;font-size:13px}
+#resolver .rseg button.on{outline:0;background:${LAR}}
+#resolver .rextra{padding:6px 10px 2px}
+#resolver .rextra button{flex:0 1 auto;font-size:13px;padding:9px 10px;white-space:nowrap}
+#resolver:has(#rposi[hidden]) .soq{display:none}
+#resolver .rfixa{flex-wrap:nowrap;padding:6px 10px 8px}
+#resolver .rfixa button{flex:1 1 0;max-width:200px;min-width:0;min-height:46px;padding:6px 8px;white-space:nowrap}
+#resolver .rfixa .lar{flex-grow:1.35}
+#resolver #rmesa{flex:none;white-space:nowrap}
+#resolver #rgab{flex:none;white-space:nowrap}
+@media (max-width:400px){#resolver #rmesa .rot{display:none}#resolver .rfixa{gap:6px}#resolver .rfixa button{font-size:13px;padding:6px 4px}#resolver .rseg button{padding:8px 8px}#resolver .rextra{gap:5px;padding:6px 6px 2px}#resolver .rextra button{font-size:12px;padding:9px 7px}}
 #resolver .tipos .grade{grid-template-columns:repeat(2,1fr)}
 #resolver .tipos .canetab{width:100%;padding:12px;font-size:15px;text-align:left}
 #resolver .borr .seg2{display:flex;gap:6px;margin-bottom:12px}
@@ -190,7 +208,7 @@ const CSS = `
 @media (orientation:portrait) and (pointer:coarse){#resolver .gira{display:block}}
 @media (orientation:landscape){
 #resolver.deit{flex-direction:row}
-#resolver.deit .rlado{width:232px;overflow-y:auto}
+#resolver.deit .rlado{width:240px;overflow-y:auto;scrollbar-width:thin}
 #resolver.deit .rtele{padding:6px}
 #resolver.deit .rtele .fala{max-height:26vh;font-size:16px;padding:6px 10px}
 #resolver.deit .rlado .rbar{padding:4px 6px;gap:5px}
@@ -198,7 +216,16 @@ const CSS = `
 #resolver.deit .rlado .rgrp{gap:4px}
 #resolver.deit .rlado #rg-escrever button,#resolver.deit .rlado #rg-lousa button{min-width:38px;min-height:36px;padding:4px 6px;font-size:14px}
 #resolver.deit .rlado .cor{width:26px;height:26px}
-#resolver.deit .rlado .acoes button{padding:8px 9px;font-size:13px;min-width:0}
+#resolver.deit .rlado #rcores{gap:4px}
+#resolver.deit .rlado #rg-escrever button{min-width:32px;padding:4px 3px}
+#resolver.deit .rlado #rg-escrever #resp{min-width:44px;gap:4px}
+#resolver.deit .rlado #rbanco{padding:6px}
+#resolver.deit .rlado .rfixa button,#resolver.deit .rlado .rextra button{padding:8px 6px;font-size:13px;min-width:0}
+#resolver.deit .rlado #rmesa .rot,#resolver.deit .rlado .rtit{display:none}
+#resolver.deit .rlado .rfixa{flex-wrap:wrap}
+#resolver.deit .rlado .rfixa button{min-height:40px;max-width:none}
+#resolver.deit .rlado .rfixa .lar{flex:1 0 100%}
+#resolver.deit .rlado .rextra button{flex:1 1 auto}
 #resolver.deit .rlado #rmaisb .rot{display:none}
 #resolver.deit .fim{z-index:5;overflow:auto;justify-content:safe center;gap:6px;padding:8px}
 #resolver.deit .fim video{max-height:42%;flex-shrink:0}
@@ -234,7 +261,7 @@ export async function abrir(dados) {
   }
   ui = document.createElement('div'); ui.id = 'resolver';
   ui.innerHTML = `
-    <div class="rbar topo"><button id="rx">✕</button><div class="rtit"></div><button id="rgab">👁 Gabarito</button></div>
+    <div class="rbar topo"><button id="rx">✕</button><div class="rtit"></div><button id="rmesa" title="usar o tablet como mesa digitalizadora: ele escreve, o celular grava">🖊️<span class="rot"> Tablet</span></button><button id="rgab">👁 Gabarito</button></div>
     <div class="rtele" id="rtele" hidden><button id="rtant">◀</button><div class="fala"><small></small><span></span></div><button id="rtprox" class="lar">▶</button></div>
     <div class="palco"><canvas width="${W}" height="${H}"></canvas><div class="rec" hidden>● REC 0:00</div>
       <div class="rmais" id="rmais" hidden><h4>Mais opções da lousa</h4>
@@ -248,24 +275,27 @@ export async function abrir(dados) {
       <div class="rgrp" id="rg-cores"><span id="rcores"></span><button id="rbanco" title="banco de cores">🎨</button><button id="rimg2" title="colocar uma imagem da galeria">🖼️</button></div>
       <div class="rgrp" id="rg-lousa"><button id="rant">◀</button><span id="rnum">1/1</span><button id="rprox">▶</button><button id="rpag" title="nova página">📄＋</button><button id="ramp" title="questão em tela cheia, para riscar nela">🔎 Questão</button><button id="rzoom" title="voltar ao tamanho normal" hidden>🔍 1×</button><button id="rmaisb" title="mais opções da lousa">⋯<span class="rot"> Mais</span></button><button id="rcheia" title="esconde as barras e aumenta a lousa">⛶</button></div>
     </div>
-    <div class="rbar" id="rposi"><button data-pos="0">⬆️ Em cima</button><button data-pos="0.5">↕️ Meio</button><button data-pos="1">⬇️ Embaixo</button><button id="rtmenos" title="diminuir o cartão da questão (ou faça pinça com dois dedos)">➖</button><button id="rtam" title="voltar ao tamanho normal">100%</button><button id="rtmais" title="aumentar o cartão da questão (ou faça pinça com dois dedos)">➕</button><button id="rqvis" class="on" title="a questão entra ou sai com o efeito escolhido (sai no vídeo)">🙈 Tirar questão</button><button id="refeito" title="efeito da questão (toque para trocar e ver)"></button></div>
     <label class="rzcam" id="rzcam" hidden>🔍 <input type="range" aria-label="Zoom da câmera"><span></span></label>
-    <div class="rbar acoes">
-      <button id="rselo" hidden title="selo @DELMAOSIMPLIFICA no encerramento (arraste com o dedo para onde quiser)">🏷️ @ na tela</button><button id="refselo" hidden title="efeito do @ (toque para trocar e ver)"></button>
-      <button id="rlousa" class="lar">✍️ Ir para a lousa</button>
-      <button id="rbolha" hidden title="a sua câmera numa bolinha em cima da lousa (arraste com o dedo; um toque muda o tamanho)"></button>
-      <button id="rimg" title="colocar uma imagem da galeria no vídeo">🖼️ Imagem</button><button id="rimgtira" class="on" hidden>🙈 Tirar imagem</button>
-      <button id="rfim" hidden>🎥 Encerramento</button>
-      <button id="rmesa" title="usar o tablet como mesa digitalizadora: ele escreve, o celular grava">🖊️ Tablet</button>
-      <button id="rpausa" hidden>⏸ Pausar</button>
-      <button id="rgrava" class="grava">⏺ Gravar</button>
+    <div class="rbar" id="rposi"><div class="rseg"><button data-pos="0">Em cima</button><button data-pos="0.5">Meio</button><button data-pos="1">Embaixo</button></div><div class="rseg"><button id="rtmenos" title="diminuir o cartão da questão (ou faça pinça com dois dedos)">−</button><button id="rtam" title="voltar ao tamanho normal">100%</button><button id="rtmais" title="aumentar o cartão da questão (ou faça pinça com dois dedos)">+</button></div></div>
+    <div class="acoes">
+      <div class="rbar rextra">
+        <button class="soq" id="rqvis" title="a questão entra ou sai com o efeito escolhido (sai no vídeo)">🙈 Tirar questão</button><button class="soq" id="refeito" title="efeito da questão (toque para trocar e ver)"></button>
+        <button id="rselo" hidden title="selo @DELMAOSIMPLIFICA no encerramento (arraste com o dedo para onde quiser)">🏷️ @ na tela</button><button id="refselo" hidden title="efeito do @ (toque para trocar e ver)"></button>
+        <button id="rbolha" hidden title="a sua câmera numa bolinha em cima da lousa (arraste com o dedo; um toque muda o tamanho)"></button>
+        <button id="rimg" title="colocar uma imagem da galeria no vídeo">🖼️ Imagem</button><button id="rimgtira" class="on" hidden>🙈 Tirar imagem</button>
+      </div>
+      <div class="rbar rfixa">
+        <button id="rlousa" class="lar">✍️ Ir para a lousa</button><button id="rfim" class="lar" hidden>🎥 Encerramento</button>
+        <button id="rgrava" class="grava">⏺ Gravar</button>
+        <button id="rpausa" hidden>⏸ Pausar</button>
+      </div>
     </div>
-    <div class="aviso" id="raviso">Cena 1: faça a chamada olhando para a câmera. Arraste a questão com o dedo para onde quiser. Depois toque em “Ir para a lousa”.</div>`;
+    <div class="aviso" id="raviso">ⓘ Cena 1: faça a chamada olhando para a câmera. Arraste a questão com o dedo para onde quiser. Depois toque em “Ir para a lousa”.</div>`;
   document.body.appendChild(ui);
   if (deit) {
     ui.classList.add('deit');
     const pr = document.createElement('div'), la = document.createElement('div'); pr.className = 'rprinc'; la.className = 'rlado';
-    pr.append($('.rtele'), $('.palco')); la.append($('.topo'), $('#rzcam'), $('.acoes'), $('#rposi'), $('#rferr'), $('.aviso')); ui.append(pr, la);  // Parar e Pausar sempre à vista
+    pr.append($('.rtele'), $('.palco')); la.append($('.topo'), $('.rfixa'), $('#rzcam'), $('#rposi'), $('.rextra'), $('#rferr'), $('.aviso')); $('.acoes').remove(); ui.append(pr, la);  // Parar e Pausar sempre à vista, no mesmo lugar em toda cena
     const g = document.createElement('div'); g.className = 'gira'; g.textContent = '🔄 Deite o celular para gravar'; $('.palco').appendChild(g);
     // tela cheia + trava deitada (Android); se o aparelho não deixar, é só virar o celular
     deitarTela();
@@ -285,7 +315,7 @@ export async function abrir(dados) {
   if (deit) Q_CARD = Q_H = Math.min(Q_CARD, 400);  // tela baixa: a questão ocupa menos (o toque amplia)
   if ((rot || livre) && !img.naturalWidth) Q_H = 0;  // sem questão: a lousa ocupa a tela toda
 
-  $('#rx').onclick = fechar;
+  $('#rx').onclick = fechar; $('#raviso').onclick = () => $('#raviso').classList.toggle('aberto');
   $('#rgab').onclick = mostrarGabarito;
   if (rot) prepararRoteiro();
   if (livre) prepararLivre();
@@ -408,13 +438,15 @@ async function ligarCamera() {
     stream = await pedirCamera(true);
   } catch (e) {
     try { stream = await navigator.mediaDevices.getUserMedia({audio: MIC}); } catch { stream = null; }
-    if (ui) $('#raviso').textContent = 'Não consegui abrir a câmera' + (stream ? '' : ' nem o microfone') + ': ' + e.message;
+    if (ui) avisar('Não consegui abrir a câmera' + (stream ? '' : ' nem o microfone') + ': ' + e.message, true);
   }
   if (!ui) { stream?.getTracks().forEach(t => t.stop()); stream = null; return; }  // fechou antes de a câmera abrir
   if (stream && stream.getVideoTracks().length && (cena !== 'lousa' || bolha)) {
     video.srcObject = stream; await video.play().catch(() => {}); await zoomCamera();
   }
 }
+/* a ajuda embaixo dos botões: uma linha, e um toque abre o resto */
+function avisar(t, erro = false) { const a = $('#raviso'); a.textContent = erro ? t : 'ⓘ ' + t; a.className = 'aviso' + (erro ? ' erro' : ''); }
 function desligarCamera() {
   camVid?.getTracks().forEach(t => t.stop()); camVid = null;
   if (stream) stream.getVideoTracks().forEach(t => { t.stop(); stream.removeTrack(t); });
@@ -427,7 +459,7 @@ async function religarCamera() {
   ligando = true;
   try {
     camVid = await pedirCamera(false);
-  } catch (e) { if (ui) $('#raviso').textContent = 'Não consegui abrir a câmera: ' + e.message; return; }
+  } catch (e) { if (ui) avisar('Não consegui abrir a câmera: ' + e.message, true); return; }
   finally { ligando = false; }
   if (!ui || (cena === 'lousa' && !bolha)) { camVid.getTracks().forEach(t => t.stop()); camVid = null; return; }
   video.srcObject = camVid; await video.play().catch(() => {}); await zoomCamera();
@@ -469,7 +501,7 @@ function mostrarBolha() { const b = $('#rbolha'); b.textContent = bolha ? '🙂 
 const mesaApi = {
   situacao(t, ok) {
     if (!ui) return;
-    $('#rmesa').textContent = ok ? '🖊️ Tablet ✓' : '🖊️ Tablet'; $('#rmesa').classList.toggle('on', ok);
+    $('#rmesa').innerHTML = '🖊️<span class="rot"> Tablet</span>' + (ok ? ' ✓' : ''); $('#rmesa').classList.toggle('on', ok);
     const s = $('.pareia .sit'); if (s) s.textContent = t;
     if (ok) localStorage.setItem(CHAVE_MESA, '1');
   },
@@ -556,7 +588,7 @@ const NOME_CENA = {camera: '🎥 olhando para a câmera', quadro: '✍️ na lou
 const semQuestao = () => { for (const s of ['#rposi', '#ramp', '#rq']) $(s).hidden = true; };
 function prepararLivre() {
   $('#rgab').hidden = true; $('#rfim').textContent = '🎥 Só eu na tela'; semQuestao();
-  $('#raviso').textContent = 'Fale olhando para a câmera e toque em “Ir para a lousa” quando quiser escrever. Dá para trocar entre câmera e lousa sem parar de gravar.';
+  avisar('Fale olhando para a câmera e toque em “Ir para a lousa” quando quiser escrever. Dá para trocar entre câmera e lousa sem parar de gravar.');
 }
 function prepararRoteiro() {
   $('#rtele').hidden = false;
@@ -566,7 +598,7 @@ function prepararRoteiro() {
   $('#rtprox').onclick = () => mostrarFala(rotI + 1);
   $('#rfim').textContent = '🎥 Só eu na tela';
   if (!img.naturalWidth) semQuestao();
-  $('#raviso').textContent = 'Fale olhando para a câmera. ▶ passa para a próxima fala. Troque entre câmera e lousa quando quiser, sem parar de gravar. Errou? Pause ou repita a frase inteira: o corte sai na edição.';
+  avisar('Fale olhando para a câmera. ▶ passa para a próxima fala. Troque entre câmera e lousa quando quiser, sem parar de gravar. Errou? Pause ou repita a frase inteira: o corte sai na edição.');
   mostrarFala(0);
 }
 function mostrarFala(n) {
@@ -1603,8 +1635,8 @@ function irParaLousa() {
   cena = 'lousa'; if (bolha) religarCamera(); else desligarCamera();
   mostrarZoom(); redesenharFundo(); $('#rbolha').hidden = false;
   $('#rlousa').hidden = true; $('#rposi').hidden = true; $('#rselo').hidden = true; $('#refselo').hidden = true; $('#rferr').hidden = false; $('#rfim').hidden = false;
-  $('#raviso').textContent = 'Cena 2: só a S Pen risca (o dedo não). Botão da caneta = borracha. Toque na questão para ampliar e riscar nela; um toque com o dedo volta. Dois dedos = zoom na lousa. Desenhe uma forma e segure a caneta parada no fim: ela vira círculo, reta, triângulo… 🖊️ troca a caneta (tinteiro, lápis, marca-texto); 🧽 tocado de novo escolhe a borracha; ➰ seleciona para mover, girar e aumentar. No fim, 🎥 Encerramento volta para a câmera.';
-  if (rot || livre) $('#raviso').textContent = 'Só a S Pen risca. Dedo: arrasta a sua câmera (um toque muda o tamanho) e dois dedos dão zoom na lousa. “Só eu na tela” volta para a câmera; a gravação continua.';
+  avisar('Cena 2: só a S Pen risca (o dedo não). Botão da caneta = borracha. Toque na questão para ampliar e riscar nela; um toque com o dedo volta. Dois dedos = zoom na lousa. Desenhe uma forma e segure a caneta parada no fim: ela vira círculo, reta, triângulo… 🖊️ troca a caneta (tinteiro, lápis, marca-texto); 🧽 tocado de novo escolhe a borracha; ➰ seleciona para mover, girar e aumentar. No fim, 🎥 Encerramento volta para a câmera.');
+  if (rot || livre) avisar('Só a S Pen risca. Dedo: arrasta a sua câmera (um toque muda o tamanho) e dois dedos dão zoom na lousa. “Só eu na tela” volta para a câmera; a gravação continua.');
 }
 function irParaEncerramento() {
   if (atual) return;
@@ -1612,8 +1644,8 @@ function irParaEncerramento() {
   $('#rferr').hidden = true; $('#rfim').hidden = true; $('#rselo').hidden = false; mostrarSelo(); mostrarZoom();
   seloT0 = performance.now() + 700;  // o selo "pula" na tela logo depois que a câmera volta
   $('#rlousa').hidden = false; $('#rlousa').textContent = '✍️ Voltar à lousa';
-  $('#raviso').textContent = 'Encerramento: só você na tela, sem a questão. O selo @ aparece sozinho: arraste-o com o dedo para onde quiser (🏷️ tira ou põe). Despeça-se e toque em ⏹ Parar.';
-  if (rot || livre) $('#raviso').textContent = 'Só você na tela. Toque em “Voltar à lousa” para escrever de novo. 🏷️ põe ou tira o @ da tela.';
+  avisar('Encerramento: só você na tela, sem a questão. O selo @ aparece sozinho: arraste-o com o dedo para onde quiser (🏷️ tira ou põe). Despeça-se e toque em ⏹ Parar.');
+  if (rot || livre) avisar('Só você na tela. Toque em “Voltar à lousa” para escrever de novo. 🏷️ põe ou tira o @ da tela.');
   religarCamera();
 }
 /* pausa: o trecho parado não entra no vídeo */

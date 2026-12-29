@@ -2,7 +2,7 @@
    Fontes, desenhos, mascote e biblioteca NÃO passam por aqui: no Android isso travava o desenho dos cards.
    O próprio navegador guarda esses arquivos no cache dele. */
 importScripts('avisos-texto.js');
-const CACHE = 'carrosseis-v113';
+const CACHE = 'carrosseis-v114';
 const TELAS = /\/(|index\.html|app\.js|concursos\.js|estudo\.js|estudo\.json|lista_unica\.json|cards\.js|roteiro\.js|youtube\.js|gravador\.js|gravar\.js|lousa\.js|perguntas\.js|rotina\.js|leitura\.js|hoje\.js|alimentacao\.js|alimentos\.js|trabalho\.js|dinheiro-contas\.js|dinheiro\.js|copia\.js|avisos\.js|avisos-texto\.js|voz-nucleo\.mjs|voz-worker\.mjs|tinta\.js|resolver\.js|imagens\.js|mesa\.html|mesa\.js|mesa-celular\.js|som-limpo\.js|estudio\.html|estudio\.js|estudio-remoto\.js|editor\.js|aparelho\.html|cola\.html|aparelho\.js|prompt\.md|prompt-roteiro\.md|prompt-desenhos\.md|desenhos\.json|gatilhos\.json|questoes\.json|basicas\.json|em\.json|fund\.json|concq\.json|vest\.json|macetes\.json|manifest\.webmanifest)$/;
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil((async () => {
