@@ -1,6 +1,180 @@
 {
- "atualizado": "2026-12-28T19:59:31.221Z",
+ "atualizado": "2026-12-29T17:09:22.966Z",
  "roteiros": [
+  {
+   "id": "2026-12-29-1",
+   "criado": "2026-12-29T17:09:22.965Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "DESAFIO RELÂMPAGO",
+   "recurso": "Caderno de erros",
+   "conteudo": {
+    "tema": "App · Caderno de erros",
+    "nota_viral": 9,
+    "por_que": "Traz uma pegadinha clássica de divisão por fração e mostra como o Caderno de erros resolve a repetição de falhas.",
+    "ganchos": [
+     "Se você disse que 2 dividido por meio dá 1, errou.",
+     "Quanto dá 2 dividido por meio? Pausa e responde.",
+     "Muita gente cai nessa pegadinha de divisão com fração."
+    ],
+    "texto_capa": "QUANTO DÁ 2 ÷ ½?",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Olha só pra essa conta: 2 dividido por 1 sobre 2. Na divisão de fração, a gente mantém o primeiro número e multiplica pelo inverso do segundo.",
+      "quadro": "2 ÷ ½ = ?",
+      "texto_tela": "2 DIVIDIDO POR ½"
+     },
+     {
+      "tempo": "11–20 s",
+      "cena": "tela",
+      "fala": "O inverso de 1 sobre 2 é 2 sobre 1, que dá 2. Aí fica 2 vezes 2, que é igual a 4. Muita gente confunde divisão por meio com metade.",
+      "quadro": "2 × 2 = 4",
+      "texto_tela": "RESPOSTA IGUAL A 4"
+     },
+     {
+      "tempo": "20–28 s",
+      "cena": "tela",
+      "fala": "Errar uma pegadinha dessa no começo é normal. O perigo é você continuar cometendo o mesmo erro de novo e de novo na hora de treinar.",
+      "quadro": "ATENÇÃO NO ERRO",
+      "texto_tela": "NÃO REPITA O ERRO"
+     },
+     {
+      "tempo": "28–36 s",
+      "cena": "tela",
+      "fala": "É por isso que no meu app toda questão que você erra vai direto pro Caderno de Erros, e só sai de lá quando você acerta duas vezes seguidas.",
+      "quadro": "CADERNO DE ERROS",
+      "texto_tela": "CADERNO DE ERROS"
+     },
+     {
+      "tempo": "36–45 s",
+      "cena": "tela",
+      "fala": "E aí, você tinha acertado de primeira? Comenta quanto deu a sua conta, baixa o app no link da bio e segue o Delmão Simplifica!",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Você colocou 1 ou 4 de primeira? Fala a verdade nos comentários!",
+    "duracao": "45 s",
+    "legenda": "Conta de divisão com fração que engana muita gente\nAprenda a regra de inverter a segunda fração e multiplicar sem cair em pegadinha. 🧠\nInscreva-se no canal e comente qual resposta você achou que era!\nLink do app na bio\n#shorts #matematica #estudos #dicasdeestudo #app"
+   }
+  },
+  {
+   "id": "2026-12-29-2",
+   "criado": "2026-12-29T17:09:22.965Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "CIÊNCIA DO ESTUDO",
+   "recurso": "Verdade ou mentira",
+   "conteudo": {
+    "tema": "App · Verdade ou mentira",
+    "nota_viral": 8,
+    "por_que": "Questiona um conceito básico sobre o número zero ser par e conecta com a retenção ativa do modo Verdade ou mentira.",
+    "ganchos": [
+     "Verdade ou mentira: o número zero é par?",
+     "Você sabe responder se o número zero é par ou ímpar?",
+     "Seu cérebro trava se perguntarem se zero é par."
+    ],
+    "texto_capa": "ZERO É PAR OU ÍMPAR?",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Pausa e pensa um pouco. Muita gente acha que o zero não é nada, só que na matemática a regra é bem direta: par é o número divisível por 2.",
+      "quadro": "0 É PAR?",
+      "texto_tela": "ZERO É NÚMERO PAR?"
+     },
+     {
+      "tempo": "11–20 s",
+      "cena": "tela",
+      "fala": "Se você pega o zero e divide por 2, dá zero e não resta nada. Então zero é par sim, macho véi! É a mais pura verdade.",
+      "quadro": "0 ÷ 2 = 0",
+      "texto_tela": "VERDADE! ZERO É PAR"
+     },
+     {
+      "tempo": "20–28 s",
+      "cena": "tela",
+      "fala": "A ciência do estudo mostra que testar sua cabeça com perguntas de Verdade ou Mentira ajuda a memorizar a matéria muito mais rápido.",
+      "quadro": "MEMÓRIA ATIVA",
+      "texto_tela": "TESTE SEU CONHECIMENTO"
+     },
+     {
+      "tempo": "28–36 s",
+      "cena": "tela",
+      "fala": "No meu app tem um modo inteirinho de Verdade ou Mentira pra você testar as regras de matemática sem perder tempo.",
+      "quadro": "VERDADE OU MENTIRA",
+      "texto_tela": "MODO QUIZ NO APP"
+     },
+     {
+      "tempo": "36–45 s",
+      "cena": "tela",
+      "fala": "Você já sabia essa sobre o zero? Comenta aí o que você respondeu, clica no link da bio pra entrar no app e segue o Delmão Simplifica!",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Você achava que zero era par, ímpar ou nenhum dos dois? Comenta aí!",
+    "duracao": "45 s",
+    "legenda": "O número zero é par ou ímpar?\nEntenda por que o zero é considerado um número par pela definição matemática. 💡\nInscreva-se no canal e comente se você acertou essa!\nLink do app na bio\n#shorts #matematica #estudos #curiosidades #app"
+   }
+  },
+  {
+   "id": "2026-12-29-3",
+   "criado": "2026-12-29T17:09:22.966Z",
+   "modelo": "gemini-3.5-flash",
+   "angulo": "TOUR RÁPIDO",
+   "recurso": "Plano ENEM (43 ilhas e nivelamento)",
+   "conteudo": {
+    "tema": "App · Plano ENEM e ilhas",
+    "nota_viral": 9,
+    "por_que": "Resolve o problema do aluno perdido no ENEM mostrando a organização em 43 ilhas e nivelamento no aplicativo.",
+    "ganchos": [
+     "Se você tá perdido estudando pro ENEM, se ligue nisso.",
+     "Como organizar o estudo de matemática pro ENEM do zero.",
+     "Para de estudar assunto aleatório de matemática pro ENEM."
+    ],
+    "texto_capa": "COMO ESTUDAR PRO ENEM",
+    "blocos": [
+     {
+      "tempo": "3–11 s",
+      "cena": "tela",
+      "fala": "Se você tá sem saber por onde começar a estudar matemática pro ENEM, olha isso aqui. Quando você entra no app, começa com um teste de nivelamento.",
+      "quadro": "PLANO ENEM",
+      "texto_tela": "TESTE DE NIVELAMENTO"
+     },
+     {
+      "tempo": "11–20 s",
+      "cena": "tela",
+      "fala": "Esse teste descobre exatamente em que ponto você tá. Aí ele libera um mapa de 43 ilhas organizadas na ordem certinha do que mais cai na prova.",
+      "quadro": "43 ILHAS",
+      "texto_tela": "MAPA DE 43 ILHAS"
+     },
+     {
+      "tempo": "20–28 s",
+      "cena": "tela",
+      "fala": "Você vai avançando ilha por ilha, fazendo lições curtas de 12 perguntas, com 5 vidas e acumulando suas medalhas de progresso.",
+      "quadro": "LIÇÕES CURTAS",
+      "texto_tela": "AVANCE ILHA POR ILHA"
+     },
+     {
+      "tempo": "28–36 s",
+      "cena": "tela",
+      "fala": "Assim você não perde tempo estudando assunto aleatório e sabe bem direitinho o que precisa praticar a cada dia de estudo.",
+      "quadro": "ROTINA ORGANIZADA",
+      "texto_tela": "ESTUDE SEM PERDER TEMPO"
+     },
+     {
+      "tempo": "36–45 s",
+      "cena": "tela",
+      "fala": "Qual assunto de matemática te dá mais medo no ENEM? Comenta aí, entra no app pelo link na bio e segue o Delmão Simplifica!",
+      "quadro": "LINK NA BIO",
+      "texto_tela": "LINK NA BIO"
+     }
+    ],
+    "comentario_fixado": "Qual o assunto da matemática que você mais precisa melhorar pro ENEM? Comenta aqui!",
+    "duracao": "45 s",
+    "legenda": "Como organizar seus estudos de matemática pro ENEM\nConheça o plano de 43 ilhas com teste de nivelamento pra estudar na ordem certa. 🎯\nInscreva-se no canal e comente qual sua maior dificuldade!\nLink do app na bio\n#shorts #enem #matematica #enem2024 #estudos"
+   }
+  },
   {
    "id": "2026-12-28-1",
    "criado": "2026-12-28T19:59:31.220Z",
@@ -1565,180 +1739,6 @@
     "comentario_fixado": "Você costuma dar branco em matemática sob pressão? Comenta aí!",
     "duracao": "45 s",
     "legenda": "Como treinar a velocidade de raciocínio na matemática\n\nTreinar contra o relógio ajuda o cérebro a responder mais rápido e evita desatenção nas operações básicas. Venha testar sua agilidade no Quiz relâmpago!\n\nLink do app na bio\n\n#matematica #estudos #dicasdeestudo #app #revisao"
-   }
-  },
-  {
-   "id": "2026-12-16-1",
-   "criado": "2026-12-16T04:18:48.383Z",
-   "modelo": "gemini-3.5-flash",
-   "angulo": "MITO x VERDADE",
-   "recurso": "Flashcards com revisão espaçada e Revisão do dia",
-   "conteudo": {
-    "tema": "App · Mito de reler a matéria",
-    "nota_viral": 9,
-    "por_que": "Desmistifica o hábito ineficiente de reler cadernos e apresenta o método ativo com os flashcards do aplicativo.",
-    "ganchos": [
-     "Reler o caderno três vezes não é estudar matemática de verdade.",
-     "Seu cérebro te engana toda vez que você só rele a matéria.",
-     "Para de reler teoria e começa a estudar do jeito certo."
-    ],
-    "texto_capa": "RELER NÃO É ESTUDAR",
-    "blocos": [
-     {
-      "tempo": "3–11 s",
-      "cena": "tela",
-      "fala": "Reler a matéria dá uma falsa sensação de aprendizado, só que você só tá reconhecendo a página. Passa três dias e o assunto some da cabeça.",
-      "quadro": "RELER O CADERNO",
-      "texto_tela": "FAZ SENTIDO?"
-     },
-     {
-      "tempo": "11–20 s",
-      "cena": "tela",
-      "fala": "O segredo pra fixar é forçar a memória. Quer ver? Quanto dá a soma dos ângulos internos de qualquer triângulo? Pensa aí! Deu 180 graus, né?",
-      "quadro": "REVISÃO ESPAÇADA",
-      "texto_tela": "TREINO ATIVO"
-     },
-     {
-      "tempo": "20–29 s",
-      "cena": "tela",
-      "fala": "Esse esforço de puxar a resposta é o que grava a matéria. E pra não esquecer mais, você precisa revisar nos dias certos: 1, 3, 7 e 15 dias.",
-      "quadro": "SOMA = 180°",
-      "texto_tela": "FORÇA A MEMÓRIA"
-     },
-     {
-      "tempo": "29–37 s",
-      "cena": "tela",
-      "fala": "No meu app, os flashcards organizam isso sozinhos. Ele monta a Revisão do dia no momento exato em que a sua memória ia falhar.",
-      "quadro": "FLASHCARDS NO APP",
-      "texto_tela": "REVISÃO DO DIA"
-     },
-     {
-      "tempo": "37–45 s",
-      "cena": "tela",
-      "fala": "Você costuma reler a matéria ou força a memória? Comenta aí! O link do app tá na bio pra você baixar. E segue o Delmão Simplifica pra mais dicas de estudo.",
-      "quadro": "REVISÃO DO DIA",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Você costuma reler as anotações ou prefere testar a memória com exercícios?",
-    "duracao": "45 s",
-    "legenda": "Como revisar matemática sem esquecer a matéria no dia seguinte.\n\nEstudar relendo anotações gera uma falsa ilusão de conhecimento. Aprenda a usar a revisão espaçada para fixar conteúdos de forma definitiva! 🧠\n\nInscreva-se no canal e comente como você costuma revisar.\n\nLink do app na bio.\n\n#shorts #matematica #dicasdeestudo #estudos #revisao"
-   }
-  },
-  {
-   "id": "2026-12-16-2",
-   "criado": "2026-12-16T04:18:48.383Z",
-   "modelo": "gemini-3.5-flash",
-   "angulo": "PEGADINHA",
-   "recurso": "Banco de questões com resolução comentada",
-   "conteudo": {
-    "tema": "App · Pegadinha de expressão",
-    "nota_viral": 9,
-    "por_que": "Usa uma pegadinha matemática clássica para prender a atenção e mostrar a utilidade do banco de questões comentadas.",
-    "ganchos": [
-     "Muita gente erra essa conta simples por causa de um detalhe.",
-     "Você sabe qual é a ordem certa dessa expressão numérica?",
-     "Se cair essa pegadinha na sua frente, você acerta?"
-    ],
-    "texto_capa": "CUIDADO COM A PEGADINHA",
-    "blocos": [
-     {
-      "tempo": "3–11 s",
-      "cena": "tela",
-      "fala": "Olha essa conta: 6 dividido por 2 vezes 1 mais 2 entre parênteses. Muita gente resolve o parêntesis, multiplica por 2 e erra no final.",
-      "quadro": "6 ÷ 2 × (1 + 2) = ?",
-      "texto_tela": "PEGADINHA CLÁSSICA"
-     },
-     {
-      "tempo": "11–20 s",
-      "cena": "tela",
-      "fala": "Macho véi, dentro do parêntesis dá 3. Só que divisão e multiplicação têm a mesma prioridade. Então você faz da esquerda pra direita. 6 por 2 dá 3.",
-      "quadro": "6 ÷ 2 × 3 = ?",
-      "texto_tela": "ESQUERDA PRA DIREITA"
-     },
-     {
-      "tempo": "20–28 s",
-      "cena": "tela",
-      "fala": "Aí fica 3 vezes 3, que é igual a 9! A resposta certa é 9 e não 1. É esse tipo de detalhe que derruba a turma em questões de matemática.",
-      "quadro": "3 × 3 = 9",
-      "texto_tela": "RESPOSTA: 9"
-     },
-     {
-      "tempo": "28–36 s",
-      "cena": "tela",
-      "fala": "Pra você não cair em armadilha, o banco de questões do meu app tem resolução comentada em cada exercício, mostrando o passo a passo da conta.",
-      "quadro": "BANCO DE QUESTÕES",
-      "texto_tela": "RESOLUÇÃO COMENTADA"
-     },
-     {
-      "tempo": "36–45 s",
-      "cena": "tela",
-      "fala": "Sua resposta tinha sido 9 ou 1? Me conta aí nos comentários! O link do app tá na bio. E segue o Delmão Simplifica aí que amanhã tem mais.",
-      "quadro": "BANCO DE QUESTÕES",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Sua resposta inicial foi 9 ou 1? Conta aqui nos comentários!",
-    "duracao": "45 s",
-    "legenda": "Pegadinha de matemática em expressão numérica simples.\n\nCuidado com a ordem das operações! Divisão e multiplicação possuem a mesma prioridade e devem ser feitas da esquerda para a direita. 📐\n\nInscreva-se no canal e comente se você acertou essa de primeira.\n\nLink do app na bio.\n\n#shorts #matematica #desafiodematematica #questoes #raciociniologico"
-   }
-  },
-  {
-   "id": "2026-12-16-3",
-   "criado": "2026-12-16T04:18:48.384Z",
-   "modelo": "gemini-3.5-flash",
-   "angulo": "ROTINA DE 10 MINUTOS",
-   "recurso": "Meu progresso, sequência de dias e conquistas",
-   "conteudo": {
-    "tema": "App · Rotina de 10 minutos",
-    "nota_viral": 8,
-    "por_que": "Mostra como criar um hábito sustentável de estudos diários acompanhando o progresso e a sequência no app.",
-    "ganchos": [
-     "Dez minutos por dia valem mais que cinco horas no domingo.",
-     "Você não precisa passar o dia todo estudando pra aprender.",
-     "Como criar a rotina ideal de matemática em 10 minutos?"
-    ],
-    "texto_capa": "ROTINA DE 10 MINUTOS",
-    "blocos": [
-     {
-      "tempo": "3–11 s",
-      "cena": "tela",
-      "fala": "Tentar estudar três horas seguidas no fim de semana só gera cansaço. O segredo da constância é fazer um pouquinho todo santo dia sem falhar.",
-      "quadro": "10 MINUTOS POR DIA",
-      "texto_tela": "CONSTÂNCIA É TUDO"
-     },
-     {
-      "tempo": "11–20 s",
-      "cena": "tela",
-      "fala": "Em dez minutos você faz um treino rápido de tabuada, tipo 7 vezes 8 que dá 56, resolve duas questões e já mantém o cérebro afiado.",
-      "quadro": "7 × 8 = 56",
-      "texto_tela": "TREINO RÁPIDO"
-     },
-     {
-      "tempo": "20–28 s",
-      "cena": "tela",
-      "fala": "No meu app você acompanha sua sequência de dias seguidos. Cada dia praticado acende o foguinho e mostra a sua evolução constante.",
-      "quadro": "SEQUÊNCIA DE DIAS",
-      "texto_tela": "MANTENHA O FOGUINHO"
-     },
-     {
-      "tempo": "28–36 s",
-      "cena": "tela",
-      "fala": "A aba Meu Progresso registra seu tempo, destaca os pontos fortes e solta medalhas a cada conquista pra te motivar no dia a dia.",
-      "quadro": "MEU PROGRESSO",
-      "texto_tela": "MEDALHAS E PONTOS"
-     },
-     {
-      "tempo": "36–45 s",
-      "cena": "tela",
-      "fala": "Quantos minutos por dia você consegue estudar hoje? Comenta aí! Entra no app pelo link na bio. E segue o Delmão Simplifica pra organizar seus estudos.",
-      "quadro": "MEU PROGRESSO",
-      "texto_tela": "LINK NA BIO"
-     }
-    ],
-    "comentario_fixado": "Quantos minutos de matemática você consegue praticar por dia hoje?",
-    "duracao": "45 s",
-    "legenda": "Como montar uma rotina de estudos de matemática em 10 minutos diários.\n\nA constância diária vence o estudo acumulado no fim de semana. Crie o hábito de praticar um pouco todos os dias! 🔥\n\nInscreva-se no canal e comente qual é a sua meta diária.\n\nLink do app na bio.\n\n#shorts #matematica #rotinadeestudos #estudos #foco"
    }
   }
  ]
