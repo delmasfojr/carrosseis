@@ -1,6 +1,6 @@
 /* 💧 ALIMENTAÇÃO — Refeições, Evolução, Água e Peso. Calorias e macronutrientes pela tabela alimentos.js. Só registra: não julga nem manda comer menos.
  * Fica neste aparelho (localStorage 'alimentacao'): {meta: ml por dia, copo: ml, dias: {'2026-12-27': {agua: ml, ref: [{id, hora, tipo, txt, kcal?, mac?: [proteína, carboidrato, gordura] em g}]}},
- *   meus: [[nome, kcal por 100 g, '', [[medida, gramas]], 0, mac por 100 g ou nada]] (cadastrados por ele), pesos: {'2026-12-27': kg}}
+ *   meus: [[nome, kcal por 100 g, '', [[medida, gramas]], 0, mac por 100 g ou nada]] (cadastrados por ele), pesos: {'2026-12-27': kg}, dieta: {troca: {refeição: opção} (dieta.js), semanas e metas (acompanha.js)}}
  */
 const Alimentacao = (() => {
   const CHAVE = 'alimentacao', TIPOS = ['Café da manhã', 'Almoço', 'Lanche', 'Jantar'];
@@ -208,7 +208,7 @@ const Alimentacao = (() => {
     c.querySelectorAll('[data-peso]').forEach(b => b.onclick = () => { if (!confirm('Apagar este peso?')) return; delete st.pesos[b.dataset.peso]; if (gravar(st)) peso(c); });
   }
 
-  const TELAS = {alimentacao: refeicoes, alimevolucao: evolucao, alimagua: agua, alimpeso: peso};
+  const TELAS = {alimentacao: refeicoes, alimevolucao: evolucao, alimagua: agua, alimpeso: peso, alimdieta: c => Dieta.desenhar(c)};
   function mostrar(id) { diaSel = null; TELAS[id](document.querySelector(`#${id} .alimcont`)); }
-  return {mostrar, paraHoje, copoRapido, contas: {beber, comer, iso, buscar, calorias, soma, pesos, lerNum, macros, macDe, somaMac, periodo, medias, fixarMacros}};
+  return {mostrar, estado, gravar, quadroMac, paraHoje, copoRapido, contas: {beber, comer, iso, buscar, calorias, soma, pesos, lerNum, macros, macDe, somaMac, periodo, medias, fixarMacros}};
 })();

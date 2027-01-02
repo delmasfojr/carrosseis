@@ -193,13 +193,13 @@ async function desenharCarrossel(item, aviso) {
 
 /* ---------------------------------------------------------------- telas */
 // "Meus posts" junta Carrosséis e Roteiros (seletor no topo); abre no último que ele usou
-const ABA_MENU = {avisos: 'avisos', dinresumo: 'dinresumo', dingastos: 'dingastos', dincontas: 'dincontas', dinmetas: 'dinmetas', dinajustes: 'dinajustes', hoje: 'hoje', alimentacao: 'alimentacao', alimevolucao: 'alimevolucao', alimagua: 'alimagua', alimpeso: 'alimpeso', dinhistorico: 'dinhistorico', trabalho: 'trabalho', novo: 'novo', virais: 'virais', perguntas: 'perguntas', lista: 'meus', ver: 'meus', roteiros: 'meus', verroteiro: 'meus', concursos: 'concursos', estudo: 'estudo', leitura: 'leitura', gravar: 'gravar', lousa: 'lousa', rotina: 'rotina'};
+const ABA_MENU = {avisos: 'avisos', dinresumo: 'dinresumo', dingastos: 'dingastos', dincontas: 'dincontas', dinmetas: 'dinmetas', dinajustes: 'dinajustes', hoje: 'hoje', alimentacao: 'alimentacao', alimdieta: 'alimdieta', alimevolucao: 'alimevolucao', alimagua: 'alimagua', alimpeso: 'alimpeso', dinhistorico: 'dinhistorico', trabalho: 'trabalho', novo: 'novo', virais: 'virais', perguntas: 'perguntas', lista: 'meus', ver: 'meus', roteiros: 'meus', verroteiro: 'meus', concursos: 'concursos', estudo: 'estudo', leitura: 'leitura', gravar: 'gravar', lousa: 'lousa', rotina: 'rotina'};
 // o menu de baixo tem 5 botões; Hoje, Comida e Dinheiro sempre abrem na primeira aba; Conteúdo e Estudos abrem na última aba usada e mostram as outras no alto
 const GRUPOS = {
   dia: [['hoje', 'Hoje'], ['trabalho', 'Trabalho'], ['avisos', 'Avisos']],
   conteudo: [['rotina', 'Rotina'], ['virais', 'Ideias'], ['perguntas', 'Perguntas'], ['novo', 'Criar'], ['gravar', 'Gravar'], ['lousa', 'Lousa'], ['meus', 'Posts']],
   estudos: [['estudo', 'Estudo'], ['leitura', 'Leitura'], ['concursos', 'Concursos']],
-  comida: [['alimentacao', 'Refeições'], ['alimevolucao', 'Evolução'], ['alimagua', 'Água'], ['alimpeso', 'Peso']],
+  comida: [['alimentacao', 'Refeições'], ['alimdieta', 'Dieta'], ['alimevolucao', 'Evolução'], ['alimagua', 'Água'], ['alimpeso', 'Peso']],
   dinheiro: [['dinresumo', 'Resumo'], ['dinhistorico', 'Histórico'], ['dingastos', 'Gastos'], ['dincontas', 'Contas'], ['dinmetas', 'Metas'], ['dinajustes', 'Ajustes']],
 };
 const grupoDe = aba => Object.keys(GRUPOS).find(g => GRUPOS[g].some(x => x[0] === aba));

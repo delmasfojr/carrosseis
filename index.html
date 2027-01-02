@@ -296,6 +296,9 @@ input[type=date],input[type=month]{width:100%;font:inherit;padding:12px 14px;bor
 .dinlimite{display:flex;align-items:center;gap:10px;font-weight:400}.dinlimite span{flex:1}.dinlimite input[type=text]{width:130px;margin:0}
 .dincont .hojeitem+.dinaviso:not(:empty){margin-top:14px}.dincopiar{display:block;margin-top:8px}
 .copiavolta{text-align:center;border:2px solid var(--cinza);border-radius:12px;padding:13px;cursor:pointer}#copiaarq{position:absolute;width:1px;height:1px;opacity:0}#copiaarq:focus-visible{outline:none}.copiavolta:has(+#copiaarq:focus-visible){border-color:var(--lar)}
+/* 🥗 Dieta (dieta.js) */
+.dietaref>b>small{display:block;font-weight:400}.dietaref ul{margin:0;padding-left:20px}.dietaref li{margin:4px 0}.dietaref select{width:100%}.dietaref .principal{margin-top:12px}.dietaref.ok{background:var(--azul)}.dietafeita{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-weight:700}.dietahoje{display:block;margin-top:12px}#dietaaviso{font-weight:700;margin:10px 0}#dietaaviso:empty{display:none}
+.acrola{overflow-x:auto}.actab{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}.actab th,.actab td{text-align:left;padding:7px 6px 7px 0;border-bottom:1px solid var(--cinza)}.actab .on td{background:var(--azul)}.acpeso{display:block;margin-top:10px}#acform select{width:100%}.acalerta{font-weight:700}
 /* 💧 Alimentação e 💼 Trabalho */
 .alim{display:flex;gap:10px;align-items:center}.alim span{flex:1;min-width:0;overflow-wrap:anywhere}.alim small,.alim b{display:block}.alim small{color:#556}
 .leirapido .alimcopo{margin:0;font-size:16px;flex:2}#alimaviso,#trabaviso{font-weight:700;margin:10px 0}#alimaviso:empty,#trabaviso:empty{display:none}
@@ -360,6 +363,11 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
 
   <section class="tela" id="alimentacao" hidden>
     <h2>Minhas <span>refeições</span></h2>
+    <div class="alimcont"></div>
+  </section>
+
+  <section class="tela" id="alimdieta" hidden>
+    <h2>Minha <span>dieta</span></h2>
     <div class="alimcont"></div>
   </section>
 
@@ -805,6 +813,8 @@ body.gravando-rosto #grelogio{position:fixed;right:14px;bottom:calc(env(safe-are
 <script src="graficos.js"></script>
 <script src="alimentos.js"></script>
 <script src="alimentacao.js"></script>
+<script src="dieta.js"></script>
+<script src="acompanha.js"></script>
 <script src="trabalho.js"></script>
 <script src="dinheiro-contas.js"></script>
 <script src="copia.js"></script>
