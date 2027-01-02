@@ -11,18 +11,17 @@ const Dieta = (() => {
   const BANANA = n => ['Banana prata', 75 * n, n === 1 ? '1 banana' : `${n} bananas`, 'unidade média', n];
   const g = (nome, gramas, texto) => [nome, gramas, `${gramas} g de ${texto}`];
   const PRINCIPAL = [
-    ['carne', 'Carne bovina magra', [g('Bife de patinho', 150, 'carne bovina magra')]],
-    ['frango', 'Frango', [g('Frango grelhado', 150, 'frango')]],
-    ['peixe', 'Peixe branco', [g('Tilápia grelhada', 200, 'peixe branco')]],
-    ['soja25', 'Carne + soja (1ª semana)', [g('Bife de patinho', 110, 'carne bovina magra'), g('Proteína de soja seca', 25, 'soja, pesada seca')]],
-    ['soja50', 'Carne + soja', [g('Bife de patinho', 75, 'carne bovina magra'), g('Proteína de soja seca', 50, 'soja, pesada seca')]],
-    ['frangosoja', 'Frango + soja', [g('Frango grelhado', 70, 'frango'), g('Proteína de soja seca', 50, 'soja, pesada seca')]],
+    ['carne', 'Carne bovina magra', [g('Bife de patinho', 190, 'carne bovina magra')]],
+    ['frango', 'Frango', [g('Frango grelhado', 190, 'frango')]],
+    ['peixe', 'Peixe branco', [g('Tilápia grelhada', 250, 'peixe branco')]],
+    ['soja25', 'Carne + soja (1ª semana)', [g('Bife de patinho', 150, 'carne bovina magra'), g('Proteína de soja seca', 25, 'soja, pesada seca')]],
+    ['soja50', 'Carne + soja', [g('Bife de patinho', 115, 'carne bovina magra'), g('Proteína de soja seca', 50, 'soja, pesada seca')]],
+    ['frangosoja', 'Frango + soja', [g('Frango grelhado', 110, 'frango'), g('Proteína de soja seca', 50, 'soja, pesada seca')]],
   ];
-  const LANCHE = [['frango', 'Frango desfiado', [g('Frango cozido ou desfiado', 80, 'frango desfiado')]], ['atum', 'Atum em água', [g('Atum em lata', 100, 'atum, já escorrido')]]];
   const temSoja = id => /soja/.test(id || '');
   const fase = d => d <= FIM_DEFICIT ? 1 : d <= PROVA ? 2 : 3;  // 1 = déficit, 2 = manutenção até a prova, 3 = depois dela
 
-  /** as quatro refeições do dia d, já com as trocas escolhidas */
+  /** as três refeições do dia d (sem lanche pré-treino: o treino não tem hora marcada), já com as trocas escolhidas */
   function plano(d, troca = {}) {
     const mais = fase(d) > 1 ? 1 : 0, usadas = {};
     const op = (ref, lista) => {
@@ -30,11 +29,10 @@ const Dieta = (() => {
       const o = l.find(x => x[0] === troca[ref]) || l[0]; usadas[ref] = o[0]; return {opcoes: l.map(x => [x[0], x[1]]), escolha: o[0], itens: o[2]};
     };
     const arroz = g('Arroz branco', 200 + 100 * mais, 'arroz'), feijao = g('Feijão carioca', 100, 'feijão'), azeite = ['Azeite de oliva', 5, '1 colher de chá cheia de azeite (5 ml)'];
-    const a = op('almoco', PRINCIPAL), l = op('lanche', LANCHE), j = op('jantar', PRINCIPAL);
+    const a = op('almoco', PRINCIPAL), j = op('jantar', PRINCIPAL);
     return [
-      {id: 'cafe', icone: '☕', tipo: 'Café da manhã', nome: 'Café da manhã', itens: [PAO(1 + mais), ['Ovo cozido', 150, '3 ovos', 'unidade', 3], g('Queijo muçarela', 25, 'queijo (1 fatia)'), g('Pasta de amendoim', 19, 'pasta de amendoim'), ['Café com leite sem açúcar', 155, '1 copo de café com leite', 'copo americano', 1], BANANA(1)]},
+      {id: 'cafe', icone: '☕', tipo: 'Café da manhã', nome: 'Café da manhã', nota: 'Já vale como pré-treino. Se for treinar logo depois, coma só 1 pão, 1 banana e o café com leite, e deixe o resto para depois do treino.', itens: [PAO(2 + mais), ['Ovo cozido', 150, '3 ovos', 'unidade', 3], g('Queijo muçarela', 25, 'queijo (1 fatia)'), g('Pasta de amendoim', 19, 'pasta de amendoim'), ['Café com leite sem açúcar', 155, '1 copo de café com leite', 'copo americano', 1], BANANA(2 + mais)]},
       {id: 'almoco', icone: '🍛', tipo: 'Almoço', nome: 'Almoço', verdura: true, ...a, itens: [arroz, feijao, ...a.itens, azeite]},
-      {id: 'lanche', icone: '🏋️', tipo: 'Lanche', nome: 'Perto do treino', ...l, itens: [PAO(1), ...l.itens, BANANA(1 + mais)]},
       {id: 'jantar', icone: '🍽️', tipo: 'Jantar', nome: 'Jantar', verdura: true, ...j, itens: [arroz, feijao, ...j.itens, azeite, ['Maçã', 135, '1 fruta (maçã média)', 'unidade média', 1]]},
     ];
   }
@@ -68,10 +66,11 @@ const Dieta = (() => {
       <p id="dietaaviso" role="status">${esc(aviso)}</p>
       ${l.map(r => { const s = total(r.itens), ok = feita(st, d, r.id); return `<div class="leicaixa dietaref${ok ? ' ok' : ''}"><b>${r.icone} ${r.nome} <small>${num(s.kcal)} kcal · ${num(s.mac[0])} g de proteína</small></b>
         <ul>${r.itens.map(i => `<li>${esc(i[2])}</li>`).join('')}${r.verdura ? '<li>Verdura à vontade <small>(não entra na conta)</small></li>' : ''}</ul>
+        ${r.nota && !ok ? `<p class="dica">${r.nota}</p>` : ''}
         ${r.opcoes && !ok ? `<label for="troca-${r.id}">Proteína</label><select id="troca-${r.id}" data-troca="${r.id}">${r.opcoes.map(o => `<option value="${o[0]}"${o[0] === r.escolha ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select>` : ''}
         ${temSoja(r.escolha) ? '<p class="dica">Hidrate a soja em água quente por 10 a 15 minutos e esprema bem. Não use se tiver alergia a soja. Se toma remédio para tireoide, fale antes com o médico.</p>' : ''}
         ${ok ? `<div class="dietafeita"><span>✓ Anotada</span><button class="sec" data-desfaz="${r.id}">Desfazer</button></div>` : `<button class="principal" data-comi="${r.id}">Comi esta refeição</button>`}</div>`; }).join('')}
-      <p class="dica">${NOTA[f]} Arroz, feijão, carnes e peixe são pesados já cozidos. Comeu algo diferente? Anote em Refeições. Os números são estimativas e não substituem um nutricionista.</p>`;
+      <p class="dica">${NOTA[f]} Arroz, feijão, carnes e peixe são pesados já cozidos. Mais de 4 horas sem comer antes do treino? Guarde 1 banana do café e coma de 15 a 30 minutos antes. Comeu algo diferente? Anote em Refeições. Os números são estimativas e não substituem um nutricionista.</p>`;
     ligar(c);
     const de = id => l.find(r => r.id === id);
     c.querySelectorAll('[data-comi]').forEach(b => b.onclick = () => { const r = de(b.dataset.comi); anotar(st, d, r); salvar(`${r.nome}: anotado.`); });
