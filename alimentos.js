@@ -467,5 +467,8 @@ const ALIMENTOS = [
 ["Arroz à grega",160,"natal",[["colher de arroz",60]],1,[3,28,4]],
 ["Barra de proteína",350,"suplemento",[["unidade",45]],1,[30,33,11]],
 ["Albumina",360,"suplemento proteína em pó clara",[["dosador",30]],1,[80,7,0.5]],
-["Hipercalórico",380,"suplemento massa",[["porção",100]],1,[14,78,1.5]]
+["Hipercalórico",380,"suplemento massa",[["porção",100]],1,[14,78,1.5]],
+["Hambúrguer caseiro (peso cru)",233,"carne artesanal blend",[["unidade",180]],1,[18.3,0,17.2]],
+["Pão brioche",314,"hambúrguer",[["unidade",70]],1,[8.5,51,7.5]],
+["Batata congelada na airfryer (peso congelada)",150,"frita palito",[["porção",150]],1,[2.3,24,5]]
 ];

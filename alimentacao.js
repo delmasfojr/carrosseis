@@ -1,6 +1,6 @@
 /* 💧 ALIMENTAÇÃO — Refeições, Evolução, Água e Peso. Calorias e macronutrientes pela tabela alimentos.js. Só registra: não julga nem manda comer menos.
  * Fica neste aparelho (localStorage 'alimentacao'): {meta: ml por dia, copo: ml, dias: {'2026-12-27': {agua: ml, ref: [{id, hora, tipo, txt, kcal?, mac?: [proteína, carboidrato, gordura] em g}]}},
- *   meus: [[nome, kcal por 100 g, '', [[medida, gramas]], 0, mac por 100 g ou nada]] (cadastrados por ele), pesos: {'2026-12-27': kg}, dieta: {troca: {refeição: opção} (dieta.js), semanas e metas (acompanha.js)}}
+ *   meus: [[nome, kcal por 100 g, '', [[medida, gramas]], 0, mac por 100 g ou nada]] (cadastrados por ele), pesos: {'2026-12-27': kg}, dieta: {troca: {refeição: opção}, hamburguer: false se desligado, sexta: {'2027-01-08': opção} (dieta.js), semanas e metas (acompanha.js)}}
  */
 const Alimentacao = (() => {
   const CHAVE = 'alimentacao', TIPOS = ['Café da manhã', 'Almoço', 'Lanche', 'Jantar'];
